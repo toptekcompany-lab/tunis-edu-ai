@@ -1,0 +1,189 @@
+import { NextRequest, NextResponse } from "next/server";
+import { getSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase";
+
+interface VerifyKeyBody {
+  key?: string;
+  deviceId?: string;
+}
+
+interface ActivationKeyRow {
+  id: string | number;
+  key_code: string;
+  student_name?: string | null;
+  is_active: boolean;
+  expires_at: string | null;
+  device_id: string | null;
+}
+
+const MAX_DEVICES_PER_KEY = 2;
+
+/**
+ * تحليل قائمة المعرّفات المرتبطة بالمفتاح (ندعم تخزينها مفصولة بفاصلة أو JSON أو نص واحد في حقل device_id)
+ */
+function parseBoundDevices(rawDeviceId: string | null | undefined): string[] {
+  if (!rawDeviceId || !rawDeviceId.trim()) return [];
+  const trimmed = rawDeviceId.trim();
+  if (trimmed.startsWith("[")) {
+    try {
+      const parsed = JSON.parse(trimmed);
+      if (Array.isArray(parsed)) {
+        return parsed.map((d) => String(d).trim()).filter(Boolean);
+      }
+    } catch {
+      // متابعة التحليل كنص عادي
+    }
+  }
+  return trimmed
+    .split(",")
+    .map((d) => d.trim())
+    .filter(Boolean);
+}
+
+export async function POST(req: NextRequest) {
+  try {
+    const body = (await req.json()) as VerifyKeyBody;
+    const rawKey = body.key?.trim();
+    const deviceId = body.deviceId?.trim();
+
+    if (!rawKey) {
+      return NextResponse.json(
+        { valid: false, error: "الرجاء إدخال مفتاح التفعيل." },
+        { status: 400 }
+      );
+    }
+
+    if (!deviceId) {
+      return NextResponse.json(
+        { valid: false, error: "تعذر التعرّف على معرّف الجهاز." },
+        { status: 400 }
+      );
+    }
+
+    if (!isSupabaseConfigured()) {
+      return NextResponse.json(
+        {
+          valid: false,
+          error:
+            "رابط مشروع Supabase غير مكتمل في .env.local. يجب وضع رابط مشروعك الكامل من شكل https://xxxx.supabase.co بدل https://supabase.co.",
+        },
+        { status: 503 }
+      );
+    }
+
+    const supabase = getSupabaseServerClient();
+
+    const { data: keyRow, error: fetchError } = await supabase
+      .from("activation_keys")
+      .select("id, key_code, student_name, is_active, expires_at, device_id")
+      .eq("key_code", rawKey)
+      .maybeSingle<ActivationKeyRow>();
+
+    if (fetchError) {
+      console.error("Supabase verify-key fetch error:", fetchError);
+      return NextResponse.json(
+        {
+          valid: false,
+          error:
+            "تعذر الاتصال بقاعدة بيانات التفعيل (تأكد من إعداد رابط Supabase وجدول activation_keys).",
+          details: fetchError.message,
+        },
+        { status: 500 }
+      );
+    }
+
+    if (!keyRow) {
+      return NextResponse.json(
+        { valid: false, error: "مفتاح التفعيل غير صحيح أو غير موجود." },
+        { status: 404 }
+      );
+    }
+
+    if (!keyRow.is_active) {
+      return NextResponse.json(
+        { valid: false, error: "مفتاح التفعيل هذا موقوف أو غير مفعّل." },
+        { status: 403 }
+      );
+    }
+
+    if (keyRow.expires_at) {
+      const expiresTime = new Date(keyRow.expires_at).getTime();
+      if (!Number.isNaN(expiresTime) && expiresTime <= Date.now()) {
+        return NextResponse.json(
+          { valid: false, error: "انتهت مدة صلاحية مفتاح التفعيل هذا." },
+          { status: 403 }
+        );
+      }
+    }
+
+    const boundDevices = parseBoundDevices(keyRow.device_id);
+    const alreadyBoundToThisDevice = boundDevices.includes(deviceId);
+
+    if (!alreadyBoundToThisDevice) {
+      if (boundDevices.length >= MAX_DEVICES_PER_KEY) {
+        return NextResponse.json(
+          {
+            valid: false,
+            error: `تم استخدام هذا المفتاح على الحد الأقصى المسموح به (${MAX_DEVICES_PER_KEY} جهازين).`,
+          },
+          { status: 403 }
+        );
+      }
+
+      const updatedDevices = [...boundDevices, deviceId];
+      const nextDeviceIdValue = updatedDevices.join(",");
+
+      const { error: updateError } = await supabase
+        .from("activation_keys")
+        .update({ device_id: nextDeviceIdValue })
+        .eq("id", keyRow.id);
+
+      if (updateError) {
+        console.error("Supabase verify-key update error:", updateError);
+        return NextResponse.json(
+          {
+            valid: false,
+            error: "تعذر ربط المفتاح بجهازك في قاعدة البيانات.",
+            details: updateError.message,
+          },
+          { status: 500 }
+        );
+      }
+
+      boundDevices.push(deviceId);
+    }
+
+    const response = NextResponse.json({
+      valid: true,
+      studentName: keyRow.student_name ?? null,
+      expiresAt: keyRow.expires_at,
+      devicesUsed: boundDevices.length,
+      maxDevices: MAX_DEVICES_PER_KEY,
+    });
+
+    // حفظ حالة التفعيل في HttpOnly Cookie للتحقق منها في الخادم أيضاً
+    response.cookies.set(
+      "rafiqi_sub",
+      JSON.stringify({ key: keyRow.key_code, deviceId }),
+      {
+        httpOnly: true,
+        sameSite: "lax",
+        path: "/",
+        maxAge: 60 * 60 * 24 * 180,
+      }
+    );
+
+    return response;
+  } catch (error) {
+    console.error("verify-key route error:", error);
+    return NextResponse.json(
+      {
+        valid: false,
+        error:
+          error instanceof Error
+            ? error.message
+            : "حدث خطأ غير متوقع أثناء التحقق من المفتاح.",
+      },
+      { status: 500 }
+    );
+  }
+}

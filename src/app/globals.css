@@ -1,0 +1,67 @@
+@import "tailwindcss";
+@import "katex/dist/katex.min.css";
+
+@theme {
+  --font-sans: var(--font-cairo), var(--font-tajawal), system-ui, sans-serif;
+  --font-display: var(--font-tajawal), var(--font-cairo), system-ui, sans-serif;
+}
+
+:root {
+  --bg-page: #f4f7f6;
+  --bg-card: #ffffff;
+  --text-primary: #132a2e;
+  --text-secondary: #4a6368;
+  --accent-teal: #0d9488;
+  --accent-indigo: #4f46e5;
+  --accent-amber: #f59e0b;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ضمان عرض المعادلات الرياضية والرموز العلمية باتجاه LTR صحيح داخل النصوص العربية RTL */
+.katex {
+  direction: ltr;
+  unicode-bidi: isolate;
+  font-size: 1.05em;
+}
+
+.katex-display {
+  direction: ltr;
+  unicode-bidi: isolate;
+  text-align: center;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 0.75rem 0.5rem;
+  margin: 0.5rem 0;
+  background-color: #f8fafc;
+  border-radius: 0.75rem;
+  border: 1px solid #e2e8f0;
+}
+
+/* شريط تمرير ناعم */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}

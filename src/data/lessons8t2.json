@@ -1,0 +1,509 @@
+[
+  {
+    "id": "8b_lesson_1",
+    "subject": "اللغة العربية",
+    "subject_fr": "Langue arabe",
+    "language_of_instruction": "ar",
+    "module": "قواعد اللغة ودراسة النص والإنتاج الكتابي",
+    "title": "المركّب الإضافي والمركّب النعتي والمركّب البدلي",
+    "title_fr": "Les groupes nominaux déterminatifs et appositifs",
+    "summary": "المحور: قواعد اللغة ودراسة النص والإنتاج الكتابي (Grammaire, étude de texte et production écrite).\nالعنوان المعتمد بالفرنسية/الأجنبية: Les groupes nominaux déterminatifs et appositifs.\nالتمييز بين المركّبات الاسمية عبر المعنى وعلامة الإعراب قبل توظيفها في الإنتاج الكتابي.",
+    "rules": [
+      "المضاف والمضاف إليه",
+      "النعت والمنعوت",
+      "البدل والمبدل منه",
+      "الوظيفة النحوية داخل الجملة"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: المضاف والمضاف إليه • النعت والمنعوت • البدل والمبدل منه • الوظيفة النحوية داخل الجملة — التمييز بين المركّبات الاسمية عبر المعنى وعلامة الإعراب قبل توظيفها في الإنتاج الكتابي."
+  },
+  {
+    "id": "8b_lesson_2",
+    "subject": "اللغة العربية",
+    "subject_fr": "Langue arabe",
+    "language_of_instruction": "ar",
+    "module": "قواعد اللغة ودراسة النص والإنتاج الكتابي",
+    "title": "الفعل المزيد وأبنيته ودلالاته الصرفية",
+    "title_fr": "Le verbe dérivé, ses schèmes et ses valeurs sémantiques",
+    "summary": "المحور: قواعد اللغة ودراسة النص والإنتاج الكتابي (Grammaire, étude de texte et production écrite).\nالعنوان المعتمد بالفرنسية/الأجنبية: Le verbe dérivé, ses schèmes et ses valeurs sémantiques.\nإرجاع الفعل إلى الماضي مع الضمير «هو» قبل تحديد أحرف الزيادة.",
+    "rules": [
+      "المجرّد والمزيد",
+      "حروف الزيادة",
+      "المعاني الصرفية للزيادة",
+      "تصريف المزيد"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: المجرّد والمزيد • حروف الزيادة • المعاني الصرفية للزيادة • تصريف المزيد — إرجاع الفعل إلى الماضي مع الضمير «هو» قبل تحديد أحرف الزيادة."
+  },
+  {
+    "id": "8b_lesson_3",
+    "subject": "اللغة العربية",
+    "subject_fr": "Langue arabe",
+    "language_of_instruction": "ar",
+    "module": "قواعد اللغة ودراسة النص والإنتاج الكتابي",
+    "title": "تحليل النص السردي والوصفي وإنتاج فقرة متماسكة",
+    "title_fr": "Analyse du texte narratif et descriptif et rédaction",
+    "summary": "المحور: قواعد اللغة ودراسة النص والإنتاج الكتابي (Grammaire, étude de texte et production écrite).\nالعنوان المعتمد بالفرنسية/الأجنبية: Analyse du texte narratif et descriptif et rédaction.\nالتدرّج من استخراج المؤشرات النصية إلى تحرير فقرة منسجمة وفق المطلوب.",
+    "rules": [
+      "بنية السرد",
+      "مقاطع الوصف",
+      "الروابط المنطقية والزمنية",
+      "سلامة الرسم والشكل"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: بنية السرد • مقاطع الوصف • الروابط المنطقية والزمنية • سلامة الرسم والشكل — التدرّج من استخراج المؤشرات النصية إلى تحرير فقرة منسجمة وفق المطلوب."
+  },
+  {
+    "id": "8b_lesson_4",
+    "subject": "اللغة الفرنسية",
+    "subject_fr": "Français",
+    "language_of_instruction": "fr",
+    "module": "الرحلة والاكتشاف واللغة",
+    "title": "فهم النص ومعجم السفر والاكتشاف",
+    "title_fr": "Compréhension de texte et vocabulaire du voyage",
+    "summary": "المحور: الرحلة والاكتشاف واللغة (Voyage, découverte et activités de langue).\nالعنوان المعتمد بالفرنسية/الأجنبية: Compréhension de texte et vocabulaire du voyage.\nاستثمار نصوص الرحلة والاكتشاف في الفهم والإثراء المعجمي.",
+    "rules": [
+      "le port",
+      "les passagers",
+      "imprévu",
+      "découvrir",
+      "embarquer"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: le port • les passagers • imprévu • découvrir • embarquer — استثمار نصوص الرحلة والاكتشاف في الفهم والإثراء المعجمي."
+  },
+  {
+    "id": "8b_lesson_5",
+    "subject": "اللغة الفرنسية",
+    "subject_fr": "Français",
+    "language_of_instruction": "fr",
+    "module": "الرحلة والاكتشاف واللغة",
+    "title": "إغناء الجملة بالمتمّمات الظرفية وأفعال الحالة",
+    "title_fr": "Enrichissement de la phrase et verbes d'état",
+    "summary": "المحور: الرحلة والاكتشاف واللغة (Voyage, découverte et activités de langue).\nالعنوان المعتمد بالفرنسية/الأجنبية: Enrichissement de la phrase et verbes d'état.\nالتدريب على تنويع أفعال الحالة وتوظيف متمّمات الزمان والمكان في الإنتاج الكتابي.",
+    "rules": [
+      "complément circonstanciel de temps",
+      "complément circonstanciel de lieu",
+      "verbes d'état"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: complément circonstanciel de temps • complément circonstanciel de lieu • verbes d'état — التدريب على تنويع أفعال الحالة وتوظيف متمّمات الزمان والمكان في الإنتاج الكتابي."
+  },
+  {
+    "id": "8b_lesson_6",
+    "subject": "اللغة الإنجليزية",
+    "subject_fr": "Anglais",
+    "language_of_instruction": "en",
+    "module": "التواصل اليومي والقواعد الأساسية للثلاثي الثاني",
+    "title": "فهم المقروء والمفردات السياقية لوحدات الثلاثي الثاني",
+    "title_fr": "Reading comprehension and thematic vocabulary",
+    "summary": "المحور: التواصل اليومي والقواعد الأساسية للثلاثي الثاني (Communication et grammaire du deuxième trimestre).\nالعنوان المعتمد بالفرنسية/الأجنبية: Reading comprehension and thematic vocabulary.\nالتركيز على أسئلة الفهم المباشرة والتعليل القصير من النص.",
+    "rules": [
+      "استخراج الأفكار الرئيسية",
+      "المفردات السياقية",
+      "الروابط الزمنية"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: استخراج الأفكار الرئيسية • المفردات السياقية • الروابط الزمنية — التركيز على أسئلة الفهم المباشرة والتعليل القصير من النص."
+  },
+  {
+    "id": "8b_lesson_7",
+    "subject": "اللغة الإنجليزية",
+    "subject_fr": "Anglais",
+    "language_of_instruction": "en",
+    "module": "التواصل اليومي والقواعد الأساسية للثلاثي الثاني",
+    "title": "التراكيب اللغوية وإنتاج فقرة تواصلية قصيرة",
+    "title_fr": "Language structures and guided writing",
+    "summary": "المحور: التواصل اليومي والقواعد الأساسية للثلاثي الثاني (Communication et grammaire du deuxième trimestre).\nالعنوان المعتمد بالفرنسية/الأجنبية: Language structures and guided writing.\nمراجعة الأزمنة الأساسية وتنظيم الأفكار قبل تحرير الفقرة القصيرة.",
+    "rules": [
+      "تصريف الأفعال في السياق",
+      "تركيب الجملة البسيطة والمركّبة",
+      "الكتابة الموجّهة"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: تصريف الأفعال في السياق • تركيب الجملة البسيطة والمركّبة • الكتابة الموجّهة — مراجعة الأزمنة الأساسية وتنظيم الأفكار قبل تحرير الفقرة القصيرة."
+  },
+  {
+    "id": "8b_lesson_8",
+    "subject": "الرياضيات",
+    "subject_fr": "Mathématiques",
+    "language_of_instruction": "ar",
+    "module": "الجبر والحساب",
+    "title": "الأعداد الكسرية النسبية: العمليات والترتيب",
+    "title_fr": "Nombres rationnels relatifs : opérations et ordre",
+    "summary": "المحور: الجبر والحساب (Algèbre et calcul).\nالعنوان المعتمد بالفرنسية/الأجنبية: Nombres rationnels relatifs : opérations et ordre.\nالتدرج من توحيد المقامات وقواعد الإشارات إلى تبسيط العبارات الحسابية.",
+    "rules": [
+      "الجمع والطرح",
+      "الضرب والقسمة",
+      "المقلوب",
+      "المقارنة والترتيب"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: الجمع والطرح • الضرب والقسمة • المقلوب • المقارنة والترتيب — التدرج من توحيد المقامات وقواعد الإشارات إلى تبسيط العبارات الحسابية."
+  },
+  {
+    "id": "8b_lesson_9",
+    "subject": "الرياضيات",
+    "subject_fr": "Mathématiques",
+    "language_of_instruction": "ar",
+    "module": "الجبر والحساب",
+    "title": "القوى في مجموعة الأعداد الكسرية النسبية",
+    "title_fr": "Puissances dans l'ensemble des nombres rationnels",
+    "summary": "المحور: الجبر والحساب (Algèbre et calcul).\nالعنوان المعتمد بالفرنسية/الأجنبية: Puissances dans l'ensemble des nombres rationnels.\nالتركيز على إشارة القوة حسب زوجية الأس وفرديته قبل تطبيق الخواص.",
+    "rules": [
+      "الأس الصحيح الطبيعي",
+      "الأس السالب",
+      "قواعد الحساب على القوى",
+      "الكتابة العلمية"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: الأس الصحيح الطبيعي • الأس السالب • قواعد الحساب على القوى • الكتابة العلمية — التركيز على إشارة القوة حسب زوجية الأس وفرديته قبل تطبيق الخواص."
+  },
+  {
+    "id": "8b_lesson_10",
+    "subject": "الرياضيات",
+    "subject_fr": "Mathématiques",
+    "language_of_instruction": "ar",
+    "module": "الجبر والحساب",
+    "title": "الحساب الحرفي والمعادلات من الدرجة الأولى بمجهول واحد",
+    "title_fr": "Calcul littéral et équations du premier degré à une inconnue",
+    "summary": "المحور: الجبر والحساب (Algèbre et calcul).\nالعنوان المعتمد بالفرنسية/الأجنبية: Calcul littéral et équations du premier degré à une inconnue.\nاعتماد أمثلة متدرجة في النشر والتفكيك قبل الانتقال إلى المسائل الكلامية.",
+    "rules": [
+      "النشر والتبسيط",
+      "التفكيك إلى جذاء عوامل",
+      "حل معادلة من الدرجة الأولى",
+      "ترييض مسألة"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: النشر والتبسيط • التفكيك إلى جذاء عوامل • حل معادلة من الدرجة الأولى • ترييض مسألة — اعتماد أمثلة متدرجة في النشر والتفكيك قبل الانتقال إلى المسائل الكلامية."
+  },
+  {
+    "id": "8b_lesson_11",
+    "subject": "الرياضيات",
+    "subject_fr": "Mathématiques",
+    "language_of_instruction": "ar",
+    "module": "الهندسة",
+    "title": "التوازي والتناسب في المثلث (مبرهنة طاليس في وضعيات أولية)",
+    "title_fr": "Parallélisme et proportionnalité dans le triangle",
+    "summary": "المحور: الهندسة (Géométrie).\nالعنوان المعتمد بالفرنسية/الأجنبية: Parallélisme et proportionnalité dans le triangle.\nالتمهيد الهندسي لنسب الأطوال في مثلث مقطوع بمستقيم موازٍ لأحد أضلاعه.",
+    "rules": [
+      "المستقيم الرابط بين منتصفي ضلعين",
+      "تناسب الأطوال",
+      "حساب طول مجهول"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: المستقيم الرابط بين منتصفي ضلعين • تناسب الأطوال • حساب طول مجهول — التمهيد الهندسي لنسب الأطوال في مثلث مقطوع بمستقيم موازٍ لأحد أضلاعه."
+  },
+  {
+    "id": "8b_lesson_12",
+    "subject": "العلوم الفيزيائية",
+    "subject_fr": "Sciences physiques",
+    "language_of_instruction": "ar",
+    "module": "الكهرباء والقياسات",
+    "title": "شدة التيار الكهربائي المستمر وقيسها",
+    "title_fr": "Intensité du courant électrique continu et sa mesure",
+    "summary": "المحور: الكهرباء والقياسات (Électricité et mesures).\nالعنوان المعتمد بالفرنسية/الأجنبية: Intensité du courant électrique continu et sa mesure.\nالتدريب العملي على اختيار العيار المناسب وقراءة السلم على الأمبيرمتر الإبري.",
+    "rules": [
+      "الأمبير (A) والميلي أمبير (mA)",
+      "تركيب الأمبيرمتر بالتسلسل",
+      "العلاقة I = (C × n) / N"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: الأمبير (A) والميلي أمبير (mA) • تركيب الأمبيرمتر بالتسلسل • العلاقة I = (C × n) / N — التدريب العملي على اختيار العيار المناسب وقراءة السلم على الأمبيرمتر الإبري."
+  },
+  {
+    "id": "8b_lesson_13",
+    "subject": "العلوم الفيزيائية",
+    "subject_fr": "Sciences physiques",
+    "language_of_instruction": "ar",
+    "module": "الكهرباء والقياسات",
+    "title": "التوتر الكهربائي المستمر: تعريفه وقيسه",
+    "title_fr": "Tension électrique continue : définition et mesure",
+    "summary": "المحور: الكهرباء والقياسات (Électricité et mesures).\nالعنوان المعتمد بالفرنسية/الأجنبية: Tension électrique continue : définition et mesure.\nالتمييز بين إشارة التوتر U_AB وU_BA وحساب القيمة المطلقة بالمشواف.",
+    "rules": [
+      "اللاتماثل الكهربائي",
+      "الفولت (V)",
+      "تركيب الفولتمتر بالتوازي",
+      "مشواف الذبذبات"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: اللاتماثل الكهربائي • الفولت (V) • تركيب الفولتمتر بالتوازي • مشواف الذبذبات — التمييز بين إشارة التوتر U_AB وU_BA وحساب القيمة المطلقة بالمشواف."
+  },
+  {
+    "id": "8b_lesson_14",
+    "subject": "العلوم الفيزيائية",
+    "subject_fr": "Sciences physiques",
+    "language_of_instruction": "ar",
+    "module": "الكهرباء والقياسات",
+    "title": "توزيع التوتر الكهربائي في دارة بالتسلسل",
+    "title_fr": "Répartition de la tension dans un circuit en série",
+    "summary": "المحور: الكهرباء والقياسات (Électricité et mesures).\nالعنوان المعتمد بالفرنسية/الأجنبية: Répartition de la tension dans un circuit en série.\nاعتماد اتجاه دوران واحد على الرسم قبل كتابة المجموع الجبري للتوترات.",
+    "rules": [
+      "الحلقة المغلقة",
+      "قانون الحلقات",
+      "U_PN = U_AB + U_BC + U_CD",
+      "الظروف الاسمية"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: الحلقة المغلقة • قانون الحلقات • U_PN = U_AB + U_BC + U_CD • الظروف الاسمية — اعتماد اتجاه دوران واحد على الرسم قبل كتابة المجموع الجبري للتوترات."
+  },
+  {
+    "id": "8b_lesson_15",
+    "subject": "العلوم الفيزيائية",
+    "subject_fr": "Sciences physiques",
+    "language_of_instruction": "ar",
+    "module": "بنية المادة وتراصّها",
+    "title": "تجزئة المادة والنموذج الجزيئي",
+    "title_fr": "Divisibilité de la matière et modèle moléculaire",
+    "summary": "المحور: بنية المادة وتراصّها (Structure et compacité de la matière).\nالعنوان المعتمد بالفرنسية/الأجنبية: Divisibilité de la matière et modèle moléculaire.\nتفسير انضغاط الغازات وتمايز النقي عن الخليط بنماذج كروية مبسّطة.",
+    "rules": [
+      "الجزيء",
+      "الفراغات البينية",
+      "الجسم النقي",
+      "الخليط الغازي كالهواء"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: الجزيء • الفراغات البينية • الجسم النقي • الخليط الغازي كالهواء — تفسير انضغاط الغازات وتمايز النقي عن الخليط بنماذج كروية مبسّطة."
+  },
+  {
+    "id": "8b_lesson_16",
+    "subject": "العلوم الفيزيائية",
+    "subject_fr": "Sciences physiques",
+    "language_of_instruction": "ar",
+    "module": "بنية المادة وتراصّها",
+    "title": "الكتلة الحجمية وطفو الأجسام وغوصها",
+    "title_fr": "Masse volumique, flottaison et immersion des corps",
+    "summary": "المحور: بنية المادة وتراصّها (Structure et compacité de la matière).\nالعنوان المعتمد بالفرنسية/الأجنبية: Masse volumique, flottaison et immersion des corps.\nتوحيد الوحدات قبل الحساب ومقارنة الكتلة الحجمية للجسم بالسائل.",
+    "rules": [
+      "العلاقة ρ = m / V",
+      "الوحدتان g/cm³ وkg/m³",
+      "الكتلة الحجمية للماء (1 g/cm³)",
+      "شرط الطفو والغوص"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: العلاقة ρ = m / V • الوحدتان g/cm³ وkg/m³ • الكتلة الحجمية للماء (1 g/cm³) • شرط الطفو والغوص — توحيد الوحدات قبل الحساب ومقارنة الكتلة الحجمية للجسم بالسائل."
+  },
+  {
+    "id": "8b_lesson_17",
+    "subject": "علوم الحياة والأرض",
+    "subject_fr": "Sciences de la vie et de la terre",
+    "language_of_instruction": "ar",
+    "module": "تحسين الإنتاج النباتي",
+    "title": "التكاثر الخضري عند النبات الزهري",
+    "title_fr": "Multiplication végétative chez les plantes à fleurs",
+    "summary": "المحور: تحسين الإنتاج النباتي (Amélioration de la production végétale).\nالعنوان المعتمد بالفرنسية/الأجنبية: Multiplication végétative chez les plantes à fleurs.\nإبراز المحافظة على صفات النبات الأم وسرعة الحصول على الإنتاج.",
+    "rules": [
+      "الأعضاء الخضرية",
+      "الافتسال",
+      "الترقيد",
+      "التطعيم"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: الأعضاء الخضرية • الافتسال • الترقيد • التطعيم — إبراز المحافظة على صفات النبات الأم وسرعة الحصول على الإنتاج."
+  },
+  {
+    "id": "8b_lesson_18",
+    "subject": "علوم الحياة والأرض",
+    "subject_fr": "Sciences de la vie et de la terre",
+    "language_of_instruction": "ar",
+    "module": "تحسين الإنتاج النباتي",
+    "title": "التكاثر الجنسي عند النبات الزهري",
+    "title_fr": "Reproduction sexuée chez les plantes à fleurs",
+    "summary": "المحور: تحسين الإنتاج النباتي (Amélioration de la production végétale).\nالعنوان المعتمد بالفرنسية/الأجنبية: Reproduction sexuée chez les plantes à fleurs.\nالاعتماد على تجارب العزل ونزع الأسدية لتفسير دور التأبير.",
+    "rules": [
+      "الأسدية والمدقة",
+      "التأبير الذاتي وغير الذاتي",
+      "الإلقاح",
+      "تحوّل المبيض إلى ثمرة والبويضة إلى بذرة"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: الأسدية والمدقة • التأبير الذاتي وغير الذاتي • الإلقاح • تحوّل المبيض إلى ثمرة والبويضة إلى بذرة — الاعتماد على تجارب العزل ونزع الأسدية لتفسير دور التأبير."
+  },
+  {
+    "id": "8b_lesson_19",
+    "subject": "علوم الحياة والأرض",
+    "subject_fr": "Sciences de la vie et de la terre",
+    "language_of_instruction": "ar",
+    "module": "تحسين الإنتاج النباتي",
+    "title": "الإنتاش والنموّ عند النبات الأخضر",
+    "title_fr": "Germination et croissance chez la plante verte",
+    "summary": "المحور: تحسين الإنتاج النباتي (Amélioration de la production végétale).\nالعنوان المعتمد بالفرنسية/الأجنبية: Germination et croissance chez la plante verte.\nالتمييز بين شروط بدء الإنتاش وحاجة النبتة الفتية للضوء لاحقًا.",
+    "rules": [
+      "مكوّنات البذرة",
+      "الماء والهواء والحرارة المناسبة",
+      "دور الفلقتين",
+      "بروز الجذير ثم السويقة"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: مكوّنات البذرة • الماء والهواء والحرارة المناسبة • دور الفلقتين • بروز الجذير ثم السويقة — التمييز بين شروط بدء الإنتاش وحاجة النبتة الفتية للضوء لاحقًا."
+  },
+  {
+    "id": "8b_lesson_20",
+    "subject": "علوم الحياة والأرض",
+    "subject_fr": "Sciences de la vie et de la terre",
+    "language_of_instruction": "ar",
+    "module": "تحسين الإنتاج النباتي",
+    "title": "الفلاحة البيولوجية وحماية التربة",
+    "title_fr": "Agriculture biologique et protection du sol",
+    "summary": "المحور: تحسين الإنتاج النباتي (Amélioration de la production végétale).\nالعنوان المعتمد بالفرنسية/الأجنبية: Agriculture biologique et protection du sol.\nمقارنة أثر الممارسات البيولوجية بالإفراط في الأسمدة والمبيدات الكيميائية.",
+    "rules": [
+      "السماد العضوي",
+      "المكافحة البيولوجية",
+      "تناوب الزراعات",
+      "الوقاية من تلوّث المائدة المائية"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: السماد العضوي • المكافحة البيولوجية • تناوب الزراعات • الوقاية من تلوّث المائدة المائية — مقارنة أثر الممارسات البيولوجية بالإفراط في الأسمدة والمبيدات الكيميائية."
+  },
+  {
+    "id": "8b_lesson_21",
+    "subject": "علوم الحياة والأرض",
+    "subject_fr": "Sciences de la vie et de la terre",
+    "language_of_instruction": "ar",
+    "module": "تحسين الإنتاج الحيواني",
+    "title": "التغذية عند الحيوان وتكيّف الأعضاء",
+    "title_fr": "Nutrition animale et adaptation des organes",
+    "summary": "المحور: تحسين الإنتاج الحيواني (Amélioration de la production animale).\nالعنوان المعتمد بالفرنسية/الأجنبية: Nutrition animale et adaptation des organes.\nربط بنية الأسنان وطول الأنبوب الهضمي بطبيعة الغذاء.",
+    "rules": [
+      "النظام العاشب واللاحم والكلش",
+      "تكيّف نظام الأسنان",
+      "طول الأنبوب الهضمي",
+      "العليقة المتوازنة"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: النظام العاشب واللاحم والكلش • تكيّف نظام الأسنان • طول الأنبوب الهضمي • العليقة المتوازنة — ربط بنية الأسنان وطول الأنبوب الهضمي بطبيعة الغذاء."
+  },
+  {
+    "id": "8b_lesson_22",
+    "subject": "التاريخ والجغرافيا",
+    "subject_fr": "Histoire et géographie",
+    "language_of_instruction": "ar",
+    "module": "العالم العربي الإسلامي من ق 6 هـ / ق 12 م إلى ق 10 هـ / ق 16 م",
+    "title": "المرابطون ومحاولة توحيد بلاد المغرب والأندلس",
+    "title_fr": "Les Almoravides et la tentative d'unification du Maghreb et d'Al-Andalus",
+    "summary": "المحور: العالم العربي الإسلامي من ق 6 هـ / ق 12 م إلى ق 10 هـ / ق 16 م (Le monde arabo-musulman du XIIe au XVIe siècle).\nالعنوان المعتمد بالفرنسية/الأجنبية: Les Almoravides et la tentative d'unification du Maghreb et d'Al-Andalus.\nالاستعانة بخط زمني يربط بين التفكك السياسي وحركة التوحيد.",
+    "rules": [
+      "ملوك الطوائف (23 إمارة)",
+      "الرباط (1055 م)",
+      "عبد الله بن ياسين",
+      "أبو بكر بن عمر وتأسيس مراكش",
+      "يوسف بن تاشفين (480 – 500 هـ)"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: ملوك الطوائف (23 إمارة) • الرباط (1055 م) • عبد الله بن ياسين • أبو بكر بن عمر وتأسيس مراكش • يوسف بن تاشفين (480 – 500 هـ) — الاستعانة بخط زمني يربط بين التفكك السياسي وحركة التوحيد."
+  },
+  {
+    "id": "8b_lesson_23",
+    "subject": "التاريخ والجغرافيا",
+    "subject_fr": "Histoire et géographie",
+    "language_of_instruction": "ar",
+    "module": "العالم العربي الإسلامي من ق 6 هـ / ق 12 م إلى ق 10 هـ / ق 16 م",
+    "title": "الموحّدون وتوحيد الغرب الإسلامي وامتداد إفريقية",
+    "title_fr": "Les Almohades, l'unification de l'Occident musulman et l'Ifriqiya",
+    "summary": "المحور: العالم العربي الإسلامي من ق 6 هـ / ق 12 م إلى ق 10 هـ / ق 16 م (Le monde arabo-musulman du XIIe au XVIe siècle).\nالعنوان المعتمد بالفرنسية/الأجنبية: Les Almohades, l'unification de l'Occident musulman et l'Ifriqiya.\nإبراز الاستمرارية بين المرابطين والموحّدين وتحديد الامتداد الجغرافي لإفريقية.",
+    "rules": [
+      "ضعف المرابطين (500 – 537 هـ)",
+      "الدولة الموحّدية (541 – 667 هـ / 1147 – 1269 م)",
+      "مجال إفريقية (تونس وطرابلس وقسنطينة)",
+      "الدولة الحفصية"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: ضعف المرابطين (500 – 537 هـ) • الدولة الموحّدية (541 – 667 هـ / 1147 – 1269 م) • مجال إفريقية (تونس وطرابلس وقسنطينة) • الدولة الحفصية — إبراز الاستمرارية بين المرابطين والموحّدين وتحديد الامتداد الجغرافي لإفريقية."
+  },
+  {
+    "id": "8b_lesson_24",
+    "subject": "التاريخ والجغرافيا",
+    "subject_fr": "Histoire et géographie",
+    "language_of_instruction": "ar",
+    "module": "الولايات المتحدة الأمريكية والتفاوت في التقدم",
+    "title": "الولايات المتحدة الأمريكية: مظاهر القوة الاقتصادية",
+    "title_fr": "Les États-Unis : manifestations de la puissance économique",
+    "summary": "المحور: الولايات المتحدة الأمريكية والتفاوت في التقدم (Les États-Unis d'Amérique et les inégalités de développement).\nالعنوان المعتمد بالفرنسية/الأجنبية: Les États-Unis : manifestations de la puissance économique.\nالتأكيد على صدارة قطاع الخدمات في التشغيل والناتج الداخلي الخام والمبادلات.",
+    "rules": [
+      "قطاع الخدمات",
+      "الصناعة في الشمال الشرقي وحزام الشمس",
+      "الأقطاب العلمية والتكنولوجية",
+      "الأحزمة الفلاحية (الذرة والصوجا والقطن والقمح)"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: قطاع الخدمات • الصناعة في الشمال الشرقي وحزام الشمس • الأقطاب العلمية والتكنولوجية • الأحزمة الفلاحية (الذرة والصوجا والقطن والقمح) — التأكيد على صدارة قطاع الخدمات في التشغيل والناتج الداخلي الخام والمبادلات."
+  },
+  {
+    "id": "8b_lesson_25",
+    "subject": "التاريخ والجغرافيا",
+    "subject_fr": "Histoire et géographie",
+    "language_of_instruction": "ar",
+    "module": "الولايات المتحدة الأمريكية والتفاوت في التقدم",
+    "title": "الولايات المتحدة الأمريكية: دعائم القوة الاقتصادية",
+    "title_fr": "Les États-Unis : fondements de la puissance économique",
+    "summary": "المحور: الولايات المتحدة الأمريكية والتفاوت في التقدم (Les États-Unis d'Amérique et les inégalités de développement).\nالعنوان المعتمد بالفرنسية/الأجنبية: Les États-Unis : fondements de la puissance économique.\nربط المؤشرات الديمغرافية بديناميكية الأقاليم وتجدّد الكفاءات.",
+    "rules": [
+      "المرتبة 3 عالميًا في السكان",
+      "السوق الاستهلاكية الكبرى",
+      "التنوّع البشري والهجرة الوافدة",
+      "حركيّة السكان نحو حزام الشمس",
+      "نسبة التحضّر (80%)"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: المرتبة 3 عالميًا في السكان • السوق الاستهلاكية الكبرى • التنوّع البشري والهجرة الوافدة • حركيّة السكان نحو حزام الشمس • نسبة التحضّر (80%) — ربط المؤشرات الديمغرافية بديناميكية الأقاليم وتجدّد الكفاءات."
+  },
+  {
+    "id": "8b_lesson_26",
+    "subject": "التاريخ والجغرافيا",
+    "subject_fr": "Histoire et géographie",
+    "language_of_instruction": "ar",
+    "module": "الولايات المتحدة الأمريكية والتفاوت في التقدم",
+    "title": "مظاهر النفوذ الأمريكي في العالم",
+    "title_fr": "Manifestations de l'influence américaine dans le monde",
+    "summary": "المحور: الولايات المتحدة الأمريكية والتفاوت في التقدم (Les États-Unis d'Amérique et les inégalités de développement).\nالعنوان المعتمد بالفرنسية/الأجنبية: Manifestations de l'influence américaine dans le monde.\nمعالجة الأبعاد الثلاثة للنفوذ مع إبراز التنافس الاقتصادي العالمي.",
+    "rules": [
+      "الدولار وبورصة وول ستريت وشيكاغو",
+      "الاستثمارات الأجنبية المباشرة",
+      "التأثير الثقافي وهوليوود والجامعات",
+      "الميزانية والقواعد العسكرية",
+      "منافسة اليابان والاتحاد الأوروبي والصين"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: الدولار وبورصة وول ستريت وشيكاغو • الاستثمارات الأجنبية المباشرة • التأثير الثقافي وهوليوود والجامعات • الميزانية والقواعد العسكرية • منافسة اليابان والاتحاد الأوروبي والصين — معالجة الأبعاد الثلاثة للنفوذ مع إبراز التنافس الاقتصادي العالمي."
+  },
+  {
+    "id": "8b_lesson_27",
+    "subject": "التربية الإسلامية",
+    "subject_fr": "Éducation islamique",
+    "language_of_instruction": "ar",
+    "module": "بل الله فاعبد وكن من الشاكرين",
+    "title": "الأعمال بالنيات والتقرّب إلى الله",
+    "title_fr": "Les actes ne valent que par les intentions",
+    "summary": "المحور: بل الله فاعبد وكن من الشاكرين (Adore Dieu et sois parmi les reconnaissants).\nالعنوان المعتمد بالفرنسية/الأجنبية: Les actes ne valent que par les intentions.\nاعتماد أصول المذهب المالكي المقرّر في البرنامج التونسي.",
+    "rules": [
+      "النيّة والإخلاص",
+      "التقرّب إلى الله",
+      "أثر الإخلاص في قبول العمل"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: النيّة والإخلاص • التقرّب إلى الله • أثر الإخلاص في قبول العمل — اعتماد أصول المذهب المالكي المقرّر في البرنامج التونسي."
+  },
+  {
+    "id": "8b_lesson_28",
+    "subject": "التربية الإسلامية",
+    "subject_fr": "Éducation islamique",
+    "language_of_instruction": "ar",
+    "module": "بل الله فاعبد وكن من الشاكرين",
+    "title": "أنواع الزكاة ومصارفها وصلاة الجمعة",
+    "title_fr": "Types et bénéficiaires de la Zakat et prière du vendredi",
+    "summary": "المحور: بل الله فاعبد وكن من الشاكرين (Adore Dieu et sois parmi les reconnaissants).\nالعنوان المعتمد بالفرنسية/الأجنبية: Types et bénéficiaires de la Zakat et prière du vendredi.\nربط العبادات بأبعادها الاجتماعية في التضامن والتآلف.",
+    "rules": [
+      "الزكاة والتكافل الاجتماعي",
+      "مصارف الزكاة",
+      "أحكام صلاة الجمعة وآدابها"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: الزكاة والتكافل الاجتماعي • مصارف الزكاة • أحكام صلاة الجمعة وآدابها — ربط العبادات بأبعادها الاجتماعية في التضامن والتآلف."
+  },
+  {
+    "id": "8b_lesson_29",
+    "subject": "التربية المدنية",
+    "subject_fr": "Éducation civique",
+    "language_of_instruction": "ar",
+    "module": "المشاركة في الحياة العامّة",
+    "title": "مفهوم المشاركة في الحياة العامّة وأشكالها",
+    "title_fr": "Notion et formes de participation à la vie publique",
+    "summary": "المحور: المشاركة في الحياة العامّة (La participation à la vie publique).\nالعنوان المعتمد بالفرنسية/الأجنبية: Notion et formes de participation à la vie publique.\nبيان أثر المشاركة في علاقة الفرد بنفسه وبالآخرين داخل المجتمع.",
+    "rules": [
+      "المشاركة الفردية والجماعية",
+      "المصلحة العامّة",
+      "التضامن والتعاون",
+      "احترام حقوق الإنسان والمواطن"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: المشاركة الفردية والجماعية • المصلحة العامّة • التضامن والتعاون • احترام حقوق الإنسان والمواطن — بيان أثر المشاركة في علاقة الفرد بنفسه وبالآخرين داخل المجتمع."
+  },
+  {
+    "id": "8b_lesson_30",
+    "subject": "التربية المدنية",
+    "subject_fr": "Éducation civique",
+    "language_of_instruction": "ar",
+    "module": "المشاركة في الحياة العامّة",
+    "title": "مجالات مشاركة الطفل في الحياة العامّة",
+    "title_fr": "Domaines de participation de l'enfant à la vie publique",
+    "summary": "المحور: المشاركة في الحياة العامّة (La participation à la vie publique).\nالعنوان المعتمد بالفرنسية/الأجنبية: Domaines de participation de l'enfant à la vie publique.\nتشجيع الانخراط التلقائي للتلاميذ لتحمّل المسؤولية والعمل الجماعي.",
+    "rules": [
+      "النوادي والجمعيات المدرسية",
+      "مجلس المؤسّسة",
+      "الجمعيات المدنية",
+      "المجلس البلدي للأطفال وبرلمان الطفل"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: النوادي والجمعيات المدرسية • مجلس المؤسّسة • الجمعيات المدنية • المجلس البلدي للأطفال وبرلمان الطفل — تشجيع الانخراط التلقائي للتلاميذ لتحمّل المسؤولية والعمل الجماعي."
+  }
+]

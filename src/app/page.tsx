@@ -5,12 +5,16 @@ import Link from "next/link";
 import {
   AlertTriangle,
   ArrowLeft,
+  Atom,
   BookOpen,
   Calculator,
   CheckCircle2,
   Compass,
+  Cpu,
+  Dna,
   FlaskConical,
   Globe,
+  GraduationCap,
   Languages,
   Landmark,
   Lightbulb,
@@ -19,17 +23,19 @@ import {
   Sparkles,
   Star,
   Trophy,
+  Wrench,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import LessonTutorWidget, {
   SixthGradeLesson,
 } from "@/components/LessonTutorWidget";
 import lessons6t2 from "@/data/lessons6t2.json";
-import { GRADES } from "@/data/curriculum";
+import lessons8t2 from "@/data/lessons8t2.json";
+import lessons1sect2 from "@/data/lessons1sect2.json";
+import { GRADES, GradeId } from "@/data/curriculum";
 import { useGamification } from "@/lib/gamification";
 
 interface SubjectVisualConfig {
-  name: string;
   subtitle: string;
   langNote?: string;
   icon: React.ReactNode;
@@ -39,88 +45,199 @@ interface SubjectVisualConfig {
   text: string;
 }
 
-const SUBJECTS_CONFIG: SubjectVisualConfig[] = [
+const GRADE_SELECTOR_OPTIONS: Array<{
+  id: GradeId;
+  label: string;
+  subLabel: string;
+  badge: string;
+  gradient: string;
+  lessons: SixthGradeLesson[];
+}> = [
   {
-    name: "الرياضيات",
-    subtitle: "القسمة، الكسور، السلّم، المساحات والمثلثات",
-    icon: <Calculator className="h-5 w-5" />,
-    accentBg: "bg-teal-600",
-    softBg: "bg-teal-50",
-    border: "border-teal-200",
-    text: "text-teal-800",
+    id: "6-primary",
+    label: "السادسة ابتدائي",
+    subLabel: "التحضير لمناظرة السيزيام",
+    badge: "33 درساً • الثلاثي 2",
+    gradient: "from-teal-500 to-emerald-600",
+    lessons: lessons6t2 as SixthGradeLesson[],
   },
   {
-    name: "الإيقاظ العلمي",
-    subtitle: "التنفس، الدوران، التغذية، الاحتراق والمغنط",
-    icon: <FlaskConical className="h-5 w-5" />,
-    accentBg: "bg-emerald-600",
-    softBg: "bg-emerald-50",
-    border: "border-emerald-200",
-    text: "text-emerald-800",
+    id: "8-basic",
+    label: "الثامنة أساسي",
+    subLabel: "المرحلة الإعدادية",
+    badge: `${(lessons8t2 as SixthGradeLesson[]).length} درساً • الثلاثي 2`,
+    gradient: "from-sky-500 to-indigo-600",
+    lessons: lessons8t2 as SixthGradeLesson[],
   },
   {
-    name: "الفرنسية",
-    subtitle: "Conjugaison : passé composé & futur",
-    langNote: "مصطلحات فرنسية + شرح عربي",
-    icon: <Languages className="h-5 w-5" />,
-    accentBg: "bg-indigo-600",
-    softBg: "bg-indigo-50",
-    border: "border-indigo-200",
-    text: "text-indigo-800",
-  },
-  {
-    name: "الإنجليزية",
-    subtitle: "Grammar & vocabulary (will, -ing, -est)",
-    langNote: "مصطلحات إنجليزية + شرح عربي",
-    icon: <Globe className="h-5 w-5" />,
-    accentBg: "bg-sky-600",
-    softBg: "bg-sky-50",
-    border: "border-sky-200",
-    text: "text-sky-800",
-  },
-  {
-    name: "العربية",
-    subtitle: "الصرف والاشتقاق بالنسج على المنوال",
-    icon: <BookOpen className="h-5 w-5" />,
-    accentBg: "bg-amber-600",
-    softBg: "bg-amber-50",
-    border: "border-amber-200",
-    text: "text-amber-800",
-  },
-  {
-    name: "التاريخ والجغرافيا",
-    subtitle: "تونس في القرن 19 والمغرب العربي",
-    icon: <Landmark className="h-5 w-5" />,
-    accentBg: "bg-orange-600",
-    softBg: "bg-orange-50",
-    border: "border-orange-200",
-    text: "text-orange-800",
-  },
-  {
-    name: "التربية الإسلامية",
-    subtitle: "السور القرآنية، القيم، الوضوء والصلوات",
-    icon: <MoonStar className="h-5 w-5" />,
-    accentBg: "bg-cyan-700",
-    softBg: "bg-cyan-50",
-    border: "border-cyan-200",
-    text: "text-cyan-900",
-  },
-  {
-    name: "التربية المدنية",
-    subtitle: "الخدمات العمومية واحترام المؤسسات",
-    icon: <Scale className="h-5 w-5" />,
-    accentBg: "bg-violet-600",
-    softBg: "bg-violet-50",
-    border: "border-violet-200",
-    text: "text-violet-800",
+    id: "1-secondary",
+    label: "الأولى ثانوي",
+    subLabel: "جذع مشترك • تعليم ثانوي",
+    badge: `${(lessons1sect2 as SixthGradeLesson[]).length} درساً • الثلاثي 2`,
+    gradient: "from-violet-600 to-purple-700",
+    lessons: lessons1sect2 as SixthGradeLesson[],
   },
 ];
 
-const ALL_LESSONS = lessons6t2 as SixthGradeLesson[];
+function getSubjectVisualConfig(
+  subjectName: string,
+  gradeId: GradeId
+): SubjectVisualConfig {
+  const isUpperGrade = gradeId === "8-basic" || gradeId === "1-secondary";
+
+  switch (subjectName) {
+    case "الرياضيات":
+      return {
+        subtitle:
+          gradeId === "1-secondary"
+            ? "Calcul dans IR, valeur absolue et Thalès"
+            : gradeId === "8-basic"
+            ? "Nombres rationnels, puissances et équations"
+            : "القسمة، الكسور، السلّم، المساحات والمثلثات",
+        langNote: isUpperGrade
+          ? "معادلات ومصطلحات فرنسية + شرح عربي"
+          : undefined,
+        icon: <Calculator className="h-5 w-5" />,
+        accentBg: "bg-teal-600",
+        softBg: "bg-teal-50",
+        border: "border-teal-200",
+        text: "text-teal-800",
+      };
+    case "الإيقاظ العلمي":
+      return {
+        subtitle: "التنفس، الدوران، التغذية، الاحتراق والمغنط",
+        icon: <FlaskConical className="h-5 w-5" />,
+        accentBg: "bg-emerald-600",
+        softBg: "bg-emerald-50",
+        border: "border-emerald-200",
+        text: "text-emerald-800",
+      };
+    case "العلوم الفيزيائية":
+      return {
+        subtitle:
+          gradeId === "1-secondary"
+            ? "Solutions aqueuses, force et mouvement"
+            : "Intensité, tension électrique et masse volumique",
+        langNote: isUpperGrade
+          ? "معادلات ومصطلحات فرنسية + شرح عربي"
+          : undefined,
+        icon: <Atom className="h-5 w-5" />,
+        accentBg: "bg-indigo-600",
+        softBg: "bg-indigo-50",
+        border: "border-indigo-200",
+        text: "text-indigo-800",
+      };
+    case "علوم الحياة والأرض":
+      return {
+        subtitle:
+          gradeId === "1-secondary"
+            ? "Nutrition minérale, sève et photosynthèse"
+            : "Reproduction des plantes et nutrition animale",
+        langNote: isUpperGrade
+          ? "مصطلحات علمية فرنسية + شرح عربي"
+          : undefined,
+        icon: <Dna className="h-5 w-5" />,
+        accentBg: "bg-emerald-600",
+        softBg: "bg-emerald-50",
+        border: "border-emerald-200",
+        text: "text-emerald-800",
+      };
+    case "التكنولوجيا":
+      return {
+        subtitle: "Analyse fonctionnelle et systèmes automatisés",
+        langNote: "مصطلحات فرنسية + شرح عربي",
+        icon: <Wrench className="h-5 w-5" />,
+        accentBg: "bg-slate-700",
+        softBg: "bg-slate-100",
+        border: "border-slate-300",
+        text: "text-slate-800",
+      };
+    case "الإعلامية":
+      return {
+        subtitle: "Programmation Python et structures itératives",
+        langNote: "مصطلحات فرنسية + شرح عربي",
+        icon: <Cpu className="h-5 w-5" />,
+        accentBg: "bg-cyan-600",
+        softBg: "bg-cyan-50",
+        border: "border-cyan-200",
+        text: "text-cyan-800",
+      };
+    case "الفرنسية":
+    case "اللغة الفرنسية":
+      return {
+        subtitle: "Compréhension, grammaire, conjugaison et rédaction",
+        langNote: "مصطلحات فرنسية + شرح عربي",
+        icon: <Languages className="h-5 w-5" />,
+        accentBg: "bg-indigo-600",
+        softBg: "bg-indigo-50",
+        border: "border-indigo-200",
+        text: "text-indigo-800",
+      };
+    case "الإنجليزية":
+    case "اللغة الإنجليزية":
+      return {
+        subtitle: "Reading, vocabulary, grammar and guided writing",
+        langNote: "مصطلحات إنجليزية + شرح عربي",
+        icon: <Globe className="h-5 w-5" />,
+        accentBg: "bg-sky-600",
+        softBg: "bg-sky-50",
+        border: "border-sky-200",
+        text: "text-sky-800",
+      };
+    case "العربية":
+    case "اللغة العربية":
+      return {
+        subtitle: "النحو والصرف ودراسة النصوص والإنتاج الكتابي",
+        icon: <BookOpen className="h-5 w-5" />,
+        accentBg: "bg-amber-600",
+        softBg: "bg-amber-50",
+        border: "border-amber-200",
+        text: "text-amber-800",
+      };
+    case "التاريخ والجغرافيا":
+      return {
+        subtitle: "تاريخ الحضارات والمجال الجغرافي والموارد",
+        icon: <Landmark className="h-5 w-5" />,
+        accentBg: "bg-orange-600",
+        softBg: "bg-orange-50",
+        border: "border-orange-200",
+        text: "text-orange-800",
+      };
+    case "التربية الإسلامية":
+    case "التفكير الإسلامي":
+      return {
+        subtitle: "القيم الأخلاقية، العبادات وتحليل النصوص الشرعية",
+        icon: <MoonStar className="h-5 w-5" />,
+        accentBg: "bg-cyan-700",
+        softBg: "bg-cyan-50",
+        border: "border-cyan-200",
+        text: "text-cyan-900",
+      };
+    case "التربية المدنية":
+      return {
+        subtitle: "المواطنة، المشاركة، الخدمات العمومية والقانون",
+        icon: <Scale className="h-5 w-5" />,
+        accentBg: "bg-violet-600",
+        softBg: "bg-violet-50",
+        border: "border-violet-200",
+        text: "text-violet-800",
+      };
+    default:
+      return {
+        subtitle: "دروس وتمارين مبسطة حسب البرنامج التونسي",
+        icon: <BookOpen className="h-5 w-5" />,
+        accentBg: "bg-teal-600",
+        softBg: "bg-teal-50",
+        border: "border-teal-200",
+        text: "text-teal-800",
+      };
+  }
+}
 
 export default function HomePage() {
   const { state, mounted, getLessonProgress } = useGamification();
 
+  const [selectedGradeId, setSelectedGradeId] = useState<GradeId>("6-primary");
   const [selectedSubject, setSelectedSubject] = useState<string | null>(null);
   const [selectedLesson, setSelectedLesson] = useState<SixthGradeLesson | null>(
     null
@@ -129,16 +246,42 @@ export default function HomePage() {
   const lessonsSectionRef = useRef<HTMLElement | null>(null);
   const lessonWorkspaceRef = useRef<HTMLElement | null>(null);
 
+  const activeGradeOption = useMemo(
+    () =>
+      GRADE_SELECTOR_OPTIONS.find((g) => g.id === selectedGradeId) ??
+      GRADE_SELECTOR_OPTIONS[0],
+    [selectedGradeId]
+  );
+
+  const gradeLessons = activeGradeOption.lessons;
+
+  // استخراج قائمة المواد المتوفرة في ملف JSON الخاص بالقسم المختار
+  const gradeSubjects = useMemo(() => {
+    const names: string[] = [];
+    for (const lesson of gradeLessons) {
+      if (!names.includes(lesson.subject)) {
+        names.push(lesson.subject);
+      }
+    }
+    return names;
+  }, [gradeLessons]);
+
   // تصفية الدروس حسب المادة المختارة فقط
   const filteredLessons = useMemo(() => {
     if (!selectedSubject) return [];
-    return ALL_LESSONS.filter((lesson) => lesson.subject === selectedSubject);
-  }, [selectedSubject]);
+    return gradeLessons.filter((lesson) => lesson.subject === selectedSubject);
+  }, [gradeLessons, selectedSubject]);
 
-  const activeSubjectConfig = useMemo(
-    () => SUBJECTS_CONFIG.find((s) => s.name === selectedSubject),
-    [selectedSubject]
-  );
+  const activeSubjectConfig = useMemo(() => {
+    if (!selectedSubject) return null;
+    return getSubjectVisualConfig(selectedSubject, selectedGradeId);
+  }, [selectedSubject, selectedGradeId]);
+
+  const handleSelectGrade = (gradeId: GradeId) => {
+    setSelectedGradeId(gradeId);
+    setSelectedSubject(null);
+    setSelectedLesson(null);
+  };
 
   const handleSelectSubject = (subjectName: string) => {
     setSelectedSubject(subjectName);
@@ -163,17 +306,17 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar activeGradeLabel="السادسة ابتدائي • الثلاثي الثاني" />
+      <Navbar activeGradeLabel={`${activeGradeOption.label} • الثلاثي الثاني`} />
 
       <main className="flex-1">
-        {/* قسم الترحيب الرئيسي */}
-        <section className="border-b border-teal-100/80 bg-gradient-to-b from-white via-[#f3faf8] to-[#f4f7f6] px-4 py-8 sm:px-6 sm:py-10">
-          <div className="mx-auto max-w-6xl">
+        {/* قسم الترحيب الرئيسي + أزرار اختيار القسم */}
+        <section className="border-b border-teal-100/80 bg-gradient-to-b from-white via-[#f3faf8] to-[#f4f7f6] px-4 py-7 sm:px-6 sm:py-9">
+          <div className="mx-auto max-w-6xl space-y-6">
             <div className="flex flex-col justify-between gap-6 lg:flex-row lg:items-center">
               <div className="space-y-3">
                 <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-bold text-teal-800">
                   <Sparkles className="h-3.5 w-3.5 text-teal-600" />
-                  <span>السنة السادسة ابتدائي — جميع دروس الثلاثي الثاني ({ALL_LESSONS.length} درساً)</span>
+                  <span>المنهاج الرسمي التونسي — دروس الثلاثي الثاني</span>
                 </div>
 
                 <h1 className="text-2xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
@@ -184,8 +327,8 @@ export default function HomePage() {
                 </h1>
 
                 <p className="max-w-2xl text-sm leading-relaxed text-slate-600 sm:text-base">
-                  اختر المادة أولاً، ثم اضغط على الدرس الذي تريد مراجعته لتظهر لك
-                  خلاصة قواعده ويبدأ المعلم الذكي بشرحه وتدريبك عليه فوراً.
+                  اختر قسمك أولاً، ثم المادة والدرس لتظهر لك خلاصة القواعد ويبدأ
+                  المعلم الذكي بشرحه وتدريبك عليه فوراً.
                 </p>
               </div>
 
@@ -222,18 +365,70 @@ export default function HomePage() {
                 </div>
               </div>
             </div>
+
+            {/* أزرار اختيار القسم الدراسي في الأعلى */}
+            <div className="rounded-3xl border border-teal-100 bg-white p-4 shadow-xs sm:p-5">
+              <div className="mb-3 flex items-center gap-2">
+                <GraduationCap className="h-5 w-5 text-teal-600" />
+                <h2 className="text-sm font-extrabold text-slate-900 sm:text-base">
+                  اختر قسمك الدراسي أولاً:
+                </h2>
+              </div>
+
+              <div className="grid gap-3 sm:grid-cols-3">
+                {GRADE_SELECTOR_OPTIONS.map((option) => {
+                  const isActive = selectedGradeId === option.id;
+                  return (
+                    <button
+                      key={option.id}
+                      type="button"
+                      onClick={() => handleSelectGrade(option.id)}
+                      className={`relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border p-4 text-right transition-all ${
+                        isActive
+                          ? "border-transparent bg-slate-900 text-white shadow-md ring-2 ring-teal-500/30"
+                          : "border-slate-200 bg-slate-50/70 text-slate-900 hover:border-teal-300 hover:bg-white"
+                      }`}
+                    >
+                      <div
+                        className={`absolute inset-y-0 right-0 w-1.5 bg-gradient-to-b ${option.gradient}`}
+                      />
+                      <div className="pr-2">
+                        <p className="text-base font-extrabold">{option.label}</p>
+                        <p
+                          className={`mt-0.5 text-xs ${
+                            isActive ? "text-slate-300" : "text-slate-500"
+                          }`}
+                        >
+                          {option.subLabel}
+                        </p>
+                      </div>
+                      <span
+                        className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-bold ${
+                          isActive
+                            ? "bg-teal-500/20 text-teal-200"
+                            : "bg-white text-slate-600 border border-slate-200"
+                        }`}
+                      >
+                        {option.badge}
+                      </span>
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
           </div>
         </section>
 
         {/* الخطوة 1: اختيار المادة */}
         <section className="mx-auto max-w-6xl px-4 pt-8 sm:px-6">
-          <div className="mb-4 flex items-center justify-between">
+          <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
             <div>
               <h2 className="text-lg font-extrabold text-slate-900 sm:text-xl">
-                1. اختر المادة الدراسية
+                1. اختر المادة الدراسية — {activeGradeOption.label}
               </h2>
               <p className="text-xs text-slate-500 sm:text-sm">
-                اضغط على إحدى المواد الثماني لعرض دروسها الخاصة
+                اضغط على إحدى المواد ({gradeSubjects.length} مواد) لعرض دروسها
+                الخاصة
               </p>
             </div>
             {selectedSubject && (
@@ -243,12 +438,13 @@ export default function HomePage() {
             )}
           </div>
 
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            {SUBJECTS_CONFIG.map((subj) => {
-              const subjLessons = ALL_LESSONS.filter(
-                (l) => l.subject === subj.name
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {gradeSubjects.map((subjectName) => {
+              const subj = getSubjectVisualConfig(subjectName, selectedGradeId);
+              const subjLessons = gradeLessons.filter(
+                (l) => l.subject === subjectName
               );
-              const isSelected = selectedSubject === subj.name;
+              const isSelected = selectedSubject === subjectName;
               const avgProgress =
                 mounted && subjLessons.length > 0
                   ? Math.round(
@@ -261,9 +457,9 @@ export default function HomePage() {
 
               return (
                 <button
-                  key={subj.name}
+                  key={`${selectedGradeId}-${subjectName}`}
                   type="button"
-                  onClick={() => handleSelectSubject(subj.name)}
+                  onClick={() => handleSelectSubject(subjectName)}
                   className={`group flex flex-col justify-between rounded-2xl border p-4 text-right transition-all duration-150 ${
                     isSelected
                       ? "border-teal-500 bg-white ring-2 ring-teal-500/25 shadow-md -translate-y-0.5"
@@ -285,7 +481,7 @@ export default function HomePage() {
                     </div>
 
                     <h3 className="mt-3 text-sm font-extrabold text-slate-900 sm:text-base">
-                      {subj.name}
+                      {subjectName}
                     </h3>
                     <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-500 sm:text-xs">
                       {subj.subtitle}
@@ -334,7 +530,7 @@ export default function HomePage() {
                   </div>
                   <div>
                     <h2 className="text-lg font-extrabold text-slate-900">
-                      2. دروس مادة {selectedSubject}
+                      2. دروس مادة {selectedSubject} ({activeGradeOption.label})
                     </h2>
                     <p className="text-xs text-slate-500">
                       اضغط على أي درس لعرض ملخصه وقواعده وبدء الشرح الذكي
@@ -386,6 +582,14 @@ export default function HomePage() {
                         <h3 className="mt-2.5 text-sm font-extrabold leading-snug text-slate-900">
                           {cleanTitle}
                         </h3>
+                        {lesson.title_fr && (
+                          <p
+                            dir="ltr"
+                            className="mt-1 text-left text-[11px] font-semibold text-indigo-700"
+                          >
+                            {lesson.title_fr}
+                          </p>
+                        )}
                         <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
                           {lesson.summary}
                         </p>
@@ -423,13 +627,23 @@ export default function HomePage() {
                     {selectedLesson.subject}
                   </span>
                   <span className="text-xs font-bold text-slate-500">
-                    الثلاثي الثاني • 6 ابتدائي
+                    الثلاثي الثاني • {activeGradeOption.label}
                   </span>
                 </div>
 
-                <h2 className="text-lg font-extrabold leading-snug text-slate-900 sm:text-xl">
-                  {selectedLesson.title}
-                </h2>
+                <div>
+                  <h2 className="text-lg font-extrabold leading-snug text-slate-900 sm:text-xl">
+                    {selectedLesson.title}
+                  </h2>
+                  {selectedLesson.title_fr && (
+                    <p
+                      dir="ltr"
+                      className="mt-1 text-left text-xs font-bold text-indigo-700"
+                    >
+                      {selectedLesson.title_fr}
+                    </p>
+                  )}
+                </div>
 
                 {/* شريط تقدم الدرس */}
                 <div>
@@ -460,11 +674,11 @@ export default function HomePage() {
                   </p>
                 </div>
 
-                {/* القواعد */}
+                {/* القواعد والمفاهيم الأساسية */}
                 <div>
                   <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                    القواعد الأساسية
+                    القواعد والمفاهيم الأساسية
                   </h3>
                   <ul className="space-y-2">
                     {selectedLesson.rules.map((rule, i) => (
@@ -481,11 +695,11 @@ export default function HomePage() {
                   </ul>
                 </div>
 
-                {/* المثال المحلول */}
+                {/* المثال / التطبيق */}
                 {selectedLesson.example && (
                   <div className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4">
                     <h3 className="mb-1.5 text-xs font-extrabold text-indigo-900">
-                      مثال محلول خطوة بخطوة
+                      مثال وتطبيق موجّه
                     </h3>
                     <p className="text-xs leading-relaxed text-slate-700 sm:text-sm">
                       {selectedLesson.example}
@@ -507,21 +721,24 @@ export default function HomePage() {
                 )}
               </div>
 
-              {/* فضاء المعلم الذكي التفاعلي المربوط تلقائياً بالدرس */}
-              <div className="lg:col-span-7 lg:sticky lg:top-20">
-                <LessonTutorWidget lesson={selectedLesson} />
+              {/* فضاء المعلم الذكي التفاعلي المربوط تلقائياً بالدرس والقسم */}
+              <div className="lg:col-span-7 lg:sticky lg:top-24">
+                <LessonTutorWidget
+                  lesson={selectedLesson}
+                  gradeId={selectedGradeId}
+                />
               </div>
             </div>
           </section>
         )}
 
-        {/* قسم المستويات الأخرى لمن يرغب */}
+        {/* قسم التصفح الكامل لكل المستويات والثلاثيات */}
         <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <div className="rounded-3xl border border-slate-200/80 bg-white/80 p-5 sm:p-6">
             <div className="mb-4 flex items-center gap-2">
               <Compass className="h-5 w-5 text-teal-600" />
               <h2 className="text-base font-extrabold text-slate-900 sm:text-lg">
-                تصفّح بقية المستويات الدراسية
+                تصفّح جميع الثلاثيات في صفحة مخصّصة
               </h2>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
@@ -546,8 +763,8 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-slate-200/80 bg-white/70 py-5 text-center text-xs text-slate-500">
-        رفيقي التونسي — جميع دروس الثلاثي الثاني للسنة السادسة ابتدائي • يعمل
-        بتقنية Google Gemini
+        رفيقي التونسي — جميع دروس الثلاثي الثاني (6 ابتدائي، 8 أساسي، 1 ثانوي)
+        • يعمل بتقنية Google Gemini
       </footer>
     </div>
   );

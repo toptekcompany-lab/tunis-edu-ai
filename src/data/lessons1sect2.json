@@ -1,0 +1,376 @@
+[
+  {
+    "id": "1s_lesson_1",
+    "subject": "الرياضيات",
+    "subject_fr": "Mathématiques",
+    "language_of_instruction": "fr",
+    "module": "الأنشطة العددية 2",
+    "title": "الحساب في مجموعة الأعداد الحقيقية والقوى",
+    "title_fr": "Calcul dans IR et puissances",
+    "summary": "المحور: الأنشطة العددية 2 (Activités numériques 2).\nالعنوان المعتمد بالفرنسية/الأجنبية: Calcul dans IR et puissances.\nتُدرّس المادة رسميًا باللغة الفرنسية بداية من التعليم الثانوي في تونس.",
+    "rules": [
+      "IR",
+      "Puissances",
+      "Notation scientifique",
+      "Opérations sur les réels"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: IR • Puissances • Notation scientifique • Opérations sur les réels — تُدرّس المادة رسميًا باللغة الفرنسية بداية من التعليم الثانوي في تونس."
+  },
+  {
+    "id": "1s_lesson_2",
+    "subject": "الرياضيات",
+    "subject_fr": "Mathématiques",
+    "language_of_instruction": "fr",
+    "module": "الأنشطة العددية 2",
+    "title": "الجذر التربيعي والمرافق والقيمة المطلقة",
+    "title_fr": "Racine carrée, conjugué et valeur absolue",
+    "summary": "المحور: الأنشطة العددية 2 (Activités numériques 2).\nالعنوان المعتمد بالفرنسية/الأجنبية: Racine carrée, conjugué et valeur absolue.\nالتركيز على تنطيق المقامات وحساب القيمة المطلقة لفرق عددين حقيقيين.",
+    "rules": [
+      "Racine carrée",
+      "Expression conjuguée",
+      "Valeur absolue",
+      "Encadrement et comparaison"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Racine carrée • Expression conjuguée • Valeur absolue • Encadrement et comparaison — التركيز على تنطيق المقامات وحساب القيمة المطلقة لفرق عددين حقيقيين."
+  },
+  {
+    "id": "1s_lesson_3",
+    "subject": "الرياضيات",
+    "subject_fr": "Mathématiques",
+    "language_of_instruction": "fr",
+    "module": "الهندسة",
+    "title": "مبرهنة طاليس المباشرة وعكسها ومستقيم المنتصفين",
+    "title_fr": "Théorème direct de Thalès, réciproque et droite des milieux",
+    "summary": "المحور: الهندسة (Géométrie).\nالعنوان المعتمد بالفرنسية/الأجنبية: Théorème direct de Thalès, réciproque et droite des milieux.\nتوظيف التوازي وتناسب الأطوال في البرهان الهندسي.",
+    "rules": [
+      "Théorème direct de Thalès",
+      "Réciproque du théorème de Thalès",
+      "Droite des milieux",
+      "Angles alternes-internes et correspondants"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Théorème direct de Thalès • Réciproque du théorème de Thalès • Droite des milieux • Angles alternes-internes et correspondants — توظيف التوازي وتناسب الأطوال في البرهان الهندسي."
+  },
+  {
+    "id": "1s_lesson_4",
+    "subject": "العلوم الفيزيائية",
+    "subject_fr": "Sciences physiques",
+    "language_of_instruction": "fr",
+    "module": "المحاليل المائية (الكيمياء)",
+    "title": "التركيز الكتلي والذوبانية",
+    "title_fr": "La concentration et la solubilité",
+    "summary": "المحور: المحاليل المائية (الكيمياء) (Solutions aqueuses (Chimie)).\nالعنوان المعتمد بالفرنسية/الأجنبية: La concentration et la solubilité.\nتُدرّس المادة رسميًا باللغة الفرنسية في التعليم الثانوي التونسي.",
+    "rules": [
+      "Concentration massique",
+      "Solubilité",
+      "Solution saturée",
+      "Dilution"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Concentration massique • Solubilité • Solution saturée • Dilution — تُدرّس المادة رسميًا باللغة الفرنسية في التعليم الثانوي التونسي."
+  },
+  {
+    "id": "1s_lesson_5",
+    "subject": "العلوم الفيزيائية",
+    "subject_fr": "Sciences physiques",
+    "language_of_instruction": "fr",
+    "module": "الميكانيك (الفيزياء)",
+    "title": "القوة وتمثيلها",
+    "title_fr": "La force",
+    "summary": "المحور: الميكانيك (الفيزياء) (Mécanique (Physique)).\nالعنوان المعتمد بالفرنسية/الأجنبية: La force.\nالتمييز بين أفعال التماس والأفعال عن بُعد وتحديد مميزات القوة.",
+    "rules": [
+      "Actions mécaniques",
+      "Vecteur force",
+      "Dynamomètre",
+      "Caractéristiques d'une force"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Actions mécaniques • Vecteur force • Dynamomètre • Caractéristiques d'une force — التمييز بين أفعال التماس والأفعال عن بُعد وتحديد مميزات القوة."
+  },
+  {
+    "id": "1s_lesson_6",
+    "subject": "العلوم الفيزيائية",
+    "subject_fr": "Sciences physiques",
+    "language_of_instruction": "fr",
+    "module": "الميكانيك (الفيزياء)",
+    "title": "الحركة والسرعة",
+    "title_fr": "Le mouvement et la vitesse",
+    "summary": "المحور: الميكانيك (الفيزياء) (Mécanique (Physique)).\nالعنوان المعتمد بالفرنسية/الأجنبية: Le mouvement et la vitesse.\nالتحويل بين الوحدات الدولية للسرعة والمسافة والزمن.",
+    "rules": [
+      "Référentiel",
+      "Trajectoire",
+      "Vitesse moyenne",
+      "Mouvement uniforme"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Référentiel • Trajectoire • Vitesse moyenne • Mouvement uniforme — التحويل بين الوحدات الدولية للسرعة والمسافة والزمن."
+  },
+  {
+    "id": "1s_lesson_7",
+    "subject": "علوم الحياة والأرض",
+    "subject_fr": "Sciences de la vie et de la terre",
+    "language_of_instruction": "fr",
+    "module": "التغذية المعدنية والتركيب الضوئي لدى النبات الأخضر",
+    "title": "امتصاص الماء والأملاح المعدنية وانتقال النسغ",
+    "title_fr": "Absorption de l'eau et des sels minéraux et circulation de la sève",
+    "summary": "المحور: التغذية المعدنية والتركيب الضوئي لدى النبات الأخضر (Nutrition minérale et photosynthèse chez la plante verte).\nالعنوان المعتمد بالفرنسية/الأجنبية: Absorption de l'eau et des sels minéraux et circulation de la sève.\nتُدرّس المادة رسميًا باللغة الفرنسية في التعليم الثانوي التونسي.",
+    "rules": [
+      "Poils absorbants",
+      "Sève brute",
+      "Vaisseaux conducteurs",
+      "Transpiration foliaire"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Poils absorbants • Sève brute • Vaisseaux conducteurs • Transpiration foliaire — تُدرّس المادة رسميًا باللغة الفرنسية في التعليم الثانوي التونسي."
+  },
+  {
+    "id": "1s_lesson_8",
+    "subject": "علوم الحياة والأرض",
+    "subject_fr": "Sciences de la vie et de la terre",
+    "language_of_instruction": "fr",
+    "module": "التغذية المعدنية والتركيب الضوئي لدى النبات الأخضر",
+    "title": "التركيب الضوئي وإنتاج المادة العضوية",
+    "title_fr": "La photosynthèse et la production de matière organique",
+    "summary": "المحور: التغذية المعدنية والتركيب الضوئي لدى النبات الأخضر (Nutrition minérale et photosynthèse chez la plante verte).\nالعنوان المعتمد بالفرنسية/الأجنبية: La photosynthèse et la production de matière organique.\nتحليل التجارب المخبرية لإبراز شروط التركيب الضوئي.",
+    "rules": [
+      "Chlorophylle",
+      "Échanges gazeux chlorophylliens",
+      "Amidon",
+      "Sève élaborée"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Chlorophylle • Échanges gazeux chlorophylliens • Amidon • Sève élaborée — تحليل التجارب المخبرية لإبراز شروط التركيب الضوئي."
+  },
+  {
+    "id": "1s_lesson_9",
+    "subject": "التكنولوجيا",
+    "subject_fr": "Technologie",
+    "language_of_instruction": "fr",
+    "module": "التحليل الوظيفي والأنظمة التقنية الآلية",
+    "title": "التحليل الوظيفي لنظام تقني آلي",
+    "title_fr": "Analyse fonctionnelle d'un système technique automatisé",
+    "summary": "المحور: التحليل الوظيفي والأنظمة التقنية الآلية (Analyse fonctionnelle et systèmes techniques automatisés).\nالعنوان المعتمد بالفرنسية/الأجنبية: Analyse fonctionnelle d'un système technique automatisé.\nتُدرّس المادة باللغة الفرنسية وتعتمد على دراسة أمثلة تطبيقية مثل مراكز التثقيب أو الطي أو التقطيع الآلي.",
+    "rules": [
+      "Fonction globale",
+      "Matière d'œuvre",
+      "Valeur ajoutée",
+      "Actigramme A-0"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Fonction globale • Matière d'œuvre • Valeur ajoutée • Actigramme A-0 — تُدرّس المادة باللغة الفرنسية وتعتمد على دراسة أمثلة تطبيقية مثل مراكز التثقيب أو الطي أو التقطيع الآلي."
+  },
+  {
+    "id": "1s_lesson_10",
+    "subject": "التكنولوجيا",
+    "subject_fr": "Technologie",
+    "language_of_instruction": "fr",
+    "module": "التحليل الوظيفي والأنظمة التقنية الآلية",
+    "title": "دراسة الحركية ونقل الحركة في الأنظمة الآلية",
+    "title_fr": "Chaîne d'énergie et transmission de mouvement",
+    "summary": "المحور: التحليل الوظيفي والأنظمة التقنية الآلية (Analyse fonctionnelle et systèmes techniques automatisés).\nالعنوان المعتمد بالفرنسية/الأجنبية: Chaîne d'énergie et transmission de mouvement.\nالربط بين الوظيفة التقنية والحلول البنيوية المعتمدة في النظام.",
+    "rules": [
+      "Actionneurs",
+      "Capteurs",
+      "Transmission de mouvement",
+      "Schéma cinématique"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Actionneurs • Capteurs • Transmission de mouvement • Schéma cinématique — الربط بين الوظيفة التقنية والحلول البنيوية المعتمدة في النظام."
+  },
+  {
+    "id": "1s_lesson_11",
+    "subject": "الإعلامية",
+    "subject_fr": "Informatique",
+    "language_of_instruction": "fr",
+    "module": "البرمجة بلغة بايثون",
+    "title": "أوامر الرسم والحركة والألوان في بايثون",
+    "title_fr": "Commandes de mouvements, couleur, position et remplissage",
+    "summary": "المحور: البرمجة بلغة بايثون (Module Programmation (Python)).\nالعنوان المعتمد بالفرنسية/الأجنبية: Commandes de mouvements, couleur, position et remplissage.\nتُدرّس المادة رسميًا باللغة الفرنسية في التعليم الثانوي التونسي.",
+    "rules": [
+      "Mouvements",
+      "Couleur et position",
+      "Remplissage",
+      "Instructions graphiques"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Mouvements • Couleur et position • Remplissage • Instructions graphiques — تُدرّس المادة رسميًا باللغة الفرنسية في التعليم الثانوي التونسي."
+  },
+  {
+    "id": "1s_lesson_12",
+    "subject": "الإعلامية",
+    "subject_fr": "Informatique",
+    "language_of_instruction": "fr",
+    "module": "البرمجة بلغة بايثون",
+    "title": "الإدخال والإخراج والبنية التكرارية for",
+    "title_fr": "Opération de saisie, opération d'affichage et structure itérative : for",
+    "summary": "المحور: البرمجة بلغة بايثون (Module Programmation (Python)).\nالعنوان المعتمد بالفرنسية/الأجنبية: Opération de saisie, opération d'affichage et structure itérative : for.\nالتدرج نحو محاور الروبوتيك وتكنولوجيات الإنترنت والإنتاج الرقمي.",
+    "rules": [
+      "Opération de saisir",
+      "Opération affichage",
+      "Structure itérative : for",
+      "Variables"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Opération de saisir • Opération affichage • Structure itérative : for • Variables — التدرج نحو محاور الروبوتيك وتكنولوجيات الإنترنت والإنتاج الرقمي."
+  },
+  {
+    "id": "1s_lesson_13",
+    "subject": "اللغة الفرنسية",
+    "subject_fr": "Français",
+    "language_of_instruction": "fr",
+    "module": "دراسة النصوص واللغة والإنتاج الكتابي",
+    "title": "تحليل النص السردي والوصفي",
+    "title_fr": "Analyse du texte narratif et descriptif",
+    "summary": "المحور: دراسة النصوص واللغة والإنتاج الكتابي (Étude de texte, langue et production écrite).\nالعنوان المعتمد بالفرنسية/الأجنبية: Analyse du texte narratif et descriptif.\nتُدرّس المادة باللغة الفرنسية مع توظيف المكتسبات اللغوية في الفهم والإنتاج.",
+    "rules": [
+      "Schéma narratif",
+      "Points de vue",
+      "Champs lexicaux",
+      "Temps du récit"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Schéma narratif • Points de vue • Champs lexicaux • Temps du récit — تُدرّس المادة باللغة الفرنسية مع توظيف المكتسبات اللغوية في الفهم والإنتاج."
+  },
+  {
+    "id": "1s_lesson_14",
+    "subject": "اللغة الفرنسية",
+    "subject_fr": "Français",
+    "language_of_instruction": "fr",
+    "module": "دراسة النصوص واللغة والإنتاج الكتابي",
+    "title": "القواعد اللغوية والإنتاج الكتابي",
+    "title_fr": "Outils de la langue et production écrite",
+    "summary": "المحور: دراسة النصوص واللغة والإنتاج الكتابي (Étude de texte, langue et production écrite).\nالعنوان المعتمد بالفرنسية/الأجنبية: Outils de la langue et production écrite.\nإدماج أدوات الربط وتصريف الأفعال في فقرة متماسكة.",
+    "rules": [
+      "Subordonnées",
+      "Connecteurs logiques et temporels",
+      "Cohérence textuelle",
+      "Rédaction"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Subordonnées • Connecteurs logiques et temporels • Cohérence textuelle • Rédaction — إدماج أدوات الربط وتصريف الأفعال في فقرة متماسكة."
+  },
+  {
+    "id": "1s_lesson_15",
+    "subject": "اللغة الإنجليزية",
+    "subject_fr": "Anglais",
+    "language_of_instruction": "en",
+    "module": "الفهم والتواصل اللغوي والكتابة",
+    "title": "فهم المقروء والرصيد المعجمي",
+    "title_fr": "Reading comprehension and vocabulary building",
+    "summary": "المحور: الفهم والتواصل اللغوي والكتابة (Reading, language and writing).\nالعنوان المعتمد بالفرنسية/الأجنبية: Reading comprehension and vocabulary building.\nتُدرّس المادة رسميًا باللغة الإنجليزية.",
+    "rules": [
+      "Skimming and scanning",
+      "Context clues",
+      "Topic vocabulary",
+      "Reference words"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Skimming and scanning • Context clues • Topic vocabulary • Reference words — تُدرّس المادة رسميًا باللغة الإنجليزية."
+  },
+  {
+    "id": "1s_lesson_16",
+    "subject": "اللغة الإنجليزية",
+    "subject_fr": "Anglais",
+    "language_of_instruction": "en",
+    "module": "الفهم والتواصل اللغوي والكتابة",
+    "title": "التراكيب اللغوية وإنتاج فقرة",
+    "title_fr": "Language structures and guided writing",
+    "summary": "المحور: الفهم والتواصل اللغوي والكتابة (Reading, language and writing).\nالعنوان المعتمد بالفرنسية/الأجنبية: Language structures and guided writing.\nالتدرب على أسئلة اللغة والإنتاج الكتابي وفق نمط الفروض التونسية.",
+    "rules": [
+      "Verb tenses",
+      "Linkers",
+      "Modals",
+      "Paragraph writing"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: Verb tenses • Linkers • Modals • Paragraph writing — التدرب على أسئلة اللغة والإنتاج الكتابي وفق نمط الفروض التونسية."
+  },
+  {
+    "id": "1s_lesson_17",
+    "subject": "اللغة العربية",
+    "subject_fr": "Langue arabe",
+    "language_of_instruction": "ar",
+    "module": "شرح النص واللغة والإنتاج الكتابي",
+    "title": "دراسة النصوص الأدبية وتحليل بنيتها",
+    "title_fr": "Analyse des textes littéraires",
+    "summary": "المحور: شرح النص واللغة والإنتاج الكتابي (Étude de texte, langue et production écrite en arabe).\nالعنوان المعتمد بالفرنسية/الأجنبية: Analyse des textes littéraires.\nتُدرّس المادة باللغة العربية.",
+    "rules": [
+      "مقاطع النص",
+      "المعجم والدلالة",
+      "الأساليب الإنشائية والخبرية",
+      "القيم الفكرية والفنية"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: مقاطع النص • المعجم والدلالة • الأساليب الإنشائية والخبرية • القيم الفكرية والفنية — تُدرّس المادة باللغة العربية."
+  },
+  {
+    "id": "1s_lesson_18",
+    "subject": "اللغة العربية",
+    "subject_fr": "Langue arabe",
+    "language_of_instruction": "ar",
+    "module": "شرح النص واللغة والإنتاج الكتابي",
+    "title": "القواعد النحوية والصرفية والإنتاج الكتابي",
+    "title_fr": "Grammaire, morphologie et essai",
+    "summary": "المحور: شرح النص واللغة والإنتاج الكتابي (Étude de texte, langue et production écrite en arabe).\nالعنوان المعتمد بالفرنسية/الأجنبية: Grammaire, morphologie et essai.\nتوظيف القواعد اللغوية في تحرير موضوع إنشائي مترابط.",
+    "rules": [
+      "المركبات النحوية",
+      "المشتقات",
+      "التوسيع والتعليل",
+      "بناء الفقرة"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: المركبات النحوية • المشتقات • التوسيع والتعليل • بناء الفقرة — توظيف القواعد اللغوية في تحرير موضوع إنشائي مترابط."
+  },
+  {
+    "id": "1s_lesson_19",
+    "subject": "التاريخ والجغرافيا",
+    "subject_fr": "Histoire et géographie",
+    "language_of_instruction": "ar",
+    "module": "التاريخ والجغرافيا",
+    "title": "التحولات التاريخية والحضارية وقراءة الوثائق",
+    "title_fr": "Transformations historiques et analyse de documents",
+    "summary": "المحور: التاريخ والجغرافيا (Histoire et géographie).\nالعنوان المعتمد بالفرنسية/الأجنبية: Transformations historiques et analyse de documents.\nتُدرّس المادة باللغة العربية مع التركيز على منهجية تحليل الوثائق.",
+    "rules": [
+      "التسلسل الزمني",
+      "تقديم الوثيقة التاريخية",
+      "الأسباب والنتائج",
+      "التحولات الاقتصادية والاجتماعية"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: التسلسل الزمني • تقديم الوثيقة التاريخية • الأسباب والنتائج • التحولات الاقتصادية والاجتماعية — تُدرّس المادة باللغة العربية مع التركيز على منهجية تحليل الوثائق."
+  },
+  {
+    "id": "1s_lesson_20",
+    "subject": "التاريخ والجغرافيا",
+    "subject_fr": "Histoire et géographie",
+    "language_of_instruction": "ar",
+    "module": "التاريخ والجغرافيا",
+    "title": "تنظيم المجال الجغرافي والموارد",
+    "title_fr": "Organisation de l'espace géographique et ressources",
+    "summary": "المحور: التاريخ والجغرافيا (Histoire et géographie).\nالعنوان المعتمد بالفرنسية/الأجنبية: Organisation de l'espace géographique et ressources.\nاستثمار الخرائط والبيانات الإحصائية في التفسير الجغرافي.",
+    "rules": [
+      "التوزع المجالي",
+      "الموارد الطبيعية والبشرية",
+      "قراءة الخرائط والمبيانات",
+      "التنمية المستدامة"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: التوزع المجالي • الموارد الطبيعية والبشرية • قراءة الخرائط والمبيانات • التنمية المستدامة — استثمار الخرائط والبيانات الإحصائية في التفسير الجغرافي."
+  },
+  {
+    "id": "1s_lesson_21",
+    "subject": "التفكير الإسلامي",
+    "subject_fr": "Pensée islamique",
+    "language_of_instruction": "ar",
+    "module": "القيم والمقاصد والفكر الإسلامي",
+    "title": "العقل والنقل وبناء الوعي الأخلاقي",
+    "title_fr": "Raison, révélation et conscience éthique",
+    "summary": "المحور: القيم والمقاصد والفكر الإسلامي (Valeurs, finalités et pensée islamique).\nالعنوان المعتمد بالفرنسية/الأجنبية: Raison, révélation et conscience éthique.\nتُسمّى المادة رسميًا «التفكير الإسلامي» في التعليم الثانوي التونسي وتُدرّس بالعربية.",
+    "rules": [
+      "مكانة العقل",
+      "القيم الأخلاقية",
+      "المسؤولية الفردية والجماعية",
+      "تحليل النصوص الشرعية"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: مكانة العقل • القيم الأخلاقية • المسؤولية الفردية والجماعية • تحليل النصوص الشرعية — تُسمّى المادة رسميًا «التفكير الإسلامي» في التعليم الثانوي التونسي وتُدرّس بالعربية."
+  },
+  {
+    "id": "1s_lesson_22",
+    "subject": "التربية المدنية",
+    "subject_fr": "Éducation civique",
+    "language_of_instruction": "ar",
+    "module": "المواطنة والمؤسسات والدولة",
+    "title": "الحقوق والواجبات والمشاركة المدنية",
+    "title_fr": "Droits, devoirs et participation citoyenne",
+    "summary": "المحور: المواطنة والمؤسسات والدولة (Citoyenneté, institutions et État).\nالعنوان المعتمد بالفرنسية/الأجنبية: Droits, devoirs et participation citoyenne.\nتُدرّس المادة باللغة العربية.",
+    "rules": [
+      "المواطنة الفاعلة",
+      "الحقوق والحريات",
+      "الواجبات المدنية",
+      "سيادة القانون"
+    ],
+    "example": "تطبيق موجّه على المحاور التالية: المواطنة الفاعلة • الحقوق والحريات • الواجبات المدنية • سيادة القانون — تُدرّس المادة باللغة العربية."
+  }
+]

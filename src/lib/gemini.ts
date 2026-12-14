@@ -20,7 +20,11 @@ export const DEFAULT_GEMINI_MODEL =
 export interface LessonContextData {
   id?: string;
   subject?: string;
+  subject_fr?: string;
+  language_of_instruction?: string;
+  module?: string;
   title: string;
+  title_fr?: string;
   summary: string;
   rules: string[];
   example?: string;
@@ -47,10 +51,11 @@ function normalizeSubjectKey(subjectId: string, subjectName: string): string {
   if (/french|الفرنسية/i.test(combined)) return "french";
   if (/english|الإنجليزية|الانجليزية/i.test(combined)) return "english";
   if (/physics|الفيزياء|الفيزيائية/i.test(combined)) return "physics";
-  if (/science|الإيقاظ|علوم الحياة/i.test(combined)) return "science";
+  if (/science|svt|الإيقاظ|علوم الحياة/i.test(combined)) return "science";
+  if (/technolog|التكنولوجيا/i.test(combined)) return "technology";
   if (/arabic|العربية/i.test(combined)) return "arabic";
   if (/history|التاريخ|الجغرافيا/i.test(combined)) return "history-geo";
-  if (/islamic|التربية الإسلامية/i.test(combined)) return "islamic";
+  if (/islamic|التربية الإسلامية|التفكير الإسلامي/i.test(combined)) return "islamic";
   if (/civic|التربية المدنية/i.test(combined)) return "civic";
   if (/info|الإعلامية/i.test(combined)) return "info";
   return subjectId;
@@ -129,8 +134,20 @@ const SUBJECT_INSTRUCTIONS: Record<string, string> = {
 
   info: `
 - التخصص: الإعلامية والخوارزميات والبرمجة (وفق البرنامج التونسي).
-- اشرح المفاهيم الرقمية والمنطق البرمجي خطوة بخطوة مع أمثلة خوارزمية واضحة.`,
+- اشرح المفاهيم الرقمية والمنطق البرمجي خطوة بخطوة مع أمثلة خوارزمية وأكواد بايثون واضحة.`,
+
+  technology: `
+- التخصص: التكنولوجيا والأنظمة التقنية الآلية (وفق البرنامج التونسي).
+- اشرح المفاهيم التقنية (مثل التحليل الوظيفي، سلسلة الطاقة، نقل الحركة) بأسلوب تطبيقي واضح مع أمثلة ملموسة.`,
 };
+
+const SCIENTIFIC_SUBJECT_KEYS = new Set([
+  "math",
+  "physics",
+  "science",
+  "technology",
+  "info",
+]);
 
 /**
  * بناء System Instruction متكامل ودقيق لكل جلسة تعليمية
@@ -147,13 +164,25 @@ export function buildSystemInstruction(ctx: TutorPromptContext): string {
   const lessonSection = ctx.lessonData
     ? `
 المحتوى الرسمي المعتمد للدرس الحالي:
-- عنوان الدرس: ${ctx.lessonData.title}
+- عنوان الدرس: ${ctx.lessonData.title}${ctx.lessonData.title_fr ? ` (${ctx.lessonData.title_fr})` : ""}
 - ملخص الدرس: ${ctx.lessonData.summary}
-- القواعد الأساسية:
+- القواعد والمفاهيم الأساسية:
 ${ctx.lessonData.rules.map((r, i) => `  ${i + 1}. ${r}`).join("\n")}
-${ctx.lessonData.example ? `- المثال المحلول: ${ctx.lessonData.example}` : ""}
+${ctx.lessonData.example ? `- المثال / التطبيق الموجّه: ${ctx.lessonData.example}` : ""}
 ${ctx.lessonData.common_mistakes ? `- الأخطاء الشائعة التي يجب تنبيه التلميذ إليها بلطف: ${ctx.lessonData.common_mistakes}` : ""}
 `
+    : "";
+
+  const isUpperScientificBilingual =
+    (ctx.gradeId === "8-basic" || ctx.gradeId === "1-secondary") &&
+    SCIENTIFIC_SUBJECT_KEYS.has(subjectKey);
+
+  const scientificBilingualRule = isUpperScientificBilingual
+    ? `
+توجيه إضافي خاص بالمواد العلمية والتقنية في ${ctx.gradeName}:
+- اكتب المعادلات، الرموز الرياضية والفيزيائية، والمصطلحات العلمية الأساسية باللغة الفرنسية المعتمدة في المنهج التونسي (مثل: développement, factorisation, valeur absolue, théorème de Thalès, intensité $I$, tension $U$, masse volumique $\\rho$, photosynthèse, fonction globale, structure itérative for).
+- قدّم الشرح والتبسيط وربط الخطوات باللغة العربية السهلة والمباشرة لتلائم تلميذاً متوسط الاستيعاب، مع ترجمة عربية سريعة لكل مصطلح فرنسي مهم عند تقديمه لأول مرة.
+- تجنّب التعقيد الأكاديمي الزائد، واستخدم خطوات قصيرة مرقّمة وأمثلة واضحة.`
     : "";
 
   const imageStrictRule = ctx.hasImage
@@ -177,6 +206,7 @@ ${gradeRule.trim()}
 
 توجيهات المادة والتكيّف اللغوي:
 ${subjectRule.trim()}
+${scientificBilingualRule}
 ${imageStrictRule}
 
 القواعد البيداغوجية الإلزامية:

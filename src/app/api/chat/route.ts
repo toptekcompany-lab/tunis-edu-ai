@@ -7,7 +7,15 @@ import {
 } from "@/lib/gemini";
 import { getGradeById, getLessonById, getSubjectById } from "@/data/curriculum";
 import lessons6t2 from "@/data/lessons6t2.json";
+import lessons8t2 from "@/data/lessons8t2.json";
+import lessons1sect2 from "@/data/lessons1sect2.json";
 import { getSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase";
+
+const ALL_JSON_LESSONS: LessonContextData[] = [
+  ...(lessons6t2 as LessonContextData[]),
+  ...(lessons8t2 as LessonContextData[]),
+  ...(lessons1sect2 as LessonContextData[]),
+];
 
 const FREE_MESSAGES_LIMIT = 3;
 
@@ -135,9 +143,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // البحث في ملف دروس السادسة ابتدائي الثلاثي الثاني إذا وُجد lessonId مطابق
+    // البحث في ملفات دروس الثلاثي الثاني (6 ابتدائي، 8 أساسي، 1 ثانوي) إذا وُجد lessonId مطابق
     const jsonLesson = lessonId
-      ? (lessons6t2 as LessonContextData[]).find((l) => l.id === lessonId)
+      ? ALL_JSON_LESSONS.find((l) => l.id === lessonId)
       : undefined;
 
     const resolvedLessonData = incomingLessonData ?? jsonLesson;
@@ -275,14 +283,45 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    const response = await ai.models.generateContent({
-      model: DEFAULT_GEMINI_MODEL,
-      contents,
-      config: {
-        systemInstruction,
-        temperature: 0.65,
-      },
-    });
+    const candidateModels = Array.from(
+      new Set([
+        DEFAULT_GEMINI_MODEL,
+        "gemini-flash-lite-latest",
+        "gemini-flash-latest",
+      ])
+    );
+
+    let response;
+    let lastModelError: unknown = null;
+
+    for (const modelName of candidateModels) {
+      try {
+        response = await ai.models.generateContent({
+          model: modelName,
+          contents,
+          config: {
+            systemInstruction,
+            temperature: 0.5,
+          },
+        });
+        break;
+      } catch (err) {
+        lastModelError = err;
+        const msg = err instanceof Error ? err.message : String(err);
+        const isTransient =
+          msg.includes("503") ||
+          msg.includes("UNAVAILABLE") ||
+          msg.includes("429") ||
+          msg.includes("NOT_FOUND");
+        if (!isTransient) {
+          throw err;
+        }
+      }
+    }
+
+    if (!response) {
+      throw lastModelError ?? new Error("تعذر الاتصال بنموذج Gemini.");
+    }
 
     const rawText =
       response.text ?? "عذراً، لم أتمكن من صياغة الإجابة الآن. حاول مجدداً.";

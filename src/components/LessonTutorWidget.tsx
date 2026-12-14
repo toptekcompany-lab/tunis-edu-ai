@@ -62,16 +62,28 @@ function mapSubjectToId(subjectName: string): string {
     case "الرياضيات":
       return "math";
     case "الإيقاظ العلمي":
+    case "علوم الحياة والأرض":
       return "science";
+    case "العلوم الفيزيائية":
+    case "العلوم الفيزيائية والكيمياء":
+      return "physics";
+    case "التكنولوجيا":
+      return "technology";
+    case "الإعلامية":
+      return "info";
     case "الفرنسية":
+    case "اللغة الفرنسية":
       return "french";
     case "الإنجليزية":
+    case "اللغة الإنجليزية":
       return "english";
     case "العربية":
+    case "اللغة العربية":
       return "arabic";
     case "التاريخ والجغرافيا":
       return "history-geo";
     case "التربية الإسلامية":
+    case "التفكير الإسلامي":
       return "islamic";
     case "التربية المدنية":
       return "civic";
@@ -82,8 +94,10 @@ function mapSubjectToId(subjectName: string): string {
 
 export default function LessonTutorWidget({
   lesson,
+  gradeId = "6-primary",
 }: {
   lesson: SixthGradeLesson;
+  gradeId?: "6-primary" | "8-basic" | "1-secondary";
 }) {
   const { awardExerciseSuccess, advanceLessonReading, getLessonProgress, mounted } =
     useGamification();
@@ -153,7 +167,7 @@ export default function LessonTutorWidget({
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
-          gradeId: "6-primary",
+          gradeId,
           subjectId: mapSubjectToId(targetLesson.subject),
           subjectName: targetLesson.subject,
           lessonId: targetLesson.id,
@@ -248,9 +262,9 @@ export default function LessonTutorWidget({
 
     const recognition = new SpeechRec();
     recognition.lang =
-      lesson.subject === "الفرنسية"
+      lesson.subject === "الفرنسية" || lesson.subject === "اللغة الفرنسية"
         ? "fr-FR"
-        : lesson.subject === "الإنجليزية"
+        : lesson.subject === "الإنجليزية" || lesson.subject === "اللغة الإنجليزية"
         ? "en-US"
         : "ar-TN";
     recognition.continuous = false;
@@ -334,7 +348,7 @@ export default function LessonTutorWidget({
         body: JSON.stringify({
           message: textToSend,
           history: historyPayload,
-          gradeId: "6-primary",
+          gradeId,
           subjectId,
           subjectName: lesson.subject,
           lessonId: lesson.id,

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import {
   CheckCircle2,
   KeyRound,
@@ -183,6 +184,16 @@ export default function ActivationModal({
               <span>
                 يُربط المفتاح تلقائياً بجهازك ويُسمح بتفعيله على جهازين كحد أقصى.
               </span>
+            </div>
+
+            <div className="text-center pt-1">
+              <Link
+                href="/pricing"
+                onClick={onClose}
+                className="text-xs font-extrabold text-indigo-600 hover:text-indigo-700 hover:underline"
+              >
+                ليس لديك مفتاح؟ اطّلع على الأسعار وطرق الدفع (D17 / Flouci)
+              </Link>
             </div>
           </form>
         )}

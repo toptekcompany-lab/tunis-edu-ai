@@ -9,6 +9,7 @@ import {
   GraduationCap,
   KeyRound,
   CheckCircle2,
+  CreditCard,
 } from "lucide-react";
 import { useGamification } from "@/lib/gamification";
 import { useSubscription } from "@/lib/subscription";
@@ -81,6 +82,15 @@ export default function Navbar({
                 {backLabel}
               </Link>
             )}
+
+            <Link
+              href="/pricing"
+              className="inline-flex items-center gap-1.5 rounded-2xl border border-teal-200 bg-teal-50/80 px-3 py-1.5 text-xs font-extrabold text-teal-800 transition hover:bg-teal-100"
+              title="باقات الاشتراك وطرق الدفع"
+            >
+              <CreditCard className="h-3.5 w-3.5 text-teal-600" />
+              <span>الأسعار</span>
+            </Link>
 
             {/* زر تفعيل الاشتراك أو شارة التفعيل */}
             {subMounted && isActivated ? (

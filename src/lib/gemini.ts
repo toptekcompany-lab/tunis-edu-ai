@@ -21,6 +21,8 @@ export interface LessonContextData {
   id?: string;
   subject?: string;
   subject_fr?: string;
+  trimester?: string;
+  source?: string;
   language_of_instruction?: string;
   module?: string;
   title: string;

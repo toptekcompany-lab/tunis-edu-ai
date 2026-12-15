@@ -1,0 +1,1043 @@
+{
+  "metadata": {
+    "country": "Tunisia",
+    "authority": "Ministère de l'Éducation - CNP",
+    "grade_level": "1ère année secondaire",
+    "trimester": "all_three_trimesters",
+    "sources": [
+      "takiacademy.com",
+      "devoirat.net",
+      "madrassatii.com",
+      "scol.tn"
+    ],
+    "audit_status": "verified"
+  },
+  "curriculum": [
+    {
+      "subject_id": "math_1s",
+      "subject_name_ar": "الرياضيات",
+      "subject_name_fr": "Mathématiques",
+      "language_of_instruction": "fr",
+      "explanation_language": "fr",
+      "modules": [
+        {
+          "module_title_ar": "الأنشطة العددية والجبرية والتحليل",
+          "module_title_fr": "Activités numériques, algébriques et fonctions",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "الحساب في مجموعة الأعداد الحقيقية والقوى",
+              "title_fr": "Activités numériques 1 et 2 : calcul dans IR et puissances",
+              "key_concepts": [
+                "$\\text{PGCD}(a, b)$ et $\\text{PPCM}(a, b)$ (القاسم المشترك الأكبر والمضاعف المشترك الأصغر)",
+                "Nombres premiers et décomposition en facteurs premiers (الأعداد الأولية والتفكيك)",
+                "Puissances entières : $a^m \\times a^n = a^{m+n}$, $\\frac{a^m}{a^n} = a^{m-n}$, $(a^m)^n = a^{m \\cdot n}$, $a^{-n} = \\frac{1}{a^n}$",
+                "Écriture scientifique : $a \\times 10^n$ avec $1 \\le |a| < 10$"
+              ],
+              "notes": "On simplifie d'abord les signes et les fractions, puis on applique les règles des puissances. نبسط الإشارات والكسور أولاً، ثم نطبّق قواعد جمع الأسس وطرحها والكتابة العلمية.",
+              "example": "مثال تطبيقي: بسّط $\\frac{2^5 \\times 2^{-2}}{2^2} = 2^{5 - 2 - 2} = 2^1 = 2$، واكتب $0{,}0034 = 3{,}4 \\times 10^{-3}$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "الجذر التربيعي والمرافق والقيمة المطلقة",
+              "title_fr": "Racine carrée, expression conjuguée et valeur absolue",
+              "key_concepts": [
+                "Racine carrée ($\\sqrt{a}$) : pour $a \\ge 0$, $(\\sqrt{a})^2 = a$ و $\\sqrt{a \\times b} = \\sqrt{a} \\times \\sqrt{b}$",
+                "Expression conjuguée (المرافق) : le conjugué de $(a + \\sqrt{b})$ est $(a - \\sqrt{b})$ لتحويل المقام إلى عدد ناطق",
+                "Valeur absolue : $|x| = x$ si $x \\ge 0$ et $|x| = -x$ si $x < 0$، مع $\\sqrt{x^2} = |x|$",
+                "Encadrement et comparaison dans $\\mathbb{R}$ (الحصر والمقارنة)"
+              ],
+              "notes": "لحذف الجذر التربيعي من المقام نضرب البسط والمقام في المرافق (expression conjuguée) لأنّ $(a+\\sqrt{b})(a-\\sqrt{b}) = a^2 - b$. وتذكّر دائماً أنّ $\\sqrt{x^2} = |x|$.",
+              "example": "مثال تطبيقي: نبسط $\\frac{1}{\\sqrt{3}-1} = \\frac{\\sqrt{3}+1}{(\\sqrt{3}-1)(\\sqrt{3}+1)} = \\frac{\\sqrt{3}+1}{3-1} = \\frac{\\sqrt{3}+1}{2}$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "الأنشطة الجبرية (النشر والتفكيك والمتطابقات الهامة)",
+              "title_fr": "Activités algébriques : développement, factorisation et identités remarquables",
+              "key_concepts": [
+                "Identités remarquables : $(a+b)^2 = a^2 + 2ab + b^2$، $(a-b)^2 = a^2 - 2ab + b^2$، $(a-b)(a+b) = a^2 - b^2$",
+                "Développement (النشر) : suppression des parenthèses par distributivité",
+                "Factorisation (التفكيك إلى جذاء عوامل) : recherche d'un facteur commun ou d'une identité remarquable"
+              ],
+              "notes": "النشر (développer) يحوّل الجداء إلى مجموع حدود، أمّا التفكيك (factoriser) فيحوّل المجموع إلى جذاء عوامل بإخراج العامل المشترك أو باستعمال المتطابقات الهامة.",
+              "example": "مثال تطبيقي: فكّك العبارة $A = x^2 - 9 = x^2 - 3^2 = (x - 3)(x + 3)$.",
+              "source": "takiacademy.com"
+            },
+            {
+              "lesson_order": 4,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "المعادلات والمتراجحات من الدرجة الأولى بمجهول واحد",
+              "title_fr": "Équations et inéquations du premier degré à une inconnue",
+              "key_concepts": [
+                "Équation $ax + b = 0$ ($a \\neq 0$) $\\implies x = -\\frac{b}{a}$، ومعادلة الجذاء المنعدم $A \\times B = 0 \\iff A = 0 \\text{ ou } B = 0$",
+                "Inéquation du 1er degré : $ax + b \\le 0$ و تمثيل الحلول على المستقيم المدرّج والمجالات",
+                "Changement de sens : si on multiplie ou divise par un nombre négatif, le sens de l'inégalité s'inverse (تغيير اتجاه المتراجحة عند الضرب أو القسمة على عدد سالب)"
+              ],
+              "notes": "نجمع حدود المجهول $x$ في جهة والأعداد في الجهة الأخرى. انتبه: عند القسمة على عدد سالب في المتراجحة (inéquation) نقلب العلامة ($<$ تصبح $>$).",
+              "example": "مثال تطبيقي: حلّ $-2x + 6 > 0 \\implies -2x > -6 \\implies x < 3$ (قلبنا العلامة لأنّنا قسمنا على $-2$).",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 5,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "جمل معادلتين من الدرجة الأولى بمجهولين",
+              "title_fr": "Systèmes de deux équations du premier degré à deux inconnues",
+              "key_concepts": [
+                "Forme générale : $\\begin{cases} ax + by = c \\\\ a'x + b'y = c' \\end{cases}$",
+                "Méthode de substitution (طريقة التعويض) : exprimer une inconnue en fonction de l'autre",
+                "Méthode par combinaison linéaire (طريقة الجمع الخطي) : éliminer une inconnue",
+                "Interprétation graphique : point d'intersection de deux droites"
+              ],
+              "notes": "حلّ جملة معادلتين (système d'équations) يعني إيجاد الزوج $(x, y)$ الذي يحقّق المعادلتين معاً، إمّا بالتعويض (substitution) أو بالجمع الخطي (combinaison linéaire).",
+              "example": "مثال تطبيقي: $\\begin{cases} x + y = 7 \\\\ x - y = 1 \\end{cases}$. بجمع المعادلتين نجد $2x = 8 \\implies x = 4$، ثم نعوّض فنجد $y = 3$. الحل $(4, 3)$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 6,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "الدوال الخطية",
+              "title_fr": "Fonctions linéaires",
+              "key_concepts": [
+                "Définition : $f(x) = ax$ حيث $a$ معامل الدالة (coefficient directeur)",
+                "Calcul du coefficient : $a = \\frac{f(x)}{x}$ ($x \\neq 0$)",
+                "Représentation graphique : droite passant toujours par l'origine $O(0, 0)$"
+              ],
+              "notes": "الدالة الخطية (fonction linéaire) تعبّر عن وضعية تناسب طردي $f(x) = ax$، وتمثيلها البياني مستقيم يمرّ دائماً من أصل المعلم $O(0, 0)$.",
+              "example": "مثال تطبيقي: إذا كانت $f$ دالة خطية بحيث $f(2) = 6$، فإنّ $a = \\frac{6}{2} = 3$ وتصبح العبارة $f(x) = 3x$.",
+              "source": "takiacademy.com"
+            },
+            {
+              "lesson_order": 7,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الدوال التآلفية",
+              "title_fr": "Fonctions affines",
+              "key_concepts": [
+                "Définition : $f(x) = ax + b$ حيث $a$ الميل (coefficient directeur) و$b$ الترتيب عند الأصل (ordonnée à l'origine)",
+                "Calcul de $a$ : $a = \\frac{f(x_2) - f(x_1)}{x_2 - x_1}$ ($x_1 \\neq x_2$)",
+                "Représentation graphique : droite passant par $(0, b)$"
+              ],
+              "notes": "في الدالة التآلفية $f(x) = ax + b$: نحسب أوّلاً الميل $a$ باستعمال نقطتين معلومتين، ثم نعوّض إحدى النقطتين لإيجاد $b$.",
+              "example": "مثال تطبيقي: دالة تآلفية حيث $f(1) = 3$ و$f(3) = 7$. نحسب $a = \\frac{7-3}{3-1} = 2$، ثم $3 = 2(1) + b \\implies b = 1$. إذن $f(x) = 2x + 1$.",
+              "source": "takiacademy.com"
+            },
+            {
+              "lesson_order": 8,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الإحصاء",
+              "title_fr": "Statistiques",
+              "key_concepts": [
+                "Effectif $n_i$, effectif total $N$ et fréquence $f_i = \\frac{n_i}{N}$",
+                "Moyenne (المعدّل) : $\\bar{x} = \\frac{\\sum n_i x_i}{N}$",
+                "Médiane (الوسيط) et mode (المنوال) d'une série statistique",
+                "Diagrammes (en bâtons, circulaire, histogramme)"
+              ],
+              "notes": "في الإحصاء نميّز بين المعدّل الحسابي (moyenne) والوسيط (médiane) الذي يقسم السلسلة المرتّبة إلى نصفين متساويين، ونقرأ التواترات بالكسور أو النسب المائوية.",
+              "example": "مثال تطبيقي: للسلسلة المرتّبة $8, 10, 12, 15, 17$ الوسيط (médiane) هو القيمة الوسطى $12$.",
+              "source": "devoirat.net"
+            }
+          ]
+        },
+        {
+          "module_title_ar": "الهندسة المستوية والفضائية",
+          "module_title_fr": "Géométrie plane et dans l'espace",
+          "lessons": [
+            {
+              "lesson_order": 9,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "الزوايا المحيطية والمركزية والمتبادلة داخليًا",
+              "title_fr": "Angles inscrits, angles au centre et angles alternes-internes",
+              "key_concepts": [
+                "Angle inscrit et angle au centre : $\\widehat{AOB} = 2 \\times \\widehat{AMB}$ (الزاوية المركزية تساوي ضعف الزاوية المحيطية الحاصرة لنفس القوس)",
+                "Angles inscrits interceptant le même arc sont égaux",
+                "Angles alternes-internes et correspondants avec droites parallèles"
+              ],
+              "notes": "في دائرة، الزاوية المركزية تساوي ضعف الزاوية المحيطية التي تحصر نفس القوس. وإذا وقعت زاوية محيطية على قطر الدائرة فإنّها قائمة ($90^\\circ$).",
+              "example": "مثال تطبيقي: إذا كان قيس الزاوية المحيطية $\\widehat{AMB} = 35^\\circ$ فإنّ الزاوية المركزية الموافقة $\\widehat{AOB} = 70^\\circ$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 10,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "مبرهنة طاليس المباشرة وعكسها ومستقيم المنتصفين",
+              "title_fr": "Théorème direct de Thalès, réciproque et droite des milieux",
+              "key_concepts": [
+                "Théorème direct de Thalès : $(MN) // (BC) \\implies \\frac{AM}{AB} = \\frac{AN}{AC} = \\frac{MN}{BC}$",
+                "Réciproque de Thalès (عكس مبرهنة طاليس) : تساوي النسب مع نفس الترتيب يثبت التوازي $(MN) // (BC)$",
+                "Droite des milieux : $I$ milieu de $[AB]$ et $J$ milieu de $[AC] \\implies (IJ) // (BC)$ et $IJ = \\frac{BC}{2}$"
+              ],
+              "notes": "نستعمل مبرهنة طاليس المباشرة لحساب طول مجهول عند وجود توازي، ونستعمل عكس مبرهنة طاليس لإثبات توازي مستقيمين بمقارنة نسبتين.",
+              "example": "مثال تطبيقي: إذا كان $\\frac{AM}{AB} = \\frac{2}{5}$ و$\\frac{AN}{AC} = \\frac{4}{10} = \\frac{2}{5}$ والنقاط على نفس الترتيب، فإنّ $(MN) // (BC)$ حسب عكس طاليس.",
+              "source": "takiacademy.com"
+            },
+            {
+              "lesson_order": 11,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "النسب المثلثية في مثلث قائم الزاوية",
+              "title_fr": "Trigonométrie : rapports trigonométriques dans le triangle rectangle",
+              "key_concepts": [
+                "$\\cos(\\alpha) = \\frac{\\text{côté adjacent}}{\\text{hypoténuse}}$، $\\sin(\\alpha) = \\frac{\\text{côté opposé}}{\\text{hypoténuse}}$، $\\tan(\\alpha) = \\frac{\\text{côté opposé}}{\\text{côté adjacent}}$",
+                "Relations fondamentales : $\\cos^2(\\alpha) + \\sin^2(\\alpha) = 1$ و $\\tan(\\alpha) = \\frac{\\sin(\\alpha)}{\\cos(\\alpha)}$",
+                "Angles complémentaires : $\\sin(90^\\circ - \\alpha) = \\cos(\\alpha)$"
+              ],
+              "notes": "في مثلث قائم الزاوية نحدّد أولاً الوتر (hypoténuse) ثم الضلع المجاور والمقابل للزاوية الحادّة قبل حساب $\\cos$ و$\\sin$ و$\\tan$.",
+              "example": "مثال تطبيقي: إذا كان $\\cos(\\alpha) = 0{,}6$ فإنّ $\\sin^2(\\alpha) = 1 - 0{,}36 = 0{,}64 \\implies \\sin(\\alpha) = 0{,}8$.",
+              "source": "takiacademy.com"
+            },
+            {
+              "lesson_order": 12,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "الأشعة والانسحاب",
+              "title_fr": "Vecteurs et translations",
+              "key_concepts": [
+                "Égalité vectorielle : $\\overrightarrow{AB} = \\overrightarrow{DC} \\iff ABCD$ est un parallélogramme",
+                "Relation de Chasles (علاقة شال) : $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$",
+                "Milieu : $I$ milieu de $[AB] \\iff \\overrightarrow{IA} + \\overrightarrow{IB} = \\vec{0} \\iff \\overrightarrow{AB} = 2\\overrightarrow{AI}$",
+                "Vecteurs colinéaires (الأشعة المرتبطة خطياً) : $\\overrightarrow{u} = k\\overrightarrow{v}$"
+              ],
+              "notes": "الشعاع يُحدّد بالمنحى والاتجاه والطول. نستعمل علاقة شال $\\overrightarrow{AB} + \\overrightarrow{BC} = \\overrightarrow{AC}$ لتبسيط مجموع الأشعة والبرهان الهندسي.",
+              "example": "مثال تطبيقي: بسّط $\\overrightarrow{AB} + \\overrightarrow{BC} - \\overrightarrow{AC} = \\overrightarrow{AC} - \\overrightarrow{AC} = \\vec{0}$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 13,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الأنشطة في معلم ديكارتي",
+              "title_fr": "Activités dans un repère cartésien",
+              "key_concepts": [
+                "Composantes d'un vecteur : $\\overrightarrow{AB}\\begin{pmatrix} x_B - x_A \\\\ y_B - y_A \\end{pmatrix}$",
+                "Milieu d'un segment $[AB]$ : $I\\left(\\frac{x_A + x_B}{2} ; \\frac{y_A + y_B}{2}\\right)$",
+                "Distance dans un repère orthonormé : $AB = \\sqrt{(x_B - x_A)^2 + (y_B - y_A)^2}$",
+                "Colinéarité : $xy' - x'y = 0$"
+              ],
+              "notes": "في معلم متعامد وممنظم (repère orthonormé)، نحسب مركّبات الشعاع بطرح إحداثيات البداية من النهاية، ونحسب المسافة بمبرهنة فيثاغورس.",
+              "example": "مثال تطبيقي: إذا كانت $A(1, 2)$ و$B(4, 6)$ فإنّ $AB = \\sqrt{(4-1)^2 + (6-2)^2} = \\sqrt{9 + 16} = 5$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 14,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "ربع الدورة",
+              "title_fr": "Quart de tour (rotation de 90°)",
+              "key_concepts": [
+                "Quart de tour direct ($+90^\\circ$) et indirect ($-90^\\circ$) de centre $O$",
+                "Conservation des distances, des milieux, des angles et de l'orthogonalité",
+                "L'image d'une droite est une droite perpendiculaire"
+              ],
+              "notes": "ربع الدورة (quart de tour) يدير كل نقطة بزاوية قائمة $90^\\circ$ حول المركز $O$ مع الحفاظ على الأطوال والزوايا، ويحوّل كل مستقيم إلى مستقيم عمودي عليه.",
+              "example": "مثال تطبيقي: في مربّع $ABCD$ مركزه $O$، صورة النقطة $A$ بربع الدورة المباشر حول $O$ هي $B$ (أو $D$ حسب الترتيب).",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 15,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "المقاطع المستوية للمجسمات",
+              "title_fr": "Sections planes de solides",
+              "key_concepts": [
+                "Section d'un pavé droit / prisme par un plan parallèle à une face",
+                "Section d'une pyramide ou d'un cône par un plan parallèle à la base : réduction de rapport $k$ ($A' = k^2 A$, $V' = k^3 V$)",
+                "Section d'une sphère de rayon $R$ par un plan à distance $d$ : cercle de rayon $r = \\sqrt{R^2 - d^2}$"
+              ],
+              "notes": "عند قطع هرم أو مخروط بمستوٍ موازٍ للقاعدة نحصل على مجسّم مصغّر بنسبة $k$؛ فتُضرب الأطوال في $k$ والمساحات في $k^2$ والحجوم في $k^3$.",
+              "example": "مثال تطبيقي: كرة شعاعها $R = 5\\text{ cm}$ مقطوعة بمستوٍ يبعد $d = 3\\text{ cm}$ عن مركزها؛ شعاع دائرة المقطع $r = \\sqrt{5^2 - 3^2} = 4\\text{ cm}$.",
+              "source": "scol.tn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "physique_1s",
+      "subject_name_ar": "العلوم الفيزيائية",
+      "subject_name_fr": "Sciences physiques",
+      "language_of_instruction": "fr",
+      "explanation_language": "fr",
+      "modules": [
+        {
+          "module_title_ar": "الكهرباء والمادة والميكانيك والكيمياء",
+          "module_title_fr": "Électricité, chimie et mécanique",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "التكهرب والتفاعل الكهروستاتيكي",
+              "title_fr": "Électrisation et interaction électrostatique",
+              "key_concepts": [
+                "Électrisation par frottement, contact et influence",
+                "Deux espèces d'électricité : positive ($+$) et négative ($-$)",
+                "Interaction : deux charges de même signe se repoussent ; de signes contraires s'attirent"
+              ],
+              "notes": "تكتسب الأجسام شحنة كهربائية موجبة أو سالبة عند الدلك أو اللمس. الشحنات المتماثلة تتنافر والمختلفة تتجاذب.",
+              "example": "مثال تطبيقي: قضيب إيبونيت مدلوك بالفرو يحمل شحنة سالبة فيتنافر مع قضيب إيبونيت آخر مدلوك.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "شدة التيار الكهربائي والتوتر وقانون العقد والحلقات",
+              "title_fr": "Intensité du courant, loi des nœuds, tension et loi des mailles",
+              "key_concepts": [
+                "Intensité $I$ en ampères ($\\text{A}$) mesurée par ampèremètre en série",
+                "Loi des nœuds : $\\sum I_{\\text{entrants}} = \\sum I_{\\text{sortants}}$",
+                "Tension $U$ en volts ($\\text{V}$) mesurée par voltmètre en dérivation",
+                "Loi des mailles : $\\sum U = 0$ dans une maille orientée"
+              ],
+              "notes": "في العقدة الكهربائية مجموع شدّات التيار الداخلة يساوي مجموع الخارجة (loi des nœuds). وفي الحلقة المغلقة المجموع الجبري للتوترات يساوي صفراً (loi des mailles).",
+              "example": "مثال تطبيقي: في عقدة يدخل تياران $I_1 = 0{,}4\\text{ A}$ و$I_2 = 0{,}6\\text{ A}$، فيخرج تيار $I_3 = 0{,}4 + 0{,}6 = 1\\text{ A}$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "الذرات والأيونات البسيطة",
+              "title_fr": "Les atomes et les ions simples",
+              "key_concepts": [
+                "Atome électriquement neutre : noyau ($+$) + électrons ($-$)",
+                "Cation (أيون موجب) : atome ayant perdu un ou plusieurs électrons (ex : $\\text{Na}^+$, $\\text{Cu}^{2+}$)",
+                "Anion (أيون سالب) : atome ayant gagné un ou plusieurs électrons (ex : $\\text{Cl}^-$, $\\text{O}^{2-}$)"
+              ],
+              "notes": "الذرة متعادلة كهربائياً. إذا فقدت إلكترونات تصبح كاتيوناً موجباً ($\\text{Na}^+$)، وإذا اكتسبت إلكترونات تصبح أنيوناً سالباً ($\\text{Cl}^-$).",
+              "example": "مثال تطبيقي: ذرة الكلور $\\text{Cl}$ تكتسب إلكتروناً واحداً لتتحوّل إلى أيون الكلورور $\\text{Cl}^-$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 4,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "التركيز الكتلي للمحلول المائي",
+              "title_fr": "La concentration massique d'une solution aqueuse",
+              "key_concepts": [
+                "Solution = solvant (المذيب كالماء) + soluté (المذاب كالملح أو السكر)",
+                "Concentration massique : $C = \\frac{m}{V}$ en $\\text{g}\\cdot\\text{L}^{-1}$",
+                "Dilution (التمديد) : $m_{\\text{soluté}}$ reste constante $\\implies C_1 V_1 = C_2 V_2$"
+              ],
+              "notes": "التركيز الكتلي $C$ هو كتلة المذاب (بالغرام) الموجودة في لتر واحد من المحلول: $C = \\frac{m}{V}$. وعند التمديد بالماء تبقى كتلة المذاب ثابتة وينقص التركيز.",
+              "example": "مثال تطبيقي: أذبنا $15\\text{ g}$ من السكر في $0{,}5\\text{ L}$ من الماء. نحسب التركيز: $C = \\frac{15}{0{,}5} = 30\\text{ g}\\cdot\\text{L}^{-1}$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 5,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "الكتلة والوزن (Masse et poids)",
+              "title_fr": "Masse et poids d'un corps",
+              "key_concepts": [
+                "Masse $m$ (الكتلة) en $\\text{kg}$ : mesurée à la balance, invariante quel que soit le lieu",
+                "Poids $P$ (الوزن / الثقل) en newton ($\\text{N}$) : force d'attraction terrestre mesurée au dynamomètre",
+                "Relation fondamentale : $P = m \\times g$ ($g \\approx 9{,}8$ ou $10\\text{ N/kg}$ sur Terre)"
+              ],
+              "notes": "الكتلة $m$ لا تتغيّر بتغيّر المكان وتُقاس بالميزان، أمّا الوزن $P$ فهو قوّة جذب الأرض للجسم ويُقاس بالدينامومتر (dynamomètre) ويُحسب بالعلاقة $P = m \\times g$.",
+              "example": "مثال تطبيقي: جسم كتلته $m = 5\\text{ kg}$ على الأرض ($g = 10\\text{ N/kg}$). وزنه $P = 5 \\times 10 = 50\\text{ N}$.",
+              "source": "takiacademy.com"
+            },
+            {
+              "lesson_order": 6,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "القوة وتوازن جسم خاضع لقوتين وقانون هوك",
+              "title_fr": "Action mécanique, force, équilibre sous deux forces et loi de Hooke",
+              "key_concepts": [
+                "Caractéristiques d'une force $\\vec{F}$ : point d'application, droite d'action, sens et valeur ($\\text{N}$)",
+                "Condition d'équilibre sous deux forces : $\\vec{F}_1 + \\vec{F}_2 = \\vec{0}$ (نفس الحامل، نفس الشدة، اتجاهان متعاكسان)",
+                "Loi de Hooke (قانون هوك للنابض) : $T = k \\times \\Delta l$ ($\\Delta l = l - l_0$)"
+              ],
+              "notes": "لتمثيل قوة نستعمل شعاعاً طوله متناسب مع شدتها بالنيوتن. وعند تعليق جسم في نابض يتناسب التمدّد $\\Delta l$ طردياً مع الشدة وفق $T = k \\cdot \\Delta l$.",
+              "example": "مثال تطبيقي: نابض ثابت صلابته $k = 50\\text{ N/m}$ تمدّد بمقدار $\\Delta l = 0{,}1\\text{ m}$، فتكون شدة التوتر $T = 50 \\times 0{,}1 = 5\\text{ N}$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 7,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "الضغط في الأجسام الصلبة والمائعة (Pression)",
+              "title_fr": "La pression dans les solides et les fluides",
+              "key_concepts": [
+                "Définition : $p = \\frac{F}{S}$ حيث $F$ القوة الضاغطة ($\\text{N}$) و$S$ مساحة السطح ($\\text{m}^2$)",
+                "Unités : le Pascal ($\\text{Pa}$)، $1\\text{ bar} = 10^5\\text{ Pa}$، $1\\text{ atm} \\approx 1{,}013 \\times 10^5\\text{ Pa}$",
+                "Pression hydrostatique (ضغط السوائل) : augmente avec la profondeur ($\\Delta p = \\rho \\cdot g \\cdot h$)"
+              ],
+              "notes": "كلّما صغرت مساحة التماس $S$ لنفس القوة $F$ زاد الضغط $p = \\frac{F}{S}$ (مثل رأس الإبرة أو السكين)، ويزداد ضغط السائل كلّما زاد العمق.",
+              "example": "مثال تطبيقي: قوّة عمودية $F = 200\\text{ N}$ مطبّقة على سطح مساحته $S = 0{,}04\\text{ m}^2$. الضغط $p = \\frac{200}{0{,}04} = 5000\\text{ Pa}$.",
+              "source": "scol.tn"
+            },
+            {
+              "lesson_order": 8,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الحركة والسرعة المتوسطة (Vitesse moyenne)",
+              "title_fr": "Le mouvement et la vitesse moyenne",
+              "key_concepts": [
+                "Relativité du mouvement : choix d'un référentiel (المرجع)",
+                "Trajectoire : rectiligne, circulaire ou curviligne",
+                "Vitesse moyenne : $v = \\frac{d}{t}$ ($\\text{m/s}$ أو $\\text{km/h}$)",
+                "Conversion : $1\\text{ m/s} = 3{,}6\\text{ km/h}$ ($\\times 3{,}6$ أو $\\div 3{,}6$)"
+              ],
+              "notes": "السرعة المتوسطة $v = \\frac{d}{t}$ تقيس المسافة المقطوعة خلال وحدة الزمن. للتحويل من $\\text{m/s}$ إلى $\\text{km/h}$ نضرب في $3{,}6$، وللعكس نقسم على $3{,}6$.",
+              "example": "مثال تطبيقي: سيارة تقطع $180\\text{ km}$ خلال ساعتين ($t = 2\\text{ h}$). سرعتها $v = \\frac{180}{2} = 90\\text{ km/h} = \\frac{90}{3{,}6} = 25\\text{ m/s}$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 9,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الذوبانية والمحلول المشبع والمعاير (Solubilité)",
+              "title_fr": "La solubilité, solution saturée et solution titrée",
+              "key_concepts": [
+                "Solubilité $s$ (الذوبانية) : masse maximale de soluté qu'on peut dissoudre dans $1\\text{ L}$ de solvant à une température donnée",
+                "Solution saturée (محلول مشبع) : ne peut plus dissoudre de soluté supplémentaire ($C = s$)",
+                "Influence de la température sur la solubilité et préparation d'une solution titrée"
+              ],
+              "notes": "الذوبانية $s$ هي أقصى كتلة من المذاب يمكن إذابتها في لتر واحد من الماء عند درجة حرارة معيّنة؛ وإذا أضفنا كمية أكبر يترسّب الفائض في القاع ويصبح المحلول مشبعاً (saturée).",
+              "example": "مثال تطبيقي: ذوبانية الملح في الماء عند $20^\\circ\\text{C}$ هي $s = 360\\text{ g/L}$. إذا أضفنا $400\\text{ g}$ إلى $1\\text{ L}$ ماء، يذوب $360\\text{ g}$ ويترسّب $40\\text{ g}$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 10,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الدراسة الكمية لتفاعل كيميائي",
+              "title_fr": "Étude quantitative d'une réaction chimique",
+              "key_concepts": [
+                "Équation chimique équilibrée et coefficients stœchiométriques",
+                "Conservation des atomes et de la masse (انحفاظ الكتلة)",
+                "Réactif limitant (المتفاعل المحدّ) : celui qui s'épuise en premier"
+              ],
+              "notes": "في التفاعل الكيميائي نوازن المعادلة بحيث يتساوى عدد ذرات كل عنصر في المتفاعلات والنواتج، ويكون المتفاعل المحدّ (réactif limitant) هو الذي ينفد أولاً ويوقف التفاعل.",
+              "example": "مثال تطبيقي: في معادلة تكوّن الماء $2\\text{H}_2 + \\text{O}_2 \\rightarrow 2\\text{H}_2\\text{O}$، يتفاعل $2\\text{ mol}$ من ثنائي الهيدروجين مع $1\\text{ mol}$ من ثنائي الأكسجين.",
+              "source": "devoirat.net"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "svt_1s",
+      "subject_name_ar": "علوم الحياة والأرض",
+      "subject_name_fr": "Sciences de la vie et de la terre",
+      "language_of_instruction": "fr",
+      "explanation_language": "fr",
+      "modules": [
+        {
+          "module_title_ar": "التغذية النباتية والمناعة والجيولوجيا",
+          "module_title_fr": "Nutrition végétale, microbiologie, immunité et géologie",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "امتصاص الماء والأملاح المعدنية وانتقال النسغ",
+              "title_fr": "Absorption de l'eau et des sels minéraux (nutrition minérale)",
+              "key_concepts": [
+                "Poils absorbants (الأوبار الماصّة) : zone pilifère de la racine",
+                "Sève brute (النسغ الخام) : eau + sels minéraux circulant dans les vaisseaux conducteurs du xylème",
+                "Transpiration foliaire (النتح الورقي) : moteur de l'aspiration de la sève"
+              ],
+              "notes": "يمتصّ النبات الأخضر الماء والأملاح المعدنية عبر الأوبار الماصّة (poils absorbants) ليتكوّن النسغ الخام (sève brute) الذي يصعد إلى الأوراق بفضل ظاهرة النتح.",
+              "example": "مثال تطبيقي: في تجربة وضع جذر في ماء وزيت، لا تمتصّ النبتة الماء إلا إذا لامست المنطقة الوبريّة (zone pilifère) الماء.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "التبادلات الغازية والتركيب الضوئي وإنتاج المادة العضوية",
+              "title_fr": "Les échanges gazeux de la plante verte et la photosynthèse",
+              "key_concepts": [
+                "Chlorophylle (اليخضور), lumière (الضوء) et $\\text{CO}_2$",
+                "Échanges gazeux chlorophylliens : absorption de $\\text{CO}_2$ et rejet d'$\\text{O}_2$",
+                "Synthèse d'amidon (النشا) et formation de la sève élaborée (النسغ المركّب)"
+              ],
+              "notes": "تحت تأثير الضوء وفي وجود اليخضور، تمتصّ الأوراق $\\text{CO}_2$ وتطرح $\\text{O}_2$ لتصنع المادة العضوية (النشا والسكريات) التي تتوزّع في النسغ المركّب.",
+              "example": "مثال تطبيقي: اختبار ماء اليود (eau iodée) يلوّن النشا بالأزرق البنفسجي الداكن في الورقة المعرّضة للضوء.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "تنوع العالم الميكروبي",
+              "title_fr": "Diversité du monde microbien",
+              "key_concepts": [
+                "Bactéries (البكتيريا), virus (الفيروسات), champignons microscopiques et protozoaires",
+                "Microbes utiles (نافع في الصناعة الغذائية والفلاحة) vs microbes pathogènes (ممرض)",
+                "Modes de transmission et multiplication rapide"
+              ],
+              "notes": "تتعدّد أشكال الكائنات المجهرية بين بكتيريا وفيروسات وفطريات، فمنها النافع كخميرة الخبز ومنها الممرض الذي يسبّب العدوى.",
+              "example": "مثال تطبيقي: الخميرة (levure) فطر مجهري نافع يحوّل السكر أثناء تخمر العجين فينتفخ الخبز.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 4,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "دفاع العضوية والمناعة غير النوعية والنوعية",
+              "title_fr": "La défense de l'organisme et l'immunité spécifique",
+              "key_concepts": [
+                "Immunité non spécifique : barrières naturelles (peau, muqueuses) et phagocytose (البلعمة)",
+                "Immunité spécifique : lymphocytes B (إنتاج الأجسام المضادّة anticorps) et lymphocytes T",
+                "Vaccination (التلقيح - مناعة وقائية مكتسبة) vs sérothérapie (الاستمصال - علاج فوري)"
+              ],
+              "notes": "يدافع الجسم أولاً بشكل فوري وغير نوعي عبر الجلد والبلعمة (phagocytose)، ثم يتدخّل الجهاز المناعي النوعي عبر الخلايا اللمفاوية والأجسام المضادّة (anticorps).",
+              "example": "مثال تطبيقي: التلقيح يحفّز الذاكرة المناعية لإنتاج أجسام مضادّة بسرعة إذا دخل الميكروب مستقبلاً.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 5,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الخرجة الجيولوجية والصخور الرسوبية",
+              "title_fr": "Sortie géologique et roches sédimentaires",
+              "key_concepts": [
+                "Strates sédimentaires (الطبقات الرسوبية) et principe de superposition",
+                "Fossiles (المستحاثات) : témoins des milieux anciens",
+                "Érosion, transport et sédimentation (التعرية والنقل والترسيب)"
+              ],
+              "notes": "تساعد الخرجة الجيولوجية على قراءة الطبقات الصخرية (strates) والمستحاثات لفهم تاريخ المنطقة الجيولوجي وظاهرة التعرية والترسيب.",
+              "example": "مثال تطبيقي: وجود مستحاثات لأصداف بحرية في جبل يدلّ على أنّ تلك المنطقة كانت مغمورة بالبحر قديماً.",
+              "source": "takiacademy.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "informatique_1s",
+      "subject_name_ar": "الإعلامية",
+      "subject_name_fr": "Informatique",
+      "language_of_instruction": "fr",
+      "explanation_language": "fr",
+      "modules": [
+        {
+          "module_title_ar": "النمذجة ثلاثية الأبعاد والبرمجة والروبوتيك",
+          "module_title_fr": "Modélisation 3D, programmation Python et robotique",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "النمذجة ثلاثية الأبعاد باستعمال SketchUp",
+              "title_fr": "Modélisation 3D avec SketchUp",
+              "key_concepts": [
+                "Outils de dessin 2D : Ligne, Rectangle, Cercle",
+                "Outil Pousser/Tirer (البثق لتكوين الحجم ثلاثي الأبعاد)",
+                "Déplacer, Faire pivoter et Cotation"
+              ],
+              "notes": "نرسم أوّلاً الشكل المسطّح ثنائي الأبعاد ثم نستعمل أداة Pousser/Tirer لتحويله إلى مجسّم ثلاثي الأبعاد بالأبعاد الدقيقة.",
+              "example": "Exemple : Dessiner un rectangle au sol puis utiliser Pousser/Tirer sur une hauteur de 3 m pour modéliser un mur.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "أوامر الرسم والحركة والألوان في بايثون",
+              "title_fr": "Commandes de mouvements, couleur, position et remplissage (Turtle)",
+              "key_concepts": [
+                "from turtle import * : forward(d), backward(d), left(angle), right(angle)",
+                "Position et stylo : goto(x, y), up(), down()",
+                "Couleur et remplissage : color('blue'), fillcolor('yellow'), begin_fill(), end_fill()"
+              ],
+              "notes": "تتيح مكتبة Turtle في لغة Python تحريك السلحفاة الرسومية لرسم أشكال هندسية ملوّنة وتعبئتها.",
+              "example": "Exemple : `for i in range(4): forward(100); right(90)` يرسم مربّعاً طول ضلعه 100 بكسل.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "الإدخال والإخراج والبنية التكرارية for",
+              "title_fr": "Opération de saisie, opération d'affichage et structure itérative : for",
+              "key_concepts": [
+                "Variables et types : int, float, str, bool",
+                "Saisie et affichage : `x = int(input('...'))` و `print(...)`",
+                "Structure itérative bornée : `for i in range(début, fin):`"
+              ],
+              "notes": "نقرأ المعطيات من المستعمل عبر `input()` ونعرض النتائج عبر `print()`، ونستخدم حلقة `for` عند معرفة عدد التكرارات مسبقاً.",
+              "example": "Exemple : `for i in range(1, 6): print(i)` يطبع الأعداد من 1 إلى 5.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 4,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الروبوتيك وتكنولوجيات الويب",
+              "title_fr": "Robotique (capteurs, actionneurs et carte programmable)",
+              "key_concepts": [
+                "Capteurs (المجسّات) : ultrason, lumière, température",
+                "Actionneurs (المنفّذات) : moteurs, LED, buzzer",
+                "Carte programmable (بطاقة التحكّم مثل Micro:bit أو Arduino)"
+              ],
+              "notes": "يستقبل الروبوت إشارات المحيط عبر المجسّات (capteurs)، يعالجها في البطاقة المبرمجة، ثمّ ينفّذ الحركة أو الإشارة عبر المنفّذات (actionneurs).",
+              "example": "Exemple : Un capteur à ultrason détecte un obstacle à moins de 15 cm et ordonne aux moteurs de s'arrêter.",
+              "source": "devoirat.net"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "technologie_1s",
+      "subject_name_ar": "التكنولوجيا",
+      "subject_name_fr": "Technologie",
+      "language_of_instruction": "fr",
+      "explanation_language": "fr",
+      "modules": [
+        {
+          "module_title_ar": "الأنظمة التقنية والمنطق والتمثيل الهندسي",
+          "module_title_fr": "Systèmes techniques, logique et représentation graphique",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "بنية النظام التقني والتمثيل الوظيفي",
+              "title_fr": "Structure et représentation fonctionnelle d'un système technique",
+              "key_concepts": [
+                "Fonction globale et actigramme A-0",
+                "Matière d'œuvre entrante / sortante et valeur ajoutée",
+                "Données de contrôle (W, C, R, E)"
+              ],
+              "notes": "يُظهر المخطّط الوظيفي A-0 الوظيفة الشاملة للنظام التقني والقيمة المضافة التي يحقّقها على مادة العمل.",
+              "example": "Exemple : Pour un sèche-cheveux, la matière d'œuvre entrante est « cheveux mouillés » et sortante « cheveux secs ».",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "الإسقاط المتعامد والترقيم البعدي والقطع البسيط",
+              "title_fr": "Projection orthogonale, cotation dimensionnelle et coupe simple",
+              "key_concepts": [
+                "Vues normalisées (face, dessus, gauche) et correspondance",
+                "Cotation dimensionnelle (الأبعاد الحقيقية بالملّيمتر)",
+                "Coupe simple et hachures (التهشير لإظهار التفاصيل الداخلية)"
+              ],
+              "notes": "القطع البسيط (coupe simple) يكشف التجاويف الداخلية للقطعة الميكانيكية وتُظلّل الأجزاء المقطوعة بخطوط مائلة تُسمّى hachures.",
+              "example": "Exemple : Les lignes de cote indiquent toujours la dimension réelle de la pièce indépendamment de l'échelle du dessin.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "الروابط الميكانيكية وسلسلة الطاقة ونقل الحركة",
+              "title_fr": "Les liaisons mécaniques et chaîne d'énergie",
+              "key_concepts": [
+                "Degrés de liberté (3 translations + 3 rotations)",
+                "Liaisons usuelles : encastrement, pivot, glissière",
+                "Chaîne d'énergie : Alimenter, Distribuer, Convertir, Transmettre"
+              ],
+              "notes": "تصف الروابط الميكانيكية الحركات الممكنة بين قطعتين (مثل وصلة الارتكاز pivot التي تسمح بدوران واحد فقط).",
+              "example": "Exemple : La liaison entre une porte et son cadre par des gonds est une liaison pivot.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 4,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "الدوال المنطقية الأساسية والشاملة",
+              "title_fr": "Les fonctions logiques de base et universelles",
+              "key_concepts": [
+                "Fonctions logiques : OUI ($S = a$), NON ($S = \\bar{a}$), ET ($S = a \\cdot b$), OU ($S = a + b$)",
+                "Table de vérité (جدول الحقيقة)",
+                "Logigramme et équation logique"
+              ],
+              "notes": "في الدالة المنطقية ET لا تكون الخرجة $S=1$ إلا إذا كان جميع المدخلين مساويين لـ $1$، أمّا في الدالة OU فتكفي قيمة $1$ في أحد المدخلين.",
+              "example": "Exemple : Une machine ne démarre que si la porte est fermée ($a=1$) ET le bouton est appuyé ($b=1$) : $S = a \\cdot b$.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 5,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الوصف الزمني لنظام تقني بواسطة GRAFCET والوظائف الإلكترونية",
+              "title_fr": "Description temporelle par GRAFCET et fonctions électroniques",
+              "key_concepts": [
+                "Étapes (المراحل), étape initiale (0) et actions associées",
+                "Transitions et réceptivités (شروط الانتقال)",
+                "Règles d'évolution du GRAFCET"
+              ],
+              "notes": "يمثّل مخطّط GRAFCET تسلسل مراحل عمل نظام آلي ولا ينتقل من مرحلة إلى أخرى إلا بتحقّق شرط الانتقال (réceptivité).",
+              "example": "Exemple : L'étape 1 s'active lorsque l'étape initiale 0 est active et que le capteur de départ cycle vaut 1.",
+              "source": "devoirat.net"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "francais_1s",
+      "subject_name_ar": "اللغة الفرنسية",
+      "subject_name_fr": "Français",
+      "language_of_instruction": "fr",
+      "modules": [
+        {
+          "module_title_ar": "دراسة النصوص واللغة والإنتاج الكتابي",
+          "module_title_fr": "Étude de texte, langue et production écrite",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "العيش معاً والسرد الواقعي والخيالي (Vivre ensemble)",
+              "title_fr": "Module 1 : Vivre ensemble — Le récit et les compléments circonstanciels",
+              "key_concepts": [
+                "Thème : vivre ensemble, relation à l'autre, respect et tolérance",
+                "Temps du récit : imparfait (description/durée) et passé simple / passé composé (actions brèves)",
+                "Compléments circonstanciels de temps, lieu et manière"
+              ],
+              "notes": "يتناول المحور الأول علاقة الإنسان بالآخر (Vivre ensemble) مع التمرّن على أزمنة السرد (imparfait / passé simple) والمتمّمات الظرفية.",
+              "example": "Exemple : «Chaque soir, il observait les étoiles (imparfait) quand soudain une lumière apparut (passé simple).»",
+              "source": "takiacademy.com"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "تحليل النص السردي والوصفي",
+              "title_fr": "Analyse du texte narratif et descriptif",
+              "key_concepts": [
+                "Schéma narratif (situation initiale, élément perturbateur, péripéties, dénouement)",
+                "Points de vue (focalisation zéro, interne, externe)",
+                "Champs lexicaux et figures d'analogie (comparaison, métaphore)"
+              ],
+              "notes": "تُدرّس بالفرنسية؛ يتدرّب التلميذ على استخراج البنية السردية ووجهة نظر السارد والحقول المعجمية لتبرير معاني النص.",
+              "example": "Exemple : Dans une focalisation interne, le lecteur perçoit les faits à travers les yeux et les sentiments d'un personnage.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "القواعد اللغوية والإنتاج الكتابي",
+              "title_fr": "Outils de la langue : subordonnées et production écrite",
+              "key_concepts": [
+                "Propositions subordonnées (relative, conjonctive complétive)",
+                "Connecteurs logiques et temporels",
+                "Cohérence textuelle et insertion de la description dans le récit"
+              ],
+              "notes": "إدماج الجمل التبعية وأدوات الربط الزمنية والمنطقية وتصريف الأفعال لبناء فقرة سردية وصفية متماسكة.",
+              "example": "Exemple : «Il a réussi son examen parce qu'il a révisé régulièrement (subordonnée de cause).»",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 4,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الإقناع والحجاج وإبداء الرأي (Argumenter et convaincre)",
+              "title_fr": "Argumenter, justifier une opinion et articulateurs logiques",
+              "key_concepts": [
+                "Thèse (الموقف المدافع عنه), arguments (الحجج) et exemples",
+                "Verbes et expressions d'opinion : je pense que, à mon avis, il est indéniable que",
+                "Articulateurs de cause (car, puisque), conséquence (donc, par conséquent) et opposition (mais, cependant)"
+              ],
+              "notes": "في الإنتاج الحجاجي بالفرنسية نعبّر عن الرأي بوضوح وندعمه بحجج وأمثلة مرتبطة بأدوات السبب والنتيجة والتعارض.",
+              "example": "Exemple : «À mon avis, la lecture est indispensable car elle enrichit notre vocabulaire.»",
+              "source": "scol.tn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "anglais_1s",
+      "subject_name_ar": "اللغة الإنجليزية",
+      "subject_name_fr": "Anglais",
+      "language_of_instruction": "en",
+      "modules": [
+        {
+          "module_title_ar": "الفهم والتواصل اللغوي والكتابة",
+          "module_title_fr": "Perform through English : reading, language and writing",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "التعارف والحياة اليومية والمشاريع (Getting to know each other)",
+              "title_fr": "Getting to know each other, routines and Present tenses",
+              "key_concepts": [
+                "Introducing oneself, family, hobbies and daily routines",
+                "Present Simple vs Present Continuous (always, usually vs now, at the moment)",
+                "Question tags and Wh-questions"
+              ],
+              "notes": "تُدرّس بالإنجليزية مع تبسيط القواعد بالعربية؛ نستخدم Present Simple للعادات والحقائق وPresent Continuous لما يحدث الآن.",
+              "example": "Example: «Amine usually walks to school, but today he is taking the bus.»",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "فهم المقروء والرصيد المعجمي",
+              "title_fr": "Reading comprehension, biographies and vocabulary building",
+              "key_concepts": [
+                "Skimming and scanning, context clues and reference words (pronouns)",
+                "Past Simple & Past Continuous for telling stories and biographies",
+                "Topic vocabulary : diaries, neighbours and teen life"
+              ],
+              "notes": "تدريب التلميذ على استخراج المعلومات من النصوص السردية والبيوغرافية وتحديد ما تعود إليه الضمائر داخل النص.",
+              "example": "Example: «While she was studying in Tunis, she won her first prize.»",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "التراكيب اللغوية وإنتاج فقرة",
+              "title_fr": "Language structures, modals and guided writing",
+              "key_concepts": [
+                "Verb tenses review and modal verbs (can, must, should, may)",
+                "Linkers (firstly, moreover, however, finally)",
+                "Paragraph writing : topic sentence + supporting arguments + conclusion"
+              ],
+              "notes": "التدرب على أسئلة اللغة والإنتاج الكتابي وفق نمط الفروض التونسية للأولى ثانوي باستعمال الأفعال الناقصة وأدوات الربط.",
+              "example": "Example: «Students should manage their time wisely; moreover, they must get enough sleep.»",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 4,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "التكنولوجيا والمستقبل والسياحة (Technology and the future)",
+              "title_fr": "Technology, future (will / going to) and tourism",
+              "key_concepts": [
+                "Future forms : will + base verb / be going to + base verb",
+                "Comparatives and superlatives for comparing gadgets and destinations",
+                "Expressing opinions on technology, Internet safety and holidays"
+              ],
+              "notes": "في الثلاثي الثالث نركّز على التحدّث عن المستقبل والتكنولوجيا والسياحة والتعبير عن الرأي في مزايا ومخاطر الإنترنت.",
+              "example": "Example: «Technology will change education, but we must use the Internet safely.»",
+              "source": "takiacademy.com"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "arabe_1s",
+      "subject_name_ar": "اللغة العربية",
+      "subject_name_fr": "Langue arabe",
+      "language_of_instruction": "ar",
+      "modules": [
+        {
+          "module_title_ar": "شرح النص واللغة والإنتاج الكتابي",
+          "module_title_fr": "Étude de texte, langue et production écrite en arabe",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "الغزل في العصر الأموي والحكاية المثلية والجملة المركّبة",
+              "title_fr": "Poésie ghazal omeyyade, fable et phrase complexe",
+              "key_concepts": [
+                "الغزل العذري (جميل بن معمر، قيس) والغزل الصريح (عمر بن أبي ربيعة)",
+                "الحكاية المثلية (ابن المقفع - كليلة ودمنة): البنية والبعد الرمزي والأخلاقي",
+                "تقطيع الجملة المركّبة وتحديد النواة الإسنادية الأصلية والفرعية"
+              ],
+              "notes": "تُدرّس بالعربية؛ يدرس التلميذ خصائص الغزل الأموي والحكاية المثلية في النثر مع تحليل التراكيب النحوية في الجملة المركّبة.",
+              "example": "مثال تطبيقي: توظف حكايات «كليلة ودمنة» الحيوانات على سبيل الرمز لتقديم عبرة سياسية أو أخلاقية.",
+              "source": "takiacademy.com"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "دراسة النصوص الأدبية وتحليل بنيتها",
+              "title_fr": "Analyse des textes littéraires",
+              "key_concepts": [
+                "تقسيم النص إلى مقاطع دلالية حسب المعايير المضمونية",
+                "المعجم والدلالة والحقول المعجمية",
+                "الأساليب الإنشائية (النداء، الاستفهام، الأمر) والخبرية والقيم الفكرية"
+              ],
+              "notes": "تُدرّس بالعربية؛ منهجية تفكيك النص الأدبي إلى مقاطع، وتحليل المعجم والصور والأساليب لاستخلاص القيمة الفنية والفكرية.",
+              "example": "مثال تطبيقي: غلبة أسلوب الاستفهام والنداء في القصيدة تكشف عن حيرة الشاعر وشوقه.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "القواعد النحوية والصرفية والإنتاج الكتابي",
+              "title_fr": "Grammaire, morphologie et essai",
+              "key_concepts": [
+                "المركّبات النحوية (الإضافي، النعتي، الموصولي، الإسنادي)",
+                "المشتقات ومعانيها الصرفية",
+                "توسيع الفكرة بالتعليل والشاهد وبناء فقرة مترابطة"
+              ],
+              "notes": "توظيف القواعد اللغوية في تحرير موضوع إنشائي مترابط يستند إلى التوسيع بالحجة والشاهد.",
+              "example": "مثال تطبيقي: ربط المقدمة بالجوهر عبر إشكالية واضحة ثم مناقشة كلّ عنصر في فقرة مستقلّة.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 4,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الشعر الوطني وفنّ الأقصوصة والمقال الحجاجي",
+              "title_fr": "Poésie patriotique, nouvelle et dissertation argumentative",
+              "key_concepts": [
+                "الشعر الوطني التونسي والعربي (أبو القاسم الشابي): الحرية، التحدّي، والأمل",
+                "الأقصوصة الحديثة: الشخصية، الحدث المكثّف، ولحظة التنوير",
+                "منهجية المقال الحجاجي: المقدمة الإشكالية، الجوهر المدعوم بالحجج، والخاتمة"
+              ],
+              "notes": "التركيز في الثلاثي الثالث على قضايا الوطن والإنسان في الشعر الوطني والأقصوصة وإتقان المقال الحجاجي المنهجي.",
+              "example": "مثال تطبيقي: «إذا الشعبُ يوماً أراد الحياةَ فلا بدّ أن يستجيبَ القدرُ» نموذج للالتزام الوطني في شعر الشابي.",
+              "source": "devoirat.net"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "histgeo_1s",
+      "subject_name_ar": "التاريخ والجغرافيا",
+      "subject_name_fr": "Histoire et géographie",
+      "language_of_instruction": "ar",
+      "modules": [
+        {
+          "module_title_ar": "التاريخ المتوسطي والتونسي وتنظيم المجال الجغرافي",
+          "module_title_fr": "Histoire et géographie",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "قرطاج البونية والرومانية والبيئة الطبيعية والمخاطر الإيكولوجية",
+              "title_fr": "Carthage punique et romaine & milieux naturels et risques écologiques",
+              "key_concepts": [
+                "تاريخ: قرطاج البونية (التجارة البحرية، المؤسسات، حنبعل) والاندماج في الحضارة الرومانية",
+                "جغرافيا: المجال الطبيعي، التعرية والتصحّر والتلوّث والمخاطر البيئية",
+                "منهجية قراءة الوثائق التاريخية والخرائط"
+              ],
+              "notes": "تُدرّس بالعربية؛ إبراز الإشعاع المتوسطي لقرطاج تاريخياً، وفهم التحدّيات البيئية وسبل المحافظة على الموارد في الجغرافيا.",
+              "example": "مثال تطبيقي: استغلال حوض المتوسط عبر المرافئ التجارية شكّل عماد القوة الاقتصادية لقرطاج البونية.",
+              "source": "madrassatii.com"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "القيروان وإشعاعها الحضاري وقراءة الوثائق التاريخية",
+              "title_fr": "Kairouan, rayonnement arabo-musulman et analyse de documents",
+              "key_concepts": [
+                "تأسيس القيروان (50 هـ / 670 م) قاعدةً للفتح والتنظيم الإداري بالمغرب والأندلس",
+                "الازدهار الاقتصادي والعمراني (الأغالبة، الجامع الكبير، الفسقيات)",
+                "الإشعاع العلمي والفكري لبيت الحكمة القيرواني"
+              ],
+              "notes": "تُدرّس المادة باللغة العربية مع التركيز على منهجية تحليل الوثائق التاريخية وتوظيف التسلسل الزمني.",
+              "example": "مثال تطبيقي: تحوّلت القيروان في العهد الأغلبي إلى مركز علمي ومعماري بجامعها الكبير وفسقياتها.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "تنظيم المجال الجغرافي والسكان والموارد",
+              "title_fr": "Organisation de l'espace géographique, population et ressources",
+              "key_concepts": [
+                "التوزّع المجالي للسكّان (النمو الديمغرافي، التحضّر، الهجرة)",
+                "الموارد الطبيعية والبشرية والفوارق التنموية",
+                "قراءة الخرائط والمبيانات والتنمية المستدامة"
+              ],
+              "notes": "استثمار الخرائط والبيانات الإحصائية في تفسير التوزّع غير المتكافئ للسكّان وعلاقته بالموارد المائية والاقتصادية.",
+              "example": "مثال تطبيقي: التوازن بين استغلال الموارد الطبيعية وحمايتها للأجيال القادمة هو جوهر التنمية المستدامة.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 4,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "تونس في العهد الحفصي وابن خلدون والإنتاج الاقتصادي العالمي",
+              "title_fr": "La Tunisie hafside, Ibn Khaldoun et production économique",
+              "key_concepts": [
+                "تاريخ: عمارة مدينة تونس الحفصية، التنظيم السياسي والإشعاع الفكري (عبد الرحمن بن خلدون ومقدّمته)",
+                "جغرافيا: الأنشطة الاقتصادية الكبرى (الفلاحة، الصناعة، الخدمات) والعولمة"
+              ],
+              "notes": "ربط النهضة العمرانية والعلمية لتونس في العهد الحفصي بعطاء ابن خلدون في علم العمران، وفهم ترابط القطاعات الاقتصادية في الجغرافيا.",
+              "example": "مثال تطبيقي: وضع ابن خلدون في «المقدّمة» أسس علم الاجتماع والتاريخ انطلاقاً من دراسة أحوال العمران البشري.",
+              "source": "devoirat.net"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "islamique_1s",
+      "subject_name_ar": "التفكير الإسلامي",
+      "subject_name_fr": "Pensée islamique",
+      "language_of_instruction": "ar",
+      "modules": [
+        {
+          "module_title_ar": "القيم والمقاصد والفكر الإسلامي",
+          "module_title_fr": "Valeurs, finalités et pensée islamique",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "الإنسان ومكانته في الكون وقيمة العمل والعلم",
+              "title_fr": "L'homme dans l'univers, valeur du savoir et du travail",
+              "key_concepts": [
+                "تكريم الإنسان واستخلافه في الأرض",
+                "دعوة الإسلام إلى طلب العلم والتفكّر",
+                "العمل وإعمار الأرض"
+              ],
+              "notes": "تُدرّس بالعربية؛ يؤكّد التفكير الإسلامي تكريم الإنسان بالعقل ومسؤوليته في تعمير الأرض بالعلم والعمل الصالح.",
+              "example": "مثال تطبيقي: الجمع بين الإيمان وطلب العلوم الكونية يحقّق التقدّم ويخدم الإنسانية.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "العقل والنقل وبناء الوعي الأخلاقي",
+              "title_fr": "Raison, révélation et conscience éthique",
+              "key_concepts": [
+                "التكامل بين العقل والنقل",
+                "القيم الأخلاقية والمسؤولية الفردية والجماعية",
+                "منهجية تحليل النصوص الشرعية"
+              ],
+              "notes": "تُسمّى المادة رسميًا «التفكير الإسلامي» في التعليم الثانوي التونسي وتُدرّس بالعربية مع إبراز دور العقل في فهم المقاصد.",
+              "example": "مثال تطبيقي: تحريم الأذى في النصوص الشرعية ينسجم مع ما يدركه العقل السليم لحماية النفس والمجتمع.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "مقاصد الشريعة وقيم التسامح والحوار",
+              "title_fr": "Finalités de la charia, tolérance et dialogue",
+              "key_concepts": [
+                "المقاصد الكلية (حفظ النفس، العقل، المال، العرض، الدين)",
+                "التسامح الديني والحوار الحضاري",
+                "نبذ التطرّف والعنف"
+              ],
+              "notes": "تهدف مقاصد الشريعة إلى جلب المصالح ودرء المفاسد، وتأسيس علاقات إنسانية قائمة على السلم والحوار.",
+              "example": "مثال تطبيقي: حفظ العقل يقتضي طلب المعرفة والابتعاد عن كلّ ما يذهب الوعي والإدراك.",
+              "source": "scol.tn"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "subject_id": "civique_1s",
+      "subject_name_ar": "التربية المدنية",
+      "subject_name_fr": "Éducation civique",
+      "language_of_instruction": "ar",
+      "modules": [
+        {
+          "module_title_ar": "المواطنة والمؤسسات والدولة",
+          "module_title_fr": "Citoyenneté, institutions et État",
+          "lessons": [
+            {
+              "lesson_order": 1,
+              "trimester": "الثلاثي الأول",
+              "title_ar": "الدولة ومؤسّساتها الدستورية وسيادة القانون",
+              "title_fr": "L'État, ses institutions constitutionnelles et l'État de droit",
+              "key_concepts": [
+                "مقوّمات الدولة (الشعب، الإقليم، السيادة)",
+                "السلطات الثلاث (التشريعية، التنفيذية، القضائية)",
+                "مبدأ علوية القانون والمساواة أمام القضاء"
+              ],
+              "notes": "تُدرّس بالعربية؛ تقوم دولة القانون على الفصل بين السلطات وضمان الحقوق والحريات للجميع.",
+              "example": "مثال تطبيقي: استقلال القضاء يضمن محاكمة عادلة تحمي حقوق المواطن.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 2,
+              "trimester": "الثلاثي الثاني",
+              "title_ar": "الحقوق والواجبات والمشاركة المدنية",
+              "title_fr": "Droits, devoirs et participation citoyenne",
+              "key_concepts": [
+                "المواطنة الفاعلة",
+                "الحقوق والحريات الأساسية",
+                "الواجبات المدنية وسيادة القانون"
+              ],
+              "notes": "تُدرّس المادة باللغة العربية؛ ربط التمتّع بالحقوق بأداء الواجبات الوطنية والانخراط في الحياة المدنية.",
+              "example": "مثال تطبيقي: أداء الضرائب واحترام القانون والمشاركة في الجمعيات المدنية من واجبات المواطنة.",
+              "source": "devoirat.net"
+            },
+            {
+              "lesson_order": 3,
+              "trimester": "الثلاثي الثالث",
+              "title_ar": "الإعلام وحرية التعبير والمواطنة الرقمية",
+              "title_fr": "Médias, liberté d'expression et citoyenneté numérique",
+              "key_concepts": [
+                "حرية التعبير ومسؤولية الكلمة",
+                "التمييز بين المعلومة الموثوقة والإشاعة",
+                "الأخلاق الرقمية وحماية المعطيات الشخصية"
+              ],
+              "notes": "المواطنة الرقمية تفرض احترام الآخرين في الفضاء الافتراضي والتحقّق من الأخبار قبل تداولها.",
+              "example": "مثال تطبيقي: عدم نشر صور الغير أو معطياتهم الخاصة دون إذن حفاظاً على حرمة الحياة الخاصة.",
+              "source": "scol.tn"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -181,9 +181,9 @@ export async function POST(req: NextRequest) {
       gradeName: grade?.name ?? "السنة السادسة ابتدائي",
       subjectId,
       subjectName: resolvedSubjectName,
-      trimesterName: jsonLesson
-        ? "الثلاثي الثاني"
-        : lessonInfo?.trimester.name,
+      trimesterName:
+        resolvedLessonData?.trimester ??
+        (jsonLesson ? "الثلاثي الثاني" : lessonInfo?.trimester.name),
       lessonTitle: resolvedLessonTitle,
       lessonData: resolvedLessonData,
       hasImage: hasAnyImageInConversation,

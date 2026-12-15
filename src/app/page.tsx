@@ -57,7 +57,7 @@ const GRADE_SELECTOR_OPTIONS: Array<{
     id: "6-primary",
     label: "السادسة ابتدائي",
     subLabel: "التحضير لمناظرة السيزيام",
-    badge: "33 درساً • الثلاثي 2",
+    badge: `${(lessons6t2 as SixthGradeLesson[]).length} درساً • 3 ثلاثيات`,
     gradient: "from-teal-500 to-emerald-600",
     lessons: lessons6t2 as SixthGradeLesson[],
   },
@@ -65,7 +65,7 @@ const GRADE_SELECTOR_OPTIONS: Array<{
     id: "8-basic",
     label: "الثامنة أساسي",
     subLabel: "المرحلة الإعدادية",
-    badge: `${(lessons8t2 as SixthGradeLesson[]).length} درساً • الثلاثي 2`,
+    badge: `${(lessons8t2 as SixthGradeLesson[]).length} درساً • 3 ثلاثيات`,
     gradient: "from-sky-500 to-indigo-600",
     lessons: lessons8t2 as SixthGradeLesson[],
   },
@@ -73,7 +73,7 @@ const GRADE_SELECTOR_OPTIONS: Array<{
     id: "1-secondary",
     label: "الأولى ثانوي",
     subLabel: "جذع مشترك • تعليم ثانوي",
-    badge: `${(lessons1sect2 as SixthGradeLesson[]).length} درساً • الثلاثي 2`,
+    badge: `${(lessons1sect2 as SixthGradeLesson[]).length} درساً • 3 ثلاثيات`,
     gradient: "from-violet-600 to-purple-700",
     lessons: lessons1sect2 as SixthGradeLesson[],
   },
@@ -238,6 +238,7 @@ export default function HomePage() {
   const { state, mounted, getLessonProgress } = useGamification();
 
   const [selectedGradeId, setSelectedGradeId] = useState<GradeId>("6-primary");
+  const [selectedTrimester, setSelectedTrimester] = useState<string>("الكل");
   const [selectedSubject, setSelectedSubject] = useState<string | null>(null);
   const [selectedLesson, setSelectedLesson] = useState<SixthGradeLesson | null>(
     null
@@ -266,11 +267,22 @@ export default function HomePage() {
     return names;
   }, [gradeLessons]);
 
-  // تصفية الدروس حسب المادة المختارة فقط
+  const hasTrimesters = useMemo(
+    () => gradeLessons.some((l) => Boolean(l.trimester)),
+    [gradeLessons]
+  );
+
+  // تصفية الدروس حسب المادة المختارة والثلاثي
   const filteredLessons = useMemo(() => {
     if (!selectedSubject) return [];
-    return gradeLessons.filter((lesson) => lesson.subject === selectedSubject);
-  }, [gradeLessons, selectedSubject]);
+    return gradeLessons.filter((lesson) => {
+      if (lesson.subject !== selectedSubject) return false;
+      if (hasTrimesters && selectedTrimester !== "الكل") {
+        return lesson.trimester === selectedTrimester;
+      }
+      return true;
+    });
+  }, [gradeLessons, selectedSubject, hasTrimesters, selectedTrimester]);
 
   const activeSubjectConfig = useMemo(() => {
     if (!selectedSubject) return null;
@@ -279,12 +291,14 @@ export default function HomePage() {
 
   const handleSelectGrade = (gradeId: GradeId) => {
     setSelectedGradeId(gradeId);
+    setSelectedTrimester("الكل");
     setSelectedSubject(null);
     setSelectedLesson(null);
   };
 
   const handleSelectSubject = (subjectName: string) => {
     setSelectedSubject(subjectName);
+    setSelectedTrimester("الكل");
     setSelectedLesson(null);
     setTimeout(() => {
       lessonsSectionRef.current?.scrollIntoView({
@@ -306,7 +320,11 @@ export default function HomePage() {
 
   return (
     <div className="min-h-screen flex flex-col">
-      <Navbar activeGradeLabel={`${activeGradeOption.label} • الثلاثي الثاني`} />
+      <Navbar
+        activeGradeLabel={`${activeGradeOption.label} • ${
+          hasTrimesters ? "جميع الثلاثيات" : "الثلاثي الثاني"
+        }`}
+      />
 
       <main className="flex-1">
         {/* قسم الترحيب الرئيسي + أزرار اختيار القسم */}
@@ -519,7 +537,7 @@ export default function HomePage() {
             className="mx-auto max-w-6xl px-4 pt-8 sm:px-6"
           >
             <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-              <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
                 <div className="flex items-center gap-2.5">
                   <div
                     className={`flex h-9 w-9 items-center justify-center rounded-xl text-white ${
@@ -542,12 +560,39 @@ export default function HomePage() {
                 </span>
               </div>
 
+              {hasTrimesters && (
+                <div className="mb-4 flex flex-wrap items-center gap-2">
+                  {["الكل", "الثلاثي الأول", "الثلاثي الثاني", "الثلاثي الثالث"].map(
+                    (trim) => {
+                      const active = selectedTrimester === trim;
+                      return (
+                        <button
+                          key={trim}
+                          type="button"
+                          onClick={() => {
+                            setSelectedTrimester(trim);
+                            setSelectedLesson(null);
+                          }}
+                          className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                            active
+                              ? "bg-teal-600 text-white shadow-xs"
+                              : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-300 hover:bg-white"
+                          }`}
+                        >
+                          {trim}
+                        </button>
+                      );
+                    }
+                  )}
+                </div>
+              )}
+
               <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
                 {filteredLessons.map((lesson, idx) => {
                   const isActive = selectedLesson?.id === lesson.id;
                   const progress = mounted ? getLessonProgress(lesson.id) : 0;
                   const cleanTitle = lesson.title.replace(
-                    /\s*—\s*الثلاثي الثاني$/,
+                    /\s*—\s*الثلاثي\s*(الأول|الثاني|الثالث)$/,
                     ""
                   );
 
@@ -564,9 +609,16 @@ export default function HomePage() {
                     >
                       <div>
                         <div className="flex items-center justify-between gap-2">
-                          <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-xs font-extrabold text-teal-700 shadow-xs">
-                            {idx + 1}
-                          </span>
+                          <div className="flex items-center gap-1.5">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-xs font-extrabold text-teal-700 shadow-xs">
+                              {idx + 1}
+                            </span>
+                            {lesson.trimester && (
+                              <span className="rounded-lg bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600 border border-slate-200/80">
+                                {lesson.trimester}
+                              </span>
+                            )}
+                          </div>
                           {progress >= 75 ? (
                             <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
                               <CheckCircle2 className="h-3 w-3" />
@@ -627,7 +679,9 @@ export default function HomePage() {
                     {selectedLesson.subject}
                   </span>
                   <span className="text-xs font-bold text-slate-500">
-                    الثلاثي الثاني • {activeGradeOption.label}
+                    {selectedLesson.trimester ?? "الثلاثي الثاني"} •{" "}
+                    {activeGradeOption.label}
+                    {selectedLesson.source ? ` • ${selectedLesson.source}` : ""}
                   </span>
                 </div>
 

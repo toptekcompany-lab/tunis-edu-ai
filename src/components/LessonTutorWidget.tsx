@@ -13,7 +13,7 @@ import {
   X,
   RefreshCw,
 } from "lucide-react";
-import MathText from "@/components/MathText";
+import MathText, { detectTextDirection } from "@/components/MathText";
 import ActivationModal from "@/components/ActivationModal";
 import { useGamification } from "@/lib/gamification";
 import {
@@ -500,7 +500,14 @@ export default function LessonTutorWidget({
                 )}
 
                 {isUser ? (
-                  <p className="whitespace-pre-wrap text-sm leading-relaxed">
+                  <p
+                    dir={detectTextDirection(msg.content)}
+                    className={`whitespace-pre-wrap text-sm leading-relaxed ${
+                      detectTextDirection(msg.content) === "ltr"
+                        ? "text-left"
+                        : "text-right"
+                    }`}
+                  >
                     {msg.content}
                   </p>
                 ) : (

@@ -18,7 +18,7 @@ import {
   PanelRightOpen,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
-import MathText from "@/components/MathText";
+import MathText, { detectTextDirection } from "@/components/MathText";
 import ActivationModal from "@/components/ActivationModal";
 import {
   getGradeById,
@@ -316,7 +316,9 @@ export default function TutorChat({
           history: historyPayload,
           gradeId: grade.id,
           subjectId: subject.id,
+          subjectName: subject.name,
           lessonId: activeLesson?.id,
+          lessonData: activeLesson,
           imageBase64: imagePayload?.dataUrl,
           imageMimeType: imagePayload?.mimeType,
           activationKey: activation?.activationKey,
@@ -404,19 +406,55 @@ export default function TutorChat({
             </span>
           </div>
 
-          <h2 className="mt-3 text-base font-extrabold text-slate-900">
-            {activeLesson?.title ?? subject.name}
-          </h2>
-          {activeTrimester && (
-            <p className="mt-0.5 text-xs font-semibold text-slate-500">
-              {activeTrimester.name}
-            </p>
-          )}
-          {activeLesson && (
-            <p className="mt-2 text-xs leading-relaxed text-slate-600">
-              {activeLesson.summary}
-            </p>
-          )}
+          {(() => {
+            const sideDir: "ltr" | "rtl" =
+              activeLesson &&
+              (activeLesson.language_of_instruction === "fr" ||
+                activeLesson.language_of_instruction === "en")
+                ? "ltr"
+                : detectTextDirection(activeLesson?.title ?? subject.name);
+            return (
+              <>
+                <h2
+                  dir={sideDir}
+                  className={`mt-3 text-base font-extrabold text-slate-900 ${
+                    sideDir === "ltr" ? "text-left" : "text-right"
+                  }`}
+                >
+                  <MathText
+                    content={activeLesson?.title ?? subject.name}
+                    dir={sideDir}
+                    inline
+                  />
+                </h2>
+                {activeLesson?.title_ar && (
+                  <p dir="rtl" className="mt-1 text-right text-xs font-bold text-teal-800">
+                    {activeLesson.title_ar}
+                  </p>
+                )}
+                {activeTrimester && (
+                  <p className="mt-0.5 text-xs font-semibold text-slate-500">
+                    {activeTrimester.name}
+                  </p>
+                )}
+                {activeLesson && (
+                  <MathText
+                    content={activeLesson.summary}
+                    dir={sideDir}
+                    className="mt-2 text-xs text-slate-600"
+                  />
+                )}
+                {activeLesson?.explanation_ar && (
+                  <div
+                    dir="rtl"
+                    className="mt-2 rounded-xl bg-emerald-50/70 px-3 py-2 text-right text-[11px] text-emerald-900"
+                  >
+                    <MathText content={activeLesson.explanation_ar} dir="rtl" inline />
+                  </div>
+                )}
+              </>
+            );
+          })()}
 
           {/* شريط التقدم للدرس */}
           <div className="mt-4 border-t border-teal-100 pt-3">
@@ -573,8 +611,27 @@ export default function TutorChat({
                 <Sparkles className="h-4 w-4" />
               </div>
               <div className="min-w-0">
-                <h1 className="truncate text-sm font-extrabold text-slate-900 sm:text-base">
-                  {activeLesson?.title ?? `المعلم الذكي - ${subject.name}`}
+                <h1
+                  dir={
+                    activeLesson &&
+                    (activeLesson.language_of_instruction === "fr" ||
+                      activeLesson.language_of_instruction === "en")
+                      ? "ltr"
+                      : "rtl"
+                  }
+                  className="truncate text-sm font-extrabold text-slate-900 sm:text-base"
+                >
+                  <MathText
+                    content={activeLesson?.title ?? `المعلم الذكي - ${subject.name}`}
+                    dir={
+                      activeLesson &&
+                      (activeLesson.language_of_instruction === "fr" ||
+                        activeLesson.language_of_instruction === "en")
+                        ? "ltr"
+                        : "auto"
+                    }
+                    inline
+                  />
                 </h1>
                 <p className="text-[11px] font-semibold text-slate-500">
                   {grade.name} • {subject.name}
@@ -635,7 +692,14 @@ export default function TutorChat({
                     )}
 
                     {isUser ? (
-                      <p className="whitespace-pre-wrap text-sm leading-relaxed">
+                      <p
+                        dir={detectTextDirection(msg.content)}
+                        className={`whitespace-pre-wrap text-sm leading-relaxed ${
+                          detectTextDirection(msg.content) === "ltr"
+                            ? "text-left"
+                            : "text-right"
+                        }`}
+                      >
                         {msg.content}
                       </p>
                     ) : (

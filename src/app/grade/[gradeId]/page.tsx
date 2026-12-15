@@ -18,6 +18,7 @@ import {
   ArrowRight,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import MathText, { detectTextDirection } from "@/components/MathText";
 import {
   getGradeById,
   Subject,
@@ -263,12 +264,46 @@ export default function GradeSubjectsPage() {
                         </span>
                       </div>
 
-                      <h3 className="mt-3 text-base font-extrabold text-slate-900 sm:text-lg">
-                        {lesson.title}
-                      </h3>
-                      <p className="mt-1.5 text-sm leading-relaxed text-slate-600">
-                        {lesson.summary}
-                      </p>
+                      {(() => {
+                        const lessonDir: "ltr" | "rtl" =
+                          lesson.language_of_instruction === "fr" ||
+                          lesson.language_of_instruction === "en"
+                            ? "ltr"
+                            : detectTextDirection(lesson.title);
+                        return (
+                          <>
+                            <h3
+                              dir={lessonDir}
+                              className={`mt-3 text-base font-extrabold text-slate-900 sm:text-lg ${
+                                lessonDir === "ltr" ? "text-left" : "text-right"
+                              }`}
+                            >
+                              <MathText content={lesson.title} dir={lessonDir} inline />
+                            </h3>
+                            {lesson.title_ar && (
+                              <p
+                                dir="rtl"
+                                className="mt-1 text-right text-xs font-bold text-teal-800"
+                              >
+                                {lesson.title_ar}
+                              </p>
+                            )}
+                            <MathText
+                              content={lesson.summary}
+                              dir={lessonDir}
+                              className="mt-1.5 text-sm text-slate-600"
+                            />
+                            {lesson.explanation_ar && (
+                              <p
+                                dir="rtl"
+                                className="mt-2 rounded-xl bg-emerald-50/70 px-3 py-2 text-right text-xs text-emerald-900"
+                              >
+                                <MathText content={lesson.explanation_ar} dir="rtl" inline />
+                              </p>
+                            )}
+                          </>
+                        );
+                      })()}
                     </div>
 
                     <div className="mt-5 border-t border-slate-100 pt-4">

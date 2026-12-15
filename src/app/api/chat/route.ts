@@ -5,17 +5,16 @@ import {
   getGeminiClient,
   LessonContextData,
 } from "@/lib/gemini";
-import { getGradeById, getLessonById, getSubjectById } from "@/data/curriculum";
-import lessons6t2 from "@/data/lessons6t2.json";
-import lessons8t2 from "@/data/lessons8t2.json";
-import lessons1sect2 from "@/data/lessons1sect2.json";
+import {
+  ALL_LESSONS,
+  findLessonById,
+  getGradeById,
+  getLessonById,
+  getSubjectById,
+} from "@/data/curriculum";
 import { getSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase";
 
-const ALL_JSON_LESSONS: LessonContextData[] = [
-  ...(lessons6t2 as LessonContextData[]),
-  ...(lessons8t2 as LessonContextData[]),
-  ...(lessons1sect2 as LessonContextData[]),
-];
+const ALL_JSON_LESSONS: LessonContextData[] = ALL_LESSONS;
 
 const FREE_MESSAGES_LIMIT = 3;
 
@@ -143,9 +142,9 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // البحث في ملفات دروس الثلاثي الثاني (6 ابتدائي، 8 أساسي، 1 ثانوي) إذا وُجد lessonId مطابق
+    // البحث في قاعدة الدروس الموحدة إذا وُجد lessonId مطابق
     const jsonLesson = lessonId
-      ? ALL_JSON_LESSONS.find((l) => l.id === lessonId)
+      ? (findLessonById(lessonId) ?? ALL_JSON_LESSONS.find((l) => l.id === lessonId))
       : undefined;
 
     const resolvedLessonData = incomingLessonData ?? jsonLesson;

@@ -26,13 +26,11 @@ import {
   Wrench,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
+import MathText, { detectTextDirection } from "@/components/MathText";
 import LessonTutorWidget, {
   SixthGradeLesson,
 } from "@/components/LessonTutorWidget";
-import lessons6t2 from "@/data/lessons6t2.json";
-import lessons8t2 from "@/data/lessons8t2.json";
-import lessons1sect2 from "@/data/lessons1sect2.json";
-import { GRADES, GradeId } from "@/data/curriculum";
+import { getLessonsByGrade, GRADES, GradeId } from "@/data/curriculum";
 import { useGamification } from "@/lib/gamification";
 
 interface SubjectVisualConfig {
@@ -44,6 +42,10 @@ interface SubjectVisualConfig {
   border: string;
   text: string;
 }
+
+const lessons6 = getLessonsByGrade("6-primary") as SixthGradeLesson[];
+const lessons8 = getLessonsByGrade("8-basic") as SixthGradeLesson[];
+const lessons1sec = getLessonsByGrade("1-secondary") as SixthGradeLesson[];
 
 const GRADE_SELECTOR_OPTIONS: Array<{
   id: GradeId;
@@ -57,25 +59,25 @@ const GRADE_SELECTOR_OPTIONS: Array<{
     id: "6-primary",
     label: "السادسة ابتدائي",
     subLabel: "التحضير لمناظرة السيزيام",
-    badge: `${(lessons6t2 as SixthGradeLesson[]).length} درساً • 3 ثلاثيات`,
+    badge: `${lessons6.length} درساً • 3 ثلاثيات`,
     gradient: "from-teal-500 to-emerald-600",
-    lessons: lessons6t2 as SixthGradeLesson[],
+    lessons: lessons6,
   },
   {
     id: "8-basic",
     label: "الثامنة أساسي",
     subLabel: "المرحلة الإعدادية",
-    badge: `${(lessons8t2 as SixthGradeLesson[]).length} درساً • 3 ثلاثيات`,
+    badge: `${lessons8.length} درساً • 3 ثلاثيات`,
     gradient: "from-sky-500 to-indigo-600",
-    lessons: lessons8t2 as SixthGradeLesson[],
+    lessons: lessons8,
   },
   {
     id: "1-secondary",
     label: "الأولى ثانوي",
     subLabel: "جذع مشترك • تعليم ثانوي",
-    badge: `${(lessons1sect2 as SixthGradeLesson[]).length} درساً • 3 ثلاثيات`,
+    badge: `${lessons1sec.length} درساً • 3 ثلاثيات`,
     gradient: "from-violet-600 to-purple-700",
-    lessons: lessons1sect2 as SixthGradeLesson[],
+    lessons: lessons1sec,
   },
 ];
 
@@ -334,7 +336,7 @@ export default function HomePage() {
               <div className="space-y-3">
                 <div className="inline-flex items-center gap-2 rounded-full border border-teal-200 bg-teal-50 px-3.5 py-1 text-xs font-bold text-teal-800">
                   <Sparkles className="h-3.5 w-3.5 text-teal-600" />
-                  <span>المنهاج الرسمي التونسي — دروس الثلاثي الثاني</span>
+                  <span>المنهاج الرسمي التونسي — جميع الثلاثيات</span>
                 </div>
 
                 <h1 className="text-2xl font-extrabold leading-tight text-slate-900 sm:text-4xl">
@@ -595,6 +597,11 @@ export default function HomePage() {
                     /\s*—\s*الثلاثي\s*(الأول|الثاني|الثالث)$/,
                     ""
                   );
+                  const lessonDir: "ltr" | "rtl" =
+                    lesson.language_of_instruction === "fr" ||
+                    lesson.language_of_instruction === "en"
+                      ? "ltr"
+                      : detectTextDirection(cleanTitle);
 
                   return (
                     <button
@@ -607,7 +614,7 @@ export default function HomePage() {
                           : "border-slate-200 bg-slate-50/60 hover:border-teal-300 hover:bg-white"
                       }`}
                     >
-                      <div>
+                      <div className="w-full">
                         <div className="flex items-center justify-between gap-2">
                           <div className="flex items-center gap-1.5">
                             <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-xs font-extrabold text-teal-700 shadow-xs">
@@ -631,9 +638,22 @@ export default function HomePage() {
                           )}
                         </div>
 
-                        <h3 className="mt-2.5 text-sm font-extrabold leading-snug text-slate-900">
-                          {cleanTitle}
+                        <h3
+                          dir={lessonDir}
+                          className={`mt-2.5 text-sm font-extrabold leading-snug text-slate-900 ${
+                            lessonDir === "ltr" ? "text-left" : "text-right"
+                          }`}
+                        >
+                          <MathText content={cleanTitle} dir={lessonDir} inline />
                         </h3>
+                        {lesson.title_ar && (
+                          <p
+                            dir="rtl"
+                            className="mt-1 text-right text-[11px] font-semibold text-teal-800"
+                          >
+                            {lesson.title_ar}
+                          </p>
+                        )}
                         {lesson.title_fr && (
                           <p
                             dir="ltr"
@@ -642,9 +662,14 @@ export default function HomePage() {
                             {lesson.title_fr}
                           </p>
                         )}
-                        <p className="mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600">
-                          {lesson.summary}
-                        </p>
+                        <div
+                          dir={lessonDir}
+                          className={`mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 ${
+                            lessonDir === "ltr" ? "text-left" : "text-right"
+                          }`}
+                        >
+                          <MathText content={lesson.summary} dir={lessonDir} inline />
+                        </div>
                       </div>
 
                       <div className="mt-3 flex items-center justify-between border-t border-slate-200/70 pt-2.5 text-xs font-bold text-teal-700">
@@ -686,17 +711,45 @@ export default function HomePage() {
                 </div>
 
                 <div>
-                  <h2 className="text-lg font-extrabold leading-snug text-slate-900 sm:text-xl">
-                    {selectedLesson.title}
-                  </h2>
-                  {selectedLesson.title_fr && (
-                    <p
-                      dir="ltr"
-                      className="mt-1 text-left text-xs font-bold text-indigo-700"
-                    >
-                      {selectedLesson.title_fr}
-                    </p>
-                  )}
+                  {(() => {
+                    const selectedDir: "ltr" | "rtl" =
+                      selectedLesson.language_of_instruction === "fr" ||
+                      selectedLesson.language_of_instruction === "en"
+                        ? "ltr"
+                        : detectTextDirection(selectedLesson.title);
+                    return (
+                      <>
+                        <h2
+                          dir={selectedDir}
+                          className={`text-lg font-extrabold leading-snug text-slate-900 sm:text-xl ${
+                            selectedDir === "ltr" ? "text-left" : "text-right"
+                          }`}
+                        >
+                          <MathText
+                            content={selectedLesson.title}
+                            dir={selectedDir}
+                            inline
+                          />
+                        </h2>
+                        {selectedLesson.title_ar && (
+                          <p
+                            dir="rtl"
+                            className="mt-1 text-right text-xs font-bold text-teal-800"
+                          >
+                            {selectedLesson.title_ar}
+                          </p>
+                        )}
+                        {selectedLesson.title_fr && (
+                          <p
+                            dir="ltr"
+                            className="mt-1 text-left text-xs font-bold text-indigo-700"
+                          >
+                            {selectedLesson.title_fr}
+                          </p>
+                        )}
+                      </>
+                    );
+                  })()}
                 </div>
 
                 {/* شريط تقدم الدرس */}
@@ -723,9 +776,16 @@ export default function HomePage() {
                     <Lightbulb className="h-4 w-4 text-teal-600" />
                     ملخص الدرس
                   </h3>
-                  <p className="whitespace-pre-line text-sm leading-relaxed text-slate-700">
-                    {selectedLesson.summary}
-                  </p>
+                  <MathText
+                    content={selectedLesson.summary}
+                    dir={
+                      selectedLesson.language_of_instruction === "fr" ||
+                      selectedLesson.language_of_instruction === "en"
+                        ? "ltr"
+                        : "auto"
+                    }
+                    className="text-sm text-slate-700"
+                  />
                 </div>
 
                 {/* القواعد والمفاهيم الأساسية */}
@@ -735,17 +795,27 @@ export default function HomePage() {
                     القواعد والمفاهيم الأساسية
                   </h3>
                   <ul className="space-y-2">
-                    {selectedLesson.rules.map((rule, i) => (
-                      <li
-                        key={i}
-                        className="flex items-start gap-2.5 rounded-2xl border border-slate-100 bg-slate-50/80 p-3 text-xs leading-relaxed text-slate-700 sm:text-sm"
-                      >
-                        <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-600 text-[11px] font-bold text-white">
-                          {i + 1}
-                        </span>
-                        <span>{rule}</span>
-                      </li>
-                    ))}
+                    {selectedLesson.rules.map((rule, i) => {
+                      const ruleDir: "ltr" | "rtl" =
+                        selectedLesson.language_of_instruction === "fr" ||
+                        selectedLesson.language_of_instruction === "en"
+                          ? "ltr"
+                          : detectTextDirection(rule);
+                      return (
+                        <li
+                          key={i}
+                          dir={ruleDir}
+                          className="flex items-start gap-2.5 rounded-2xl border border-slate-100 bg-slate-50/80 p-3 text-xs leading-relaxed text-slate-700 sm:text-sm"
+                        >
+                          <span className="mt-0.5 flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-teal-600 text-[11px] font-bold text-white">
+                            {i + 1}
+                          </span>
+                          <div className="min-w-0 flex-1">
+                            <MathText content={rule} dir={ruleDir} inline />
+                          </div>
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
 
@@ -755,9 +825,31 @@ export default function HomePage() {
                     <h3 className="mb-1.5 text-xs font-extrabold text-indigo-900">
                       مثال وتطبيق موجّه
                     </h3>
-                    <p className="text-xs leading-relaxed text-slate-700 sm:text-sm">
-                      {selectedLesson.example}
-                    </p>
+                    <MathText
+                      content={selectedLesson.example}
+                      dir={
+                        selectedLesson.language_of_instruction === "fr" ||
+                        selectedLesson.language_of_instruction === "en"
+                          ? "ltr"
+                          : "auto"
+                      }
+                      className="text-xs text-slate-700 sm:text-sm"
+                    />
+                  </div>
+                )}
+
+                {/* الشرح المبسّط بالعربية (حقل منفصل للدروس الفرنسية والإنجليزية) */}
+                {selectedLesson.explanation_ar && (
+                  <div className="rounded-2xl border border-emerald-200 bg-emerald-50/60 p-4">
+                    <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-emerald-900">
+                      <Sparkles className="h-4 w-4 text-emerald-600" />
+                      شرح مبسّط بالعربية
+                    </h3>
+                    <MathText
+                      content={selectedLesson.explanation_ar}
+                      dir="rtl"
+                      className="text-xs text-emerald-950/90 sm:text-sm"
+                    />
                   </div>
                 )}
 
@@ -768,9 +860,11 @@ export default function HomePage() {
                       <AlertTriangle className="h-4 w-4 text-amber-600" />
                       انتبه للأخطاء الشائعة
                     </h3>
-                    <p className="text-xs leading-relaxed text-amber-950/90 sm:text-sm">
-                      {selectedLesson.common_mistakes}
-                    </p>
+                    <MathText
+                      content={selectedLesson.common_mistakes}
+                      dir="rtl"
+                      className="text-xs text-amber-950/90 sm:text-sm"
+                    />
                   </div>
                 )}
               </div>
@@ -817,7 +911,7 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-slate-200/80 bg-white/70 py-5 text-center text-xs text-slate-500">
-        رفيقي التونسي — جميع دروس الثلاثي الثاني (6 ابتدائي، 8 أساسي، 1 ثانوي)
+        رفيقي التونسي — جميع الثلاثيات (6 ابتدائي، 8 أساسي، 1 ثانوي) وفق البرنامج الرسمي التونسي
         • يعمل بتقنية Google Gemini
       </footer>
     </div>

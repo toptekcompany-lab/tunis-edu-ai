@@ -26,10 +26,12 @@ export interface LessonContextData {
   language_of_instruction?: string;
   module?: string;
   title: string;
+  title_ar?: string;
   title_fr?: string;
   summary: string;
   rules: string[];
   example?: string;
+  explanation_ar?: string;
   common_mistakes?: string;
 }
 
@@ -166,11 +168,12 @@ export function buildSystemInstruction(ctx: TutorPromptContext): string {
   const lessonSection = ctx.lessonData
     ? `
 المحتوى الرسمي المعتمد للدرس الحالي:
-- عنوان الدرس: ${ctx.lessonData.title}${ctx.lessonData.title_fr ? ` (${ctx.lessonData.title_fr})` : ""}
+- عنوان الدرس: ${ctx.lessonData.title}${ctx.lessonData.title_ar ? ` (${ctx.lessonData.title_ar})` : ctx.lessonData.title_fr ? ` (${ctx.lessonData.title_fr})` : ""}
 - ملخص الدرس: ${ctx.lessonData.summary}
 - القواعد والمفاهيم الأساسية:
 ${ctx.lessonData.rules.map((r, i) => `  ${i + 1}. ${r}`).join("\n")}
 ${ctx.lessonData.example ? `- المثال / التطبيق الموجّه: ${ctx.lessonData.example}` : ""}
+${ctx.lessonData.explanation_ar ? `- الشرح المبسّط بالعربية: ${ctx.lessonData.explanation_ar}` : ""}
 ${ctx.lessonData.common_mistakes ? `- الأخطاء الشائعة التي يجب تنبيه التلميذ إليها بلطف: ${ctx.lessonData.common_mistakes}` : ""}
 `
     : "";
@@ -221,5 +224,6 @@ ${imageStrictRule}
    - عندما يجيب التلميذ إجابة صحيحة على سؤال طرحتَه أو ينجح في حل التمرين، احتفل بنجاحه بكلمات محفّزة وأضف في نهاية رسالتك العلامة البرمجية التالية بالضبط (دون تغيير):
    [[EARN_STARS:10]]
    - لا تُضف هذه العلامة إلا عند وجود إجابة صحيحة أو تقدم حقيقي من التلميذ (وليس في رسالة الترحيب أو الشرح الأولي).
-7. التزم دائماً بتنسيق المعادلات والرموز الرياضية بصيغة KaTeX ($...$ أو $$...$$).`;
+7. التزم دائماً بتنسيق المعادلات والرموز الرياضية بصيغة KaTeX ($...$ أو $$...$$)، ولا تضع كلمات عربية داخل \\text{...} حتى لا ينكسر عرض الكسور والرموز.
+8. في الدروس المكتوبة بالفرنسية أو الإنجليزية (رياضيات، فيزياء، علوم، إعلامية، تكنولوجيا، فرنسية، إنجليزية): اكتب القوانين والأمثلة بالفرنسية/الإنجليزية في أسطر أو فقرات مستقلة عن فقرات الشرح العربي لضمان القراءة السليمة لاتجاه النص (LTR مقابل RTL).`;
 }

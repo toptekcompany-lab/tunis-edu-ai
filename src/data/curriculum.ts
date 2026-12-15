@@ -103,9 +103,9 @@ function normalizeLesson(raw: RawJsonLesson): Lesson {
 }
 
 export const LESSONS_BY_GRADE: Record<GradeId, Lesson[]> = {
-  "6-primary": (lessons6Raw as RawJsonLesson[]).map(normalizeLesson),
-  "8-basic": (lessons8Raw as RawJsonLesson[]).map(normalizeLesson),
-  "1-secondary": (lessons1SecRaw as RawJsonLesson[]).map(normalizeLesson),
+  "6-primary": (lessons6Raw as unknown as RawJsonLesson[]).map(normalizeLesson),
+  "8-basic": (lessons8Raw as unknown as RawJsonLesson[]).map(normalizeLesson),
+  "1-secondary": (lessons1SecRaw as unknown as RawJsonLesson[]).map(normalizeLesson),
 };
 
 export const ALL_LESSONS: Lesson[] = [

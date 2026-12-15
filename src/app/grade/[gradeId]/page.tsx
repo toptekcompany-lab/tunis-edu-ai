@@ -294,12 +294,12 @@ export default function GradeSubjectsPage() {
                               className="mt-1.5 text-sm text-slate-600"
                             />
                             {lesson.explanation_ar && (
-                              <p
+                              <div
                                 dir="rtl"
                                 className="mt-2 rounded-xl bg-emerald-50/70 px-3 py-2 text-right text-xs text-emerald-900"
                               >
                                 <MathText content={lesson.explanation_ar} dir="rtl" inline />
-                              </p>
+                              </div>
                             )}
                           </>
                         );

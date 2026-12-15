@@ -1,10 +1,14 @@
 "use client";
 
-import React from "react";
 import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import type { Options as RehypeKatexOptions } from "rehype-katex";
+
+const KATEX_OPTIONS: RehypeKatexOptions = {
+  strict: false,
+};
 
 interface MathTextProps {
   content: string;
@@ -275,7 +279,7 @@ export default function MathText({
       >
         <ReactMarkdown
           remarkPlugins={[remarkMath]}
-          rehypePlugins={[[rehypeKatex, { strict: false, throwOnError: false }]]}
+          rehypePlugins={[[rehypeKatex, KATEX_OPTIONS]]}
           components={components}
         >
           {normalized}
@@ -293,7 +297,7 @@ export default function MathText({
     >
       <ReactMarkdown
         remarkPlugins={[remarkMath]}
-        rehypePlugins={[[rehypeKatex, { strict: false, throwOnError: false }]]}
+        rehypePlugins={[[rehypeKatex, KATEX_OPTIONS]]}
         components={components}
       >
         {normalized}

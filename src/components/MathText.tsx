@@ -114,14 +114,101 @@ function resolveBlockDir(
   return detectTextDirection(prose);
 }
 
+interface ContentSegment {
+  type: "markdown" | "svg";
+  value: string;
+}
+
+/**
+ * تنظيف كود SVG من أي وسوم أو خصائص غير آمنة قبل عرضه بصرياً للتلميذ
+ */
+export function sanitizeSvgMarkup(raw: string): string | null {
+  const match = raw.match(/<svg\b[\s\S]*?<\/svg>/i);
+  if (!match) return null;
+
+  let svg = match[0]
+    .replace(/<script\b[\s\S]*?<\/script>/gi, "")
+    .replace(/<foreignObject\b[\s\S]*?<\/foreignObject>/gi, "")
+    .replace(/<(iframe|object|embed)\b[\s\S]*?<\/\1>/gi, "")
+    .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+    .replace(
+      /\s(?:xlink:)?href\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi,
+      ""
+    );
+
+  // ضمان تناسب العرض داخل البطاقة على الهواتف والشاشات الكبيرة
+  if (!/\bstyle\s*=/.test(svg.slice(0, svg.indexOf(">")))) {
+    svg = svg.replace(
+      /<svg\b/i,
+      '<svg style="max-width: 100%; height: auto; display: block;"'
+    );
+  }
+
+  return svg;
+}
+
+/**
+ * تقسيم الرسالة إلى مقاطع نصية وكتل رسوم SVG مستقلة
+ */
+export function splitSvgSegments(content: string): ContentSegment[] {
+  if (!content) return [];
+  const regex = /```\s*svg\b[^\n]*\r?\n?([\s\S]*?)```/gi;
+  const segments: ContentSegment[] = [];
+  let lastIndex = 0;
+  let match: RegExpExecArray | null;
+
+  while ((match = regex.exec(content)) !== null) {
+    if (match.index > lastIndex) {
+      const before = content.slice(lastIndex, match.index).trim();
+      if (before) segments.push({ type: "markdown", value: before });
+    }
+    const sanitized = sanitizeSvgMarkup(match[1]);
+    if (sanitized) {
+      segments.push({ type: "svg", value: sanitized });
+    } else {
+      segments.push({ type: "markdown", value: match[0] });
+    }
+    lastIndex = regex.lastIndex;
+  }
+
+  if (lastIndex < content.length) {
+    const tail = content.slice(lastIndex).trim();
+    if (tail) segments.push({ type: "markdown", value: tail });
+  }
+
+  return segments.length > 0 ? segments : [{ type: "markdown", value: content }];
+}
+
+function SvgDiagramCard({ svgMarkup }: { svgMarkup: string }) {
+  return (
+    <div
+      dir="ltr"
+      data-testid="tutor-svg-diagram"
+      className="my-3 overflow-hidden rounded-2xl border border-slate-200 bg-white p-3 shadow-xs sm:p-4"
+    >
+      <div
+        dir="rtl"
+        className="mb-2 flex items-center justify-between text-[11px] font-bold text-slate-500"
+      >
+        <span>🎨 رسم توضيحي</span>
+      </div>
+      <div
+        className="flex w-full justify-center overflow-x-auto [&>svg]:h-auto [&>svg]:max-w-full"
+        dangerouslySetInnerHTML={{ __html: svgMarkup }}
+      />
+    </div>
+  );
+}
+
 export default function MathText({
   content,
   className = "",
   dir = "auto",
   inline = false,
 }: MathTextProps) {
-  const normalized = normalizeLatexDelimiters(content);
-  const rootDir = dir === "auto" ? detectTextDirection(normalized) : dir;
+  const segments = inline
+    ? [{ type: "markdown" as const, value: content }]
+    : splitSvgSegments(content);
 
   const components: Components = {
     p: ({ node, children }) => {
@@ -244,6 +331,13 @@ export default function MathText({
       <strong className="font-extrabold text-slate-900">{children}</strong>
     ),
     code: ({ className: codeClassName, children }) => {
+      const rawCode = String(children ?? "");
+      if (codeClassName?.includes("language-svg")) {
+        const sanitized = sanitizeSvgMarkup(rawCode);
+        if (sanitized) {
+          return <SvgDiagramCard svgMarkup={sanitized} />;
+        }
+      }
       const isBlock = Boolean(codeClassName?.includes("language-"));
       if (isBlock) {
         return (
@@ -261,47 +355,76 @@ export default function MathText({
         </code>
       );
     },
-    pre: ({ children }) => (
-      <pre
-        dir="ltr"
-        className="my-2 overflow-x-auto rounded-xl bg-slate-900 p-3 text-left text-xs text-slate-100"
-      >
-        {children}
-      </pre>
-    ),
+    pre: ({ children }) => {
+      if (
+        children &&
+        typeof children === "object" &&
+        "props" in children &&
+        typeof (children as { props?: { className?: string } }).props?.className ===
+          "string" &&
+        (children as { props: { className: string } }).props.className.includes(
+          "language-svg"
+        )
+      ) {
+        return <>{children}</>;
+      }
+      return (
+        <pre
+          dir="ltr"
+          className="my-2 overflow-x-auto rounded-xl bg-slate-900 p-3 text-left text-xs text-slate-100"
+        >
+          {children}
+        </pre>
+      );
+    },
   };
 
   if (inline) {
+    const normalizedInline = normalizeLatexDelimiters(content);
+    const inlineRootDir =
+      dir === "auto" ? detectTextDirection(normalizedInline) : dir;
     return (
       <span
-        dir={rootDir}
-        className={`inline ${rootDir === "ltr" ? "text-left" : "text-right"} ${className}`}
+        dir={inlineRootDir}
+        className={`inline ${
+          inlineRootDir === "ltr" ? "text-left" : "text-right"
+        } ${className}`}
       >
         <ReactMarkdown
           remarkPlugins={[remarkMath]}
           rehypePlugins={[[rehypeKatex, KATEX_OPTIONS]]}
           components={components}
         >
-          {normalized}
+          {normalizedInline}
         </ReactMarkdown>
       </span>
     );
   }
 
   return (
-    <div
-      dir={rootDir}
-      className={`max-w-none leading-relaxed ${
-        rootDir === "ltr" ? "text-left" : "text-right"
-      } ${className}`}
-    >
-      <ReactMarkdown
-        remarkPlugins={[remarkMath]}
-        rehypePlugins={[[rehypeKatex, KATEX_OPTIONS]]}
-        components={components}
-      >
-        {normalized}
-      </ReactMarkdown>
+    <div className={`max-w-none leading-relaxed ${className}`}>
+      {segments.map((seg, idx) => {
+        if (seg.type === "svg") {
+          return <SvgDiagramCard key={`svg-${idx}`} svgMarkup={seg.value} />;
+        }
+        const normalized = normalizeLatexDelimiters(seg.value);
+        const segDir = dir === "auto" ? detectTextDirection(normalized) : dir;
+        return (
+          <div
+            key={`md-${idx}`}
+            dir={segDir}
+            className={segDir === "ltr" ? "text-left" : "text-right"}
+          >
+            <ReactMarkdown
+              remarkPlugins={[remarkMath]}
+              rehypePlugins={[[rehypeKatex, KATEX_OPTIONS]]}
+              components={components}
+            >
+              {normalized}
+            </ReactMarkdown>
+          </div>
+        );
+      })}
     </div>
   );
 }

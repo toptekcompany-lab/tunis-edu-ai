@@ -9,6 +9,8 @@ const VARIANT_CLASSES: Record<QuickActionItem["variant"], string> = {
     "border-amber-200 bg-amber-50/80 text-amber-900 hover:border-amber-300 hover:bg-amber-100",
   simplify:
     "border-teal-200 bg-teal-50/80 text-teal-900 hover:border-teal-300 hover:bg-teal-100",
+  visual:
+    "border-sky-200 bg-sky-50/80 text-sky-900 hover:border-sky-300 hover:bg-sky-100",
 };
 
 export default function QuickActionBar({

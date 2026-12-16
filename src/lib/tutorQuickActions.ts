@@ -2,7 +2,7 @@ export interface QuickActionItem {
   id: string;
   label: string;
   prompt: string;
-  variant: "exam" | "cheatsheet" | "simplify";
+  variant: "exam" | "cheatsheet" | "simplify" | "visual";
 }
 
 /**
@@ -29,6 +29,12 @@ export function getExamQuickActions(topic: string): QuickActionItem[] {
       label: "🔍 تبسيط أكثر بمثال ملموس",
       variant: "simplify",
       prompt: `أعد شرح آخر فكرة في "${safeTopic}" بأسلوب أبسط وخطوة قصيرة، مع مثال ملموس من الحياة اليومية في تونس.`,
+    },
+    {
+      id: "visual-diagram",
+      label: "🎨 اشرح لي بالرسم",
+      variant: "visual",
+      prompt: `اشرح لي آخر فكرة أو مفهوم في "${safeTopic}" بالرسم التوضيحي باستخدام مخطط SVG بسيط ونظيف مع توضيح البيانات والأطوال والرموز بوضوح.`,
     },
   ];
 }

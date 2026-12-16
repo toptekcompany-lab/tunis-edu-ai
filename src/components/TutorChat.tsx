@@ -438,11 +438,40 @@ export default function TutorChat({
                   </p>
                 )}
                 {activeLesson && (
-                  <MathText
-                    content={activeLesson.summary}
-                    dir={sideDir}
-                    className="mt-2 text-xs text-slate-600"
-                  />
+                  <>
+                    <div className="mt-2 rounded-xl bg-white/80 p-2.5 border border-teal-100">
+                      <p className="mb-0.5 text-[11px] font-extrabold text-teal-900">
+                        القاعدة الجوهرية
+                      </p>
+                      <MathText
+                        content={activeLesson.key_rule || activeLesson.summary}
+                        dir={sideDir}
+                        className="text-xs text-slate-600"
+                      />
+                    </div>
+                    {activeLesson.core_concepts && activeLesson.core_concepts.length > 0 && (
+                      <div className="mt-2">
+                        <p className="mb-1 text-[11px] font-extrabold text-slate-700">
+                          المفاهيم الأساسية
+                        </p>
+                        <ul
+                          dir={sideDir}
+                          className={`space-y-1 text-[11px] text-slate-600 ${
+                            sideDir === "ltr" ? "text-left" : "text-right"
+                          }`}
+                        >
+                          {activeLesson.core_concepts.map((concept, idx) => (
+                            <li key={idx} className="flex items-start gap-1.5">
+                              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
+                              <div className="min-w-0 flex-1">
+                                <MathText content={concept} dir={sideDir} inline />
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </>
                 )}
                 {activeLesson?.explanation_ar && (
                   <div

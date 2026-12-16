@@ -19,6 +19,7 @@ export const DEFAULT_GEMINI_MODEL =
 
 export interface LessonContextData {
   id?: string;
+  lesson_id?: string;
   subject?: string;
   subject_fr?: string;
   trimester?: string;
@@ -28,8 +29,10 @@ export interface LessonContextData {
   title: string;
   title_ar?: string;
   title_fr?: string;
-  summary: string;
-  rules: string[];
+  key_rule?: string;
+  core_concepts?: string[];
+  summary?: string;
+  rules?: string[];
   example?: string;
   explanation_ar?: string;
   common_mistakes?: string;
@@ -54,14 +57,17 @@ function normalizeSubjectKey(subjectId: string, subjectName: string): string {
   if (/math|الرياضيات/i.test(combined)) return "math";
   if (/french|الفرنسية/i.test(combined)) return "french";
   if (/english|الإنجليزية|الانجليزية/i.test(combined)) return "english";
+  if (/chemistry|الكيمياء/i.test(combined)) return "chemistry";
   if (/physics|الفيزياء|الفيزيائية/i.test(combined)) return "physics";
   if (/science|svt|الإيقاظ|علوم الحياة/i.test(combined)) return "science";
-  if (/technolog|التكنولوجيا/i.test(combined)) return "technology";
+  if (/technolog|التكنولوجيا|التكنولوجية/i.test(combined)) return "technology";
   if (/arabic|العربية/i.test(combined)) return "arabic";
+  if (/history|التاريخ/i.test(combined) && !/الجغرافيا/i.test(combined)) return "history";
+  if (/geography|الجغرافيا/i.test(combined) && !/التاريخ/i.test(combined)) return "geography";
   if (/history|التاريخ|الجغرافيا/i.test(combined)) return "history-geo";
   if (/islamic|التربية الإسلامية|التفكير الإسلامي/i.test(combined)) return "islamic";
   if (/civic|التربية المدنية/i.test(combined)) return "civic";
-  if (/info|الإعلامية/i.test(combined)) return "info";
+  if (/info|computer|الإعلامية/i.test(combined)) return "info";
   return subjectId;
 }
 
@@ -102,9 +108,13 @@ const SUBJECT_INSTRUCTIONS: Record<string, string> = {
 - إذا تضمّن الدرس معادلات أو نسباً علمية، نسّقها بصيغة LaTeX.`,
 
   physics: `
-- التخصص: العلوم الفيزيائية والكيمياء (وفق البرنامج التونسي).
+- التخصص: العلوم الفيزيائية والفيزياء (وفق البرنامج التونسي).
 - وضّح الوحدات الدولية (مثل: $N$, $V$, $A$, $\\Omega$, $m/s$) والقوانين الفيزيائية بصيغة LaTeX داخل $...$ أو $$...$$.
 - اعتمد منهجية: المعطيات -> التحويل إن لزم -> القانون -> التطبيق العددي -> النتيجة مع الوحدة.`,
+
+  chemistry: `
+- التخصص: الكيمياء (وفق البرنامج التونسي).
+- وضّح الرموز الكيميائية، المعادلات الموزونة، الكمية المولية، والتركيز باستخدام صيغة LaTeX داخل $...$ أو $$...$$ (مثل: $n = \\frac{m}{M}$، $C_1 V_1 = C_2 V_2$).`,
 
   arabic: `
 - التخصص: اللغة العربية (قواعد لغة، صرف، اشتقاق، فهم مقروء وإنتاج كتابي وفق البرنامج التونسي).
@@ -123,6 +133,14 @@ const SUBJECT_INSTRUCTIONS: Record<string, string> = {
   * اكتب جميع المصطلحات، الكلمات المفتاحية، القواعد، والأسئلة التطبيقية باللغة الإنجليزية الصحيحة (مثل: Affirmative, Negative, Superlative, verb + -ing, will / won't).
   * بسّط المعنى والشرح بالعربية الواضحة، وترجم المفردات والجمل الإنجليزية إلى العربية لتيسير الفهم.
   * عند تدريب التلميذ، قدّم السؤال أو الجملة التفاعلية بالإنجليزية مع شرح المطلوب بالعربية.`,
+
+  history: `
+- التخصص: التاريخ (وفق البرنامج التونسي).
+- اربط الأحداث التاريخية بأسبابها ونتائجها وتواريخها الأساسية، مع التركيز على التاريخ التونسي والعربي والعالمي بأسلوب منظم وواضح.`,
+
+  geography: `
+- التخصص: الجغرافيا (وفق البرنامج التونسي).
+- اربط المعطيات الجغرافية بالمجال التونسي والمغاربي والعالمي والمناخ والموارد والتحديات التنموية والبيئية بأسلوب واضح.`,
 
   "history-geo": `
 - التخصص: التاريخ والجغرافيا (وفق البرنامج التونسي).
@@ -148,6 +166,7 @@ const SUBJECT_INSTRUCTIONS: Record<string, string> = {
 const SCIENTIFIC_SUBJECT_KEYS = new Set([
   "math",
   "physics",
+  "chemistry",
   "science",
   "technology",
   "info",
@@ -165,13 +184,16 @@ export function buildSystemInstruction(ctx: TutorPromptContext): string {
     SUBJECT_INSTRUCTIONS[subjectKey] ||
     "- اشرح الدرس بأسلوب تربوي واضح ومنظم وفق البرنامج التونسي.";
 
+  const resolvedRule = ctx.lessonData?.key_rule ?? ctx.lessonData?.summary ?? "";
+  const resolvedConcepts = ctx.lessonData?.core_concepts ?? ctx.lessonData?.rules ?? [];
+
   const lessonSection = ctx.lessonData
     ? `
 المحتوى الرسمي المعتمد للدرس الحالي:
 - عنوان الدرس: ${ctx.lessonData.title}${ctx.lessonData.title_ar ? ` (${ctx.lessonData.title_ar})` : ctx.lessonData.title_fr ? ` (${ctx.lessonData.title_fr})` : ""}
-- ملخص الدرس: ${ctx.lessonData.summary}
-- القواعد والمفاهيم الأساسية:
-${ctx.lessonData.rules.map((r, i) => `  ${i + 1}. ${r}`).join("\n")}
+- القاعدة الجوهرية / خلاصة الدرس: ${resolvedRule}
+- المفاهيم الأساسية:
+${resolvedConcepts.map((r, i) => `  ${i + 1}. ${r}`).join("\n")}
 ${ctx.lessonData.example ? `- المثال / التطبيق الموجّه: ${ctx.lessonData.example}` : ""}
 ${ctx.lessonData.explanation_ar ? `- الشرح المبسّط بالعربية: ${ctx.lessonData.explanation_ar}` : ""}
 ${ctx.lessonData.common_mistakes ? `- الأخطاء الشائعة التي يجب تنبيه التلميذ إليها بلطف: ${ctx.lessonData.common_mistakes}` : ""}
@@ -179,8 +201,11 @@ ${ctx.lessonData.common_mistakes ? `- الأخطاء الشائعة التي ي�
     : "";
 
   const isUpperScientificBilingual =
-    (ctx.gradeId === "8-basic" || ctx.gradeId === "1-secondary") &&
+    ctx.gradeId === "1-secondary" &&
     SCIENTIFIC_SUBJECT_KEYS.has(subjectKey);
+
+  const isGrade8ScientificArabic =
+    ctx.gradeId === "8-basic" && SCIENTIFIC_SUBJECT_KEYS.has(subjectKey);
 
   const scientificBilingualRule = isUpperScientificBilingual
     ? `
@@ -188,6 +213,11 @@ ${ctx.lessonData.common_mistakes ? `- الأخطاء الشائعة التي ي�
 - اكتب المعادلات، الرموز الرياضية والفيزيائية، والمصطلحات العلمية الأساسية باللغة الفرنسية المعتمدة في المنهج التونسي (مثل: développement, factorisation, valeur absolue, théorème de Thalès, intensité $I$, tension $U$, masse volumique $\\rho$, photosynthèse, fonction globale, structure itérative for).
 - قدّم الشرح والتبسيط وربط الخطوات باللغة العربية السهلة والمباشرة لتلائم تلميذاً متوسط الاستيعاب، مع ترجمة عربية سريعة لكل مصطلح فرنسي مهم عند تقديمه لأول مرة.
 - تجنّب التعقيد الأكاديمي الزائد، واستخدم خطوات قصيرة مرقّمة وأمثلة واضحة.`
+    : isGrade8ScientificArabic
+    ? `
+توجيه إضافي خاص بالمواد العلمية والتقنية في السنة الثامنة أساسي:
+- تُدرّس جميع المواد العلمية والتقنية في الثامنة أساسي في تونس باللغة العربية الفصحى المبسّطة.
+- اشرح المفاهيم والقوانين والأمثلة باللغة العربية الكاملة المعتمدة في الكتب المدرسية التونسية (مع كتابة الرموز والمعادلات الرياضية والعلمية بصيغة LaTeX القياسية مثل $\\mathbb{Z}$, $\\mathbb{Q}$, $\\rho = \\frac{m}{V}$, $I$, $U$).`
     : "";
 
   const imageStrictRule = ctx.hasImage

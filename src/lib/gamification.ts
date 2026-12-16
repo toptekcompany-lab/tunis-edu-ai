@@ -51,7 +51,9 @@ export function saveGamificationState(state: GamificationState) {
   if (typeof window === "undefined") return;
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    window.dispatchEvent(new Event("gamification-updated"));
+    queueMicrotask(() => {
+      window.dispatchEvent(new Event("gamification-updated"));
+    });
   } catch {
     // ignore quota errors
   }

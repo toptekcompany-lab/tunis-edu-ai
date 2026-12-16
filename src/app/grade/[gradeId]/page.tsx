@@ -9,13 +9,16 @@ import {
   Calculator,
   Clock,
   Cpu,
+  FlaskConical,
   Globe,
+  Landmark,
   Languages,
   Leaf,
   MessageSquareText,
   Sparkles,
   CheckCircle2,
   ArrowRight,
+  Wrench,
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import MathText, { detectTextDirection } from "@/components/MathText";
@@ -39,12 +42,18 @@ function SubjectIcon({
       return <Calculator className={className} />;
     case "atom":
       return <Atom className={className} />;
+    case "flask":
+      return <FlaskConical className={className} />;
     case "leaf":
       return <Leaf className={className} />;
     case "book":
       return <Book className={className} />;
+    case "landmark":
+      return <Landmark className={className} />;
     case "cpu":
       return <Cpu className={className} />;
+    case "wrench":
+      return <Wrench className={className} />;
     case "languages":
       return <Languages className={className} />;
     default:
@@ -288,11 +297,33 @@ export default function GradeSubjectsPage() {
                                 {lesson.title_ar}
                               </p>
                             )}
-                            <MathText
-                              content={lesson.summary}
-                              dir={lessonDir}
-                              className="mt-1.5 text-sm text-slate-600"
-                            />
+                            <div className="mt-2 rounded-xl bg-teal-50/60 px-3 py-2">
+                              <p className="mb-0.5 text-[11px] font-extrabold text-teal-900">
+                                القاعدة الجوهرية
+                              </p>
+                              <MathText
+                                content={lesson.key_rule || lesson.summary}
+                                dir={lessonDir}
+                                className="text-sm text-slate-700"
+                              />
+                            </div>
+                            {(lesson.core_concepts?.length ?? 0) > 0 && (
+                              <ul
+                                dir={lessonDir}
+                                className={`mt-2.5 space-y-1 text-xs text-slate-600 ${
+                                  lessonDir === "ltr" ? "text-left" : "text-right"
+                                }`}
+                              >
+                                {lesson.core_concepts.map((concept, cIdx) => (
+                                  <li key={cIdx} className="flex items-start gap-1.5">
+                                    <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
+                                    <div className="min-w-0 flex-1">
+                                      <MathText content={concept} dir={lessonDir} inline />
+                                    </div>
+                                  </li>
+                                ))}
+                              </ul>
+                            )}
                             {lesson.explanation_ar && (
                               <div
                                 dir="rtl"
@@ -301,6 +332,9 @@ export default function GradeSubjectsPage() {
                                 <MathText content={lesson.explanation_ar} dir="rtl" inline />
                               </div>
                             )}
+                            <p className="mt-2 text-[11px] font-semibold text-slate-400">
+                              المصدر: {lesson.source}
+                            </p>
                           </>
                         );
                       })()}

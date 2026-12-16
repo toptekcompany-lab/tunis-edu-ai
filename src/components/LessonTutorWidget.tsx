@@ -64,10 +64,14 @@ function mapSubjectToId(subjectName: string): string {
     case "الإيقاظ العلمي":
     case "علوم الحياة والأرض":
       return "science";
+    case "الفيزياء":
     case "العلوم الفيزيائية":
     case "العلوم الفيزيائية والكيمياء":
       return "physics";
+    case "الكيمياء":
+      return "chemistry";
     case "التكنولوجيا":
+    case "التربية التكنولوجية":
       return "technology";
     case "الإعلامية":
       return "info";
@@ -80,6 +84,10 @@ function mapSubjectToId(subjectName: string): string {
     case "العربية":
     case "اللغة العربية":
       return "arabic";
+    case "التاريخ":
+      return "history";
+    case "الجغرافيا":
+      return "geography";
     case "التاريخ والجغرافيا":
       return "history-geo";
     case "التربية الإسلامية":

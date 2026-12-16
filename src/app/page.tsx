@@ -85,7 +85,7 @@ function getSubjectVisualConfig(
   subjectName: string,
   gradeId: GradeId
 ): SubjectVisualConfig {
-  const isUpperGrade = gradeId === "8-basic" || gradeId === "1-secondary";
+  const isUpperGrade = gradeId === "1-secondary";
 
   switch (subjectName) {
     case "الرياضيات":
@@ -94,7 +94,7 @@ function getSubjectVisualConfig(
           gradeId === "1-secondary"
             ? "Calcul dans IR, valeur absolue et Thalès"
             : gradeId === "8-basic"
-            ? "Nombres rationnels, puissances et équations"
+            ? "الأعداد النسبية، القوى، المعادلات، التناظر والهندسة"
             : "القسمة، الكسور، السلّم، المساحات والمثلثات",
         langNote: isUpperGrade
           ? "معادلات ومصطلحات فرنسية + شرح عربي"
@@ -114,12 +114,13 @@ function getSubjectVisualConfig(
         border: "border-emerald-200",
         text: "text-emerald-800",
       };
+    case "الفيزياء":
     case "العلوم الفيزيائية":
       return {
         subtitle:
           gradeId === "1-secondary"
-            ? "Solutions aqueuses, force et mouvement"
-            : "Intensité, tension électrique et masse volumique",
+            ? "Électricité, mécanique, forces et mouvement"
+            : "المادة، الكتلة الحجمية، التفاعلات، الكهرباء والضوء",
         langNote: isUpperGrade
           ? "معادلات ومصطلحات فرنسية + شرح عربي"
           : undefined,
@@ -129,12 +130,24 @@ function getSubjectVisualConfig(
         border: "border-indigo-200",
         text: "text-indigo-800",
       };
+    case "الكيمياء":
+      return {
+        subtitle: "Atomes, ions, mole, solutions et réactions chimiques",
+        langNote: isUpperGrade
+          ? "معادلات ومصطلحات فرنسية + شرح عربي"
+          : undefined,
+        icon: <FlaskConical className="h-5 w-5" />,
+        accentBg: "bg-purple-600",
+        softBg: "bg-purple-50",
+        border: "border-purple-200",
+        text: "text-purple-800",
+      };
     case "علوم الحياة والأرض":
       return {
         subtitle:
           gradeId === "1-secondary"
-            ? "Nutrition minérale, sève et photosynthèse"
-            : "Reproduction des plantes et nutrition animale",
+            ? "Nutrition, photosynthèse, cellule et écosystèmes"
+            : "التربة، تكاثر النباتات الزهرية، التغذية والتوازن البيئي",
         langNote: isUpperGrade
           ? "مصطلحات علمية فرنسية + شرح عربي"
           : undefined,
@@ -145,9 +158,12 @@ function getSubjectVisualConfig(
         text: "text-emerald-800",
       };
     case "التكنولوجيا":
+    case "التربية التكنولوجية":
       return {
-        subtitle: "Analyse fonctionnelle et systèmes automatisés",
-        langNote: "مصطلحات فرنسية + شرح عربي",
+        subtitle: isUpperGrade
+          ? "Analyse fonctionnelle, dessin technique et logique"
+          : "التحليل الوظيفي، الإسقاط المتعامد، المنطق ونقل الحركة",
+        langNote: isUpperGrade ? "مصطلحات فرنسية + شرح عربي" : undefined,
         icon: <Wrench className="h-5 w-5" />,
         accentBg: "bg-slate-700",
         softBg: "bg-slate-100",
@@ -156,8 +172,10 @@ function getSubjectVisualConfig(
       };
     case "الإعلامية":
       return {
-        subtitle: "Programmation Python et structures itératives",
-        langNote: "مصطلحات فرنسية + شرح عربي",
+        subtitle: isUpperGrade
+          ? "Programmation Python et structures itératives"
+          : "الحاسوب، المجدول، الشبكات، الخوارزميات والبرمجة باللبنات",
+        langNote: isUpperGrade ? "مصطلحات فرنسية + شرح عربي" : undefined,
         icon: <Cpu className="h-5 w-5" />,
         accentBg: "bg-cyan-600",
         softBg: "bg-cyan-50",
@@ -195,6 +213,24 @@ function getSubjectVisualConfig(
         softBg: "bg-amber-50",
         border: "border-amber-200",
         text: "text-amber-800",
+      };
+    case "التاريخ":
+      return {
+        subtitle: "تاريخ تونس والحضارات الإسلامية والعالمية",
+        icon: <Landmark className="h-5 w-5" />,
+        accentBg: "bg-orange-600",
+        softBg: "bg-orange-50",
+        border: "border-orange-200",
+        text: "text-orange-800",
+      };
+    case "الجغرافيا":
+      return {
+        subtitle: "المجال التونسي والمغاربي والسكان والموارد العالمية",
+        icon: <Globe className="h-5 w-5" />,
+        accentBg: "bg-amber-700",
+        softBg: "bg-amber-50",
+        border: "border-amber-200",
+        text: "text-amber-900",
       };
     case "التاريخ والجغرافيا":
       return {
@@ -668,7 +704,11 @@ export default function HomePage() {
                             lessonDir === "ltr" ? "text-left" : "text-right"
                           }`}
                         >
-                          <MathText content={lesson.summary} dir={lessonDir} inline />
+                          <MathText
+                            content={lesson.key_rule || lesson.summary || ""}
+                            dir={lessonDir}
+                            inline
+                          />
                         </div>
                       </div>
 
@@ -770,14 +810,14 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* الملخص */}
+                {/* القاعدة الجوهرية */}
                 <div className="rounded-2xl bg-teal-50/70 p-4 border border-teal-100">
                   <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-teal-900">
                     <Lightbulb className="h-4 w-4 text-teal-600" />
-                    ملخص الدرس
+                    القاعدة الجوهرية
                   </h3>
                   <MathText
-                    content={selectedLesson.summary}
+                    content={selectedLesson.key_rule || selectedLesson.summary || ""}
                     dir={
                       selectedLesson.language_of_instruction === "fr" ||
                       selectedLesson.language_of_instruction === "en"
@@ -788,14 +828,14 @@ export default function HomePage() {
                   />
                 </div>
 
-                {/* القواعد والمفاهيم الأساسية */}
+                {/* المفاهيم الأساسية */}
                 <div>
                   <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
                     <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                    القواعد والمفاهيم الأساسية
+                    المفاهيم الأساسية
                   </h3>
                   <ul className="space-y-2">
-                    {selectedLesson.rules.map((rule, i) => {
+                    {(selectedLesson.core_concepts ?? selectedLesson.rules ?? []).map((rule, i) => {
                       const ruleDir: "ltr" | "rtl" =
                         selectedLesson.language_of_instruction === "fr" ||
                         selectedLesson.language_of_instruction === "en"

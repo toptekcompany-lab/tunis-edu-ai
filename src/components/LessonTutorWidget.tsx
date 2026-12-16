@@ -15,6 +15,11 @@ import {
 } from "lucide-react";
 import MathText, { detectTextDirection } from "@/components/MathText";
 import ActivationModal from "@/components/ActivationModal";
+import QuickActionBar from "@/components/QuickActionBar";
+import {
+  SpeakMessageButton,
+  useTutorSpeech,
+} from "@/components/SpeakMessageButton";
 import { useGamification } from "@/lib/gamification";
 import {
   FREE_MESSAGES_LIMIT,
@@ -142,6 +147,12 @@ export default function LessonTutorWidget({
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
   const activeLessonIdRef = useRef<string>(lesson.id);
+  const {
+    speakingId,
+    supported: speechSupported,
+    toggleSpeak,
+    stopSpeech,
+  } = useTutorSpeech();
 
   const subjectId = mapSubjectToId(lesson.subject);
   const progress = mounted ? getLessonProgress(lesson.id) : 0;
@@ -164,6 +175,7 @@ export default function LessonTutorWidget({
 
   // إرسال محتوى الدرس تلقائياً إلى /api/chat عند الضغط على أي درس
   const triggerAutoExplain = async (targetLesson: SixthGradeLesson) => {
+    stopSpeech();
     setMessages([]);
     setErrorBanner(null);
     setSelectedImage(null);
@@ -452,34 +464,6 @@ export default function LessonTutorWidget({
         </button>
       </div>
 
-      {/* أزرار تفاعل سريعة */}
-      <div className="flex gap-2 overflow-x-auto border-b border-slate-100 bg-slate-50/50 px-4 py-2">
-        <button
-          type="button"
-          disabled={isLoading}
-          onClick={() => sendMessage("أعطني تمريناً تطبيقياً جديداً حول هذا الدرس لأحلّه.")}
-          className="shrink-0 rounded-full border border-teal-200 bg-white px-3 py-1 text-[11px] font-bold text-teal-800 hover:bg-teal-50 disabled:opacity-50"
-        >
-          تمرين تطبيقي ⭐
-        </button>
-        <button
-          type="button"
-          disabled={isLoading}
-          onClick={() => sendMessage("بسّط لي المثال المحلول خطوة بخطوة.")}
-          className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-bold text-slate-700 hover:bg-slate-100 disabled:opacity-50"
-        >
-          تبسيط المثال
-        </button>
-        <button
-          type="button"
-          disabled={isLoading}
-          onClick={() => sendMessage("ما هي الأخطاء الشائعة التي يجب أن أحذر منها؟")}
-          className="shrink-0 rounded-full border border-amber-200 bg-amber-50/70 px-3 py-1 text-[11px] font-bold text-amber-800 hover:bg-amber-100 disabled:opacity-50"
-        >
-          الأخطاء الشائعة
-        </button>
-      </div>
-
       {/* سجل الرسائل */}
       <div className="flex-1 space-y-3.5 overflow-y-auto px-4 py-4">
         {messages.map((msg) => {
@@ -519,15 +503,25 @@ export default function LessonTutorWidget({
                     {msg.content}
                   </p>
                 ) : (
-                  <MathText content={msg.content} className="text-sm" />
+                  <>
+                    <MathText content={msg.content} className="text-sm" />
+                    <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                      <SpeakMessageButton
+                        messageId={msg.id}
+                        content={msg.content}
+                        speakingId={speakingId}
+                        supported={speechSupported}
+                        onToggle={toggleSpeak}
+                      />
+                      {msg.starsEarned && msg.starsEarned > 0 ? (
+                        <div className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-900">
+                          <Star className="h-3 w-3 fill-amber-400 text-amber-600" />
+                          <span>+{msg.starsEarned} نجوم!</span>
+                        </div>
+                      ) : null}
+                    </div>
+                  </>
                 )}
-
-                {msg.starsEarned && msg.starsEarned > 0 ? (
-                  <div className="mt-2.5 inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-[11px] font-extrabold text-amber-900">
-                    <Star className="h-3 w-3 fill-amber-400 text-amber-600" />
-                    <span>+{msg.starsEarned} نجوم!</span>
-                  </div>
-                ) : null}
               </div>
             </div>
           );
@@ -642,6 +636,12 @@ export default function LessonTutorWidget({
             handleImageFile(e.target.files?.[0]);
             e.target.value = "";
           }}
+        />
+
+        <QuickActionBar
+          topic={lesson.title}
+          disabled={isLoading}
+          onSelect={(prompt) => sendMessage(prompt)}
         />
 
         <form

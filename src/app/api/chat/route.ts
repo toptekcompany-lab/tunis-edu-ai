@@ -181,8 +181,7 @@ export async function POST(req: NextRequest) {
       subjectId,
       subjectName: resolvedSubjectName,
       trimesterName:
-        resolvedLessonData?.trimester ??
-        (jsonLesson ? "الثلاثي الثاني" : lessonInfo?.trimester.name),
+        resolvedLessonData?.trimester ?? lessonInfo?.trimester.name,
       lessonTitle: resolvedLessonTitle,
       lessonData: resolvedLessonData,
       hasImage: hasAnyImageInConversation,

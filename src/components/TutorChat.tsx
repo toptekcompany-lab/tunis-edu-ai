@@ -20,6 +20,11 @@ import {
 import Navbar from "@/components/Navbar";
 import MathText, { detectTextDirection } from "@/components/MathText";
 import ActivationModal from "@/components/ActivationModal";
+import QuickActionBar from "@/components/QuickActionBar";
+import {
+  SpeakMessageButton,
+  useTutorSpeech,
+} from "@/components/SpeakMessageButton";
 import {
   getGradeById,
   getLessonById,
@@ -128,12 +133,19 @@ export default function TutorChat({
   const cameraInputRef = useRef<HTMLInputElement | null>(null);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
   const recognitionRef = useRef<SpeechRecognitionLike | null>(null);
+  const {
+    speakingId,
+    supported: speechSupported,
+    toggleSpeak,
+    stopSpeech,
+  } = useTutorSpeech();
 
   const currentLessonId = activeLesson?.id ?? `${grade.id}-${subject.id}`;
   const lessonProgress = mounted ? getLessonProgress(currentLessonId) : 0;
 
   // تهيئة رسالة الترحيب عند تغيير الدرس أو المادة
   useEffect(() => {
+    stopSpeech();
     const welcomeText = activeLesson
       ? `أهلاً بك يا بطل في درس **${activeLesson.title}** (${subject.name} - ${grade.name})! 🌟\n\nيمكنك أن تسألني أي سؤال، أو ترفع **صورة تمرين من كرّاسك** لنحلّه معاً خطوة بخطوة، أو تستعمل **الميكروفون** للتحدّث بصوتك.`
       : `أهلاً بك في فضاء المعلم الذكي لمادة **${subject.name}** (${grade.name})! 🌟\n\nاكتب سؤالك أو صوّر تمرينك لنبدأ معاً.`;
@@ -156,6 +168,7 @@ export default function TutorChat({
     subject.name,
     grade.name,
     advanceLessonReading,
+    stopSpeech,
   ]);
 
   // التحقق من دعم الإملاء الصوتي في المتصفح
@@ -678,21 +691,6 @@ export default function TutorChat({
             </button>
           </div>
 
-          {/* أزرار سريعة مدمجة للهاتف */}
-          <div className="flex gap-2 overflow-x-auto border-b border-slate-100 px-4 py-2 lg:hidden">
-            {quickActions.map((action) => (
-              <button
-                key={action.label}
-                type="button"
-                disabled={isLoading}
-                onClick={() => sendMessage(action.prompt)}
-                className="shrink-0 rounded-full border border-teal-200 bg-teal-50/70 px-3 py-1 text-[11px] font-bold text-teal-800"
-              >
-                {action.label}
-              </button>
-            ))}
-          </div>
-
           {/* سجل الرسائل */}
           <div className="flex-1 space-y-4 overflow-y-auto px-4 py-5 sm:px-6">
             {messages.map((msg) => {
@@ -732,15 +730,25 @@ export default function TutorChat({
                         {msg.content}
                       </p>
                     ) : (
-                      <MathText content={msg.content} className="text-sm sm:text-[15px]" />
+                      <>
+                        <MathText content={msg.content} className="text-sm sm:text-[15px]" />
+                        <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2">
+                          <SpeakMessageButton
+                            messageId={msg.id}
+                            content={msg.content}
+                            speakingId={speakingId}
+                            supported={speechSupported}
+                            onToggle={toggleSpeak}
+                          />
+                          {msg.starsEarned && msg.starsEarned > 0 ? (
+                            <div className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-900">
+                              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-600" />
+                              <span>+{msg.starsEarned} نجوم مكتسبة!</span>
+                            </div>
+                          ) : null}
+                        </div>
+                      </>
                     )}
-
-                    {msg.starsEarned && msg.starsEarned > 0 ? (
-                      <div className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-amber-100 px-3 py-1 text-xs font-extrabold text-amber-900">
-                        <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-600" />
-                        <span>+{msg.starsEarned} نجوم مكتسبة!</span>
-                      </div>
-                    ) : null}
                   </div>
                 </div>
               );
@@ -858,6 +866,12 @@ export default function TutorChat({
                 handleImageFile(e.target.files?.[0]);
                 e.target.value = "";
               }}
+            />
+
+            <QuickActionBar
+              topic={activeLesson?.title ?? subject.name}
+              disabled={isLoading}
+              onSelect={(prompt) => sendMessage(prompt)}
             />
 
             <form

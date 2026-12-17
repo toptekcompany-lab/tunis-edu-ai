@@ -694,7 +694,7 @@ export default function HomePage() {
           href="/admin"
           className="font-semibold text-slate-500 transition hover:text-teal-700"
         >
-          لوحة الإدارة
+          <span dir="ltr">by TopTek Company</span>
         </Link>
       </footer>
     </div>

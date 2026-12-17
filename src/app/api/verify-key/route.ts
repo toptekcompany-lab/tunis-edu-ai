@@ -1,9 +1,12 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase";
+import { isValidTunisianPhone, normalizeTunisianPhone } from "@/lib/phone";
 
 interface VerifyKeyBody {
   key?: string;
+  keyCode?: string;
   deviceId?: string;
+  parentPhone?: string;
 }
 
 interface ActivationKeyRow {
@@ -16,6 +19,14 @@ interface ActivationKeyRow {
 }
 
 const MAX_DEVICES_PER_KEY = 2;
+
+function isDefaultStudentName(name?: string | null): boolean {
+  const trimmed = name?.trim() ?? "";
+  if (!trimmed) return true;
+  return /^(مشترك\s*جديد|تلميذ\s*جديد|مستخدم\s*جديد|بدون\s*اسم|default|new\s*(student|subscriber|user))$/i.test(
+    trimmed
+  );
+}
 
 /**
  * تحليل قائمة المعرّفات المرتبطة بالمفتاح (ندعم تخزينها مفصولة بفاصلة أو JSON أو نص واحد في حقل device_id)
@@ -42,8 +53,10 @@ function parseBoundDevices(rawDeviceId: string | null | undefined): string[] {
 export async function POST(req: NextRequest) {
   try {
     const body = (await req.json()) as VerifyKeyBody;
-    const rawKey = body.key?.trim();
+    const rawKey = (body.keyCode ?? body.key)?.trim();
     const deviceId = body.deviceId?.trim();
+    const rawParentPhone = body.parentPhone?.trim();
+    const normalizedPhone = normalizeTunisianPhone(rawParentPhone);
 
     if (!rawKey) {
       return NextResponse.json(
@@ -55,6 +68,17 @@ export async function POST(req: NextRequest) {
     if (!deviceId) {
       return NextResponse.json(
         { valid: false, error: "تعذر التعرّف على معرّف الجهاز." },
+        { status: 400 }
+      );
+    }
+
+    if (rawParentPhone && !isValidTunisianPhone(normalizedPhone)) {
+      return NextResponse.json(
+        {
+          valid: false,
+          error:
+            "رقم هاتف الولي يجب أن يتكوّن من 8 أرقام تونسية صحيحة (مثال: 20123456 أو 55123456).",
+        },
         { status: 400 }
       );
     }
@@ -118,23 +142,34 @@ export async function POST(req: NextRequest) {
     const boundDevices = parseBoundDevices(keyRow.device_id);
     const alreadyBoundToThisDevice = boundDevices.includes(deviceId);
 
+    if (!alreadyBoundToThisDevice && boundDevices.length >= MAX_DEVICES_PER_KEY) {
+      return NextResponse.json(
+        {
+          valid: false,
+          error: `تم استخدام هذا المفتاح على الحد الأقصى المسموح به (${MAX_DEVICES_PER_KEY} جهازين).`,
+        },
+        { status: 403 }
+      );
+    }
+
+    const updatePayload: Record<string, string> = {};
+
     if (!alreadyBoundToThisDevice) {
-      if (boundDevices.length >= MAX_DEVICES_PER_KEY) {
-        return NextResponse.json(
-          {
-            valid: false,
-            error: `تم استخدام هذا المفتاح على الحد الأقصى المسموح به (${MAX_DEVICES_PER_KEY} جهازين).`,
-          },
-          { status: 403 }
-        );
-      }
-
       const updatedDevices = [...boundDevices, deviceId];
-      const nextDeviceIdValue = updatedDevices.join(",");
+      updatePayload.device_id = updatedDevices.join(",");
+    }
 
+    if (normalizedPhone) {
+      updatePayload.parent_phone = normalizedPhone;
+      if (isDefaultStudentName(keyRow.student_name)) {
+        updatePayload.student_name = normalizedPhone;
+      }
+    }
+
+    if (Object.keys(updatePayload).length > 0) {
       const { error: updateError } = await supabase
         .from("activation_keys")
-        .update({ device_id: nextDeviceIdValue })
+        .update(updatePayload)
         .eq("id", keyRow.id);
 
       if (updateError) {
@@ -142,19 +177,25 @@ export async function POST(req: NextRequest) {
         return NextResponse.json(
           {
             valid: false,
-            error: "تعذر ربط المفتاح بجهازك في قاعدة البيانات.",
+            error: "تعذر تحديث بيانات التفعيل ورقم الهاتف في قاعدة البيانات.",
             details: updateError.message,
           },
           { status: 500 }
         );
       }
 
-      boundDevices.push(deviceId);
+      if (!alreadyBoundToThisDevice) {
+        boundDevices.push(deviceId);
+      }
     }
+
+    const resolvedStudentName =
+      updatePayload.student_name ?? keyRow.student_name ?? null;
 
     const response = NextResponse.json({
       valid: true,
-      studentName: keyRow.student_name ?? null,
+      studentName: resolvedStudentName,
+      parentPhone: normalizedPhone || null,
       expiresAt: keyRow.expires_at,
       devicesUsed: boundDevices.length,
       maxDevices: MAX_DEVICES_PER_KEY,

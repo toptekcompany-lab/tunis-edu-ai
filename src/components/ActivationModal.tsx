@@ -6,11 +6,13 @@ import {
   CheckCircle2,
   KeyRound,
   Loader2,
+  Phone,
   ShieldCheck,
   Sparkles,
   X,
 } from "lucide-react";
 import { getOrCreateDeviceId, saveActivationRecord } from "@/lib/subscription";
+import { isValidTunisianPhone, normalizeTunisianPhone } from "@/lib/phone";
 
 interface ActivationModalProps {
   isOpen: boolean;
@@ -26,6 +28,7 @@ export default function ActivationModal({
   onSuccess,
 }: ActivationModalProps) {
   const [keyInput, setKeyInput] = useState("");
+  const [phoneInput, setPhoneInput] = useState("");
   const [loading, setLoading] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [successInfo, setSuccessInfo] = useState<{
@@ -38,7 +41,15 @@ export default function ActivationModal({
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanedKey = keyInput.trim();
+    const normalizedPhone = normalizeTunisianPhone(phoneInput);
     if (!cleanedKey || loading) return;
+
+    if (!isValidTunisianPhone(normalizedPhone)) {
+      setErrorMsg(
+        "يرجى إدخال رقم هاتف تونسي صحيح مكوّن من 8 أرقام (مثال: 20123456 أو 55123456)."
+      );
+      return;
+    }
 
     setLoading(true);
     setErrorMsg(null);
@@ -50,7 +61,9 @@ export default function ActivationModal({
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           key: cleanedKey,
+          keyCode: cleanedKey,
           deviceId,
+          parentPhone: normalizedPhone,
         }),
       });
 
@@ -69,6 +82,7 @@ export default function ActivationModal({
       saveActivationRecord({
         activated: true,
         activationKey: cleanedKey,
+        parentPhone: normalizedPhone,
         expiresAt: data.expiresAt ?? null,
         activatedAt: new Date().toISOString(),
         devicesUsed: data.devicesUsed,
@@ -84,6 +98,7 @@ export default function ActivationModal({
         onClose();
         setSuccessInfo(null);
         setKeyInput("");
+        setPhoneInput("");
       }, 1400);
     } catch (err) {
       setErrorMsg(
@@ -139,6 +154,37 @@ export default function ActivationModal({
           <form onSubmit={handleSubmit} className="mt-6 space-y-4">
             <div>
               <label
+                htmlFor="parent-phone-input"
+                className="mb-1.5 block text-xs font-extrabold text-slate-700"
+              >
+                رقم هاتف الولي (واتساب) - لحفظ اشتراكك واسترجاعه عند الضياع
+              </label>
+              <div className="relative flex items-center" dir="ltr">
+                <span className="flex h-11 shrink-0 items-center gap-1.5 rounded-l-2xl border border-r-0 border-slate-200 bg-slate-100 px-3 text-xs font-extrabold text-slate-600">
+                  <Phone className="h-3.5 w-3.5 text-teal-600" />
+                  +216
+                </span>
+                <input
+                  id="parent-phone-input"
+                  type="tel"
+                  inputMode="numeric"
+                  dir="ltr"
+                  maxLength={14}
+                  value={phoneInput}
+                  onChange={(e) =>
+                    setPhoneInput(e.target.value.replace(/[^\d+\s-]/g, ""))
+                  }
+                  placeholder="20123456 / 55123456"
+                  className="h-11 w-full rounded-r-2xl border border-slate-200 bg-slate-50 px-3.5 text-left font-mono text-sm font-bold tracking-wider text-slate-900 placeholder:font-sans placeholder:text-xs placeholder:font-normal placeholder:tracking-normal placeholder:text-slate-400 focus:border-teal-500 focus:bg-white focus:outline-none"
+                />
+              </div>
+              <p className="mt-1 text-[11px] font-medium text-slate-500">
+                أدخل 8 أرقام تونسية (مثال: 20123456 أو 55123456)
+              </p>
+            </div>
+
+            <div>
+              <label
                 htmlFor="activation-key-input"
                 className="mb-1.5 block text-xs font-extrabold text-slate-700"
               >
@@ -163,7 +209,7 @@ export default function ActivationModal({
 
             <button
               type="submit"
-              disabled={loading || !keyInput.trim()}
+              disabled={loading || !keyInput.trim() || !phoneInput.trim()}
               className="flex w-full items-center justify-center gap-2 rounded-2xl bg-teal-600 px-5 py-3 text-sm font-extrabold text-white shadow-sm transition hover:bg-teal-700 disabled:cursor-not-allowed disabled:bg-slate-200 disabled:text-slate-400"
             >
               {loading ? (

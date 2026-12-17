@@ -11,6 +11,7 @@ const ACTIVATION_STORAGE_KEY = "rafiqi_activation_v1";
 export interface ActivationRecord {
   activated: boolean;
   activationKey: string;
+  parentPhone?: string;
   expiresAt: string | null;
   activatedAt: string;
   devicesUsed?: number;

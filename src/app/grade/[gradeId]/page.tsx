@@ -17,16 +17,28 @@ import Navbar from "@/components/Navbar";
 import MathText from "@/components/MathText";
 import SubjectIcon from "@/components/SubjectIcon";
 import {
-  getGradeById,
+  applyPublicConfigToGrades,
   getLessonVerificationBadge,
   TRIMESTERS,
   TrimesterId,
 } from "@/data/curriculum";
 import { useGamification } from "@/lib/gamification";
+import { usePublicPlatformConfig } from "@/lib/subscription";
 
 export default function GradeSubjectsPage() {
   const params = useParams<{ gradeId: string }>();
-  const grade = getGradeById(params.gradeId);
+  const { config: publicConfig } = usePublicPlatformConfig();
+  const dynamicGrades = useMemo(
+    () => applyPublicConfigToGrades(publicConfig),
+    [publicConfig]
+  );
+  const grade = useMemo(
+    () =>
+      dynamicGrades.find(
+        (g) => g.id === params.gradeId || g.levelId === params.gradeId
+      ),
+    [dynamicGrades, params.gradeId]
+  );
   const { getLessonProgress, mounted } = useGamification();
 
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(

@@ -1,8 +1,76 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import type { PublicPlatformConfig } from "@/lib/adminTypes";
+import {
+  DEFAULT_EDUCATIONAL_SETTINGS,
+  DEFAULT_SUBSCRIPTION_SETTINGS,
+} from "@/lib/adminDefaults";
 
 export const FREE_MESSAGES_LIMIT = 3;
+
+const DEFAULT_PUBLIC_CONFIG: PublicPlatformConfig = {
+  subscription: {
+    monthly_price_dt: DEFAULT_SUBSCRIPTION_SETTINGS.monthly_price_dt,
+    trimester_price_dt: DEFAULT_SUBSCRIPTION_SETTINGS.trimester_price_dt,
+    free_messages_limit: DEFAULT_SUBSCRIPTION_SETTINGS.free_messages_limit,
+  },
+  educational: {
+    levels: DEFAULT_EDUCATIONAL_SETTINGS.levels,
+    branches: DEFAULT_EDUCATIONAL_SETTINGS.branches,
+    hidden_subjects: DEFAULT_EDUCATIONAL_SETTINGS.hidden_subjects,
+  },
+  active_curricula: [],
+};
+
+let sharedPublicConfig: PublicPlatformConfig | null = null;
+let sharedConfigFetchedAt = 0;
+let inflightPublicConfigPromise: Promise<PublicPlatformConfig> | null = null;
+
+async function fetchPublicPlatformConfigClient(): Promise<PublicPlatformConfig> {
+  if (sharedPublicConfig && Date.now() - sharedConfigFetchedAt < 15000) {
+    return sharedPublicConfig;
+  }
+  if (inflightPublicConfigPromise) return inflightPublicConfigPromise;
+
+  inflightPublicConfigPromise = fetch("/api/public-config", {
+    cache: "no-store",
+  })
+    .then(async (res) => {
+      if (!res.ok) return DEFAULT_PUBLIC_CONFIG;
+      const data = (await res.json()) as PublicPlatformConfig;
+      sharedPublicConfig = data;
+      sharedConfigFetchedAt = Date.now();
+      return data;
+    })
+    .catch(() => DEFAULT_PUBLIC_CONFIG)
+    .finally(() => {
+      inflightPublicConfigPromise = null;
+    });
+
+  return inflightPublicConfigPromise;
+}
+
+export function usePublicPlatformConfig() {
+  const [config, setConfig] = useState<PublicPlatformConfig>(
+    sharedPublicConfig ?? DEFAULT_PUBLIC_CONFIG
+  );
+  const [loaded, setLoaded] = useState(Boolean(sharedPublicConfig));
+
+  useEffect(() => {
+    let active = true;
+    fetchPublicPlatformConfigClient().then((data) => {
+      if (!active) return;
+      setConfig(data);
+      setLoaded(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  return { config, loaded };
+}
 
 const DEVICE_ID_STORAGE_KEY = "rafiqi_device_id_v1";
 const FREE_COUNT_STORAGE_KEY = "rafiqi_free_messages_v1";
@@ -119,6 +187,7 @@ export function incrementFreeMessageCount(): number {
 }
 
 export function useSubscription() {
+  const { config: publicConfig } = usePublicPlatformConfig();
   const [subState, setSubState] = useState<SubscriptionState>({
     deviceId: "",
     freeMessagesUsed: 0,
@@ -141,10 +210,16 @@ export function useSubscription() {
     };
   }, []);
 
+  const freeMessagesLimit = Math.max(
+    0,
+    Math.round(
+      publicConfig.subscription?.free_messages_limit ?? FREE_MESSAGES_LIMIT
+    )
+  );
   const isActivated = Boolean(subState.activation?.activated);
   const remainingFree = Math.max(
     0,
-    FREE_MESSAGES_LIMIT - subState.freeMessagesUsed
+    freeMessagesLimit - subState.freeMessagesUsed
   );
   const canSendUserMessage = isActivated || remainingFree > 0;
 
@@ -161,6 +236,7 @@ export function useSubscription() {
     mounted,
     deviceId: subState.deviceId,
     freeMessagesUsed: subState.freeMessagesUsed,
+    freeMessagesLimit,
     remainingFree,
     isActivated,
     activation: subState.activation,

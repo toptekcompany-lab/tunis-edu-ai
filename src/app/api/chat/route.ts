@@ -1,22 +1,32 @@
 import { NextRequest, NextResponse } from "next/server";
 import {
   buildSystemInstruction,
-  DEFAULT_GEMINI_MODEL,
-  getGeminiClient,
   LessonContextData,
 } from "@/lib/gemini";
 import {
-  ALL_LESSONS,
-  findLessonById,
-  getGradeById,
-  getLessonById,
-  getSubjectById,
+  findLessonWithOverrides,
+  toTutorLessonPayload,
 } from "@/data/curriculum";
 import { getSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase";
+import {
+  classifyEducationalInput,
+  GUARD_LIMITS,
+  UNIFIED_REFUSAL_MESSAGE,
+  validateImageAttachment,
+} from "@/lib/educationalGuard";
+import { checkGuardRateLimit, recordRejectedAttempt } from "@/lib/rateLimiter";
+import { runGuardedTutorEngine } from "@/lib/aiEngine";
+import {
+  getPublicPlatformConfigServer,
+  getRuntimeAiSettings,
+  getUsageQuotaTotalsServer,
+} from "@/lib/adminConfigStore";
 
-const ALL_JSON_LESSONS: LessonContextData[] = ALL_LESSONS;
-
-const FREE_MESSAGES_LIMIT = 3;
+function sanitizeErrorDetails(raw: string): string {
+  return raw
+    .replace(/AIza[0-9A-Za-z_-]{15,}/g, "[REDACTED_KEY]")
+    .replace(/sk-[0-9A-Za-z_-]{15,}/g, "[REDACTED_KEY]");
+}
 
 interface IncomingHistoryMessage {
   role: "user" | "assistant";
@@ -125,16 +135,160 @@ export async function POST(req: NextRequest) {
       deviceId,
     } = body;
 
-    // التحقق من حد الـ 3 رسائل مجانية في الخلفية عند إرسال رسائل التلميذ
+    // 1. استخراج معرّفات التحكم في الاستهلاك وتطبيق Rate Limit على جميع الطلبات
+    const clientIp =
+      req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() ||
+      req.headers.get("x-real-ip")?.trim() ||
+      "";
+    const scopedKeys = [
+      deviceId ? `dev:${deviceId.trim()}` : "",
+      activationKey ? `key:${activationKey.trim()}` : "",
+    ].filter(Boolean);
+    const rateLimitKeys =
+      scopedKeys.length > 0
+        ? scopedKeys
+        : [clientIp ? `ip:${clientIp}` : "anonymous"];
+
+    const rateResult = checkGuardRateLimit(rateLimitKeys);
+    if (!rateResult.allowed) {
+      return NextResponse.json(
+        {
+          error:
+            rateResult.reason ||
+            "تم تجاوز الحد المسموح به من الطلبات مؤقتاً. حاول بعد قليل.",
+          rateLimited: true,
+        },
+        {
+          status: 429,
+          headers: rateResult.retryAfterSeconds
+            ? { "Retry-After": String(rateResult.retryAfterSeconds) }
+            : undefined,
+        }
+      );
+    }
+
+    // 2. جلب الإعدادات الحية من قاعدة البيانات وحدود الاستهلاك دون الحاجة لإعادة النشر
+    const [aiSettings, publicConfig, quotaTotals] = await Promise.all([
+      getRuntimeAiSettings(),
+      getPublicPlatformConfigServer(),
+      getUsageQuotaTotalsServer(),
+    ]);
+
+    const overDailyReq =
+      aiSettings.daily_request_limit > 0 &&
+      quotaTotals.daily_requests >= aiSettings.daily_request_limit;
+    const overDailyTokens =
+      aiSettings.daily_token_limit > 0 &&
+      quotaTotals.daily_tokens >= aiSettings.daily_token_limit;
+    const overMonthlyTokens =
+      aiSettings.monthly_token_limit > 0 &&
+      quotaTotals.monthly_tokens >= aiSettings.monthly_token_limit;
+    const overMonthlyBudget =
+      aiSettings.monthly_budget_usd > 0 &&
+      quotaTotals.monthly_cost_usd >= aiSettings.monthly_budget_usd;
+
+    if (
+      overDailyReq ||
+      overDailyTokens ||
+      overMonthlyTokens ||
+      overMonthlyBudget
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "بلغت المنصة سقف الاستهلاك اليومي أو الشهري المحدد من الإدارة مؤقتاً. يرجى المحاولة لاحقاً.",
+          quotaExceeded: true,
+        },
+        { status: 429 }
+      );
+    }
+
+    // 3. التحقق من حدود طول المدخلات وحجم وصيغة الصورة
+    const trimmedMessage = message?.trim() || "";
+    if (trimmedMessage.length > GUARD_LIMITS.maxMessageChars) {
+      return NextResponse.json(
+        {
+          error: `الرسالة طويلة جداً (الحد الأقصى ${GUARD_LIMITS.maxMessageChars} حرفاً). يرجى اختصار سؤالك لتبسيطه خطوة بخطوة.`,
+        },
+        { status: 400 }
+      );
+    }
+
+    const imageCheck = validateImageAttachment(imageBase64, imageMimeType);
+    if (!imageCheck.valid) {
+      return NextResponse.json(
+        { error: imageCheck.error || "الصورة المرفقة غير صالحة." },
+        { status: 400 }
+      );
+    }
+
+    // 4. إرسال الدرس ذي الصلة فقط (مع دعم نسخ المناهج المعتمدة في قاعدة البيانات)
+    const resolvedFromCurriculum = lessonId
+      ? findLessonWithOverrides(lessonId, gradeId, subjectId, publicConfig)
+      : findLessonWithOverrides("", gradeId, subjectId, publicConfig);
+    const directJsonLesson = resolvedFromCurriculum.lesson;
+
+    const resolvedLessonData: LessonContextData | undefined = directJsonLesson
+      ? toTutorLessonPayload(directJsonLesson)
+      : incomingLessonData
+      ? toTutorLessonPayload({
+          id: incomingLessonData.id || lessonId || "custom",
+          ...incomingLessonData,
+        })
+      : undefined;
+
+    if (!trimmedMessage && !imageBase64 && !resolvedLessonData && !isAutoStart) {
+      return NextResponse.json(
+        { error: "الرجاء كتابة سؤال أو اختيار درس أو إرفاق صورة التمرين." },
+        { status: 400 }
+      );
+    }
+
+    const activeRefusalMessage =
+      aiSettings.refusal_message?.trim() || UNIFIED_REFUSAL_MESSAGE;
+
+    // 5. طبقة Educational Guard قبل استدعاء محرك الذكاء الاصطناعي الرئيسي وقبل خصم التجربة المجانية
+    const guardDecision = classifyEducationalInput({
+      message: trimmedMessage,
+      history: history.slice(-GUARD_LIMITS.maxHistoryTurns),
+      gradeId,
+      subjectId,
+      subjectName: incomingSubjectName,
+      lessonData: resolvedLessonData,
+      isAutoStart,
+      hasImage: Boolean(imageBase64),
+      imageBase64,
+      imageMimeType,
+      customRefusalMessage: activeRefusalMessage,
+    });
+
+    if (guardDecision.classification !== "EDUCATIONAL") {
+      recordRejectedAttempt(rateLimitKeys);
+      return NextResponse.json({
+        reply: guardDecision.reply || activeRefusalMessage,
+        starsEarned: 0,
+        guardStatus: guardDecision.classification,
+        guardReason: guardDecision.reason,
+        consumeFreeQuota: false,
+      });
+    }
+
+    // 6. التحقق من حد الرسائل المجانية الديناميكي في الخلفية للأسئلة التربوية فقط
+    const freeMessagesLimit = Math.max(
+      0,
+      Math.round(publicConfig.subscription.free_messages_limit ?? 3)
+    );
     let isActivated = false;
     const freeUsed = Number(req.cookies.get("rafiqi_free_used")?.value || "0");
     if (!isAutoStart) {
       isActivated = await checkServerActivation(req, activationKey, deviceId);
-      if (!isActivated && freeUsed >= FREE_MESSAGES_LIMIT) {
+      if (!isActivated && freeUsed >= freeMessagesLimit) {
         return NextResponse.json(
           {
             error:
-              "انتهت الرسائل المجانية الثلاث للتجربة. يرجى إدخال مفتاح التفعيل للمتابعة.",
+              freeMessagesLimit === 0
+                ? "التجربة المجانية متوقفة حالياً. يرجى إدخال مفتاح التفعيل للمتابعة."
+                : `انتهت الرسائل المجانية (${freeMessagesLimit}) للتجربة. يرجى إدخال مفتاح التفعيل للمتابعة.`,
             requiresActivation: true,
           },
           { status: 402 }
@@ -142,25 +296,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    // البحث في قاعدة الدروس الموحدة إذا وُجد lessonId مطابق
-    const jsonLesson = lessonId
-      ? (findLessonById(lessonId) ?? ALL_JSON_LESSONS.find((l) => l.id === lessonId))
-      : undefined;
-
-    const resolvedLessonData = incomingLessonData ?? jsonLesson;
-
-    if (!message?.trim() && !imageBase64 && !resolvedLessonData && !isAutoStart) {
-      return NextResponse.json(
-        { error: "الرجاء كتابة سؤال أو اختيار درس أو إرفاق صورة التمرين." },
-        { status: 400 }
-      );
-    }
-
-    const grade = getGradeById(gradeId);
-    const subject = getSubjectById(gradeId, subjectId);
-    const lessonInfo = lessonId
-      ? getLessonById(gradeId, subjectId, lessonId)
-      : undefined;
+    const grade = resolvedFromCurriculum.grade;
+    const subject = resolvedFromCurriculum.subject;
 
     const resolvedSubjectName =
       resolvedLessonData?.subject ??
@@ -169,7 +306,10 @@ export async function POST(req: NextRequest) {
       "مادة دراسية";
 
     const resolvedLessonTitle =
-      resolvedLessonData?.title ?? lessonInfo?.lesson.title;
+      resolvedLessonData?.title ?? directJsonLesson?.title;
+
+    const resolvedTrimesterName =
+      resolvedLessonData?.trimester ?? directJsonLesson?.trimester;
 
     const hasAnyImageInConversation =
       Boolean(imageBase64) ||
@@ -180,90 +320,19 @@ export async function POST(req: NextRequest) {
       gradeName: grade?.name ?? "السنة السادسة ابتدائي",
       subjectId,
       subjectName: resolvedSubjectName,
-      trimesterName:
-        resolvedLessonData?.trimester ??
-        lessonInfo?.trimester.key ??
-        lessonInfo?.trimester.name,
+      trimesterName: resolvedTrimesterName,
       lessonTitle: resolvedLessonTitle,
       lessonData: resolvedLessonData,
       hasImage: hasAnyImageInConversation,
+      runtimePolicy: {
+        simplificationStyle: aiSettings.simplification_style,
+        teachingLanguagePolicy: aiSettings.teaching_language_policy,
+        customTutorInstructions: aiSettings.custom_tutor_instructions,
+        refusalMessage: activeRefusalMessage,
+      },
     });
 
-    const ai = getGeminiClient();
-
-    // بناء سجل المحادثة بصيغة Google GenAI SDK مع الحفاظ على ترتيب الأدوار (user -> model)
-    type ContentPart =
-      | { text: string }
-      | { inlineData: { mimeType: string; data: string } };
-
-    const contents: Array<{
-      role: "user" | "model";
-      parts: ContentPart[];
-    }> = [];
-
-    const recentHistory = history.slice(-20);
-
-    // إذا بدأت المصفوفة برد المعلم (نتيجة الشرح التلقائي للدرس)، نضيف رسالة بدء من التلميذ ليبدأ الحوار بدور user الصحيح
-    if (recentHistory.length > 0 && recentHistory[0].role === "assistant") {
-      contents.push({
-        role: "user",
-        parts: [
-          {
-            text: resolvedLessonTitle
-              ? `ابدأ معي شرح درس "${resolvedLessonTitle}" واطرح عليّ سؤالاً تدريبياً.`
-              : "ابدأ معي الشرح والتدريب من فضلك.",
-          },
-        ],
-      });
-    }
-
-    for (const item of recentHistory) {
-      if (!item.content?.trim() && !item.imageBase64) continue;
-      const role: "user" | "model" =
-        item.role === "assistant" ? "model" : "user";
-      const parts: ContentPart[] = [];
-
-      if (item.imageBase64) {
-        const cleaned = item.imageBase64.includes(",")
-          ? item.imageBase64.split(",")[1]
-          : item.imageBase64;
-        parts.push({
-          inlineData: {
-            mimeType: item.imageMimeType || "image/jpeg",
-            data: cleaned,
-          },
-        });
-      }
-
-      if (item.content?.trim()) {
-        parts.push({ text: item.content.trim() });
-      }
-
-      // دمج الرسائل المتتالية من نفس الدور لضمان تناوب صارم مقبول من Gemini API
-      const prev = contents[contents.length - 1];
-      if (prev && prev.role === role) {
-        prev.parts.push(...parts);
-      } else {
-        contents.push({ role, parts });
-      }
-    }
-
-    // بناء رسالة المستخدم الحالية (نص أو بدء تلقائي للدرس + صورة إن وجدت)
-    const currentParts: ContentPart[] = [];
-
-    if (imageBase64) {
-      const cleanedBase64 = imageBase64.includes(",")
-        ? imageBase64.split(",")[1]
-        : imageBase64;
-      currentParts.push({
-        inlineData: {
-          mimeType: imageMimeType || "image/jpeg",
-          data: cleanedBase64,
-        },
-      });
-    }
-
-    let userPrompt = message?.trim() || "";
+    let userPrompt = trimmedMessage;
     if (!userPrompt && isAutoStart && resolvedLessonData) {
       userPrompt = `لقد اخترتُ للتو درس "${resolvedLessonData.title}" في مادة ${resolvedSubjectName}. قدّم لي شرحاً مبسطاً وسريعاً لفكرة الدرس وقواعده الأساسية، نبّهني باختصار لأهم خطأ شائع أتجنبه، ثم اطرح عليّ سؤالاً تدريبياً قصيراً لأبدأ الإجابة والتدرّب معك.`;
     } else if (!userPrompt && imageBase64) {
@@ -271,72 +340,50 @@ export async function POST(req: NextRequest) {
         "هذه صورة لتمرين من كرّاسي، أرجو قراءته وتبسيطه لي ومساعدتي على حلّه خطوة بخطوة.";
     }
 
-    currentParts.push({ text: userPrompt });
-
-    const lastBeforeCurrent = contents[contents.length - 1];
-    if (lastBeforeCurrent && lastBeforeCurrent.role === "user") {
-      lastBeforeCurrent.parts.push(...currentParts);
-    } else {
-      contents.push({
-        role: "user",
-        parts: currentParts,
-      });
-    }
-
-    const candidateModels = Array.from(
-      new Set([
-        DEFAULT_GEMINI_MODEL,
-        "gemini-flash-lite-latest",
-        "gemini-flash-latest",
-      ])
-    );
-
-    let response;
-    let lastModelError: unknown = null;
-
-    for (const modelName of candidateModels) {
-      try {
-        response = await ai.models.generateContent({
-          model: modelName,
-          contents,
-          config: {
-            systemInstruction,
-            temperature: 0.5,
-          },
-        });
-        break;
-      } catch (err) {
-        lastModelError = err;
-        const msg = err instanceof Error ? err.message : String(err);
-        const isTransient =
-          msg.includes("503") ||
-          msg.includes("UNAVAILABLE") ||
-          msg.includes("429") ||
-          msg.includes("NOT_FOUND");
-        if (!isTransient) {
-          throw err;
-        }
-      }
-    }
-
-    if (!response) {
-      throw lastModelError ?? new Error("تعذر الاتصال بنموذج Gemini.");
-    }
-
-    const rawText =
-      response.text ?? "عذراً، لم أتمكن من صياغة الإجابة الآن. حاول مجدداً.";
-
-    // التحقق من علامة منح النجوم عند نجاح التلميذ في حل تمرين
-    const starMatch = rawText.match(/\[\[EARN_STARS:(\d+)\]\]/);
-    const starsEarned = starMatch ? Number(starMatch[1]) : 0;
-    const cleanReply = rawText.replace(/\[\[EARN_STARS:\d+\]\]/g, "").trim();
-
-    const res = NextResponse.json({
-      reply: cleanReply,
-      starsEarned,
+    // 7. تشغيل محرك الذكاء الاصطناعي الموحّد (Gemini / OpenAI) مع فحص المخرجات وتسجيل Tokens
+    const engineResult = await runGuardedTutorEngine({
+      systemInstruction,
+      history,
+      userPrompt,
+      imageBase64,
+      imageMimeType,
+      resolvedLessonTitle,
+      gradeId,
+      subjectId,
+      classification: guardDecision.classification,
+      sessionSeed: deviceId || activationKey || clientIp,
+      runtimeOptions: {
+        primaryProvider: aiSettings.primary_provider,
+        fallbackEnabled: aiSettings.fallback_enabled,
+        autoSelectByDifficulty: aiSettings.auto_select_by_difficulty,
+        geminiModel: aiSettings.gemini_model,
+        openaiModel: aiSettings.openai_model,
+        approvedGeminiModels: aiSettings.approved_gemini_models,
+        approvedOpenAiModels: aiSettings.approved_openai_models,
+      },
     });
 
-    if (!isAutoStart && !isActivated) {
+    const isModelRefusal =
+      engineResult.reply.trim() === UNIFIED_REFUSAL_MESSAGE ||
+      engineResult.reply.includes(UNIFIED_REFUSAL_MESSAGE) ||
+      engineResult.reply.trim() === activeRefusalMessage ||
+      engineResult.reply.includes(activeRefusalMessage);
+
+    if (isModelRefusal) {
+      recordRejectedAttempt(rateLimitKeys);
+    }
+
+    const shouldConsumeFreeQuota =
+      !isAutoStart && !isActivated && !isModelRefusal;
+
+    const res = NextResponse.json({
+      reply: engineResult.reply,
+      starsEarned: engineResult.starsEarned,
+      guardStatus: isModelRefusal ? "OFF_TOPIC" : guardDecision.classification,
+      consumeFreeQuota: !isModelRefusal,
+    });
+
+    if (shouldConsumeFreeQuota) {
       res.cookies.set(
         "rafiqi_free_used",
         String((Number.isFinite(freeUsed) ? freeUsed : 0) + 1),
@@ -351,11 +398,13 @@ export async function POST(req: NextRequest) {
 
     return res;
   } catch (error) {
-    console.error("Gemini Chat API Error:", error);
+    console.error("Guarded Tutor Chat API Error:", error);
     const errMessage =
       error instanceof Error ? error.message : "حدث خطأ غير متوقع";
 
-    const isMissingKey = errMessage.includes("GEMINI_API_KEY");
+    const isMissingKey =
+      errMessage.includes("GEMINI_API_KEY") ||
+      errMessage.includes("OPENAI_API_KEY");
     const isModelNotFound =
       errMessage.includes("NOT_FOUND") || errMessage.includes("404");
     const isAuthError =
@@ -368,19 +417,19 @@ export async function POST(req: NextRequest) {
       "تعذر الاتصال بالمعلم الذكي حالياً. يرجى المحاولة مرة أخرى.";
     if (isMissingKey) {
       userFriendlyError =
-        "مفتاح Google Gemini API غير مفعّل بعد. أضف GEMINI_API_KEY داخل ملف .env.local ثم أعد تشغيل الخادم.";
+        "مفتاح محرك الذكاء الاصطناعي غير مفعّل بعد في ملف البيئة.";
     } else if (isModelNotFound) {
       userFriendlyError =
-        "اسم نموذج Gemini المستخدم غير متاح حالياً. تأكد من ضبط GEMINI_MODEL=gemini-3.5-flash-lite في ملف .env.local.";
+        "اسم نموذج الذكاء الاصطناعي المستخدم غير متاح حالياً. تأكد من إعدادات النموذج في ملف البيئة.";
     } else if (isAuthError) {
       userFriendlyError =
-        "مفتاح GEMINI_API_KEY غير صالح أو لا يملك الصلاحية. يرجى التحقق منه في Google AI Studio.";
+        "مفتاح API غير صالح أو لا يملك الصلاحية. يرجى التحقق منه.";
     }
 
     return NextResponse.json(
       {
         error: userFriendlyError,
-        details: errMessage,
+        details: sanitizeErrorDetails(errMessage),
       },
       { status: isMissingKey ? 503 : 500 }
     );

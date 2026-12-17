@@ -20,6 +20,7 @@ import {
 } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import ActivationModal from "@/components/ActivationModal";
+import { usePublicPlatformConfig } from "@/lib/subscription";
 
 interface PricingPlan {
   id: "free" | "monthly" | "trimester";
@@ -33,59 +34,72 @@ interface PricingPlan {
   highlighted?: boolean;
 }
 
-const PLANS: PricingPlan[] = [
-  {
-    id: "free",
-    name: "الباقة المجانية",
-    price: "0",
-    period: "دينار تونسي (DT)",
-    description: "تجربة سريعة لاكتشاف أسلوب المعلم الذكي ومراجعة الدروس.",
-    features: [
-      "3 رسائل مجانية تفاعلية مع المعلم الذكي",
-      "الاطلاع على ملخصات وقواعد جميع الدروس",
-      "دعم السادسة ابتدائي، الثامنة أساسي والأولى ثانوي",
-      "عرض منسّق للمعادلات الرياضية والعلمية",
-    ],
-    ctaLabel: "جرّب مجاناً الآن",
-  },
-  {
-    id: "monthly",
-    name: "الباقة الشهرية",
-    price: "25",
-    period: "دينار / شهر (DT)",
-    description: "مثالية للمراجعة اليومية والتحضير للفروض طيلة الشهر.",
-    features: [
-      "وصول غير محدود لجميع المواد والدروس",
-      "تصوير تمارين الكرّاس بالكاميرا وتحليلها خطوة بخطوة",
-      "إملاء صوتي باللغة العربية والفرنسية والإنجليزية",
-      "تشغيل الاشتراك على جهازين في نفس العائلة",
-      "نظام النجوم والأوسمة لتتبع التقدّم",
-    ],
-    ctaLabel: "اختر الباقة الشهرية",
-  },
-  {
-    id: "trimester",
-    name: "باقة الثلاثي الكامل",
-    price: "60",
-    period: "دينار / ثلاثي (DT)",
-    badge: "الأكثر توفيراً",
-    description: "مرافقة متواصلة طيلة الثلاثي كامل مع أفضل قيمة وتوفير.",
-    features: [
-      "جميع مزايا الباقة الشهرية طيلة الثلاثي كامل",
-      "توفير مالي مقارنة بالاشتراك الشهري (20 DT/شهر فقط)",
-      "أولوية الدعم والمتابعة الفورية عبر واتساب",
-      "مراجعة مركّزة لمناظرة السيزيام وفروض التأليفي",
-      "تشغيل الاشتراك على جهازين في نفس العائلة",
-    ],
-    ctaLabel: "اختر باقة الثلاثي الكامل",
-    highlighted: true,
-  },
-];
+function buildDynamicPlans(
+  monthlyPriceDt: number,
+  trimesterPriceDt: number,
+  freeMessagesLimit: number
+): PricingPlan[] {
+  const equivMonthly = Math.max(1, Math.round(trimesterPriceDt / 3));
+  return [
+    {
+      id: "free",
+      name: "الباقة المجانية",
+      price: "0",
+      period: "دينار تونسي (DT)",
+      description: "تجربة سريعة لاكتشاف أسلوب المعلم الذكي ومراجعة الدروس.",
+      features: [
+        `${freeMessagesLimit} رسائل مجانية تفاعلية مع المعلم الذكي`,
+        "الاطلاع على ملخصات وقواعد جميع الدروس",
+        "دعم السادسة ابتدائي، الثامنة أساسي والأولى ثانوي والمستويات المفعّلة",
+        "عرض منسّق للمعادلات الرياضية والعلمية",
+      ],
+      ctaLabel: "جرّب مجاناً الآن",
+    },
+    {
+      id: "monthly",
+      name: "الباقة الشهرية",
+      price: String(monthlyPriceDt),
+      period: "دينار / شهر (DT)",
+      description: "مثالية للمراجعة اليومية والتحضير للفروض طيلة الشهر.",
+      features: [
+        "وصول غير محدود لجميع المواد والدروس",
+        "تصوير تمارين الكرّاس بالكاميرا وتحليلها خطوة بخطوة",
+        "إملاء صوتي باللغة العربية والفرنسية والإنجليزية",
+        "تشغيل الاشتراك على جهازين في نفس العائلة",
+        "نظام النجوم والأوسمة لتتبع التقدّم",
+      ],
+      ctaLabel: "اختر الباقة الشهرية",
+    },
+    {
+      id: "trimester",
+      name: "باقة الثلاثي الكامل",
+      price: String(trimesterPriceDt),
+      period: "دينار / ثلاثي (DT)",
+      badge: "الأكثر توفيراً",
+      description: "مرافقة متواصلة طيلة الثلاثي كامل مع أفضل قيمة وتوفير.",
+      features: [
+        "جميع مزايا الباقة الشهرية طيلة الثلاثي كامل",
+        `توفير مالي مقارنة بالاشتراك الشهري (${equivMonthly} DT/شهر فقط)`,
+        "أولوية الدعم والمتابعة الفورية عبر واتساب",
+        "مراجعة مركّزة لمناظرة السيزيام وفروض التأليفي",
+        "تشغيل الاشتراك على جهازين في نفس العائلة",
+      ],
+      ctaLabel: "اختر باقة الثلاثي الكامل",
+      highlighted: true,
+    },
+  ];
+}
 
 const WHATSAPP_BASE_MESSAGE =
   "مرحباً، قمت بدفع اشتراك منصة رفيقي التونسي وهذا وصل الدفع، أرجو إرسال مفتاح التفعيل";
 
 export default function PricingPage() {
+  const { config: publicConfig } = usePublicPlatformConfig();
+  const plans = buildDynamicPlans(
+    publicConfig.subscription.monthly_price_dt,
+    publicConfig.subscription.trimester_price_dt,
+    publicConfig.subscription.free_messages_limit
+  );
   const [selectedPlanName, setSelectedPlanName] = useState<string | null>(null);
   const [copiedId, setCopiedId] = useState<"d17" | "flouci" | null>(null);
   const [activationModalOpen, setActivationModalOpen] = useState(false);
@@ -160,7 +174,7 @@ export default function PricingPage() {
         {/* قسم الباقات الثلاث */}
         <section className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
           <div className="grid gap-6 md:grid-cols-3 md:items-stretch">
-            {PLANS.map((plan) => {
+            {plans.map((plan) => {
               const isHighlighted = Boolean(plan.highlighted);
               return (
                 <div

@@ -5,9 +5,11 @@ import {
 import {
   GUARD_LIMITS,
   GuardClassification,
+  hashSessionSeed,
   logTokenUsageAnonymized,
   moderateEducationalOutput,
 } from "@/lib/educationalGuard";
+import { persistUsageLogServer } from "@/lib/adminConfigStore";
 
 export type AiEngineProvider = "gemini" | "openai";
 
@@ -18,8 +20,19 @@ export interface EngineMessage {
   imageMimeType?: string;
 }
 
+export interface EngineRuntimeOptions {
+  primaryProvider?: AiEngineProvider;
+  fallbackEnabled?: boolean;
+  autoSelectByDifficulty?: boolean;
+  geminiModel?: string;
+  openaiModel?: string;
+  approvedGeminiModels?: string[];
+  approvedOpenAiModels?: string[];
+}
+
 export interface GuardedEngineRequest {
   provider?: AiEngineProvider;
+  runtimeOptions?: EngineRuntimeOptions;
   systemInstruction: string;
   history: EngineMessage[];
   userPrompt: string;
@@ -43,10 +56,62 @@ export interface GuardedEngineResponse {
   totalTokens?: number;
 }
 
-export function resolveAiProvider(): AiEngineProvider {
+export function resolveAiProvider(
+  override?: AiEngineProvider
+): AiEngineProvider {
+  if (override === "openai" || override === "gemini") return override;
   const configured = process.env.AI_PROVIDER?.trim().toLowerCase();
   if (configured === "openai") return "openai";
   return "gemini";
+}
+
+function isComplexQuery(req: GuardedEngineRequest): boolean {
+  if (req.imageBase64) return true;
+  if (
+    ["1-secondary", "2-secondary", "3-secondary", "baccalaureate"].includes(
+      req.gradeId
+    )
+  ) {
+    return true;
+  }
+  return /(فرض|برهان|تأليفي|تحليل|دالة|معادلة|théorème|démonstration|dissertation)/i.test(
+    req.userPrompt
+  );
+}
+
+function pickGeminiModels(req: GuardedEngineRequest): string[] {
+  const configured =
+    req.runtimeOptions?.geminiModel?.trim() || DEFAULT_GEMINI_MODEL;
+  const approved = req.runtimeOptions?.approvedGeminiModels ?? [];
+  const complex = req.runtimeOptions?.autoSelectByDifficulty && isComplexQuery(req);
+
+  const preferredOrder: string[] = [];
+  if (complex) {
+    for (const m of ["gemini-2.5-flash", "gemini-2.5-pro", "gemini-flash-latest"]) {
+      if (approved.length === 0 || approved.includes(m)) {
+        preferredOrder.push(m);
+        break;
+      }
+    }
+  }
+  preferredOrder.push(configured, "gemini-flash-lite-latest", "gemini-flash-latest");
+  return Array.from(new Set(preferredOrder));
+}
+
+function pickOpenAiModel(req: GuardedEngineRequest): string {
+  const configured =
+    req.runtimeOptions?.openaiModel?.trim() ||
+    process.env.OPENAI_MODEL?.trim() ||
+    "gpt-4o-mini";
+  const approved = req.runtimeOptions?.approvedOpenAiModels ?? [];
+  if (
+    req.runtimeOptions?.autoSelectByDifficulty &&
+    isComplexQuery(req) &&
+    (approved.length === 0 || approved.includes("gpt-4o"))
+  ) {
+    return "gpt-4o";
+  }
+  return configured;
 }
 
 function wrapUntrustedUserMessage(text: string, hasImage: boolean): string {
@@ -109,7 +174,9 @@ async function runGeminiEngine(
     }
 
     if (item.content?.trim()) {
-      const clipped = item.content.trim().slice(0, GUARD_LIMITS.maxHistoryItemChars);
+      const clipped = item.content
+        .trim()
+        .slice(0, GUARD_LIMITS.maxHistoryItemChars);
       parts.push({
         text:
           role === "user" && item.imageBase64
@@ -150,13 +217,7 @@ async function runGeminiEngine(
     contents.push({ role: "user", parts: currentParts });
   }
 
-  const candidateModels = Array.from(
-    new Set([
-      DEFAULT_GEMINI_MODEL,
-      "gemini-flash-lite-latest",
-      "gemini-flash-latest",
-    ])
-  );
+  const candidateModels = pickGeminiModels(req);
 
   let response;
   let usedModel = candidateModels[0];
@@ -227,7 +288,7 @@ async function runOpenAiEngine(
     throw new Error("مفتاح OPENAI_API_KEY غير مضبوط على الخادم.");
   }
 
-  const model = process.env.OPENAI_MODEL?.trim() || "gpt-4o-mini";
+  const model = pickOpenAiModel(req);
 
   type OpenAiContentPart =
     | { type: "text"; text: string }
@@ -239,7 +300,8 @@ async function runOpenAiEngine(
   }> = [{ role: "system", content: req.systemInstruction }];
 
   for (const item of req.history.slice(-GUARD_LIMITS.maxHistoryTurns)) {
-    const clipped = item.content?.trim().slice(0, GUARD_LIMITS.maxHistoryItemChars) || "";
+    const clipped =
+      item.content?.trim().slice(0, GUARD_LIMITS.maxHistoryItemChars) || "";
     if (!clipped && !item.imageBase64) continue;
     if (item.role === "user" && item.imageBase64) {
       const dataUrl = item.imageBase64.startsWith("data:")
@@ -312,18 +374,69 @@ async function runOpenAiEngine(
 }
 
 /**
- * بوابة تشغيل موحدة لجميع محركات الذكاء الاصطناعي (Gemini / OpenAI / مستقبلاً)
+ * بوابة تشغيل موحدة لجميع محركات الذكاء الاصطناعي (Gemini / OpenAI / الاحتياطي)
  * تضمن تطبيق نفس قواعد الحماية والحدود وفحص المخرجات وتسجيل Tokens دون PII
  */
 export async function runGuardedTutorEngine(
   req: GuardedEngineRequest
 ): Promise<GuardedEngineResponse> {
-  const provider = req.provider ?? resolveAiProvider();
+  const startedAt = Date.now();
+  const primary = resolveAiProvider(
+    req.provider ?? req.runtimeOptions?.primaryProvider
+  );
+  const secondary: AiEngineProvider =
+    primary === "gemini" ? "openai" : "gemini";
+  const canFallback =
+    Boolean(req.runtimeOptions?.fallbackEnabled) &&
+    ((secondary === "openai" && Boolean(process.env.OPENAI_API_KEY?.trim())) ||
+      (secondary === "gemini" && Boolean(process.env.GEMINI_API_KEY?.trim())));
 
-  const rawResult =
-    provider === "openai"
-      ? await runOpenAiEngine(req)
-      : await runGeminiEngine(req);
+  let activeProvider: AiEngineProvider = primary;
+  let rawResult: {
+    model: string;
+    rawText: string;
+    promptTokens?: number;
+    completionTokens?: number;
+    totalTokens?: number;
+  };
+
+  try {
+    rawResult =
+      primary === "openai"
+        ? await runOpenAiEngine(req)
+        : await runGeminiEngine(req);
+  } catch (primaryErr) {
+    const errMsg =
+      primaryErr instanceof Error ? primaryErr.message : String(primaryErr);
+
+    void persistUsageLogServer({
+      sessionHash: hashSessionSeed(req.sessionSeed),
+      provider: primary,
+      model:
+        primary === "openai"
+          ? pickOpenAiModel(req)
+          : pickGeminiModels(req)[0] || DEFAULT_GEMINI_MODEL,
+      gradeId: req.gradeId,
+      subjectId: req.subjectId,
+      guardStatus: req.classification,
+      promptTokens: 0,
+      completionTokens: 0,
+      totalTokens: 0,
+      success: false,
+      errorCode: errMsg.slice(0, 120),
+      latencyMs: Date.now() - startedAt,
+    });
+
+    if (!canFallback) {
+      throw primaryErr;
+    }
+
+    activeProvider = secondary;
+    rawResult =
+      secondary === "openai"
+        ? await runOpenAiEngine(req)
+        : await runGeminiEngine(req);
+  }
 
   const starMatch = rawResult.rawText.match(/\[\[EARN_STARS:(\d+)\]\]/);
   const starsEarned = starMatch ? Number(starMatch[1]) : 0;
@@ -332,27 +445,45 @@ export async function runGuardedTutorEngine(
     .trim();
 
   const moderation = moderateEducationalOutput(withoutStarsTag);
+  const promptTokens = rawResult.promptTokens ?? 0;
+  const completionTokens = rawResult.completionTokens ?? 0;
+  const totalTokens =
+    rawResult.totalTokens ?? promptTokens + completionTokens;
 
   logTokenUsageAnonymized({
-    provider,
+    provider: activeProvider,
     model: rawResult.model,
     gradeId: req.gradeId,
     subjectId: req.subjectId,
     classification: req.classification,
     sessionSeed: req.sessionSeed,
-    promptTokens: rawResult.promptTokens,
-    completionTokens: rawResult.completionTokens,
-    totalTokens: rawResult.totalTokens,
+    promptTokens,
+    completionTokens,
+    totalTokens,
+  });
+
+  void persistUsageLogServer({
+    sessionHash: hashSessionSeed(req.sessionSeed),
+    provider: activeProvider,
+    model: rawResult.model,
+    gradeId: req.gradeId,
+    subjectId: req.subjectId,
+    guardStatus: req.classification,
+    promptTokens,
+    completionTokens,
+    totalTokens,
+    success: true,
+    latencyMs: Date.now() - startedAt,
   });
 
   return {
-    provider,
+    provider: activeProvider,
     model: rawResult.model,
     reply: moderation.reply,
     starsEarned: moderation.moderated ? 0 : starsEarned,
     moderated: moderation.moderated,
-    promptTokens: rawResult.promptTokens,
-    completionTokens: rawResult.completionTokens,
-    totalTokens: rawResult.totalTokens,
+    promptTokens,
+    completionTokens,
+    totalTokens,
   };
 }

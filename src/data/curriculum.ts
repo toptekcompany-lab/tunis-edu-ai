@@ -2,8 +2,9 @@ import grade6CorrigeRaw from "../../data/6eme_primaire_corrige.json";
 import grade8CorrigeRaw from "../../data/8eme_base_corrige.json";
 import grade1SecCorrigeRaw from "../../data/1ere_secondaire_corrige.json";
 
-export type GradeId = "6-primary" | "8-basic" | "1-secondary";
-export type LevelId = "6eme_primaire" | "8eme_base" | "1ere_secondaire";
+export type BuiltInGradeId = "6-primary" | "8-basic" | "1-secondary";
+export type GradeId = string;
+export type LevelId = string;
 export type TrimesterId = "t1" | "t2" | "t3";
 export type TrimesterName = "الثلاثي الأول" | "الثلاثي الثاني" | "الثلاثي الثالث";
 export type InstructionLanguage = "ar" | "fr" | "en";
@@ -304,14 +305,24 @@ const SUBJECT_STYLES: Record<
   },
 };
 
-function buildGradeFromCorrige(config: {
+export function buildGradeFromCorrige(config: {
   id: GradeId;
+  levelId?: LevelId;
+  nameOverride?: string;
   shortLabel: string;
   badge: string;
   description: string;
   gradient: string;
+  rawOverride?: CorrigeCurriculumData;
 }): GradeLevel {
-  const raw = RAW_CORRIGE_CURRICULA[config.id];
+  const raw =
+    config.rawOverride ??
+    RAW_CORRIGE_CURRICULA[config.id] ?? {
+      platform: "Rafiqi Smart",
+      level_id: config.levelId ?? config.id,
+      level_name: config.nameOverride ?? config.shortLabel,
+      trimesters: [],
+    };
   const bySubject = new Map<
     string,
     {
@@ -422,9 +433,9 @@ function buildGradeFromCorrige(config: {
 
   return {
     id: config.id,
-    levelId: raw.level_id,
-    platform: raw.platform,
-    name: raw.level_name,
+    levelId: raw.level_id || config.levelId || config.id,
+    platform: raw.platform || "Rafiqi Smart",
+    name: config.nameOverride || raw.level_name,
     shortLabel: config.shortLabel,
     badge: config.badge,
     description: config.description,
@@ -663,7 +674,179 @@ export function getLessonVerificationBadge(lesson: {
     };
   }
   return {
-    label: "مقترح • قيد التثبت",
-    className: "border-amber-200 bg-amber-50 text-amber-800",
+      label: "مقترح • قيد التثبت",
+      className: "border-amber-200 bg-amber-50 text-amber-800",
+    };
+}
+
+export interface CurriculumRuntimeOverrideConfig {
+  educational?: {
+    levels?: Array<{
+      id: string;
+      levelId: string;
+      name: string;
+      shortLabel: string;
+      cycle?: string;
+      order?: number;
+      enabled: boolean;
+      hasCurriculumData?: boolean;
+      badge?: string;
+      description?: string;
+      branchIds?: string[];
+    }>;
+    hidden_subjects?: Record<string, string[]>;
+  };
+  active_curricula?: Array<{
+    level_id: string;
+    version_label?: string;
+    payload: CorrigeCurriculumData;
+  }>;
+}
+
+const DEFAULT_LEVEL_GRADIENTS: Record<string, string> = {
+  "6-primary": "from-teal-500 to-emerald-600",
+  "8-basic": "from-blue-600 to-indigo-700",
+  "1-secondary": "from-violet-600 to-purple-700",
+};
+
+/**
+ * تطبيق الإعدادات التربوية ونسخ المناهج المعتمدة من قاعدة البيانات على قائمة المستويات
+ * دون الكتابة فوق ملفات JSON الثابتة
+ */
+export function applyPublicConfigToGrades(
+  publicConfig?: CurriculumRuntimeOverrideConfig | null
+): GradeLevel[] {
+  if (!publicConfig) return GRADES;
+
+  const activeByLevel = new Map<string, CorrigeCurriculumData>();
+  for (const item of publicConfig.active_curricula ?? []) {
+    if (item?.level_id && item?.payload) {
+      activeByLevel.set(item.level_id, item.payload);
+    }
+  }
+
+  const hiddenMap = publicConfig.educational?.hidden_subjects ?? {};
+  const managedLevels = publicConfig.educational?.levels;
+
+  if (!managedLevels || managedLevels.length === 0) {
+    return GRADES.map((grade) => {
+      const overrideRaw = activeByLevel.get(grade.levelId);
+      const hidden = new Set(hiddenMap[grade.levelId] ?? []);
+      const rebuilt = overrideRaw
+        ? buildGradeFromCorrige({
+            id: grade.id,
+            levelId: grade.levelId,
+            nameOverride: grade.name,
+            shortLabel: grade.shortLabel,
+            badge: grade.badge,
+            description: grade.description,
+            gradient: grade.gradient,
+            rawOverride: overrideRaw,
+          })
+        : grade;
+      return hidden.size > 0
+        ? {
+            ...rebuilt,
+            subjects: rebuilt.subjects.filter((s) => !hidden.has(s.id)),
+          }
+        : rebuilt;
+    });
+  }
+
+  const sortedLevels = [...managedLevels]
+    .filter((lvl) => lvl.enabled)
+    .sort((a, b) => (a.order ?? 99) - (b.order ?? 99));
+
+  const builtGrades: GradeLevel[] = sortedLevels.map((lvl) => {
+    const baseGrade = GRADES.find(
+      (g) => g.id === lvl.id || g.levelId === lvl.levelId
+    );
+    const overrideRaw =
+      activeByLevel.get(lvl.levelId) ?? activeByLevel.get(lvl.id);
+    const hidden = new Set([
+      ...(hiddenMap[lvl.levelId] ?? []),
+      ...(hiddenMap[lvl.id] ?? []),
+    ]);
+
+    const gradient =
+      baseGrade?.gradient ??
+      DEFAULT_LEVEL_GRADIENTS[lvl.id] ??
+      (lvl.cycle === "primary"
+        ? "from-emerald-500 to-teal-600"
+        : lvl.cycle === "preparatory"
+        ? "from-sky-600 to-indigo-600"
+        : "from-violet-600 to-fuchsia-700");
+
+    const built = buildGradeFromCorrige({
+      id: lvl.id,
+      levelId: lvl.levelId,
+      nameOverride: lvl.name,
+      shortLabel: lvl.shortLabel || lvl.name,
+      badge: lvl.badge || baseGrade?.badge || "المنهج التونسي",
+      description: lvl.description || baseGrade?.description || "",
+      gradient,
+      rawOverride:
+        overrideRaw ??
+        RAW_CORRIGE_CURRICULA[lvl.id] ??
+        (baseGrade ? RAW_CORRIGE_CURRICULA[baseGrade.id] : undefined),
+    });
+
+    if (hidden.size === 0) return built;
+    return {
+      ...built,
+      subjects: built.subjects.filter((s) => !hidden.has(s.id)),
+    };
+  });
+
+  return builtGrades.length > 0 ? builtGrades : GRADES;
+}
+
+/**
+ * البحث عن درس ومادته ومستواه مع دعم نسخ المناهج المعتمدة ديناميكياً في Supabase
+ */
+export function findLessonWithOverrides(
+  lessonId: string,
+  gradeId?: string,
+  subjectId?: string,
+  publicConfig?: CurriculumRuntimeOverrideConfig | null
+): {
+  grade?: GradeLevel;
+  subject?: Subject;
+  lesson?: Lesson;
+} {
+  const grades = applyPublicConfigToGrades(publicConfig);
+  const targetGrade = gradeId
+    ? grades.find((g) => g.id === gradeId || g.levelId === gradeId)
+    : undefined;
+
+  if (targetGrade && subjectId) {
+    const sub = targetGrade.subjects.find(
+      (s) => s.id === subjectId || s.name === subjectId
+    );
+    if (sub) {
+      const subLessons = sub.trimesters.flatMap((t) => t.lessons);
+      const found = resolveMigratedLessonId(lessonId, subLessons);
+      if (found) return { grade: targetGrade, subject: sub, lesson: found };
+    }
+  }
+
+  for (const g of grades) {
+    for (const s of g.subjects) {
+      const subLessons = s.trimesters.flatMap((t) => t.lessons);
+      const found = resolveMigratedLessonId(lessonId, subLessons);
+      if (found) return { grade: g, subject: s, lesson: found };
+    }
+  }
+
+  const staticFound =
+    gradeId && subjectId
+      ? getLessonById(gradeId, subjectId, lessonId)?.lesson
+      : findLessonById(lessonId);
+  return {
+    grade: targetGrade ?? (gradeId ? getGradeById(gradeId) : undefined),
+    subject:
+      targetGrade?.subjects.find((s) => s.id === subjectId) ??
+      (gradeId && subjectId ? getSubjectById(gradeId, subjectId) : undefined),
+    lesson: staticFound,
   };
 }

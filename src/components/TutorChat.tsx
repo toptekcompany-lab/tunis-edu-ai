@@ -26,16 +26,14 @@ import {
   useTutorSpeech,
 } from "@/components/SpeakMessageButton";
 import {
-  getGradeById,
-  getLessonById,
+  applyPublicConfigToGrades,
   getLessonVerificationBadge,
-  getSubjectById,
   GRADES,
   toTutorLessonPayload,
 } from "@/data/curriculum";
 import { useGamification } from "@/lib/gamification";
 import {
-  FREE_MESSAGES_LIMIT,
+  usePublicPlatformConfig,
   useSubscription,
 } from "@/lib/subscription";
 
@@ -81,15 +79,26 @@ export default function TutorChat({
   subjectId,
   lessonId,
 }: TutorChatProps) {
-  const grade = getGradeById(gradeId) ?? GRADES[0];
-  const subject = getSubjectById(grade.id, subjectId) ?? grade.subjects[0];
-  const lessonInfo = lessonId
-    ? getLessonById(grade.id, subject.id, lessonId)
+  const { config: publicConfig } = usePublicPlatformConfig();
+  const dynamicGrades = applyPublicConfigToGrades(publicConfig);
+  const grade =
+    dynamicGrades.find((g) => g.id === gradeId || g.levelId === gradeId) ??
+    GRADES[0];
+  const subject =
+    grade.subjects.find((s) => s.id === subjectId || s.name === subjectId) ??
+    grade.subjects[0];
+  const allSubjectLessons = subject?.trimesters.flatMap((t) => t.lessons) ?? [];
+  const matchedLesson = lessonId
+    ? allSubjectLessons.find(
+        (l) => l.id === lessonId || l.lesson_id === lessonId
+      )
     : undefined;
   const activeLesson =
-    lessonInfo?.lesson ?? subject.trimesters[0]?.lessons[0];
+    matchedLesson ?? subject?.trimesters[0]?.lessons[0];
   const activeTrimester =
-    lessonInfo?.trimester ?? subject.trimesters[0];
+    (matchedLesson
+      ? subject?.trimesters.find((t) => t.id === matchedLesson.trimesterId)
+      : undefined) ?? subject?.trimesters[0];
 
   const {
     state: gamification,
@@ -102,6 +111,7 @@ export default function TutorChat({
     mounted: subMounted,
     isActivated,
     remainingFree,
+    freeMessagesLimit,
     canSendUserMessage,
     consumeFreeMessage,
     deviceId,
@@ -790,8 +800,8 @@ export default function TutorChat({
               <div className="mb-2.5 flex items-center justify-between rounded-2xl border border-indigo-100 bg-indigo-50/70 px-3.5 py-2 text-xs font-bold text-indigo-900">
                 <span>
                   {remainingFree > 0
-                    ? `التجربة المجانية: متبقّي ${remainingFree} من ${FREE_MESSAGES_LIMIT} رسائل`
-                    : "انتهت الرسائل المجانية الثلاث للتجربة"}
+                    ? `التجربة المجانية: متبقّي ${remainingFree} من ${freeMessagesLimit} رسائل`
+                    : `انتهت الرسائل المجانية (${freeMessagesLimit}) للتجربة`}
                 </span>
                 <button
                   type="button"

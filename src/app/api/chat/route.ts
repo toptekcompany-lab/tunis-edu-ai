@@ -4,10 +4,7 @@ import {
   LessonContextData,
 } from "@/lib/gemini";
 import {
-  findLessonById,
-  getGradeById,
-  getLessonById,
-  getSubjectById,
+  findLessonWithOverrides,
   toTutorLessonPayload,
 } from "@/data/curriculum";
 import { getSupabaseServerClient, isSupabaseConfigured } from "@/lib/supabase";
@@ -19,8 +16,17 @@ import {
 } from "@/lib/educationalGuard";
 import { checkGuardRateLimit, recordRejectedAttempt } from "@/lib/rateLimiter";
 import { runGuardedTutorEngine } from "@/lib/aiEngine";
+import {
+  getPublicPlatformConfigServer,
+  getRuntimeAiSettings,
+  getUsageQuotaTotalsServer,
+} from "@/lib/adminConfigStore";
 
-const FREE_MESSAGES_LIMIT = 3;
+function sanitizeErrorDetails(raw: string): string {
+  return raw
+    .replace(/AIza[0-9A-Za-z_-]{15,}/g, "[REDACTED_KEY]")
+    .replace(/sk-[0-9A-Za-z_-]{15,}/g, "[REDACTED_KEY]");
+}
 
 interface IncomingHistoryMessage {
   role: "user" | "assistant";
@@ -161,7 +167,43 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 2. التحقق من حدود طول المدخلات وحجم وصيغة الصورة
+    // 2. جلب الإعدادات الحية من قاعدة البيانات وحدود الاستهلاك دون الحاجة لإعادة النشر
+    const [aiSettings, publicConfig, quotaTotals] = await Promise.all([
+      getRuntimeAiSettings(),
+      getPublicPlatformConfigServer(),
+      getUsageQuotaTotalsServer(),
+    ]);
+
+    const overDailyReq =
+      aiSettings.daily_request_limit > 0 &&
+      quotaTotals.daily_requests >= aiSettings.daily_request_limit;
+    const overDailyTokens =
+      aiSettings.daily_token_limit > 0 &&
+      quotaTotals.daily_tokens >= aiSettings.daily_token_limit;
+    const overMonthlyTokens =
+      aiSettings.monthly_token_limit > 0 &&
+      quotaTotals.monthly_tokens >= aiSettings.monthly_token_limit;
+    const overMonthlyBudget =
+      aiSettings.monthly_budget_usd > 0 &&
+      quotaTotals.monthly_cost_usd >= aiSettings.monthly_budget_usd;
+
+    if (
+      overDailyReq ||
+      overDailyTokens ||
+      overMonthlyTokens ||
+      overMonthlyBudget
+    ) {
+      return NextResponse.json(
+        {
+          error:
+            "بلغت المنصة سقف الاستهلاك اليومي أو الشهري المحدد من الإدارة مؤقتاً. يرجى المحاولة لاحقاً.",
+          quotaExceeded: true,
+        },
+        { status: 429 }
+      );
+    }
+
+    // 3. التحقق من حدود طول المدخلات وحجم وصيغة الصورة
     const trimmedMessage = message?.trim() || "";
     if (trimmedMessage.length > GUARD_LIMITS.maxMessageChars) {
       return NextResponse.json(
@@ -180,12 +222,11 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 3. إرسال الدرس ذي الصلة فقط بدل كامل قاعدة البيانات
-    const lessonInfo = lessonId
-      ? getLessonById(gradeId, subjectId, lessonId)
-      : undefined;
-    const directJsonLesson =
-      lessonInfo?.lesson ?? (lessonId ? findLessonById(lessonId) : undefined);
+    // 4. إرسال الدرس ذي الصلة فقط (مع دعم نسخ المناهج المعتمدة في قاعدة البيانات)
+    const resolvedFromCurriculum = lessonId
+      ? findLessonWithOverrides(lessonId, gradeId, subjectId, publicConfig)
+      : findLessonWithOverrides("", gradeId, subjectId, publicConfig);
+    const directJsonLesson = resolvedFromCurriculum.lesson;
 
     const resolvedLessonData: LessonContextData | undefined = directJsonLesson
       ? toTutorLessonPayload(directJsonLesson)
@@ -203,7 +244,10 @@ export async function POST(req: NextRequest) {
       );
     }
 
-    // 4. طبقة Educational Guard قبل استدعاء محرك الذكاء الاصطناعي الرئيسي وقبل خصم التجربة المجانية
+    const activeRefusalMessage =
+      aiSettings.refusal_message?.trim() || UNIFIED_REFUSAL_MESSAGE;
+
+    // 5. طبقة Educational Guard قبل استدعاء محرك الذكاء الاصطناعي الرئيسي وقبل خصم التجربة المجانية
     const guardDecision = classifyEducationalInput({
       message: trimmedMessage,
       history: history.slice(-GUARD_LIMITS.maxHistoryTurns),
@@ -215,12 +259,13 @@ export async function POST(req: NextRequest) {
       hasImage: Boolean(imageBase64),
       imageBase64,
       imageMimeType,
+      customRefusalMessage: activeRefusalMessage,
     });
 
     if (guardDecision.classification !== "EDUCATIONAL") {
       recordRejectedAttempt(rateLimitKeys);
       return NextResponse.json({
-        reply: guardDecision.reply || UNIFIED_REFUSAL_MESSAGE,
+        reply: guardDecision.reply || activeRefusalMessage,
         starsEarned: 0,
         guardStatus: guardDecision.classification,
         guardReason: guardDecision.reason,
@@ -228,16 +273,22 @@ export async function POST(req: NextRequest) {
       });
     }
 
-    // 5. التحقق من حد الـ 3 رسائل مجانية في الخلفية للأسئلة التربوية فقط
+    // 6. التحقق من حد الرسائل المجانية الديناميكي في الخلفية للأسئلة التربوية فقط
+    const freeMessagesLimit = Math.max(
+      0,
+      Math.round(publicConfig.subscription.free_messages_limit ?? 3)
+    );
     let isActivated = false;
     const freeUsed = Number(req.cookies.get("rafiqi_free_used")?.value || "0");
     if (!isAutoStart) {
       isActivated = await checkServerActivation(req, activationKey, deviceId);
-      if (!isActivated && freeUsed >= FREE_MESSAGES_LIMIT) {
+      if (!isActivated && freeUsed >= freeMessagesLimit) {
         return NextResponse.json(
           {
             error:
-              "انتهت الرسائل المجانية الثلاث للتجربة. يرجى إدخال مفتاح التفعيل للمتابعة.",
+              freeMessagesLimit === 0
+                ? "التجربة المجانية متوقفة حالياً. يرجى إدخال مفتاح التفعيل للمتابعة."
+                : `انتهت الرسائل المجانية (${freeMessagesLimit}) للتجربة. يرجى إدخال مفتاح التفعيل للمتابعة.`,
             requiresActivation: true,
           },
           { status: 402 }
@@ -245,8 +296,8 @@ export async function POST(req: NextRequest) {
       }
     }
 
-    const grade = getGradeById(gradeId);
-    const subject = getSubjectById(gradeId, subjectId);
+    const grade = resolvedFromCurriculum.grade;
+    const subject = resolvedFromCurriculum.subject;
 
     const resolvedSubjectName =
       resolvedLessonData?.subject ??
@@ -255,7 +306,10 @@ export async function POST(req: NextRequest) {
       "مادة دراسية";
 
     const resolvedLessonTitle =
-      resolvedLessonData?.title ?? lessonInfo?.lesson.title;
+      resolvedLessonData?.title ?? directJsonLesson?.title;
+
+    const resolvedTrimesterName =
+      resolvedLessonData?.trimester ?? directJsonLesson?.trimester;
 
     const hasAnyImageInConversation =
       Boolean(imageBase64) ||
@@ -266,13 +320,16 @@ export async function POST(req: NextRequest) {
       gradeName: grade?.name ?? "السنة السادسة ابتدائي",
       subjectId,
       subjectName: resolvedSubjectName,
-      trimesterName:
-        resolvedLessonData?.trimester ??
-        lessonInfo?.trimester.key ??
-        lessonInfo?.trimester.name,
+      trimesterName: resolvedTrimesterName,
       lessonTitle: resolvedLessonTitle,
       lessonData: resolvedLessonData,
       hasImage: hasAnyImageInConversation,
+      runtimePolicy: {
+        simplificationStyle: aiSettings.simplification_style,
+        teachingLanguagePolicy: aiSettings.teaching_language_policy,
+        customTutorInstructions: aiSettings.custom_tutor_instructions,
+        refusalMessage: activeRefusalMessage,
+      },
     });
 
     let userPrompt = trimmedMessage;
@@ -283,7 +340,7 @@ export async function POST(req: NextRequest) {
         "هذه صورة لتمرين من كرّاسي، أرجو قراءته وتبسيطه لي ومساعدتي على حلّه خطوة بخطوة.";
     }
 
-    // 6. تشغيل محرك الذكاء الاصطناعي الموحّد (Gemini / OpenAI) مع فحص المخرجات وتسجيل Tokens
+    // 7. تشغيل محرك الذكاء الاصطناعي الموحّد (Gemini / OpenAI) مع فحص المخرجات وتسجيل Tokens
     const engineResult = await runGuardedTutorEngine({
       systemInstruction,
       history,
@@ -295,11 +352,22 @@ export async function POST(req: NextRequest) {
       subjectId,
       classification: guardDecision.classification,
       sessionSeed: deviceId || activationKey || clientIp,
+      runtimeOptions: {
+        primaryProvider: aiSettings.primary_provider,
+        fallbackEnabled: aiSettings.fallback_enabled,
+        autoSelectByDifficulty: aiSettings.auto_select_by_difficulty,
+        geminiModel: aiSettings.gemini_model,
+        openaiModel: aiSettings.openai_model,
+        approvedGeminiModels: aiSettings.approved_gemini_models,
+        approvedOpenAiModels: aiSettings.approved_openai_models,
+      },
     });
 
     const isModelRefusal =
       engineResult.reply.trim() === UNIFIED_REFUSAL_MESSAGE ||
-      engineResult.reply.includes(UNIFIED_REFUSAL_MESSAGE);
+      engineResult.reply.includes(UNIFIED_REFUSAL_MESSAGE) ||
+      engineResult.reply.trim() === activeRefusalMessage ||
+      engineResult.reply.includes(activeRefusalMessage);
 
     if (isModelRefusal) {
       recordRejectedAttempt(rateLimitKeys);
@@ -361,7 +429,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json(
       {
         error: userFriendlyError,
-        details: errMessage,
+        details: sanitizeErrorDetails(errMessage),
       },
       { status: isMissingKey ? 503 : 500 }
     );

@@ -40,6 +40,16 @@ export interface LessonContextData {
   common_mistakes?: string;
 }
 
+export interface TutorRuntimePolicy {
+  simplificationStyle?: "very_simple" | "balanced" | "exam_focused";
+  teachingLanguagePolicy?:
+    | "official_per_grade"
+    | "arabic_with_french_terms"
+    | "bilingual";
+  customTutorInstructions?: string;
+  refusalMessage?: string;
+}
+
 export interface TutorPromptContext {
   gradeId: string;
   gradeName: string;
@@ -49,6 +59,7 @@ export interface TutorPromptContext {
   lessonTitle?: string;
   lessonData?: LessonContextData;
   hasImage?: boolean;
+  runtimePolicy?: TutorRuntimePolicy;
 }
 
 /**
@@ -239,7 +250,27 @@ ${ctx.lessonData.common_mistakes ? `- الأخطاء الشائعة التي ي�
 - إذا تضمّنت الصورة محاولة حلّ مكتوبة من التلميذ، أثنِ على ما أصاب فيه أوّلًا ثم نبهه بلطف إلى موضع الخطأ واسأله كيف يمكن تصحيحه دون كشف النتيجة النهائية دفعة واحدة.`
     : "";
 
-  return `${buildGuardrailsSystemAddendum().trim()}
+  const simplificationDirective =
+    ctx.runtimePolicy?.simplificationStyle === "very_simple"
+      ? "- أسلوب التبسيط الإداري المفعّل: استعمل أبسط عبارات ممكنة، أمثلة يومية قريبة جداً، وتدرّج بطيء خطوة بخطوة لتلاميذ الدعم."
+      : ctx.runtimePolicy?.simplificationStyle === "exam_focused"
+      ? "- أسلوب التحضير الإداري المفعّل: ركّز على منهجية الفروض التونسية والتأليفي وسُلّم التنقيط وتنبيهات الأخطاء الشائعة."
+      : "";
+
+  const languagePolicyDirective =
+    ctx.runtimePolicy?.teachingLanguagePolicy === "arabic_with_french_terms"
+      ? "- سياسة اللغة المفعّلة: اشرح بالعربية السلسة مع إرفاق المصطلحات العلمية الأساسية بالفرنسية."
+      : ctx.runtimePolicy?.teachingLanguagePolicy === "bilingual"
+      ? "- سياسة اللغة المفعّلة: قدّم المفهوم بالفرنسية/الإنجليزية متبوعاً بترجمة وشرح عربي وافٍ."
+      : "";
+
+  const adminCustomSection = ctx.runtimePolicy?.customTutorInstructions?.trim()
+    ? `
+توجيهات بيداغوجية إضافية من لوحة الإدارة (تُطبّق دون تجاوز قواعد الحماية والأمان أعلاه):
+${ctx.runtimePolicy.customTutorInstructions.trim()}`
+    : "";
+
+  return `${buildGuardrailsSystemAddendum(ctx.runtimePolicy?.refusalMessage).trim()}
 
 أنت "رفيقي الذكي"، معلّم افتراضي صبور ومحفّز متخصص حصرياً في المناهج الرسمية التونسية للمستويات: السادسة ابتدائي، الثامنة أساسي، والأولى ثانوي (اعتماداً على ملفات JSON المعتمدة داخل مجلد data والمراجع التربوية التونسية الموثوقة).
 
@@ -256,6 +287,9 @@ ${gradeRule.trim()}
 توجيهات المادة والتكيّف اللغوي:
 ${subjectRule.trim()}
 ${scientificBilingualRule}
+${simplificationDirective}
+${languagePolicyDirective}
+${adminCustomSection}
 ${imageStrictRule}
 
 القواعد البيداغوجية الإلزامية:

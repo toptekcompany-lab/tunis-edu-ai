@@ -22,6 +22,7 @@ import LessonTutorWidget, {
   SixthGradeLesson,
 } from "@/components/LessonTutorWidget";
 import {
+  applyPublicConfigToGrades,
   getLessonVerificationBadge,
   GRADES,
   GradeId,
@@ -30,9 +31,16 @@ import {
   TRIMESTERS,
 } from "@/data/curriculum";
 import { useGamification } from "@/lib/gamification";
+import { usePublicPlatformConfig } from "@/lib/subscription";
 
 export default function HomePage() {
   const { state, mounted, getLessonProgress } = useGamification();
+  const { config: publicConfig } = usePublicPlatformConfig();
+
+  const availableGrades = useMemo(
+    () => applyPublicConfigToGrades(publicConfig),
+    [publicConfig]
+  );
 
   const [selectedGradeId, setSelectedGradeId] = useState<GradeId>("6-primary");
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(
@@ -45,8 +53,11 @@ export default function HomePage() {
   const lessonWorkspaceRef = useRef<HTMLElement | null>(null);
 
   const activeGrade = useMemo(
-    () => GRADES.find((g) => g.id === selectedGradeId) ?? GRADES[0],
-    [selectedGradeId]
+    () =>
+      availableGrades.find((g) => g.id === selectedGradeId) ??
+      availableGrades[0] ??
+      GRADES[0],
+    [availableGrades, selectedGradeId]
   );
 
   const totalGradeLessons = useMemo(
@@ -59,7 +70,7 @@ export default function HomePage() {
     [activeGrade]
   );
 
-  const activeSubject: Subject = useMemo(
+  const activeSubject: Subject | undefined = useMemo(
     () =>
       activeGrade.subjects.find((s) => s.id === selectedSubjectId) ??
       activeGrade.subjects[0],
@@ -67,7 +78,7 @@ export default function HomePage() {
   );
 
   const subjectAllLessons = useMemo(
-    () => activeSubject.trimesters.flatMap((t) => t.lessons),
+    () => activeSubject?.trimesters.flatMap((t) => t.lessons) ?? [],
     [activeSubject]
   );
 
@@ -77,7 +88,10 @@ export default function HomePage() {
   }, [subjectAllLessons, selectedTrimester]);
 
   const handleSelectGrade = (gradeId: GradeId) => {
-    const nextGrade = GRADES.find((g) => g.id === gradeId) ?? GRADES[0];
+    const nextGrade =
+      availableGrades.find((g) => g.id === gradeId) ??
+      availableGrades[0] ??
+      GRADES[0];
     setSelectedGradeId(gradeId);
     setSelectedSubjectId(nextGrade.subjects[0]?.id ?? "arabic");
     setSelectedTrimester("الكل");
@@ -187,7 +201,7 @@ export default function HomePage() {
               </div>
 
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
-                {GRADES.map((grade) => {
+                {availableGrades.map((grade) => {
                   const isActive = selectedGradeId === grade.id;
                   const count = grade.subjects.reduce(
                     (sum, s) =>
@@ -267,15 +281,17 @@ export default function HomePage() {
                 دروسها حسب الثلاثيات
               </p>
             </div>
-            <span className="rounded-full bg-teal-100 px-3 py-1 text-xs font-extrabold text-teal-800">
-              المادة المختارة: {activeSubject.name}
-            </span>
+            {activeSubject && (
+              <span className="rounded-full bg-teal-100 px-3 py-1 text-xs font-extrabold text-teal-800">
+                المادة المختارة: {activeSubject.name}
+              </span>
+            )}
           </div>
 
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {activeGrade.subjects.map((subject) => {
               const allSubLessons = subject.trimesters.flatMap((t) => t.lessons);
-              const isSelected = activeSubject.id === subject.id;
+              const isSelected = activeSubject?.id === subject.id;
               const avgProgress =
                 mounted && allSubLessons.length > 0
                   ? Math.round(
@@ -347,54 +363,55 @@ export default function HomePage() {
           ref={lessonsSectionRef}
           className="mx-auto max-w-6xl px-4 pt-8 sm:px-6"
         >
-          <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
-            <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-              <div className="flex items-center gap-2.5">
-                <div
-                  className={`flex h-9 w-9 items-center justify-center rounded-xl text-white ${activeSubject.accentColor}`}
-                >
-                  <SubjectIcon name={activeSubject.iconName} className="h-5 w-5" />
-                </div>
-                <div>
-                  <h2 className="text-lg font-extrabold text-slate-900">
-                    2. دروس مادة {activeSubject.name} ({activeGrade.name})
-                  </h2>
-                  <p className="text-xs text-slate-500">
-                    اضغط على أي درس لعرض قاعدته ومفاهيمه وتوثيقه وبدء الشرح
-                    الذكي
-                  </p>
-                </div>
-              </div>
-              <span className="rounded-xl bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
-                {filteredLessons.length} دروس متوفرة
-              </span>
-            </div>
-
-            {/* أزرار التصفية حسب الثلاثي */}
-            <div className="mb-5 flex flex-wrap items-center gap-2">
-              {["الكل", ...TRIMESTERS.map((t) => t.name)].map((trim) => {
-                const active = selectedTrimester === trim;
-                return (
-                  <button
-                    key={trim}
-                    type="button"
-                    onClick={() => {
-                      setSelectedTrimester(trim);
-                      setSelectedLesson(null);
-                    }}
-                    className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
-                      active
-                        ? "bg-teal-600 text-white shadow-xs"
-                        : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-300 hover:bg-white"
-                    }`}
+          {activeSubject ? (
+            <div className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6">
+              <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2.5">
+                  <div
+                    className={`flex h-9 w-9 items-center justify-center rounded-xl text-white ${activeSubject.accentColor}`}
                   >
-                    {trim}
-                  </button>
-                );
-              })}
-            </div>
+                    <SubjectIcon name={activeSubject.iconName} className="h-5 w-5" />
+                  </div>
+                  <div>
+                    <h2 className="text-lg font-extrabold text-slate-900">
+                      2. دروس مادة {activeSubject.name} ({activeGrade.name})
+                    </h2>
+                    <p className="text-xs text-slate-500">
+                      اضغط على أي درس لعرض قاعدته ومفاهيمه وتوثيقه وبدء الشرح
+                      الذكي
+                    </p>
+                  </div>
+                </div>
+                <span className="rounded-xl bg-slate-100 px-3 py-1 text-xs font-bold text-slate-700">
+                  {filteredLessons.length} دروس متوفرة
+                </span>
+              </div>
 
-            <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
+              {/* أزرار التصفية حسب الثلاثي */}
+              <div className="mb-5 flex flex-wrap items-center gap-2">
+                {["الكل", ...TRIMESTERS.map((t) => t.name)].map((trim) => {
+                  const active = selectedTrimester === trim;
+                  return (
+                    <button
+                      key={trim}
+                      type="button"
+                      onClick={() => {
+                        setSelectedTrimester(trim);
+                        setSelectedLesson(null);
+                      }}
+                      className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
+                        active
+                          ? "bg-teal-600 text-white shadow-xs"
+                          : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-300 hover:bg-white"
+                      }`}
+                    >
+                      {trim}
+                    </button>
+                  );
+                })}
+              </div>
+
+              <div className="grid gap-3 md:grid-cols-2 lg:grid-cols-3">
               {filteredLessons.map((lesson, idx) => {
                 const isActive = selectedLesson?.id === lesson.id;
                 const progress = mounted ? getLessonProgress(lesson.id) : 0;
@@ -477,6 +494,16 @@ export default function HomePage() {
               })}
             </div>
           </div>
+          ) : (
+            <div className="rounded-3xl border border-dashed border-slate-300 bg-white p-8 text-center">
+              <p className="text-sm font-extrabold text-slate-800">
+                لا يوجد محتوى دروس معتمد لهذا المستوى بعد.
+              </p>
+              <p className="mt-1 text-xs text-slate-500">
+                يمكن للمدير استيراد ملف JSON واعتماده من لوحة الإدارة ليظهر هنا مباشرة.
+              </p>
+            </div>
+          )}
         </section>
 
         {/* الخطوة 3: تفاصيل الدرس + التوثيق + المعلم الذكي */}
@@ -638,7 +665,7 @@ export default function HomePage() {
               </h2>
             </div>
             <div className="grid gap-3 sm:grid-cols-3">
-              {GRADES.map((grade) => (
+              {availableGrades.map((grade) => (
                 <Link
                   key={grade.id}
                   href={`/grade/${grade.id}`}
@@ -659,8 +686,16 @@ export default function HomePage() {
       </main>
 
       <footer className="border-t border-slate-200/80 bg-white/70 py-5 text-center text-xs text-slate-500">
-        رفيقي التونسي — جميع الثلاثيات (6 ابتدائي، 8 أساسي، 1 ثانوي) • يعمل
-        بتقنية Google Gemini
+        <span>
+          رفيقي التونسي — المنصة التعليمية الذكية للمناهج التونسية
+        </span>
+        <span className="mx-2 text-slate-300">•</span>
+        <Link
+          href="/admin"
+          className="font-semibold text-slate-500 transition hover:text-teal-700"
+        >
+          لوحة الإدارة
+        </Link>
       </footer>
     </div>
   );

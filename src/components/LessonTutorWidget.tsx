@@ -21,10 +21,7 @@ import {
   useTutorSpeech,
 } from "@/components/SpeakMessageButton";
 import { useGamification } from "@/lib/gamification";
-import {
-  FREE_MESSAGES_LIMIT,
-  useSubscription,
-} from "@/lib/subscription";
+import { useSubscription } from "@/lib/subscription";
 import type { LessonContextData } from "@/lib/gemini";
 import { toTutorLessonPayload } from "@/data/curriculum";
 
@@ -137,7 +134,7 @@ export default function LessonTutorWidget({
   gradeId = "6-primary",
 }: {
   lesson: SixthGradeLesson;
-  gradeId?: "6-primary" | "8-basic" | "1-secondary";
+  gradeId?: string;
 }) {
   const { awardExerciseSuccess, advanceLessonReading, getLessonProgress, mounted } =
     useGamification();
@@ -145,6 +142,7 @@ export default function LessonTutorWidget({
     mounted: subMounted,
     isActivated,
     remainingFree,
+    freeMessagesLimit,
     canSendUserMessage,
     consumeFreeMessage,
     deviceId,
@@ -593,8 +591,8 @@ export default function LessonTutorWidget({
           <div className="mb-2 flex items-center justify-between rounded-xl border border-indigo-100 bg-indigo-50/70 px-3 py-1.5 text-[11px] font-bold text-indigo-900">
             <span>
               {remainingFree > 0
-                ? `التجربة المجانية: متبقّي ${remainingFree} من ${FREE_MESSAGES_LIMIT} رسائل`
-                : "انتهت الرسائل المجانية الثلاث للتجربة"}
+                ? `التجربة المجانية: متبقّي ${remainingFree} من ${freeMessagesLimit} رسائل`
+                : `انتهت الرسائل المجانية (${freeMessagesLimit}) للتجربة`}
             </span>
             <button
               type="button"

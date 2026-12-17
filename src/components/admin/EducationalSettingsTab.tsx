@@ -77,6 +77,7 @@ export default function EducationalSettingsTab({
     "draft"
   );
   const [importJsonText, setImportJsonText] = useState("");
+  const [importFileName, setImportFileName] = useState("");
   const [importing, setImporting] = useState(false);
 
   // تحرير نسخة ودروسها
@@ -167,7 +168,12 @@ export default function EducationalSettingsTab({
   const handleAddLevel = () => {
     if (!newLevelName.trim() || !newLevelSlug.trim()) return;
     const slug = newLevelSlug.trim().toLowerCase().replace(/\s+/g, "-");
-    if (levels.some((l) => l.id === slug || l.levelId === slug)) {
+    const levelId = slug.replace(/-/g, "_");
+    if (!/^[a-z0-9]+(?:[-_][a-z0-9]+)*$/.test(slug)) {
+      onNotice("error", "استعمل الحروف اللاتينية والأرقام والشرطة في معرّف المستوى.");
+      return;
+    }
+    if (levels.some((l) => l.id === slug || l.levelId === levelId)) {
       onNotice("error", "معرّف المستوى موجود مسبقاً.");
       return;
     }
@@ -175,12 +181,12 @@ export default function EducationalSettingsTab({
       ...prev,
       {
         id: slug,
-        levelId: slug.replace(/-/g, "_"),
+        levelId,
         name: newLevelName.trim(),
         shortLabel: newLevelName.trim().slice(0, 14),
         cycle: newLevelCycle,
-        order: prev.length + 1,
-        enabled: true,
+        order: Math.max(0, ...prev.map((l) => l.order)) + 1,
+        enabled: false,
         hasCurriculumData: false,
         badge: "مضاف حديثاً",
         description: `منهج ${newLevelName.trim()}`,
@@ -188,6 +194,8 @@ export default function EducationalSettingsTab({
     ]);
     setNewLevelName("");
     setNewLevelSlug("");
+    setImportLevelId(levelId);
+    onNotice("success", "أُضيف المستوى إلى القائمة. احفظ الهيكلة ثم ارفع المنهج وفعّل المستوى بعد المراجعة.");
   };
 
   const handleAddBranch = () => {
@@ -217,8 +225,25 @@ export default function EducationalSettingsTab({
   const handleFileUpload = async (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    const text = await file.text();
-    setImportJsonText(text);
+    e.target.value = "";
+    try {
+      const text = await file.text();
+      const parsed = JSON.parse(text.replace(/^\uFEFF/, "")) as Partial<CorrigeCurriculumData> | null;
+      if (!parsed || typeof parsed.level_id !== "string" || !Array.isArray(parsed.trimesters)) {
+        throw new Error("يجب أن يتضمن الملف level_id وقائمة trimesters.");
+      }
+      const match = levels.find((l) => l.levelId === parsed.level_id);
+      if (!match) {
+        throw new Error("معرّف المستوى في الملف غير موجود في الهيكلة التربوية.");
+      }
+      setImportLevelId(match.levelId);
+      setImportFileName(file.name);
+      setImportJsonText(text.replace(/^\uFEFF/, ""));
+    } catch (err) {
+      setImportFileName("");
+      setImportJsonText("");
+      onNotice("error", err instanceof Error ? err.message : "تعذر قراءة ملف JSON.");
+    }
   };
 
   const handleImportJson = async (e: React.FormEvent) => {
@@ -247,6 +272,7 @@ export default function EducationalSettingsTab({
         `تم التحقق واستيراد المنهج بنجاح (${res.lessonCount} درساً، ${res.subjectCount} مادة) بحالة ${importStatus}.`
       );
       setImportJsonText("");
+      setImportFileName("");
       setImportVersionLabel("");
       setImportChangeNote("");
       await onRefresh();
@@ -362,6 +388,12 @@ export default function EducationalSettingsTab({
               الأصلية
             </p>
           </div>
+          <a
+            href="#curriculum-json-import"
+            className="inline-flex items-center gap-2 rounded-2xl bg-teal-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-teal-700"
+          >
+            <Upload className="h-4 w-4" /> رفع ملف JSON للمنهج
+          </a>
           <button
             type="button"
             disabled={savingStructure}
@@ -446,6 +478,13 @@ export default function EducationalSettingsTab({
                 placeholder="الشارة التوضيحية"
                 className="mt-2 w-full rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-semibold text-slate-700"
               />
+              <a
+                href="#curriculum-json-import"
+                onClick={() => setImportLevelId(lvl.levelId)}
+                className="mt-2 inline-flex items-center gap-1 rounded-xl border border-teal-200 bg-white px-3 py-2 text-xs font-bold text-teal-800"
+              >
+                <Upload className="h-4 w-4" /> رفع JSON لهذا المستوى
+              </a>
             </div>
           ))}
         </div>
@@ -579,6 +618,7 @@ export default function EducationalSettingsTab({
 
       {/* 2. استيراد ملفات JSON والتحقق منها دون لمس data/*.json */}
       <form
+        id="curriculum-json-import"
         onSubmit={handleImportJson}
         className="rounded-3xl border border-slate-200 bg-white p-5 shadow-xs sm:p-6"
       >
@@ -607,8 +647,15 @@ export default function EducationalSettingsTab({
           </label>
         </div>
 
+        {importFileName && (
+          <p className="mb-3 break-all text-xs font-semibold text-teal-800" dir="ltr">{importFileName}</p>
+        )}
+        <p className="mb-3 text-xs text-slate-600">
+          احفظ الهيكلة أولاً إن أضفت مستوى جديداً. اختر ملفاً يحتوي على معرّف المستوى المطابق، ثم احفظه كمسودة قبل الاعتماد والتفعيل.
+        </p>
         <div className="grid gap-3 sm:grid-cols-4">
           <select
+            aria-label="المستوى الدراسي"
             value={importLevelId}
             onChange={(e) => setImportLevelId(e.target.value)}
             className="rounded-xl border border-slate-200 bg-slate-50 px-3 py-2 text-xs font-bold"

@@ -104,6 +104,18 @@ export async function POST(req: NextRequest) {
       }
 
       const targetLevelId = body.level_id?.trim() || validation.data.level_id;
+      if (targetLevelId !== validation.data.level_id) {
+        return NextResponse.json(
+          { error: "معرّف المستوى داخل JSON لا يطابق المستوى المختار." },
+          { status: 400 }
+        );
+      }
+      if (validation.lessonCount === 0) {
+        return NextResponse.json(
+          { error: "ملف المنهج لا يحتوي على دروس." },
+          { status: 400 }
+        );
+      }
       const versionLabel =
         body.version_label?.trim() ||
         `v-${new Date().toISOString().slice(0, 10)}`;

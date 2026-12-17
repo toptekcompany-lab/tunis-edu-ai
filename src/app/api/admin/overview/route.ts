@@ -129,7 +129,16 @@ export async function GET(req: NextRequest) {
       aiSettings,
       quotaTotals,
       promptVersions: (promptRes.data ?? []) as SystemPromptVersionRecord[],
-      educationalSettings: eduRes.data ?? DEFAULT_EDUCATIONAL_SETTINGS,
+      educationalSettings: {
+        ...DEFAULT_EDUCATIONAL_SETTINGS,
+        ...eduRes.data,
+        levels: eduRes.data?.levels?.length
+          ? eduRes.data.levels
+          : DEFAULT_EDUCATIONAL_SETTINGS.levels,
+        branches: eduRes.data?.branches?.length
+          ? eduRes.data.branches
+          : DEFAULT_EDUCATIONAL_SETTINGS.branches,
+      },
       curriculumVersions: (curRes.data ?? []) as CurriculumVersionRecord[],
       baselineCurricula,
       subscriptionSettings: subRes.data ?? DEFAULT_SUBSCRIPTION_SETTINGS,

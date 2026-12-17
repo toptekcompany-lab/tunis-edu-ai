@@ -266,35 +266,80 @@ ALTER TABLE public.admin_audit_logs ENABLE ROW LEVEL SECURITY;
 -- سياسات وصول صارمة: المدراء المخوّلون فقط (منع التلاميذ والزوار تماماً)
 DROP POLICY IF EXISTS admin_only_admin_users ON public.admin_users;
 CREATE POLICY admin_only_admin_users ON public.admin_users
-  FOR ALL USING (public.is_rafiqi_admin()) WITH CHECK (public.is_rafiqi_admin());
+  FOR ALL TO authenticated
+  USING (public.is_rafiqi_admin())
+  WITH CHECK (public.is_rafiqi_admin());
 
 DROP POLICY IF EXISTS admin_only_ai_settings ON public.ai_settings;
 CREATE POLICY admin_only_ai_settings ON public.ai_settings
-  FOR ALL USING (public.is_rafiqi_admin()) WITH CHECK (public.is_rafiqi_admin());
+  FOR ALL TO authenticated
+  USING (public.is_rafiqi_admin())
+  WITH CHECK (public.is_rafiqi_admin());
 
 DROP POLICY IF EXISTS admin_only_prompt_versions ON public.system_prompt_versions;
 CREATE POLICY admin_only_prompt_versions ON public.system_prompt_versions
-  FOR ALL USING (public.is_rafiqi_admin()) WITH CHECK (public.is_rafiqi_admin());
+  FOR ALL TO authenticated
+  USING (public.is_rafiqi_admin())
+  WITH CHECK (public.is_rafiqi_admin());
 
 DROP POLICY IF EXISTS admin_only_educational_settings ON public.educational_settings;
 CREATE POLICY admin_only_educational_settings ON public.educational_settings
-  FOR ALL USING (public.is_rafiqi_admin()) WITH CHECK (public.is_rafiqi_admin());
+  FOR ALL TO authenticated
+  USING (public.is_rafiqi_admin())
+  WITH CHECK (public.is_rafiqi_admin());
 
 DROP POLICY IF EXISTS admin_only_curriculum_versions ON public.curriculum_versions;
 CREATE POLICY admin_only_curriculum_versions ON public.curriculum_versions
-  FOR ALL USING (public.is_rafiqi_admin()) WITH CHECK (public.is_rafiqi_admin());
+  FOR ALL TO authenticated
+  USING (public.is_rafiqi_admin())
+  WITH CHECK (public.is_rafiqi_admin());
 
 DROP POLICY IF EXISTS admin_only_subscription_settings ON public.subscription_settings;
 CREATE POLICY admin_only_subscription_settings ON public.subscription_settings
-  FOR ALL USING (public.is_rafiqi_admin()) WITH CHECK (public.is_rafiqi_admin());
+  FOR ALL TO authenticated
+  USING (public.is_rafiqi_admin())
+  WITH CHECK (public.is_rafiqi_admin());
 
 DROP POLICY IF EXISTS admin_only_usage_logs ON public.usage_logs;
 CREATE POLICY admin_only_usage_logs ON public.usage_logs
-  FOR ALL USING (public.is_rafiqi_admin()) WITH CHECK (public.is_rafiqi_admin());
+  FOR ALL TO authenticated
+  USING (public.is_rafiqi_admin())
+  WITH CHECK (public.is_rafiqi_admin());
 
 DROP POLICY IF EXISTS admin_only_audit_logs ON public.admin_audit_logs;
 CREATE POLICY admin_only_audit_logs ON public.admin_audit_logs
-  FOR ALL USING (public.is_rafiqi_admin()) WITH CHECK (public.is_rafiqi_admin());
+  FOR ALL TO authenticated
+  USING (public.is_rafiqi_admin())
+  WITH CHECK (public.is_rafiqi_admin());
+
+-- صلاحيات الوصول على مستوى الجداول والدوال
+REVOKE ALL ON TABLE
+  public.admin_users,
+  public.ai_settings,
+  public.system_prompt_versions,
+  public.educational_settings,
+  public.curriculum_versions,
+  public.subscription_settings,
+  public.usage_logs,
+  public.admin_audit_logs
+FROM anon;
+
+GRANT SELECT, INSERT, UPDATE, DELETE ON TABLE
+  public.admin_users,
+  public.ai_settings,
+  public.system_prompt_versions,
+  public.educational_settings,
+  public.curriculum_versions,
+  public.subscription_settings,
+  public.usage_logs,
+  public.admin_audit_logs
+TO authenticated;
+
+GRANT EXECUTE ON FUNCTION public.get_public_platform_config() TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.log_ai_usage_safe(TEXT, TEXT, TEXT, TEXT, TEXT, TEXT, INTEGER, INTEGER, INTEGER, NUMERIC, BOOLEAN, TEXT, INTEGER) TO anon, authenticated;
+GRANT EXECUTE ON FUNCTION public.get_usage_quota_totals() TO anon, authenticated;
+REVOKE ALL ON FUNCTION public.is_rafiqi_admin() FROM PUBLIC, anon;
+GRANT EXECUTE ON FUNCTION public.is_rafiqi_admin() TO authenticated;
 
 -- ============================================================================
 -- ملاحظة تفعيل أول مدير:

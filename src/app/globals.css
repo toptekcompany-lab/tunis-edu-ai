@@ -2,11 +2,13 @@
 @import "katex/dist/katex.min.css";
 
 @theme {
-  --font-sans: var(--font-cairo), var(--font-tajawal), system-ui, sans-serif;
-  --font-display: var(--font-tajawal), var(--font-cairo), system-ui, sans-serif;
+  --font-sans: var(--font-cairo-latin), var(--font-cairo-arabic), var(--font-tajawal-latin), var(--font-tajawal-arabic), system-ui, sans-serif;
+  --font-display: var(--font-tajawal-latin), var(--font-tajawal-arabic), var(--font-cairo-latin), var(--font-cairo-arabic), system-ui, sans-serif;
 }
 
 :root {
+  --font-cairo: var(--font-cairo-latin), var(--font-cairo-arabic);
+  --font-tajawal: var(--font-tajawal-latin), var(--font-tajawal-arabic);
   --bg-page: #f4f7f6;
   --bg-card: #ffffff;
   --text-primary: #132a2e;

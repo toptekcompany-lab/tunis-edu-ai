@@ -28,8 +28,10 @@ import {
 import {
   getGradeById,
   getLessonById,
+  getLessonVerificationBadge,
   getSubjectById,
   GRADES,
+  toTutorLessonPayload,
 } from "@/data/curriculum";
 import { useGamification } from "@/lib/gamification";
 import {
@@ -336,7 +338,9 @@ export default function TutorChat({
           subjectId: subject.id,
           subjectName: subject.name,
           lessonId: activeLesson?.id,
-          lessonData: activeLesson,
+          lessonData: activeLesson
+            ? toTutorLessonPayload(activeLesson)
+            : undefined,
           imageBase64: imagePayload?.dataUrl,
           imageMimeType: imagePayload?.mimeType,
           activationKey: activation?.activationKey,
@@ -426,6 +430,9 @@ export default function TutorChat({
 
           {(() => {
             const sideDir: "ltr" | "rtl" = activeLesson?.dir ?? subject.dir;
+            const docBadge = activeLesson
+              ? getLessonVerificationBadge(activeLesson)
+              : null;
             return (
               <>
                 <h2
@@ -434,43 +441,74 @@ export default function TutorChat({
                     sideDir === "ltr" ? "text-left" : "text-right"
                   }`}
                 >
-                  {activeLesson?.title ?? subject.name}
+                  <MathText
+                    content={activeLesson?.title ?? subject.name}
+                    dir={sideDir}
+                    inline
+                  />
                 </h2>
                 {activeTrimester && (
                   <p className="mt-0.5 text-xs font-semibold text-slate-500">
-                    {activeTrimester.key}
+                    {activeTrimester.name}
                   </p>
                 )}
                 {activeLesson && (
-                  <div className="mt-2.5 rounded-xl border border-teal-100 bg-white/90 p-3">
-                    <p className="mb-1.5 text-[11px] font-extrabold text-teal-900">
-                      محتوى المحور في التوزيع الرسمي
-                    </p>
-                    {activeLesson.isArray ? (
-                      <ul
-                        dir={sideDir}
-                        className={`space-y-1.5 text-xs text-slate-700 ${
-                          sideDir === "ltr" ? "text-left" : "text-right"
-                        }`}
-                      >
-                        {activeLesson.core_concepts.map((item, idx) => (
-                          <li key={idx} className="flex items-start gap-1.5">
-                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p
-                        dir={sideDir}
-                        className={`text-xs leading-relaxed text-slate-700 ${
-                          sideDir === "ltr" ? "text-left" : "text-right"
-                        }`}
-                      >
-                        {activeLesson.key_rule}
+                  <>
+                    <div className="mt-2.5 rounded-xl border border-teal-100 bg-white/90 p-3">
+                      <p className="mb-1 text-[11px] font-extrabold text-teal-900">
+                        القاعدة الجوهرية
                       </p>
+                      <MathText
+                        content={activeLesson.key_rule || activeLesson.summary}
+                        dir={sideDir}
+                        className="text-xs text-slate-700"
+                      />
+                    </div>
+                    {activeLesson.core_concepts.length > 0 && (
+                      <div className="mt-2">
+                        <p className="mb-1 text-[11px] font-extrabold text-slate-700">
+                          المفاهيم الأساسية
+                        </p>
+                        <ul
+                          dir={sideDir}
+                          className={`space-y-1 text-[11px] text-slate-600 ${
+                            sideDir === "ltr" ? "text-left" : "text-right"
+                          }`}
+                        >
+                          {activeLesson.core_concepts.map((concept, idx) => (
+                            <li key={idx} className="flex items-start gap-1.5">
+                              <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
+                              <div className="min-w-0 flex-1">
+                                <MathText content={concept} dir={sideDir} inline />
+                              </div>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
                     )}
-                  </div>
+                    {docBadge && (
+                      <div className="mt-2.5 space-y-1 rounded-xl border border-slate-200/80 bg-white p-2.5 text-[11px]">
+                        <span
+                          className={`inline-block rounded-full border px-2 py-0.5 text-[10px] font-bold ${docBadge.className}`}
+                        >
+                          {docBadge.label}
+                        </span>
+                        <p className="font-semibold text-slate-600">
+                          المصدر: {activeLesson.source_title}
+                        </p>
+                        {activeLesson.source_url && (
+                          <a
+                            href={activeLesson.source_url}
+                            target="_blank"
+                            rel="noreferrer"
+                            className="inline-block font-bold text-teal-700 hover:underline"
+                          >
+                            رابط المرجع ↗
+                          </a>
+                        )}
+                      </div>
+                    )}
+                  </>
                 )}
               </>
             );

@@ -26,10 +26,26 @@ import {
   useSubscription,
 } from "@/lib/subscription";
 import type { LessonContextData } from "@/lib/gemini";
+import { toTutorLessonPayload } from "@/data/curriculum";
 
 export interface SixthGradeLesson extends LessonContextData {
   id: string;
   subject: string;
+  dir?: "rtl" | "ltr";
+  source_id?: string;
+  source_type?: string;
+  source_title?: string;
+  source_url?: string | null;
+  source_year?: number | string | null;
+  source_page?: number | string | null;
+  curriculum_status?: string;
+  documented_trimester?: number | string | null;
+  trimester_status?: string;
+  verified_for_2026_2027?: boolean;
+  content_verified?: boolean;
+  verification_note?: string;
+  previous_trimester?: number | string | null;
+  previous_title?: string | null;
 }
 
 interface ChatMessage {
@@ -202,7 +218,7 @@ export default function LessonTutorWidget({
           subjectId: mapSubjectToId(targetLesson.subject),
           subjectName: targetLesson.subject,
           lessonId: targetLesson.id,
-          lessonData: targetLesson,
+          lessonData: toTutorLessonPayload(targetLesson),
           isAutoStart: true,
         }),
       });
@@ -387,7 +403,7 @@ export default function LessonTutorWidget({
           subjectId,
           subjectName: lesson.subject,
           lessonId: lesson.id,
-          lessonData: lesson,
+          lessonData: toTutorLessonPayload(lesson),
           imageBase64: imagePayload?.dataUrl,
           imageMimeType: imagePayload?.mimeType,
           activationKey: activation?.activationKey,

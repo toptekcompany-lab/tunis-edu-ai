@@ -26,6 +26,7 @@ export interface LessonContextData {
   source?: string;
   language_of_instruction?: string;
   module?: string;
+  axisName?: string;
   title: string;
   title_ar?: string;
   title_fr?: string;
@@ -54,20 +55,26 @@ export interface TutorPromptContext {
  */
 function normalizeSubjectKey(subjectId: string, subjectName: string): string {
   const combined = `${subjectId} ${subjectName}`.trim();
-  if (/math|الرياضيات/i.test(combined)) return "math";
-  if (/french|الفرنسية/i.test(combined)) return "french";
-  if (/english|الإنجليزية|الانجليزية/i.test(combined)) return "english";
-  if (/chemistry|الكيمياء/i.test(combined)) return "chemistry";
-  if (/physics|الفيزياء|الفيزيائية/i.test(combined)) return "physics";
-  if (/science|svt|الإيقاظ|علوم الحياة/i.test(combined)) return "science";
-  if (/technolog|التكنولوجيا|التكنولوجية/i.test(combined)) return "technology";
-  if (/arabic|العربية/i.test(combined)) return "arabic";
-  if (/history|التاريخ/i.test(combined) && !/الجغرافيا/i.test(combined)) return "history";
-  if (/geography|الجغرافيا/i.test(combined) && !/التاريخ/i.test(combined)) return "geography";
-  if (/history|التاريخ|الجغرافيا/i.test(combined)) return "history-geo";
-  if (/islamic|التربية الإسلامية|التفكير الإسلامي/i.test(combined)) return "islamic";
-  if (/civic|التربية المدنية/i.test(combined)) return "civic";
-  if (/info|computer|الإعلامية/i.test(combined)) return "info";
+  if (/math/i.test(combined) || /الرياضيات/.test(combined)) return "math";
+  if (/french|français/i.test(combined) || /الفرنسية/.test(combined)) return "french";
+  if (/english/i.test(combined) || /الإنجليزية|الانجليزية/.test(combined)) return "english";
+  if (/chemistry/i.test(combined) || /الكيمياء/.test(combined)) return "chemistry";
+  if (/physic|physique/i.test(combined) || /الفيزياء|الفيزيائية/.test(combined)) return "physics";
+  if (/science|svt/i.test(combined) || /الإيقاظ|علوم الحياة/.test(combined)) return "science";
+  if (/technolog/i.test(combined) || /التكنولوجيا|التكنولوجية/.test(combined)) return "technology";
+  if (/arabic/i.test(combined) || /العربية/.test(combined)) return "arabic";
+  if (/history/i.test(combined) || (/التاريخ/.test(combined) && !/الجغرافيا/.test(combined))) return "history";
+  if (/geography/i.test(combined) || (/الجغرافيا/.test(combined) && !/التاريخ/.test(combined))) return "geography";
+  if (/التاريخ/.test(combined) && /الجغرافيا/.test(combined)) return "history-geo";
+  if (
+    (/islamic/i.test(combined) && /civic/i.test(combined)) ||
+    ((/التربية الإسلامية|التفكير الإسلامي/.test(combined)) && /المدنية/.test(combined))
+  ) {
+    return "islamic-civic";
+  }
+  if (/islamic/i.test(combined) || /التربية الإسلامية|التفكير الإسلامي/.test(combined)) return "islamic";
+  if (/civic/i.test(combined) || /التربية المدنية/.test(combined)) return "civic";
+  if (/info|computer/i.test(combined) || /الإعلامية/.test(combined)) return "info";
   return subjectId;
 }
 
@@ -153,6 +160,10 @@ const SUBJECT_INSTRUCTIONS: Record<string, string> = {
   civic: `
 - التخصص: التربية المدنية (وفق البرنامج التونسي).
 - اربط المفاهيم بمواقف يومية ملموسة في المدرسة والحيّ والإدارة التونسية لتعزيز السلوك المدني المسؤول.`,
+
+  "islamic-civic": `
+- التخصص: التربية الإسلامية / التفكير الإسلامي والتربية المدنية (وفق البرنامج التونسي).
+- بسّط المفاهيم الشرعية والقيم الأخلاقية بأسلوب واضح ومتوازن، واربط مفاهيم المواطنة والدستور والمؤسسات التونسية بمواقف عملية مسؤولة.`,
 
   info: `
 - التخصص: الإعلامية والخوارزميات والبرمجة (وفق البرنامج التونسي).

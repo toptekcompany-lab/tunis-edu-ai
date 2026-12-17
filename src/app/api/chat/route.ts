@@ -181,7 +181,9 @@ export async function POST(req: NextRequest) {
       subjectId,
       subjectName: resolvedSubjectName,
       trimesterName:
-        resolvedLessonData?.trimester ?? lessonInfo?.trimester.name,
+        resolvedLessonData?.trimester ??
+        lessonInfo?.trimester.key ??
+        lessonInfo?.trimester.name,
       lessonTitle: resolvedLessonTitle,
       lessonData: resolvedLessonData,
       hasImage: hasAnyImageInConversation,

@@ -1,80 +1,77 @@
-import lessons6NewRaw from "./lessons_6new.json";
-import lessons8NewRaw from "./lessons_8new.json";
-import lessons1SecNewRaw from "./lessons_1secnew.json";
+import grade6AnnualRaw from "../../data/التوزيع_السنوي_السنة_السادسة_ابتدائي_تونس.json";
+import grade8AnnualRaw from "../../data/التوزيع_السنوي_السنة_الثامنة_أساسي_تونس.json";
+import grade1SecAnnualRaw from "../../data/التوزيع_السنوي_السنة_الأولى_ثانوي_تونس.json";
 
 export type GradeId = "6-primary" | "8-basic" | "1-secondary";
 export type LevelId = "6eme_primaire" | "8eme_base" | "1ere_secondaire";
 export type TrimesterId = "t1" | "t2" | "t3";
+export type TrimesterKey =
+  | "الثلاثي الأول (1er Trimestre)"
+  | "الثلاثي الثاني (2ème Trimestre)"
+  | "الثلاثي الثالث (3ème Trimestre)";
 export type TrimesterName = "الثلاثي الأول" | "الثلاثي الثاني" | "الثلاثي الثالث";
 export type InstructionLanguage = "ar" | "fr" | "en";
+export type TextDirection = "rtl" | "ltr";
 
 /**
- * البنية الخام للدرس داخل ملفات المنهاج الجديدة (lessons_*new.json)
+ * البنية الخام الدقيقة لملفات التوزيع السنوي الثلاثة في مجلد data/
  */
-export interface CurriculumLessonNode {
-  lesson_id: string;
+export type RawAxisValue = string | string[];
+export type RawTrimesterAxes = Record<string, RawAxisValue>;
+
+export interface RawAnnualSubject {
+  subject: string;
+  trimesters: Record<string, RawTrimesterAxes>;
+}
+
+export interface RawAnnualCurriculum {
   title: string;
-  title_ar?: string;
-  trimester?: TrimesterName;
-  language?: InstructionLanguage;
-  language_of_instruction?: InstructionLanguage;
-  core_concepts: string[];
-  key_rule: string;
-  example?: string;
-  explanation_ar?: string;
-  common_mistakes?: string;
-  source?: string;
+  subtitle: string;
+  source_file: string;
+  subjects: RawAnnualSubject[];
 }
 
-export interface CurriculumSubjectNode {
-  subject_id: string;
-  subject_name: string;
-  lessons: CurriculumLessonNode[];
-}
-
-export interface CurriculumTrimesterNode {
-  trimester_number: 1 | 2 | 3;
-  trimester_name: TrimesterName;
-  subjects: CurriculumSubjectNode[];
-}
-
-export interface LevelCurriculumData {
-  platform: string;
-  level_id: LevelId;
-  level_name: string;
-  trimesters: CurriculumTrimesterNode[];
+export interface AxisEntry {
+  id: string;
+  axisName: string;
+  rawValue: RawAxisValue;
+  isArray: boolean;
+  items: string[];
+  dir: TextDirection;
 }
 
 /**
- * النموذج الموحّد للدرس المستعمل عبر الواجهات وواجهات الذكاء الاصطناعي
+ * النموذج الموحّد للدرس/المحور المستخرج حرفياً من ملفات التوزيع السنوي الرسمية
  */
 export interface Lesson {
   lesson_id: string;
   id: string;
-  platform: string;
+  gradeId: GradeId;
   level_id: LevelId;
   level_name: string;
-  gradeId: GradeId;
   subjectId: string;
+  /** الاسم الرسمي للمادة تماماً كما ورد في ملف التوزيع السنوي */
   subject: string;
-  subject_fr?: string;
-  trimester: TrimesterName;
   trimesterId: TrimesterId;
   trimesterNumber: 1 | 2 | 3;
+  trimester: TrimesterKey;
+  trimesterShort: TrimesterName;
   language: InstructionLanguage;
   language_of_instruction: InstructionLanguage;
+  dir: TextDirection;
+  /** عنوان المحور كما ورد حرفياً في الملف */
   title: string;
-  title_ar?: string;
+  axisName: string;
+  rawValue: RawAxisValue;
+  isArray: boolean;
+  /** عناصر الدرس سواء كان قيمة نصية مفردة أو مصفوفة دروس */
   core_concepts: string[];
+  /** النص التلخيصي الرسمي للمحور كما ورد في الملف */
   key_rule: string;
-  // حقول متوافقة مع مكونات المحادثة والملخصات الحالية
   summary: string;
   rules: string[];
-  example?: string;
-  explanation_ar?: string;
-  common_mistakes?: string;
-  durationMinutes: number;
   difficulty: "سهل" | "متوسط" | "متقدم";
+  durationMinutes: number;
   samplePrompt: string;
   source: string;
 }
@@ -82,15 +79,20 @@ export interface Lesson {
 export interface TrimesterContent {
   id: TrimesterId;
   number: 1 | 2 | 3;
+  key: TrimesterKey;
   name: TrimesterName;
+  axes: AxisEntry[];
   lessons: Lesson[];
 }
 
 export interface Subject {
   id: string;
+  /** الاسم الرسمي للمادة تماماً كما هو في ملف JSON */
   name: string;
-  nameFr?: string;
-  shortDesc: string;
+  language: InstructionLanguage;
+  dir: TextDirection;
+  hasExplanation: boolean;
+  explanationPath: string;
   iconName:
     | "calculator"
     | "atom"
@@ -101,7 +103,8 @@ export interface Subject {
     | "landmark"
     | "cpu"
     | "wrench"
-    | "languages";
+    | "languages"
+    | "scale";
   accentColor: string;
   bgSoft: string;
   borderSoft: string;
@@ -112,342 +115,447 @@ export interface Subject {
 export interface GradeLevel {
   id: GradeId;
   levelId: LevelId;
-  platform: string;
   name: string;
   shortLabel: string;
+  officialTitle: string;
+  officialSubtitle: string;
+  sourceFile: string;
   badge: string;
   description: string;
-  ageRange: string;
   gradient: string;
   subjects: Subject[];
 }
 
-export const TRIMESTERS: { id: TrimesterId; number: 1 | 2 | 3; name: TrimesterName }[] = [
-  { id: "t1", number: 1, name: "الثلاثي الأول" },
-  { id: "t2", number: 2, name: "الثلاثي الثاني" },
-  { id: "t3", number: 3, name: "الثلاثي الثالث" },
+export const RAW_ANNUAL_DATA: Record<GradeId, RawAnnualCurriculum> = {
+  "6-primary": grade6AnnualRaw as unknown as RawAnnualCurriculum,
+  "8-basic": grade8AnnualRaw as unknown as RawAnnualCurriculum,
+  "1-secondary": grade1SecAnnualRaw as unknown as RawAnnualCurriculum,
+};
+
+export const TRIMESTERS: {
+  id: TrimesterId;
+  number: 1 | 2 | 3;
+  key: TrimesterKey;
+  name: TrimesterName;
+}[] = [
+  {
+    id: "t1",
+    number: 1,
+    key: "الثلاثي الأول (1er Trimestre)",
+    name: "الثلاثي الأول",
+  },
+  {
+    id: "t2",
+    number: 2,
+    key: "الثلاثي الثاني (2ème Trimestre)",
+    name: "الثلاثي الثاني",
+  },
+  {
+    id: "t3",
+    number: 3,
+    key: "الثلاثي الثالث (3ème Trimestre)",
+    name: "الثلاثي الثالث",
+  },
 ];
 
-export const RAW_CURRICULA: Record<GradeId, LevelCurriculumData> = {
-  "6-primary": lessons6NewRaw as unknown as LevelCurriculumData,
-  "8-basic": lessons8NewRaw as unknown as LevelCurriculumData,
-  "1-secondary": lessons1SecNewRaw as unknown as LevelCurriculumData,
-};
-
-const TRIMESTER_ID_BY_NUMBER: Record<number, TrimesterId> = {
-  1: "t1",
-  2: "t2",
-  3: "t3",
-};
-
-const SUBJECT_FR_NAMES: Record<string, string> = {
-  arabic: "Langue arabe",
-  french: "Français",
-  english: "Anglais",
-  math: "Mathématiques",
-  science: "Éveil scientifique",
-  svt: "Sciences de la vie et de la terre",
-  physics: "Sciences physiques",
-  chemistry: "Chimie",
-  history: "Histoire",
-  geography: "Géographie",
-  islamic_education: "Éducation islamique",
-  islamic_thinking: "Pensée islamique",
-  civic_education: "Éducation civique",
-  computer_science: "Informatique",
-  technology: "Technologie",
-};
-
-const SUBJECT_STYLES: Record<
+const SUBJECT_META_BY_OFFICIAL_NAME: Record<
   string,
-  Omit<Subject, "id" | "name" | "nameFr" | "trimesters">
+  {
+    id: string;
+    language: InstructionLanguage;
+    iconName: Subject["iconName"];
+    accentColor: string;
+    bgSoft: string;
+    borderSoft: string;
+    textAccent: string;
+  }
 > = {
-  arabic: {
-    shortDesc: "النحو والصرف، دراسة النصوص والإنتاج الكتابي",
+  "اللغة العربية": {
+    id: "arabic",
+    language: "ar",
     iconName: "book",
     accentColor: "bg-amber-600",
     bgSoft: "bg-amber-50",
     borderSoft: "border-amber-200",
     textAccent: "text-amber-800",
   },
-  french: {
-    shortDesc: "Compréhension, grammaire, conjugaison et expression écrite",
-    iconName: "languages",
-    accentColor: "bg-indigo-600",
-    bgSoft: "bg-indigo-50",
-    borderSoft: "border-indigo-200",
-    textAccent: "text-indigo-700",
-  },
-  english: {
-    shortDesc: "Reading comprehension, grammar, vocabulary and writing",
-    iconName: "globe",
-    accentColor: "bg-sky-600",
-    bgSoft: "bg-sky-50",
-    borderSoft: "border-sky-200",
-    textAccent: "text-sky-700",
-  },
-  math: {
-    shortDesc: "الحساب، الجبر، الهندسة، الدوال والإحصاء",
+  "الرياضيات": {
+    id: "math",
+    language: "ar",
     iconName: "calculator",
     accentColor: "bg-teal-600",
     bgSoft: "bg-teal-50",
     borderSoft: "border-teal-200",
     textAccent: "text-teal-700",
   },
-  science: {
-    shortDesc: "جسم الإنسان، الدارة الكهربائية، المادة والبيئة",
-    iconName: "leaf",
+  Mathématiques: {
+    id: "math",
+    language: "fr",
+    iconName: "calculator",
+    accentColor: "bg-teal-600",
+    bgSoft: "bg-teal-50",
+    borderSoft: "border-teal-200",
+    textAccent: "text-teal-700",
+  },
+  "الإيقاظ العلمي": {
+    id: "science",
+    language: "ar",
+    iconName: "flask",
     accentColor: "bg-emerald-600",
     bgSoft: "bg-emerald-50",
     borderSoft: "border-emerald-200",
     textAccent: "text-emerald-700",
   },
-  svt: {
-    shortDesc: "Nutrition, reproduction, cellule, écosystèmes et géologie",
-    iconName: "leaf",
-    accentColor: "bg-emerald-600",
-    bgSoft: "bg-emerald-50",
-    borderSoft: "border-emerald-200",
-    textAccent: "text-emerald-700",
-  },
-  physics: {
-    shortDesc: "Électricité, mécanique, optique, matière et énergie",
+  "العلوم الفيزيائية": {
+    id: "physics",
+    language: "ar",
     iconName: "atom",
     accentColor: "bg-indigo-600",
     bgSoft: "bg-indigo-50",
     borderSoft: "border-indigo-200",
     textAccent: "text-indigo-700",
   },
-  chemistry: {
-    shortDesc: "Atomes, ions, mole, solutions aqueuses et réactions chimiques",
-    iconName: "flask",
-    accentColor: "bg-purple-600",
-    bgSoft: "bg-purple-50",
-    borderSoft: "border-purple-200",
-    textAccent: "text-purple-700",
+  "Sciences Physiques": {
+    id: "physics",
+    language: "fr",
+    iconName: "atom",
+    accentColor: "bg-indigo-600",
+    bgSoft: "bg-indigo-50",
+    borderSoft: "border-indigo-200",
+    textAccent: "text-indigo-700",
   },
-  history: {
-    shortDesc: "التاريخ التونسي والعربي والعالمي عبر العصور",
+  "علوم الحياة والأرض": {
+    id: "svt",
+    language: "ar",
+    iconName: "leaf",
+    accentColor: "bg-emerald-600",
+    bgSoft: "bg-emerald-50",
+    borderSoft: "border-emerald-200",
+    textAccent: "text-emerald-700",
+  },
+  "Sciences de la Vie et de la Terre (SVT)": {
+    id: "svt",
+    language: "fr",
+    iconName: "leaf",
+    accentColor: "bg-emerald-600",
+    bgSoft: "bg-emerald-50",
+    borderSoft: "border-emerald-200",
+    textAccent: "text-emerald-700",
+  },
+  Français: {
+    id: "french",
+    language: "fr",
+    iconName: "languages",
+    accentColor: "bg-indigo-600",
+    bgSoft: "bg-indigo-50",
+    borderSoft: "border-indigo-200",
+    textAccent: "text-indigo-700",
+  },
+  English: {
+    id: "english",
+    language: "en",
+    iconName: "globe",
+    accentColor: "bg-sky-600",
+    bgSoft: "bg-sky-50",
+    borderSoft: "border-sky-200",
+    textAccent: "text-sky-700",
+  },
+  "التاريخ": {
+    id: "history",
+    language: "ar",
     iconName: "landmark",
     accentColor: "bg-orange-600",
     bgSoft: "bg-orange-50",
     borderSoft: "border-orange-200",
     textAccent: "text-orange-800",
   },
-  geography: {
-    shortDesc: "المجال التونسي والمغاربي والسكان والموارد العالمية",
+  "الجغرافيا": {
+    id: "geography",
+    language: "ar",
     iconName: "globe",
     accentColor: "bg-amber-700",
     bgSoft: "bg-amber-50",
     borderSoft: "border-amber-200",
     textAccent: "text-amber-900",
   },
-  islamic_education: {
-    shortDesc: "القرآن الكريم، العقيدة، العبادات والأخلاق الإسلامية",
+  "التربية الإسلامية": {
+    id: "islamic_education",
+    language: "ar",
     iconName: "book",
     accentColor: "bg-cyan-700",
     bgSoft: "bg-cyan-50",
     borderSoft: "border-cyan-200",
     textAccent: "text-cyan-900",
   },
-  islamic_thinking: {
-    shortDesc: "المقاصد الشرعية، الاجتهاد، العقل والقيم الإنسانية",
-    iconName: "book",
-    accentColor: "bg-cyan-700",
-    bgSoft: "bg-cyan-50",
-    borderSoft: "border-cyan-200",
-    textAccent: "text-cyan-900",
-  },
-  civic_education: {
-    shortDesc: "المواطنة، الدستور، المؤسسات والحقوق والواجبات",
-    iconName: "book",
+  "التربية المدنية": {
+    id: "civic_education",
+    language: "ar",
+    iconName: "scale",
     accentColor: "bg-violet-600",
     bgSoft: "bg-violet-50",
     borderSoft: "border-violet-200",
     textAccent: "text-violet-800",
   },
-  computer_science: {
-    shortDesc: "Algorithmique, Python, tableurs, réseaux et développement Web",
-    iconName: "cpu",
-    accentColor: "bg-cyan-600",
+  "التربية الإسلامية والمدنية": {
+    id: "islamic_civic",
+    language: "ar",
+    iconName: "scale",
+    accentColor: "bg-cyan-700",
     bgSoft: "bg-cyan-50",
     borderSoft: "border-cyan-200",
-    textAccent: "text-cyan-700",
+    textAccent: "text-cyan-900",
   },
-  technology: {
-    shortDesc: "Analyse fonctionnelle, dessin technique, logique et GRAFCET",
+  "التفكير الإسلامي والتربية المدنية": {
+    id: "islamic_thinking_civic",
+    language: "ar",
+    iconName: "scale",
+    accentColor: "bg-cyan-700",
+    bgSoft: "bg-cyan-50",
+    borderSoft: "border-cyan-200",
+    textAccent: "text-cyan-900",
+  },
+  "التربية التكنولوجية": {
+    id: "technology",
+    language: "ar",
     iconName: "wrench",
     accentColor: "bg-slate-700",
     bgSoft: "bg-slate-100",
     borderSoft: "border-slate-300",
     textAccent: "text-slate-800",
   },
+  Technologie: {
+    id: "technology",
+    language: "fr",
+    iconName: "wrench",
+    accentColor: "bg-slate-700",
+    bgSoft: "bg-slate-100",
+    borderSoft: "border-slate-300",
+    textAccent: "text-slate-800",
+  },
+  "الإعلامية": {
+    id: "computer_science",
+    language: "ar",
+    iconName: "cpu",
+    accentColor: "bg-cyan-600",
+    bgSoft: "bg-cyan-50",
+    borderSoft: "border-cyan-200",
+    textAccent: "text-cyan-700",
+  },
+  Informatique: {
+    id: "computer_science",
+    language: "fr",
+    iconName: "cpu",
+    accentColor: "bg-cyan-600",
+    bgSoft: "bg-cyan-50",
+    borderSoft: "border-cyan-200",
+    textAccent: "text-cyan-700",
+  },
 };
 
-function inferInstructionLanguage(
-  gradeId: GradeId,
-  subjectId: string,
-  explicit?: InstructionLanguage
+const EXPLANATION_SUPPORTED_SUBJECT_IDS = new Set([
+  "arabic",
+  "math",
+  "science",
+  "physics",
+  "svt",
+  "french",
+  "english",
+  "history",
+  "geography",
+  "islamic_education",
+  "civic_education",
+  "islamic_civic",
+  "islamic_thinking_civic",
+  "technology",
+  "computer_science",
+]);
+
+/**
+ * تحديد لغة المادة الرسمية من اسمها كما ورد في التوزيع السنوي
+ */
+export function getOfficialSubjectLanguage(
+  subjectName: string
 ): InstructionLanguage {
-  if (explicit) return explicit;
-  if (subjectId === "french") return "fr";
-  if (subjectId === "english") return "en";
-  if (
-    gradeId === "1-secondary" &&
-    ["math", "physics", "chemistry", "svt", "computer_science", "technology"].includes(
-      subjectId
-    )
-  ) {
-    return "fr";
+  const mapped = SUBJECT_META_BY_OFFICIAL_NAME[subjectName]?.language;
+  if (mapped) return mapped;
+  const arCount = subjectName.match(/[\u0600-\u06FF]/g)?.length ?? 0;
+  const latinCount = subjectName.match(/[A-Za-zÀ-ÿ]/g)?.length ?? 0;
+  if (latinCount > arCount) {
+    return /english/i.test(subjectName) ? "en" : "fr";
   }
   return "ar";
 }
 
-function flattenCurriculumLessons(
-  gradeId: GradeId,
-  curriculum: LevelCurriculumData
-): Lesson[] {
-  const lessons: Lesson[] = [];
-
-  for (const trim of curriculum.trimesters) {
-    const trimesterId = TRIMESTER_ID_BY_NUMBER[trim.trimester_number] ?? "t1";
-    const trimesterName = trim.trimester_name;
-
-    for (const sub of trim.subjects) {
-      for (const rawLesson of sub.lessons) {
-        const lang = inferInstructionLanguage(
-          gradeId,
-          sub.subject_id,
-          rawLesson.language ?? rawLesson.language_of_instruction
-        );
-        const isUpperLang = lang === "fr" || lang === "en";
-        const difficulty: "سهل" | "متوسط" | "متقدم" =
-          trim.trimester_number === 3
-            ? "متقدم"
-            : trim.trimester_number === 1
-            ? "سهل"
-            : "متوسط";
-
-        lessons.push({
-          lesson_id: rawLesson.lesson_id,
-          id: rawLesson.lesson_id,
-          platform: curriculum.platform,
-          level_id: curriculum.level_id,
-          level_name: curriculum.level_name,
-          gradeId,
-          subjectId: sub.subject_id,
-          subject: sub.subject_name,
-          subject_fr: SUBJECT_FR_NAMES[sub.subject_id],
-          trimester: rawLesson.trimester ?? trimesterName,
-          trimesterId,
-          trimesterNumber: trim.trimester_number,
-          language: lang,
-          language_of_instruction: lang,
-          title: rawLesson.title,
-          title_ar: rawLesson.title_ar,
-          core_concepts: rawLesson.core_concepts,
-          key_rule: rawLesson.key_rule,
-          summary: rawLesson.key_rule,
-          rules: rawLesson.core_concepts,
-          example: rawLesson.example,
-          explanation_ar: rawLesson.explanation_ar,
-          common_mistakes: rawLesson.common_mistakes,
-          durationMinutes: gradeId === "1-secondary" ? 35 : 25,
-          difficulty,
-          samplePrompt: isUpperLang
-            ? `اشرح لي درس "${rawLesson.title}" خطوة بخطوة مع تبسيط المفاهيم الأساسية بالعربية وإعطائي تمريناً تطبيقياً.`
-            : `اشرح لي درس "${rawLesson.title}" بأسلوب مبسط مع مثال تطبيقي من البرنامج التونسي.`,
-          source: rawLesson.source || "TakiAcademy / CNP",
-        });
-      }
-    }
-  }
-
-  return lessons;
+/**
+ * ضبط اتجاه العرض التلقائي للمادة أو النص (LTR للفرنسية/الإنجليزية وRTL للعربية)
+ */
+export function getOfficialSubjectDirection(
+  subjectName: string
+): TextDirection {
+  const lang = getOfficialSubjectLanguage(subjectName);
+  return lang === "fr" || lang === "en" ? "ltr" : "rtl";
 }
 
+function buildGradeFromOfficialData(config: {
+  id: GradeId;
+  levelId: LevelId;
+  name: string;
+  shortLabel: string;
+  badge: string;
+  gradient: string;
+}): GradeLevel {
+  const raw = RAW_ANNUAL_DATA[config.id];
+
+  const subjects: Subject[] = raw.subjects.map((rawSubject) => {
+    const meta = SUBJECT_META_BY_OFFICIAL_NAME[rawSubject.subject];
+    const subjectId = meta?.id ?? rawSubject.subject;
+    const language = getOfficialSubjectLanguage(rawSubject.subject);
+    const dir = getOfficialSubjectDirection(rawSubject.subject);
+    const hasExplanation = EXPLANATION_SUPPORTED_SUBJECT_IDS.has(subjectId);
+    const explanationPath = hasExplanation
+      ? `/tutor?grade=${config.id}&subject=${subjectId}`
+      : "";
+
+    const trimesters: TrimesterContent[] = TRIMESTERS.map((trimMeta) => {
+      const rawAxes = rawSubject.trimesters[trimMeta.key] ?? {};
+      const entries = Object.entries(rawAxes);
+
+      const axes: AxisEntry[] = entries.map(([axisName, rawValue], idx) => {
+        const isArray = Array.isArray(rawValue);
+        const items = isArray ? rawValue : [rawValue];
+        return {
+          id: `${config.id}_${subjectId}_${trimMeta.id}_ax${idx}`,
+          axisName,
+          rawValue,
+          isArray,
+          items,
+          dir,
+        };
+      });
+
+      const lessons: Lesson[] = axes.map((axis) => {
+        const joinedText = axis.items.join(" • ");
+        const difficulty: Lesson["difficulty"] =
+          trimMeta.number === 1
+            ? "سهل"
+            : trimMeta.number === 2
+            ? "متوسط"
+            : "متقدم";
+
+        return {
+          lesson_id: axis.id,
+          id: axis.id,
+          gradeId: config.id,
+          level_id: config.levelId,
+          level_name: config.name,
+          subjectId,
+          subject: rawSubject.subject,
+          trimesterId: trimMeta.id,
+          trimesterNumber: trimMeta.number,
+          trimester: trimMeta.key,
+          trimesterShort: trimMeta.name,
+          language,
+          language_of_instruction: language,
+          dir,
+          title: axis.axisName,
+          axisName: axis.axisName,
+          rawValue: axis.rawValue,
+          isArray: axis.isArray,
+          core_concepts: axis.items,
+          key_rule: joinedText,
+          summary: joinedText,
+          rules: axis.items,
+          difficulty,
+          durationMinutes: config.id === "1-secondary" ? 35 : 25,
+          samplePrompt: `اشرح لي محور "${axis.axisName}" في مادة "${rawSubject.subject}" (${trimMeta.key}) مع تبسيط الدروس المذكورة: ${joinedText}`,
+          source: raw.source_file,
+        };
+      });
+
+      return {
+        id: trimMeta.id,
+        number: trimMeta.number,
+        key: trimMeta.key,
+        name: trimMeta.name,
+        axes,
+        lessons,
+      };
+    });
+
+    return {
+      id: subjectId,
+      name: rawSubject.subject,
+      language,
+      dir,
+      hasExplanation,
+      explanationPath,
+      iconName: meta?.iconName ?? "book",
+      accentColor: meta?.accentColor ?? "bg-teal-600",
+      bgSoft: meta?.bgSoft ?? "bg-teal-50",
+      borderSoft: meta?.borderSoft ?? "border-teal-200",
+      textAccent: meta?.textAccent ?? "text-teal-700",
+      trimesters,
+    };
+  });
+
+  return {
+    id: config.id,
+    levelId: config.levelId,
+    name: config.name,
+    shortLabel: config.shortLabel,
+    officialTitle: raw.title,
+    officialSubtitle: raw.subtitle,
+    sourceFile: raw.source_file,
+    badge: config.badge,
+    description: raw.subtitle,
+    gradient: config.gradient,
+    subjects,
+  };
+}
+
+export const GRADES: GradeLevel[] = [
+  buildGradeFromOfficialData({
+    id: "6-primary",
+    levelId: "6eme_primaire",
+    name: "السادسة ابتدائي",
+    shortLabel: "6 ابتدائي",
+    badge: "التعليم الابتدائي • 9 مواد",
+    gradient: "from-teal-500 to-emerald-600",
+  }),
+  buildGradeFromOfficialData({
+    id: "8-basic",
+    levelId: "8eme_base",
+    name: "الثامنة أساسي",
+    shortLabel: "8 أساسي",
+    badge: "التعليم الأساسي • 11 مادة",
+    gradient: "from-sky-500 to-indigo-600",
+  }),
+  buildGradeFromOfficialData({
+    id: "1-secondary",
+    levelId: "1ere_secondaire",
+    name: "الأولى ثانوي جذع مشترك",
+    shortLabel: "1 ثانوي",
+    badge: "التعليم الثانوي • 11 مادة",
+    gradient: "from-violet-600 to-purple-700",
+  }),
+];
+
 export const LESSONS_BY_GRADE: Record<GradeId, Lesson[]> = {
-  "6-primary": flattenCurriculumLessons("6-primary", RAW_CURRICULA["6-primary"]),
-  "8-basic": flattenCurriculumLessons("8-basic", RAW_CURRICULA["8-basic"]),
-  "1-secondary": flattenCurriculumLessons("1-secondary", RAW_CURRICULA["1-secondary"]),
+  "6-primary": GRADES[0].subjects.flatMap((s) =>
+    s.trimesters.flatMap((t) => t.lessons)
+  ),
+  "8-basic": GRADES[1].subjects.flatMap((s) =>
+    s.trimesters.flatMap((t) => t.lessons)
+  ),
+  "1-secondary": GRADES[2].subjects.flatMap((s) =>
+    s.trimesters.flatMap((t) => t.lessons)
+  ),
 };
 
 export const ALL_LESSONS: Lesson[] = [
   ...LESSONS_BY_GRADE["6-primary"],
   ...LESSONS_BY_GRADE["8-basic"],
   ...LESSONS_BY_GRADE["1-secondary"],
-];
-
-function buildSubjectsFromLessons(lessons: Lesson[]): Subject[] {
-  const bySubject = new Map<string, Lesson[]>();
-  for (const lesson of lessons) {
-    const existing = bySubject.get(lesson.subjectId) ?? [];
-    existing.push(lesson);
-    bySubject.set(lesson.subjectId, existing);
-  }
-
-  const subjects: Subject[] = [];
-  for (const [subjectId, subLessons] of bySubject.entries()) {
-    const first = subLessons[0];
-    const style = SUBJECT_STYLES[subjectId] ?? SUBJECT_STYLES.arabic;
-    const trimesters: TrimesterContent[] = TRIMESTERS.map((trim) => ({
-      id: trim.id,
-      number: trim.number,
-      name: trim.name,
-      lessons: subLessons.filter((l) => l.trimesterId === trim.id),
-    }));
-
-    subjects.push({
-      id: subjectId,
-      name: first.subject,
-      nameFr: first.subject_fr,
-      ...style,
-      trimesters,
-    });
-  }
-  return subjects;
-}
-
-export const GRADES: GradeLevel[] = [
-  {
-    id: "6-primary",
-    levelId: RAW_CURRICULA["6-primary"].level_id,
-    platform: RAW_CURRICULA["6-primary"].platform,
-    name: RAW_CURRICULA["6-primary"].level_name,
-    shortLabel: "6 ابتدائي",
-    badge: "التحضير لمناظرة السيزيام",
-    description:
-      "جميع مواد السادسة ابتدائي موزّعة على الثلاثيات الثلاث وفق البرنامج الرسمي التونسي.",
-    ageRange: "11 - 12 سنة",
-    gradient: "from-teal-500 to-emerald-600",
-    subjects: buildSubjectsFromLessons(LESSONS_BY_GRADE["6-primary"]),
-  },
-  {
-    id: "8-basic",
-    levelId: RAW_CURRICULA["8-basic"].level_id,
-    platform: RAW_CURRICULA["8-basic"].platform,
-    name: RAW_CURRICULA["8-basic"].level_name,
-    shortLabel: "8 أساسي",
-    badge: "المرحلة الإعدادية",
-    description:
-      "جميع المواد الأساسية والعلمية والتقنية باللغة العربية وفق المنهاج الرسمي التونسي (باستثناء الفرنسية والإنجليزية).",
-    ageRange: "13 - 14 سنة",
-    gradient: "from-sky-500 to-indigo-600",
-    subjects: buildSubjectsFromLessons(LESSONS_BY_GRADE["8-basic"]),
-  },
-  {
-    id: "1-secondary",
-    levelId: RAW_CURRICULA["1-secondary"].level_id,
-    platform: RAW_CURRICULA["1-secondary"].platform,
-    name: RAW_CURRICULA["1-secondary"].level_name,
-    shortLabel: "1 ثانوي",
-    badge: "جذع مشترك • تعليم ثانوي",
-    description:
-      "المواد العلمية والتقنية باللغة الفرنسية المعتمدة في البرنامج التونسي مع تبسيط منهجي بالعربية نحو التوجيه.",
-    ageRange: "15 - 16 سنة",
-    gradient: "from-violet-600 to-purple-700",
-    subjects: buildSubjectsFromLessons(LESSONS_BY_GRADE["1-secondary"]),
-  },
 ];
 
 export function getLessonsByGrade(gradeId: string): Lesson[] {
@@ -459,16 +567,18 @@ export function findLessonById(lessonId: string): Lesson | undefined {
 }
 
 export function getGradeById(gradeId: string): GradeLevel | undefined {
-  return GRADES.find(
-    (g) => g.id === gradeId || g.levelId === gradeId
-  );
+  return GRADES.find((g) => g.id === gradeId || g.levelId === gradeId);
 }
 
 export function getSubjectById(
   gradeId: string,
   subjectId: string
 ): Subject | undefined {
-  return getGradeById(gradeId)?.subjects.find((s) => s.id === subjectId);
+  const grade = getGradeById(gradeId);
+  if (!grade) return undefined;
+  return grade.subjects.find(
+    (s) => s.id === subjectId || s.name === subjectId
+  );
 }
 
 export function getLessonById(

@@ -1,0 +1,199 @@
+{
+  "title": "التوزيع السنوي الرسمي لدروس السنة الأولى ثانوي (جذع مشترك) حسب الثلاثيات",
+  "subtitle": "الجمهورية التونسية - وزارة التربية (مع اعتماد لغة تدريس كل مادة في التعليم الثانوي)",
+  "source_file": "التوزيع_السنوي_السنة_الأولى_ثانوي_تونس.pdf",
+  "subjects": [
+    {
+      "subject": "اللغة العربية",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "شرح النص والمطالعة": "الشعر الجاهلي (الفخر والحماسة، الغزل والوصف).",
+          "اللغة والبلاغة": "المعاني النحوية للأدوات (ما، من، لا)، التشبيه وأركانه وأنواعه.",
+          "المقال": "تحليل قول أو موضوع أدبي وتنظيم المقدمة والجوهر والخاتمة."
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "شرح النص والمطالعة": "الأدب في صدر الإسلام والعصر الأموي (الخطابة، الشعر السياسي والغزل).",
+          "اللغة والبلاغة": "أساليب الإنشاء (الاستفهام، الأمر، النهي)، الاستعارة التصريحية والمكنية.",
+          "المقال": "بناء الحجة والاستشهاد بالشواهد الأدبية."
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "شرح النص والمطالعة": "النثر الفني في العصر العباسي (ابن المقفع، الجاحظ).",
+          "اللغة والبلاغة": "الشرط وأدواته، الكناية والمجاز المرسل، المحسنات البديعية.",
+          "المقال": "تحرير مقال أدبي متكامل والمقارنة بين النصوص."
+        }
+      }
+    },
+    {
+      "subject": "Mathématiques",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "Algèbre": "Activités numériques (ensembles N, Z, D, Q, R), puissances, racines carrées, ordre et comparaison, intervalles et valeur absolue.",
+          "Géométrie": "Vecteurs et translation, colinéarité, théorème de Thalès et sa réciproque."
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "Algèbre": "Calcul littéral et identités remarquables, équations et inéquations du 1er degré à une inconnue, systèmes de deux équations.",
+          "Géométrie": "Relations métriques dans un triangle rectangle (Pythagore), trigonométrie (sin, cos, tan)."
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "Algèbre": "Fonctions linéaires et fonctions affines (représentation graphique et étude de signe), statistiques.",
+          "Géométrie": "Géométrie analytique (repère, coordonnées d'un vecteur, équation d'une droite), géométrie dans l'espace."
+        }
+      }
+    },
+    {
+      "subject": "Sciences Physiques",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "Physique": "Électrisation et charge électrique, courant électrique continu, loi des nœuds et loi des mailles.",
+          "Chimie": "La matière et ses transformations, structure de l'atome, classification périodique simplifiée, ions et solutions ioniques."
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "Physique": "Caractéristique d'un dipôle passif (résistor) et actif (générateur), point de fonctionnement, forces et équilibre d'un solide.",
+          "Chimie": "Quantité de matière (la mole), concentration molaire, réaction chimique et équation bilan."
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "Physique": "Poussée d'Archimède, pression dans les liquides, optique géométrique (réflexion et réfraction de la lumière).",
+          "Chimie": "Solutions acides et basiques (notion de pH), tests d'identification des ions."
+        }
+      }
+    },
+    {
+      "subject": "Sciences de la Vie et de la Terre (SVT)",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "Nutrition et fonctions vitales": "Nutrition chez l'Homme (aliments, digestion et absorption intestinale), nutrition carbonée chez la plante verte (photosynthèse)."
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "Cellule et respiration": "La cellule, unité structurale du vivant (cellule animale et végétale), respiration cellulaire, fermentation et production d'énergie."
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "Écologie et géologie": "Flux de matière et d'énergie dans les écosystèmes, ressources en eau et en sols en Tunisie et leur préservation."
+        }
+      }
+    },
+    {
+      "subject": "Français",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "Modules 1 - 2": [
+            "M1 : Récits de vie et souvenirs d'enfance",
+            "M2 : Le monde du travail et les métiers"
+          ],
+          "Langue et écrit": "Temps du récit (Passé simple / Imparfait), connecteurs logiques et temporels."
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "Modules 3 - 4": [
+            "M3 : Sciences, techniques et progrès",
+            "M4 : L'homme et son environnement"
+          ],
+          "Langue et écrit": "Expression de la cause et de la conséquence, voix passive, texte explicatif."
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "Module 5 & Synthèse": [
+            "M5 : Culture, arts et ouverture sur le monde"
+          ],
+          "Langue et écrit": "Conditionnel et subjonctif, initiation au texte argumentatif."
+        }
+      }
+    },
+    {
+      "subject": "English",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "Modules 1 - 2": [
+            "Family & Social life",
+            "Education & School life",
+            "Present & Past tenses, Comparatives & Superlatives"
+          ]
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "Modules 3 - 4": [
+            "Science, Technology & Communication",
+            "Health & Well-being",
+            "Present Perfect & Modals"
+          ]
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "Module 5 & Review": [
+            "Environment & Sustainable development",
+            "Tourism & World cultures",
+            "Passive Voice & Conditionals"
+          ]
+        }
+      }
+    },
+    {
+      "subject": "Informatique",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "Systèmes et Réseaux": "Architecture matérielle et logicielle d'un ordinateur, systèmes d'exploitation, réseaux informatiques et Internet, cybersécurité."
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "Algorithmique et Programmation (Partie 1)": "Notion d'algorithme, variables et constantes, instructions d'entrée/sortie, structures conditionnelles (Si... Alors... Sinon)."
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "Programmation en Python (Partie 2)": "Structures itératives (Pour, Tant que), fonctions et procédures simples, implémentation en langage Python."
+        }
+      }
+    },
+    {
+      "subject": "Technologie",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "Analyse fonctionnelle et dessin technique": "Expression du besoin et analyse fonctionnelle, dessin d'ensemble et dessin de définition, projection orthogonale et coupes simples."
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "Systèmes automatisés et logique combinatoire": "Structure d'un système automatisé, fonctions logiques de base (OUI, NON, ET, OU), algèbre de Boole et circuits logiques."
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "Solutions constructives et matériaux": "Liaisons mécaniques et transmission de mouvement, choix des matériaux et procédés de fabrication, projet technique."
+        }
+      }
+    },
+    {
+      "subject": "التاريخ",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "العالم المتوسطي في العصر الحديث": "التحولات الاقتصادية والاجتماعية في أوروبا، النهضة الفكرية والفنية، الإمبراطورية العثمانية وامتدادها في المتوسط."
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "الثورات والتحولات الكبرى (ق 18 و19)": "عصر الأنوار، الثورة الصناعية وتداعياتها، الثورة الفرنسية، نشأة الحركات القومية والليبرالية."
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "تونس والعالم في القرن التاسع عشر": "التوسع الاستعماري الأوروبي، محاولات الإصلاح في البلاد التونسية (عهد الأمان، خير الدين)، انتصاب الحماية الفرنسية (1881)."
+        }
+      }
+    },
+    {
+      "subject": "الجغرافيا",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "المجال العالمي والسكان": "الخصائص الطبيعية الكبرى للأرض، التوزع الجغرافي للسكان، الديناميكية الديمغرافية والهجرات في العالم."
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "المجالات الاقتصادية الكبرى": "الأشكال الكبرى لتنظيم المجال الفلاحي، التحولات الصناعية والمناطق الصناعية الكبرى، التجارة العالمية والمواصلات."
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "التنمية والتحديات البيئية": "مؤشرات التنمية والتفاوت بين الشمال والجنوب، المدن الكبرى ومشاكل التهيئة الحضرية، قضايا البيئة والموارد."
+        }
+      }
+    },
+    {
+      "subject": "التفكير الإسلامي والتربية المدنية",
+      "trimesters": {
+        "الثلاثي الأول (1er Trimestre)": {
+          "التفكير الإسلامي": "القرآن الكريم والوحي، مقاصد الشريعة، العقل والنقل في الإسلام.",
+          "التربية المدنية": "الدولة ومقوماتها، الدستور التونسي، المواطنة والديمقراطية."
+        },
+        "الثلاثي الثاني (2ème Trimestre)": {
+          "التفكير الإسلامي": "السيرة النبوية (بناء الدولة في المدينة)، قيم العمل والاجتهاد.",
+          "التربية المدنية": "السلطات العمومية والانتخابات، دولة القانون والمؤسسات، القضاء وحقوق المتقاضي."
+        },
+        "الثلاثي الثالث (3ème Trimestre)": {
+          "التفكير الإسلامي": "الأسرة والمجتمع، التسامح والحوار، الإسلام وقضايا العصر.",
+          "التربية المدنية": "حقوق الإنسان والحريات العامة، المجتمع المدني والإعلام، التضامن الوطني والدولي."
+        }
+      }
+    }
+  ]
+}

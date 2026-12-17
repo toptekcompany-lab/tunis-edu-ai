@@ -65,26 +65,33 @@ interface SpeechRecognitionLike {
 function mapSubjectToId(subjectName: string): string {
   switch (subjectName) {
     case "الرياضيات":
+    case "Mathématiques":
       return "math";
     case "الإيقاظ العلمي":
     case "علوم الحياة والأرض":
+    case "Sciences de la Vie et de la Terre (SVT)":
       return "science";
     case "الفيزياء":
     case "العلوم الفيزيائية":
     case "العلوم الفيزيائية والكيمياء":
+    case "Sciences Physiques":
       return "physics";
     case "الكيمياء":
       return "chemistry";
     case "التكنولوجيا":
     case "التربية التكنولوجية":
+    case "Technologie":
       return "technology";
     case "الإعلامية":
+    case "Informatique":
       return "info";
     case "الفرنسية":
     case "اللغة الفرنسية":
+    case "Français":
       return "french";
     case "الإنجليزية":
     case "اللغة الإنجليزية":
+    case "English":
       return "english";
     case "العربية":
     case "اللغة العربية":
@@ -100,6 +107,10 @@ function mapSubjectToId(subjectName: string): string {
       return "islamic";
     case "التربية المدنية":
       return "civic";
+    case "التربية الإسلامية والمدنية":
+      return "islamic_civic";
+    case "التفكير الإسلامي والتربية المدنية":
+      return "islamic_thinking_civic";
     default:
       return "math";
   }
@@ -282,9 +293,13 @@ export default function LessonTutorWidget({
 
     const recognition = new SpeechRec();
     recognition.lang =
-      lesson.subject === "الفرنسية" || lesson.subject === "اللغة الفرنسية"
+      lesson.subject === "Français" ||
+      lesson.subject === "الفرنسية" ||
+      lesson.subject === "اللغة الفرنسية"
         ? "fr-FR"
-        : lesson.subject === "الإنجليزية" || lesson.subject === "اللغة الإنجليزية"
+        : lesson.subject === "English" ||
+          lesson.subject === "الإنجليزية" ||
+          lesson.subject === "اللغة الإنجليزية"
         ? "en-US"
         : "ar-TN";
     recognition.continuous = false;
@@ -444,7 +459,7 @@ export default function LessonTutorWidget({
           </div>
           <div className="min-w-0">
             <h3 className="truncate text-sm font-extrabold text-slate-900">
-              المعلم الذكي — {lesson.subject}
+              المعلم الذكي — <bdi>{lesson.subject}</bdi>
             </h3>
             <p className="text-[11px] font-semibold text-slate-500">
               تقدّمك في هذا الدرس: {progress}%

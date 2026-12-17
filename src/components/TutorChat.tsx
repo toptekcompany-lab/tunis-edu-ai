@@ -238,7 +238,12 @@ export default function TutorChat({
     }
 
     const recognition = new SpeechRec();
-    recognition.lang = "ar-TN";
+    recognition.lang =
+      subject.language === "fr"
+        ? "fr-FR"
+        : subject.language === "en"
+        ? "en-US"
+        : "ar-TN";
     recognition.continuous = false;
     recognition.interimResults = false;
 
@@ -420,12 +425,7 @@ export default function TutorChat({
           </div>
 
           {(() => {
-            const sideDir: "ltr" | "rtl" =
-              activeLesson &&
-              (activeLesson.language_of_instruction === "fr" ||
-                activeLesson.language_of_instruction === "en")
-                ? "ltr"
-                : detectTextDirection(activeLesson?.title ?? subject.name);
+            const sideDir: "ltr" | "rtl" = activeLesson?.dir ?? subject.dir;
             return (
               <>
                 <h2
@@ -434,64 +434,42 @@ export default function TutorChat({
                     sideDir === "ltr" ? "text-left" : "text-right"
                   }`}
                 >
-                  <MathText
-                    content={activeLesson?.title ?? subject.name}
-                    dir={sideDir}
-                    inline
-                  />
+                  {activeLesson?.title ?? subject.name}
                 </h2>
-                {activeLesson?.title_ar && (
-                  <p dir="rtl" className="mt-1 text-right text-xs font-bold text-teal-800">
-                    {activeLesson.title_ar}
-                  </p>
-                )}
                 {activeTrimester && (
                   <p className="mt-0.5 text-xs font-semibold text-slate-500">
-                    {activeTrimester.name}
+                    {activeTrimester.key}
                   </p>
                 )}
                 {activeLesson && (
-                  <>
-                    <div className="mt-2 rounded-xl bg-white/80 p-2.5 border border-teal-100">
-                      <p className="mb-0.5 text-[11px] font-extrabold text-teal-900">
-                        القاعدة الجوهرية
-                      </p>
-                      <MathText
-                        content={activeLesson.key_rule || activeLesson.summary}
+                  <div className="mt-2.5 rounded-xl border border-teal-100 bg-white/90 p-3">
+                    <p className="mb-1.5 text-[11px] font-extrabold text-teal-900">
+                      محتوى المحور في التوزيع الرسمي
+                    </p>
+                    {activeLesson.isArray ? (
+                      <ul
                         dir={sideDir}
-                        className="text-xs text-slate-600"
-                      />
-                    </div>
-                    {activeLesson.core_concepts && activeLesson.core_concepts.length > 0 && (
-                      <div className="mt-2">
-                        <p className="mb-1 text-[11px] font-extrabold text-slate-700">
-                          المفاهيم الأساسية
-                        </p>
-                        <ul
-                          dir={sideDir}
-                          className={`space-y-1 text-[11px] text-slate-600 ${
-                            sideDir === "ltr" ? "text-left" : "text-right"
-                          }`}
-                        >
-                          {activeLesson.core_concepts.map((concept, idx) => (
-                            <li key={idx} className="flex items-start gap-1.5">
-                              <span className="mt-1 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
-                              <div className="min-w-0 flex-1">
-                                <MathText content={concept} dir={sideDir} inline />
-                              </div>
-                            </li>
-                          ))}
-                        </ul>
-                      </div>
+                        className={`space-y-1.5 text-xs text-slate-700 ${
+                          sideDir === "ltr" ? "text-left" : "text-right"
+                        }`}
+                      >
+                        {activeLesson.core_concepts.map((item, idx) => (
+                          <li key={idx} className="flex items-start gap-1.5">
+                            <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-teal-500" />
+                            <span>{item}</span>
+                          </li>
+                        ))}
+                      </ul>
+                    ) : (
+                      <p
+                        dir={sideDir}
+                        className={`text-xs leading-relaxed text-slate-700 ${
+                          sideDir === "ltr" ? "text-left" : "text-right"
+                        }`}
+                      >
+                        {activeLesson.key_rule}
+                      </p>
                     )}
-                  </>
-                )}
-                {activeLesson?.explanation_ar && (
-                  <div
-                    dir="rtl"
-                    className="mt-2 rounded-xl bg-emerald-50/70 px-3 py-2 text-right text-[11px] text-emerald-900"
-                  >
-                    <MathText content={activeLesson.explanation_ar} dir="rtl" inline />
                   </div>
                 )}
               </>
@@ -654,29 +632,13 @@ export default function TutorChat({
               </div>
               <div className="min-w-0">
                 <h1
-                  dir={
-                    activeLesson &&
-                    (activeLesson.language_of_instruction === "fr" ||
-                      activeLesson.language_of_instruction === "en")
-                      ? "ltr"
-                      : "rtl"
-                  }
+                  dir={activeLesson?.dir ?? subject.dir}
                   className="truncate text-sm font-extrabold text-slate-900 sm:text-base"
                 >
-                  <MathText
-                    content={activeLesson?.title ?? `المعلم الذكي - ${subject.name}`}
-                    dir={
-                      activeLesson &&
-                      (activeLesson.language_of_instruction === "fr" ||
-                        activeLesson.language_of_instruction === "en")
-                        ? "ltr"
-                        : "auto"
-                    }
-                    inline
-                  />
+                  {activeLesson?.title ?? `المعلم الذكي - ${subject.name}`}
                 </h1>
                 <p className="text-[11px] font-semibold text-slate-500">
-                  {grade.name} • {subject.name}
+                  {grade.name} • <bdi dir={subject.dir}>{subject.name}</bdi>
                 </p>
               </div>
             </div>

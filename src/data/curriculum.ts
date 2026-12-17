@@ -493,8 +493,31 @@ const RETIRED_IDS_BY_GRADE: Record<GradeId, Set<string>> = {
   ),
 };
 
+const GRADE_ID_BY_CODE_PREFIX: Record<string, GradeId> = {
+  "6": "6-primary",
+  "8": "8-basic",
+  "1s": "1-secondary",
+};
+
+const SUBJECT_IDS_BY_CODE_PREFIX: Record<string, string[]> = {
+  arab: ["arabic"],
+  fr: ["french"],
+  en: ["english"],
+  math: ["math"],
+  sci: ["science"],
+  svt: ["svt"],
+  phy: ["physics"],
+  chem: ["chemistry"],
+  hist: ["history"],
+  geo: ["geography"],
+  civ: ["civic_education"],
+  isl: ["islamic_education", "islamic_thinking"],
+  cs: ["computer_science"],
+  tech: ["technology"],
+};
+
 /**
- * ترحيل المعرّفات القديمة أو المستبدلة (retired_or_replaced_ids) إلى أقرب درس مطابق في المنهج الجديد
+ * ترحيل المعرّفات القديمة أو المستبدلة (retired_or_replaced_ids) إلى أقرب درس مطابق في نفس المستوى والمادة والثلاثي
  */
 function resolveMigratedLessonId(
   lessonId: string,
@@ -505,11 +528,15 @@ function resolveMigratedLessonId(
   );
   if (exact) return exact;
 
-  // محاولة مطابقة نمط مثل 6_t1_arab_01 -> 6_t1_arab_r01 أو داخل نفس المادة والثلاثي
+  // محاولة مطابقة نمط مثل 6_t1_arab_01 -> 6_t1_arab_r01 أو داخل نفس المستوى والمادة والثلاثي
   const match = lessonId.match(/^(6|8|1s)_(t[123])_([a-z]+)_(?:r)?(\d+)$/i);
   if (!match) return undefined;
 
-  const [, levelPrefix, trimPart, subCode, numStr] = match;
+  const [, rawPrefix, rawTrim, rawSubCode, numStr] = match;
+  const levelPrefix = rawPrefix.toLowerCase();
+  const trimPart = rawTrim.toLowerCase() as TrimesterId;
+  const subCode = rawSubCode.toLowerCase();
+
   const rCandidateId = `${levelPrefix}_${trimPart}_${subCode}_r${numStr}`;
   const byRPrefix = candidates.find((l) => l.lesson_id === rCandidateId);
   if (byRPrefix) return byRPrefix;
@@ -519,9 +546,17 @@ function resolveMigratedLessonId(
   );
   if (!isRetired) return undefined;
 
+  const expectedGrade = GRADE_ID_BY_CODE_PREFIX[levelPrefix];
+  const expectedSubjects = SUBJECT_IDS_BY_CODE_PREFIX[subCode] ?? [];
+  const scoped = candidates.filter(
+    (l) =>
+      (!expectedGrade || l.gradeId === expectedGrade) &&
+      (expectedSubjects.length === 0 || expectedSubjects.includes(l.subjectId)) &&
+      l.trimesterId === trimPart
+  );
+
   const indexNum = Math.max(0, Number(numStr) - 1);
-  const trimLessons = candidates.filter((l) => l.trimesterId === trimPart);
-  return trimLessons[indexNum] ?? trimLessons[0];
+  return scoped[indexNum] ?? scoped[0];
 }
 
 export function getLessonsByGrade(gradeId: string): Lesson[] {

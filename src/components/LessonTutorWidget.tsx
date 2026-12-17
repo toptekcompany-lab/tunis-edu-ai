@@ -415,6 +415,8 @@ export default function LessonTutorWidget({
         reply?: string;
         starsEarned?: number;
         requiresActivation?: boolean;
+        consumeFreeQuota?: boolean;
+        guardStatus?: string;
         error?: string;
       };
 
@@ -431,8 +433,10 @@ export default function LessonTutorWidget({
         throw new Error(data.error || "تعذر الحصول على رد من المعلم الذكي.");
       }
 
-      // احتساب الرسالة المجانية بعد نجاح الرد
-      consumeFreeMessage();
+      // لا نخصم من الرسائل المجانية إذا تم رفض السؤال باعتباره غير تربوي
+      if (data.consumeFreeQuota !== false) {
+        consumeFreeMessage();
+      }
 
       const earned = data.starsEarned ?? 0;
       if (earned > 0) {

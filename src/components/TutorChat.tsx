@@ -352,6 +352,8 @@ export default function TutorChat({
         reply?: string;
         starsEarned?: number;
         requiresActivation?: boolean;
+        consumeFreeQuota?: boolean;
+        guardStatus?: string;
         error?: string;
       };
 
@@ -368,7 +370,9 @@ export default function TutorChat({
         throw new Error(data.error || "تعذر الحصول على رد من المعلم الذكي.");
       }
 
-      consumeFreeMessage();
+      if (data.consumeFreeQuota !== false) {
+        consumeFreeMessage();
+      }
 
       const earned = data.starsEarned ?? 0;
       if (earned > 0) {

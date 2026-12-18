@@ -3,6 +3,7 @@
 import ReactMarkdown from "react-markdown";
 import RafiqiMap from "./RafiqiMap";
 import VisualCard from "./VisualCard";
+import { parseVisualCommand, simpleCircuitFallback } from "./visualCatalog";
 import { splitVisualBlocks, type VisualSegment } from "./visualBlocks";
 import type { Components } from "react-markdown";
 import remarkMath from "remark-math";
@@ -221,7 +222,7 @@ export function normalizeSvgMathLabels(markup: string): string {
 
 export function sanitizeSvgMarkup(raw: string): string | null {
   const match = raw.match(/<svg\b[\s\S]*?<\/svg>/i);
-  if (!match) return null;
+  if (!match || match[0].length > 60000) return null;
 
   let svg = match[0]
     .replace(/<script\b[\s\S]*?<\/script>/gi, "")
@@ -241,6 +242,7 @@ export function sanitizeSvgMarkup(raw: string): string | null {
     );
   }
 
+  if (!/\bxmlns\s*=/.test(svg.slice(0, svg.indexOf(">")))) svg = svg.replace(/<svg\b/i, '<svg xmlns="http://www.w3.org/2000/svg"');
   return normalizeSvgMathLabels(svg);
 }
 
@@ -248,12 +250,17 @@ export function sanitizeSvgMarkup(raw: string): string | null {
  * تقسيم الرسالة إلى مقاطع نصية وكتل رسوم SVG مستقلة
  */
 export function splitSvgSegments(content: string): VisualSegment[] {
-  return splitVisualBlocks(content).map((segment): VisualSegment => {
+  const segments = splitVisualBlocks(content);
+  const prose = segments.filter(segment => segment.type === "markdown").map(segment => segment.value).join("\n");
+  const fallback = simpleCircuitFallback(prose);
+  return segments.map((segment): VisualSegment => {
+    if (segment.type === "visual" && !parseVisualCommand(segment.value) && fallback) return { type: "visual", value: fallback };
     if (segment.type !== "svg") return segment;
     const sanitized = sanitizeSvgMarkup(segment.value);
     return sanitized
       ? { type: "svg", value: sanitized }
-      : { type: "markdown", value: "\`\`\`svg\n" + segment.value + "\n\`\`\`" };
+      : fallback ? { type: "visual", value: fallback }
+      : { type: "visual", value: "" };
   });
 }
 
@@ -270,10 +277,9 @@ function SvgDiagramCard({ svgMarkup }: { svgMarkup: string }) {
       >
         <span>🎨 رسم توضيحي</span>
       </div>
-      <div
-        className="flex w-full justify-center overflow-x-auto [&>svg]:h-auto [&>svg]:max-w-full"
-        dangerouslySetInnerHTML={{ __html: svgMarkup }}
-      />
+      {/* SVG is loaded as an isolated image, never executable page markup. */}
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img src={"data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgMarkup)} alt="رسم توضيحي للدرس" className="mx-auto block h-auto w-full max-w-full" />
     </div>
   );
 }
@@ -419,7 +425,7 @@ export default function MathText({
       const isBlock = Boolean(codeClassName?.includes("language-"));
       if (isBlock) {
         return (
-          <code dir="ltr" className="block font-mono text-xs text-slate-100">
+          <code dir="ltr" className="block font-mono text-xs !text-slate-100">
             {children}
           </code>
         );
@@ -449,7 +455,7 @@ export default function MathText({
       return (
         <pre
           dir="ltr"
-          className="my-2 overflow-x-auto rounded-xl bg-slate-900 p-3 text-left text-xs text-slate-100"
+          className="my-2 overflow-x-auto rounded-xl !bg-slate-900 p-3 text-left text-xs !text-slate-100"
         >
           {children}
         </pre>

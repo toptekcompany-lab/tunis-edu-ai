@@ -48,7 +48,7 @@ function appendMarkdown(segments: VisualSegment[], value: string) {
 /** Bare maps must be standalone lines or standalone inline-code paragraphs.
  * Never scan inside fenced examples of other programming languages.
  */
-function appendPlain(segments: VisualSegment[], text: string) {
+function appendBareCommands(segments: VisualSegment[], text: string) {
   const candidate = /^[ \t]*(`?)(\{)/gm;
   let cursor = 0;
   for (let match = candidate.exec(text); match; match = candidate.exec(text)) {
@@ -65,6 +65,18 @@ function appendPlain(segments: VisualSegment[], text: string) {
     candidate.lastIndex = closing;
   }
   appendMarkdown(segments, text.slice(cursor));
+}
+
+/** Recover standalone raw SVG without treating programming fences or inline code as diagrams. */
+function appendPlain(segments: VisualSegment[], text: string) {
+  const svg = /^[ \t]*<svg\b[\s\S]*?<\/svg\s*>[ \t]*(?=\r?\n|$)/gim;
+  let cursor = 0;
+  for (let match = svg.exec(text); match; match = svg.exec(text)) {
+    appendBareCommands(segments, text.slice(cursor, match.index));
+    segments.push({ type: "svg", value: match[0].trim() });
+    cursor = svg.lastIndex;
+  }
+  appendBareCommands(segments, text.slice(cursor));
 }
 
 /** Tokenize fenced code before inspecting bare map commands, so normal Python,
@@ -106,7 +118,7 @@ export function splitVisualBlocks(content: string): VisualSegment[] {
     } else if (tag === "map" || ((tag === "json" || !tag) && isMapCommand(raw))) {
       segments.push({ type: "map", value: raw });
       if (trailing) appendPlain(segments, trailing);
-    } else if (tag === "svg" && (inlineEnd || endMatch)) {
+    } else if (tag === "svg" || ((!tag || tag === "xml" || tag === "html") && /^<svg\b/i.test(raw) && /<\/svg\s*>\s*$/i.test(raw))) {
       segments.push({ type: "svg", value: raw });
     } else {
       appendMarkdown(segments, content.slice(match.index, end));

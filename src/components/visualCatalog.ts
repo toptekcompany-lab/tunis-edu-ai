@@ -20,14 +20,40 @@ export type PhotoId = keyof typeof photos;
 export type SimulationId = keyof typeof simulations;
 export interface VisualCommand { visual: PhotoId | SimulationId; }
 
+const visualAliases: Record<string, keyof typeof simulations> = {
+  "simple-circuit": "circuit", "electric-circuit": "circuit", "electrical-circuit": "circuit",
+  "simple-electric-circuit": "circuit", "simple-electrical-circuit": "circuit",
+  "circuit-simple": "circuit", "circuit-electrique": "circuit", "basic-circuit": "circuit",
+  "circuit-simulation": "circuit", "electric-circuit-simulation": "circuit",
+  "cell-plant": "plant-cell", "plant-cell-diagram": "plant-cell",
+  "molecules": "molecule", "molecular-model": "molecule",
+  "addition-algorithm": "algorithm", "gears-simulation": "gear-pair",
+  "water-cycle-diagram": "water-cycle",
+};
+
 export function parseVisualCommand(raw: string): VisualCommand | null {
   if (raw.length > 300) return null;
   try {
     const obj = JSON.parse(raw);
     if (!obj || typeof obj !== "object" || Array.isArray(obj) || Object.keys(obj).length !== 1 || typeof obj.visual !== "string") return null;
-    if (!Object.hasOwn(photos, obj.visual) && !Object.hasOwn(simulations, obj.visual)) return null;
-    return { visual: obj.visual };
+    const normalized = obj.visual.trim().toLowerCase().replace(/[ _]+/g, "-");
+    const id = Object.hasOwn(visualAliases, normalized) ? visualAliases[normalized] : normalized;
+    if (!Object.hasOwn(photos, id) && !Object.hasOwn(simulations, id)) return null;
+    return { visual: id as VisualCommand["visual"] };
   } catch { return null; }
+}
+
+/** Use an existing accurate diagram only when the response explicitly describes its simple circuit. */
+export function simpleCircuitFallback(prose: string): string | null {
+  const normalized = prose.replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا");
+  if (/(?:دار[ةه]|دائر[ةه])\s+كهربائي[ةه]/.test(normalized)
+    && /بسيط|منخفض[ةه] التوتر/.test(normalized)
+    && /قاطع|مفتاح/.test(normalized) && /مولد|بطاري[ةه]/.test(normalized)
+    && /مصباح|مستقبل/.test(normalized)
+    && !/تواز|تفرع|مصباحين|مقاوم[ةه]|محرك|ثنائي|متناوب/.test(normalized)) {
+    return '{"visual":"circuit"}';
+  }
+  return null;
 }
 
 /** Recognize the reserved visual envelope, even when the ID is unknown. */
@@ -41,7 +67,7 @@ export function isVisualEnvelope(raw: string): boolean {
 
 export const visualPrompt = `13. المكتبة المرئية التفاعلية (جميع المستويات):
 - أدرج صورة حقيقية أو محاكاة من المكتبة فقط إذا تطابقت مع الدرس أو طلب التلميذ ذلك. اختر صورة أو رسمًا واحدًا أو اثنين عند الحاجة وفسّر ارتباطهما بالدرس. لا تختر صورة غير ملائمة.
-- الصيغة الحصرية: ثلاثة أسطر: \`\`\`visual ثم {"visual":"plant-cell"} ثم \`\`\`. لا تضف أي حقول أو روابط أو أكواد داخل JSON.
+- الصيغة الحصرية: ثلاثة أسطر: \`\`\`visual ثم {"visual":"plant-cell"} ثم \`\`\`. لا تضف أي حقول أو روابط أو أكواد داخل JSON. استعمل المعرّفات الحرفية التالية فقط ولا تخترع أي معرّف. للدارة الكهربائية البسيطة (في الفيزياء والتربية التكنولوجية) استعمل دائمًا {"visual":"circuit"} داخل كتلة visual، وليس SVG أو أي اسم آخر.
 - الصور الحقيقية: ${Object.entries(photos).map(([id, p]) => id + " (" + p.title + ")").join("، ")}.
 - المحاكاة التفاعلية: ${Object.entries(simulations).map(([id, p]) => id + " (" + p.title + ")").join("، ")}.
 - نماذج المحاكاة تعليمية مبسطة وليست رسوماً بمقياس حقيقي. لا تدّعِ وجود صور أخرى في المكتبة. عند عدم توفر عنصر مطابق استخدم شرحاً أو رسماً SVG آمناً وفق القواعد السابقة. بالنسبة للخرائط استخدم map وفق القاعدة 12. لا تولد روابط صور خارجية. اكتب الشرح خارج الكتلة المرئية.`;

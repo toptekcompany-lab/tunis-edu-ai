@@ -1,6 +1,7 @@
 "use client";
 
 import ReactMarkdown from "react-markdown";
+import RafiqiMap from "./RafiqiMap";
 import type { Components } from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
@@ -169,7 +170,7 @@ function resolveBlockDir(
 }
 
 interface ContentSegment {
-  type: "markdown" | "svg";
+  type: "markdown" | "svg" | "map";
   value: string;
 }
 
@@ -249,7 +250,7 @@ export function sanitizeSvgMarkup(raw: string): string | null {
  */
 export function splitSvgSegments(content: string): ContentSegment[] {
   if (!content) return [];
-  const regex = /```\s*svg\b[^\n]*\r?\n?([\s\S]*?)```/gi;
+  const regex = /```\s*(svg|map)\b[^\n]*\r?\n?([\s\S]*?)```/gi;
   const segments: ContentSegment[] = [];
   let lastIndex = 0;
   let match: RegExpExecArray | null;
@@ -259,7 +260,12 @@ export function splitSvgSegments(content: string): ContentSegment[] {
       const before = content.slice(lastIndex, match.index).trim();
       if (before) segments.push({ type: "markdown", value: before });
     }
-    const sanitized = sanitizeSvgMarkup(match[1]);
+    if (match[1].toLowerCase() === "map") {
+      segments.push({ type: "map", value: match[2].trim() });
+      lastIndex = regex.lastIndex;
+      continue;
+    }
+    const sanitized = sanitizeSvgMarkup(match[2]);
     if (sanitized) {
       segments.push({ type: "svg", value: sanitized });
     } else {
@@ -501,6 +507,9 @@ export default function MathText({
   return (
     <div className={`max-w-none leading-relaxed ${className}`}>
       {segments.map((seg, idx) => {
+        if (seg.type === "map") {
+          return <RafiqiMap key={`map-${idx}`} raw={seg.value} />;
+        }
         if (seg.type === "svg") {
           return <SvgDiagramCard key={`svg-${idx}`} svgMarkup={seg.value} />;
         }

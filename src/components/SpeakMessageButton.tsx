@@ -22,7 +22,7 @@ const emptySubscribe = () => () => {};
 export function cleanTextForSpeech(raw: string): string {
   return raw
     .replace(/\[\[EARN_STARS:\d+\]\]/g, "")
-    .replace(/```svg[\s\S]*?```/gi, " ")
+    .replace(/```\s*(?:svg|map)\b[\s\S]*?```/gi, " ")
     .replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")
     .replace(/\\frac\{([^{}]+)\}\{([^{}]+)\}/g, "$1 sur $2")
     .replace(/\\sqrt\{([^{}]+)\}/g, "$1")

@@ -46,7 +46,7 @@ export function parseVisualCommand(raw: string): VisualCommand | null {
 /** Use an existing accurate diagram only when the response explicitly describes its simple circuit. */
 export function simpleCircuitFallback(prose: string): string | null {
   const normalized = prose.replace(/[\u064B-\u065F\u0670]/g, "").replace(/[أإآ]/g, "ا");
-  if (/(?:دار[ةه]|دائر[ةه])\s+كهربائي[ةه]/.test(normalized)
+  if (/(?:دار[ةه]|دائر[ةه])\s+(?:ال)?كهربائي[ةه]/.test(normalized)
     && /بسيط|منخفض[ةه] التوتر/.test(normalized)
     && /قاطع|مفتاح/.test(normalized) && /مولد|بطاري[ةه]/.test(normalized)
     && /مصباح|مستقبل/.test(normalized)

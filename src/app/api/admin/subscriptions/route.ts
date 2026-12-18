@@ -39,11 +39,20 @@ export async function POST(req: NextRequest) {
     const action = body.action;
 
     if (action === "update_settings") {
-      const monthly = Math.max(1, Number(body.monthly_price_dt ?? 25));
-      const trimester = Math.max(1, Number(body.trimester_price_dt ?? 60));
+      const rawMonthly = Number(body.monthly_price_dt);
+      const rawTrimester = Number(body.trimester_price_dt);
+      const rawFree = Number(body.free_messages_limit);
+      const monthly = Math.max(
+        1,
+        Number.isFinite(rawMonthly) ? rawMonthly : 25
+      );
+      const trimester = Math.max(
+        1,
+        Number.isFinite(rawTrimester) ? rawTrimester : 60
+      );
       const freeLimit = Math.max(
         0,
-        Math.round(Number(body.free_messages_limit ?? 3))
+        Math.round(Number.isFinite(rawFree) ? rawFree : 3)
       );
 
       const { data, error } = await session.db

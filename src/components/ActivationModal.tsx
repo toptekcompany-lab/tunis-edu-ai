@@ -11,7 +11,11 @@ import {
   Sparkles,
   X,
 } from "lucide-react";
-import { getOrCreateDeviceId, saveActivationRecord } from "@/lib/subscription";
+import {
+  getOrCreateDeviceId,
+  saveActivationRecord,
+  useSubscription,
+} from "@/lib/subscription";
 import { isValidTunisianPhone, normalizeTunisianPhone } from "@/lib/phone";
 
 interface ActivationModalProps {
@@ -27,6 +31,7 @@ export default function ActivationModal({
   reason = "manual",
   onSuccess,
 }: ActivationModalProps) {
+  const { freeMessagesLimit } = useSubscription();
   const [keyInput, setKeyInput] = useState("");
   const [phoneInput, setPhoneInput] = useState("");
   const [loading, setLoading] = useState(false);
@@ -128,13 +133,13 @@ export default function ActivationModal({
 
           <h2 className="mt-4 text-xl font-extrabold text-slate-900">
             {reason === "limit-reached"
-              ? "انتهت الرسائل المجانية الثلاث"
+              ? `انتهت الرسائل المجانية (${freeMessagesLimit})`
               : "تفعيل اشتراك رفيقي التونسي"}
           </h2>
 
           <p className="mt-2 text-sm leading-relaxed text-slate-600">
             {reason === "limit-reached"
-              ? "لقد استعملت رسائلك المجانية الثلاث للتجربة. أدخل مفتاح التفعيل للمتابعة مع المعلم الذكي بلا حدود."
+              ? `لقد استعملت رسائلك المجانية (${freeMessagesLimit}) للتجربة. أدخل مفتاح التفعيل للمتابعة مع المعلم الذكي بلا حدود.`
               : "أدخل مفتاح التفعيل الخاص بك لفتح جميع المحادثات والتمارين بالذكاء الاصطناعي بلا حدود."}
           </p>
         </div>

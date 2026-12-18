@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "test:unit": "node --import ./tests/register-alias.mjs --test tests/unit.test.mjs",
+    "test:integration": "node --test tests/integration.test.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

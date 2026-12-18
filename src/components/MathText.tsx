@@ -38,7 +38,7 @@ export function detectTextDirection(text: string): "ltr" | "rtl" {
   const arabicMatches = proseOnly.match(/[\u0600-\u06FF]/g) ?? [];
   const latinMatches = proseOnly.match(/[A-Za-zÀ-ÖØ-öø-ÿ]/g) ?? [];
 
-  if (arabicMatches.length === 0 && latinMatches.length > 0) {
+  if (arabicMatches.length === 0 && (latinMatches.length > 0 || /\d/.test(proseOnly))) {
     return "ltr";
   }
 
@@ -64,7 +64,7 @@ export function normalizeLatexDelimiters(text: string): string {
     return part
       .replace(/\\\[([\s\S]*?)\\\]/g, (_, expr: string) => "\n\n$$\n" + expr.trim() + "\n$$\n\n")
       .replace(/\\\(([^\n]*?)\\\)/g, (_, expr: string) => "$" + expr.trim() + "$")
-      .replace(/^[ \t]*\$\$([^$\n]+?)\$\$[ \t]*$/gm, (_, expr: string) => "\n\n$$\n" + expr.trim() + "\n$$\n\n");
+      .replace(/\$\$([^$\n]+?)\$\$/g, (_, expr: string) => "\n\n$$\n" + expr.trim() + "\n$$\n\n");
   }).join("");
 }
 
@@ -78,15 +78,19 @@ interface HastLikeNode {
   children?: HastLikeNode[];
 }
 
-/** Repair only spacing-only array layout directives, preserving all values and operators. */
+/** Repair unsupported array spacing/decimal directives and \cline for KaTeX while preserving values. */
 export function repairKatexExpression(value: string): string {
-  return value.replace(
-    /\\begin\{array\}\s*\{((?:[lcr|: ]|@\{(?:\s|\\(?:quad|qquad|[,;:! ])|~)*\})+)\}/g,
-    (original, cols: string) => {
-      const repaired = cols.replace(/@\{(?:\s|\\(?:quad|qquad|[,;:! ])|~)*\}/g, "");
-      return /[lcr]/.test(repaired) ? "\\begin{array}{" + repaired + "}" : original;
-    }
-  );
+  return value
+    .replace(
+      /\\begin\{array\}\s*\{((?:[lcr|: ]|@\{[^}]*\})+)\}/g,
+      (original, cols: string) => {
+        const repaired = cols.replace(/@\{[^}]*\}/g, "");
+        return /[lcr]/.test(repaired)
+          ? "\\begin{array}{" + repaired + "}"
+          : original;
+      }
+    )
+    .replace(/\\cline\{[0-9\-,\s]+\}/g, "\\hline");
 }
 
 function rehypeRepairMath() {
@@ -227,12 +231,15 @@ export function sanitizeSvgMarkup(raw: string): string | null {
   let svg = match[0]
     .replace(/<script\b[\s\S]*?<\/script>/gi, "")
     .replace(/<foreignObject\b[\s\S]*?<\/foreignObject>/gi, "")
-    .replace(/<(iframe|object|embed)\b[\s\S]*?<\/\1>/gi, "")
+    .replace(/<(iframe|object|embed|use)\b[\s\S]*?<\/\1>/gi, "")
+    .replace(/<(?:iframe|object|embed)\b[^>]*\/?>/gi, "")
+    .replace(/<style\b[^>]*>[\s\S]*?@import[\s\S]*?<\/style>/gi, "")
     .replace(/\son[a-z]+\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
     .replace(
-      /\s(?:xlink:)?href\s*=\s*(?:"\s*javascript:[^"]*"|'\s*javascript:[^']*')/gi,
+      /\s(?:xlink:)?href\s*=\s*(?:"\s*(?:javascript:|vbscript:|data:text\/html|https?:)[^"]*"|'\s*(?:javascript:|vbscript:|data:text\/html|https?:)[^']*')/gi,
       ""
-    );
+    )
+    .replace(/\s(?:attributeName\s*=\s*(?:"(?:xlink:)?href"|'(?:xlink:)?href'))/gi, "");
 
   // ضمان تناسب العرض داخل البطاقة على الهواتف والشاشات الكبيرة
   if (!/\bstyle\s*=/.test(svg.slice(0, svg.indexOf(">")))) {
@@ -421,6 +428,11 @@ export default function MathText({
         if (sanitized) {
           return <SvgDiagramCard svgMarkup={sanitized} />;
         }
+        return (
+          <p className="my-2 rounded-lg border border-slate-200 bg-slate-50 p-3 text-xs font-semibold text-slate-600">
+            هذا الرسم غير متاح حاليًا. يمكنك متابعة الشرح النصي أو طلب تبسيطه.
+          </p>
+        );
       }
       const isBlock = Boolean(codeClassName?.includes("language-"));
       if (isBlock) {
@@ -444,11 +456,12 @@ export default function MathText({
         children &&
         typeof children === "object" &&
         "props" in children &&
-        typeof (children as { props?: { className?: string } }).props?.className ===
+        ((typeof (children as { props?: { className?: string } }).props?.className ===
           "string" &&
-        (children as { props: { className: string } }).props.className.includes(
-          "language-svg"
-        )
+          (children as { props: { className: string } }).props.className.includes(
+            "language-svg"
+          )) ||
+          (children as { type?: unknown }).type === SvgDiagramCard)
       ) {
         return <>{children}</>;
       }

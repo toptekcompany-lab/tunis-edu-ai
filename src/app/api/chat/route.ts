@@ -96,7 +96,7 @@ async function checkServerActivation(
       }>();
 
     if (error || !data) {
-      return hasVerifiedCookie;
+      return false;
     }
 
     if (!data.is_active) return false;
@@ -278,9 +278,12 @@ export async function POST(req: NextRequest) {
       0,
       Math.round(publicConfig.subscription.free_messages_limit ?? 3)
     );
+    const isPureAutoStart = Boolean(
+      isAutoStart && !trimmedMessage && !imageBase64 && resolvedLessonData
+    );
     let isActivated = false;
     const freeUsed = Number(req.cookies.get("rafiqi_free_used")?.value || "0");
-    if (!isAutoStart) {
+    if (!isPureAutoStart) {
       isActivated = await checkServerActivation(req, activationKey, deviceId);
       if (!isActivated && freeUsed >= freeMessagesLimit) {
         return NextResponse.json(
@@ -374,7 +377,7 @@ export async function POST(req: NextRequest) {
     }
 
     const shouldConsumeFreeQuota =
-      !isAutoStart && !isActivated && !isModelRefusal;
+      !isPureAutoStart && !isActivated && !isModelRefusal;
 
     const res = NextResponse.json({
       reply: engineResult.reply,

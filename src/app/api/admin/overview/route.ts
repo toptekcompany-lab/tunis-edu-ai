@@ -143,6 +143,7 @@ export async function GET(req: NextRequest) {
       baselineCurricula,
       subscriptionSettings: subRes.data ?? DEFAULT_SUBSCRIPTION_SETTINGS,
       activationKeys: (keysRes.data ?? []) as ActivationKeyAdminRow[],
+      activationKeysError: keysRes.error?.message || null,
       usageLogs: (usageRes.data ?? []) as UsageLogRecord[],
       auditLogs: (auditRes.data ?? []) as AdminAuditLogRecord[],
     });

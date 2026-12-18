@@ -341,7 +341,11 @@ export default function PricingPage() {
 
                   <ol className="mt-4 space-y-1.5 text-xs leading-relaxed text-slate-600">
                     <li>1. افتح تطبيقة D17 واختر تحويل أموال (Transfert).</li>
-                    <li>2. أدخل الرقم أعلاه ثم مبلغ الباقة (25 د أو 60 د).</li>
+                    <li>
+                      2. أدخل الرقم أعلاه ثم مبلغ الباقة (
+                      {publicConfig.subscription.monthly_price_dt} د أو{" "}
+                      {publicConfig.subscription.trimester_price_dt} د).
+                    </li>
                     <li>3. التقط صورة (Screenshot) لوصل العملية الناجحة.</li>
                   </ol>
                 </div>
@@ -401,7 +405,11 @@ export default function PricingPage() {
 
                   <ol className="mt-4 space-y-1.5 text-xs leading-relaxed text-slate-600">
                     <li>1. افتح تطبيقة Flouci واضغط على إرسال أموال (Send).</li>
-                    <li>2. أدخل الرقم أعلاه ثم مبلغ الباقة (25 د أو 60 د).</li>
+                    <li>
+                      2. أدخل الرقم أعلاه ثم مبلغ الباقة (
+                      {publicConfig.subscription.monthly_price_dt} د أو{" "}
+                      {publicConfig.subscription.trimester_price_dt} د).
+                    </li>
                     <li>3. التقط صورة (Screenshot) لوصل الدفع المؤكد.</li>
                   </ol>
                 </div>

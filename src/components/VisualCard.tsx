@@ -3,8 +3,8 @@
 import { useState, type ReactNode } from "react";
 import { photos, simulations, parseVisualCommand, type PhotoId, type SimulationId } from "./visualCatalog";
 
-const button = "rounded-lg border border-teal-600 px-3 py-2 text-sm font-semibold text-teal-700 dark:text-teal-200";
-const selected = " bg-teal-600 !text-white";
+const button = "rounded-lg border border-teal-600 bg-white px-3 py-2 text-sm font-semibold text-teal-800 hover:bg-teal-50";
+const selected = " !bg-teal-600 !text-white";
 function Picture({ id }: { id: PhotoId }) {
   const p = photos[id];
   const [failed, setFailed] = useState(false);
@@ -14,7 +14,7 @@ function Picture({ id }: { id: PhotoId }) {
       <a href={url} target="_blank" rel="noreferrer" className="block" aria-label="فتح الصورة بالحجم الكامل">
         {/* Local, curated JPG only; no model-controlled URLs. */}
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={url} alt={p.title} loading="lazy" decoding="async" onError={() => setFailed(true)} className="mx-auto max-h-80 w-full rounded-lg object-contain bg-slate-100 dark:bg-slate-800" />
+        <img src={url} alt={p.title} loading="lazy" decoding="async" onError={() => setFailed(true)} className="mx-auto max-h-80 w-full rounded-lg object-contain bg-slate-100" />
       </a>}
     <figcaption className="text-sm">{p.description}</figcaption>
     <div className="flex flex-wrap gap-x-3 gap-y-1 text-xs">
@@ -111,7 +111,7 @@ export default function VisualCard({ raw }: { raw: string }) {
   const id=command.visual;
   const photo=Object.hasOwn(photos,id);
   const entry=photo?photos[id as PhotoId]:simulations[id as SimulationId];
-  return <section dir="rtl" className="my-3 min-w-0 max-w-full space-y-3 rounded-xl border border-teal-200 bg-white p-3 text-slate-800 dark:bg-slate-900 dark:text-slate-100 dark:border-teal-900">
+  return <section dir="rtl" className="my-3 min-w-0 max-w-full space-y-3 rounded-xl border border-teal-200 bg-white p-3 text-slate-800 shadow-xs">
     <h4 className="font-bold">{photo?"صورة تعليمية":"رسم تفاعلي"} — {entry.title}</h4>
     {photo ? <Picture key={id} id={id as PhotoId}/> : <><p className="text-sm">{entry.description}</p><Simulation key={id} id={id as SimulationId}/></>}
   </section>;

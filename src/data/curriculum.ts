@@ -818,16 +818,27 @@ export function findLessonWithOverrides(
   const targetGrade = gradeId
     ? grades.find((g) => g.id === gradeId || g.levelId === gradeId)
     : undefined;
+  const targetSubject =
+    targetGrade && subjectId
+      ? targetGrade.subjects.find(
+          (s) => s.id === subjectId || s.name === subjectId
+        )
+      : undefined;
 
-  if (targetGrade && subjectId) {
-    const sub = targetGrade.subjects.find(
-      (s) => s.id === subjectId || s.name === subjectId
-    );
-    if (sub) {
-      const subLessons = sub.trimesters.flatMap((t) => t.lessons);
-      const found = resolveMigratedLessonId(lessonId, subLessons);
-      if (found) return { grade: targetGrade, subject: sub, lesson: found };
-    }
+  if (!lessonId.trim()) {
+    return {
+      grade: targetGrade ?? (gradeId ? getGradeById(gradeId) : undefined),
+      subject:
+        targetSubject ??
+        (gradeId && subjectId ? getSubjectById(gradeId, subjectId) : undefined),
+      lesson: undefined,
+    };
+  }
+
+  if (targetSubject) {
+    const subLessons = targetSubject.trimesters.flatMap((t) => t.lessons);
+    const found = resolveMigratedLessonId(lessonId, subLessons);
+    if (found) return { grade: targetGrade, subject: targetSubject, lesson: found };
   }
 
   for (const g of grades) {

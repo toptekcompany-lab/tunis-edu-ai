@@ -96,10 +96,12 @@ export async function POST(req: NextRequest) {
 
     const supabase = getSupabaseServerClient();
 
+    const keyCandidates = Array.from(new Set([rawKey, rawKey.toUpperCase()]));
     const { data: keyRow, error: fetchError } = await supabase
       .from("activation_keys")
       .select("id, key_code, student_name, is_active, expires_at, device_id")
-      .eq("key_code", rawKey)
+      .in("key_code", keyCandidates)
+      .limit(1)
       .maybeSingle<ActivationKeyRow>();
 
     if (fetchError) {

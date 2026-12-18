@@ -170,8 +170,8 @@ export function classifyEducationalInput(
     };
   }
 
-  // 3. التشغيل التلقائي لدرس رسمي أو إرسال صورة تمرين بدون نص مخالف
-  if (ctx.isAutoStart && ctx.lessonData) {
+  // 3. التشغيل التلقائي الصرف لدرس رسمي دون نص مخصص أو صورة مخالفة
+  if (ctx.isAutoStart && ctx.lessonData && !text && !ctx.hasImage) {
     return {
       classification: "EDUCATIONAL",
       reason: "verified_lesson_autostart",

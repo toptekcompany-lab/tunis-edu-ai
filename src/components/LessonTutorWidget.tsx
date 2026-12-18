@@ -208,23 +208,34 @@ export default function LessonTutorWidget({
     advanceLessonReading(targetLesson.id, 15);
 
     try {
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          gradeId,
-          subjectId: mapSubjectToId(targetLesson.subject),
-          subjectName: targetLesson.subject,
-          lessonId: targetLesson.id,
-          lessonData: toTutorLessonPayload(targetLesson),
-          isAutoStart: true,
-        }),
-      });
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 35000);
+      let res: Response;
+      try {
+        res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            gradeId,
+            subjectId: mapSubjectToId(targetLesson.subject),
+            subjectName: targetLesson.subject,
+            lessonId: targetLesson.id,
+            lessonData: toTutorLessonPayload(targetLesson),
+            isAutoStart: true,
+          }),
+        });
+      } finally {
+        clearTimeout(timeoutId);
+      }
 
-      const data = (await res.json()) as {
-        reply?: string;
-        error?: string;
-      };
+      const rawText = await res.text();
+      let data: { reply?: string; error?: string } = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error("تعذر قراءة رد المعلم الذكي لبدء الشرح التلقائي.");
+      }
 
       if (activeLessonIdRef.current !== targetLesson.id) return;
 
@@ -338,7 +349,13 @@ export default function LessonTutorWidget({
     recognitionRef.current = recognition;
     setErrorBanner(null);
     setIsRecording(true);
-    recognition.start();
+    try {
+      recognition.start();
+    } catch {
+      setIsRecording(false);
+      setVoiceSupported(false);
+      setErrorBanner("المتصفح الحالي لا يدعم تشغيل الميكروفون مباشرة.");
+    }
   };
 
   const sendMessage = async (overrideText?: string) => {
@@ -391,32 +408,50 @@ export default function LessonTutorWidget({
           : {}),
       }));
 
-      const res = await fetch("/api/chat", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          message: textToSend,
-          history: historyPayload,
-          gradeId,
-          subjectId,
-          subjectName: lesson.subject,
-          lessonId: lesson.id,
-          lessonData: toTutorLessonPayload(lesson),
-          imageBase64: imagePayload?.dataUrl,
-          imageMimeType: imagePayload?.mimeType,
-          activationKey: activation?.activationKey,
-          deviceId,
-        }),
-      });
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 35000);
+      let res: Response;
+      try {
+        res = await fetch("/api/chat", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          signal: controller.signal,
+          body: JSON.stringify({
+            message: textToSend,
+            history: historyPayload,
+            gradeId,
+            subjectId,
+            subjectName: lesson.subject,
+            lessonId: lesson.id,
+            lessonData: toTutorLessonPayload(lesson),
+            imageBase64: imagePayload?.dataUrl,
+            imageMimeType: imagePayload?.mimeType,
+            activationKey: activation?.activationKey,
+            deviceId,
+          }),
+        });
+      } finally {
+        clearTimeout(timeoutId);
+      }
 
-      const data = (await res.json()) as {
+      const rawText = await res.text();
+      let data: {
         reply?: string;
         starsEarned?: number;
         requiresActivation?: boolean;
         consumeFreeQuota?: boolean;
         guardStatus?: string;
         error?: string;
-      };
+      } = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error(
+          res.ok
+            ? "تعذر قراءة رد المعلم الذكي. يرجى المحاولة مرة أخرى."
+            : "انقطع الاتصال مؤقتاً بالخادم. يرجى المحاولة مجدداً."
+        );
+      }
 
       if (res.status === 402 || data.requiresActivation) {
         setActivationModalReason("limit-reached");

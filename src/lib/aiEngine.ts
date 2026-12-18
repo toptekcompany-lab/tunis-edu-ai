@@ -233,6 +233,7 @@ async function runGeminiEngine(
           systemInstruction: req.systemInstruction,
           temperature: 0.5,
           maxOutputTokens: GUARD_LIMITS.maxOutputTokens,
+          abortSignal: AbortSignal.timeout(30000),
         },
       });
       break;
@@ -340,6 +341,7 @@ async function runOpenAiEngine(
       "Content-Type": "application/json",
       Authorization: `Bearer ${apiKey}`,
     },
+    signal: AbortSignal.timeout(30000),
     body: JSON.stringify({
       model,
       messages,
@@ -432,10 +434,35 @@ export async function runGuardedTutorEngine(
     }
 
     activeProvider = secondary;
-    rawResult =
-      secondary === "openai"
-        ? await runOpenAiEngine(req)
-        : await runGeminiEngine(req);
+    try {
+      rawResult =
+        secondary === "openai"
+          ? await runOpenAiEngine(req)
+          : await runGeminiEngine(req);
+    } catch (secondaryErr) {
+      const secMsg =
+        secondaryErr instanceof Error
+          ? secondaryErr.message
+          : String(secondaryErr);
+      void persistUsageLogServer({
+        sessionHash: hashSessionSeed(req.sessionSeed),
+        provider: secondary,
+        model:
+          secondary === "openai"
+            ? pickOpenAiModel(req)
+            : pickGeminiModels(req)[0] || DEFAULT_GEMINI_MODEL,
+        gradeId: req.gradeId,
+        subjectId: req.subjectId,
+        guardStatus: req.classification,
+        promptTokens: 0,
+        completionTokens: 0,
+        totalTokens: 0,
+        success: false,
+        errorCode: secMsg.slice(0, 120),
+        latencyMs: Date.now() - startedAt,
+      });
+      throw secondaryErr;
+    }
   }
 
   const starMatch = rawResult.rawText.match(/\[\[EARN_STARS:(\d+)\]\]/);

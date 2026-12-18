@@ -41,8 +41,8 @@ export default function Navbar({
         {/* لافتة عدد التلاميذ المتصلين مباشرة عبر Supabase Realtime Presence */}
         <LivePresenceBanner />
 
-        <div className="mx-auto flex max-w-6xl items-center justify-between gap-2 px-4 py-2.5 sm:px-6 sm:py-3">
-          <div className="flex items-center gap-3">
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-3 py-2.5 sm:px-6 sm:py-3">
+          <div className="flex min-w-0 items-center gap-2 sm:gap-3">
             <Link
               href="/"
               className="flex items-center gap-2.5 rounded-2xl transition-opacity hover:opacity-90"
@@ -73,11 +73,11 @@ export default function Navbar({
             )}
           </div>
 
-          <div className="flex items-center gap-2 sm:gap-2.5">
+          <div className="flex flex-wrap items-center justify-end gap-1.5 sm:gap-2.5">
             {backHref && backLabel && (
               <Link
                 href={backHref}
-                className="rounded-xl border border-slate-200 bg-white px-3 py-1.5 text-xs font-bold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 sm:text-sm"
+                className="rounded-xl border border-slate-200 bg-white px-2.5 py-1.5 text-[11px] font-bold text-slate-700 transition hover:border-teal-300 hover:bg-teal-50 hover:text-teal-800 sm:px-3 sm:text-sm"
               >
                 {backLabel}
               </Link>
@@ -85,7 +85,7 @@ export default function Navbar({
 
             <Link
               href="/pricing"
-              className="inline-flex items-center gap-1.5 rounded-2xl border border-teal-200 bg-teal-50/80 px-3 py-1.5 text-xs font-extrabold text-teal-800 transition hover:bg-teal-100"
+              className="inline-flex items-center gap-1 rounded-2xl border border-teal-200 bg-teal-50/80 px-2.5 py-1.5 text-[11px] font-extrabold text-teal-800 transition hover:bg-teal-100 sm:gap-1.5 sm:px-3 sm:text-xs"
               title="باقات الاشتراك وطرق الدفع"
             >
               <CreditCard className="h-3.5 w-3.5 text-teal-600" />
@@ -95,7 +95,7 @@ export default function Navbar({
             {/* زر تفعيل الاشتراك أو شارة التفعيل */}
             {subMounted && isActivated ? (
               <span
-                className="inline-flex items-center gap-1.5 rounded-2xl border border-emerald-200 bg-emerald-50 px-3 py-1.5 text-xs font-extrabold text-emerald-800"
+                className="inline-flex items-center gap-1 rounded-2xl border border-emerald-200 bg-emerald-50 px-2.5 py-1.5 text-[11px] font-extrabold text-emerald-800 sm:gap-1.5 sm:px-3 sm:text-xs"
                 title="اشتراكك مفعّل بلا حدود"
               >
                 <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600" />
@@ -106,7 +106,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={() => setModalOpen(true)}
-                className="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-l from-indigo-600 to-teal-600 px-3 py-1.5 text-xs font-extrabold text-white shadow-xs transition hover:opacity-95"
+                className="inline-flex items-center gap-1 rounded-2xl bg-gradient-to-l from-indigo-600 to-teal-600 px-2.5 py-1.5 text-[11px] font-extrabold text-white shadow-xs transition hover:opacity-95 sm:gap-1.5 sm:px-3 sm:text-xs"
                 title={
                   subMounted
                     ? `متبقي ${remainingFree} رسائل مجانية`
@@ -114,7 +114,8 @@ export default function Navbar({
                 }
               >
                 <KeyRound className="h-3.5 w-3.5" />
-                <span>تفعيل الاشتراك</span>
+                <span className="hidden sm:inline">تفعيل الاشتراك</span>
+                <span className="sm:hidden">تفعيل</span>
               </button>
             )}
 

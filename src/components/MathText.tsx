@@ -4,6 +4,7 @@ import ReactMarkdown from "react-markdown";
 import type { Components } from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
+import katex from "katex";
 import type { Options as RehypeKatexOptions } from "rehype-katex";
 
 const KATEX_OPTIONS: RehypeKatexOptions = {
@@ -53,14 +54,14 @@ export function detectTextDirection(text: string): "ltr" | "rtl" {
  */
 export function normalizeLatexDelimiters(text: string): string {
   if (!text) return "";
-  return text
-    .replace(/\\\[([\s\S]*?)\\\]/g, (_, expr: string) => `\n$$\n${expr.trim()}\n$$\n`)
-    .replace(/\\\(([\s\S]*?)\\\)/g, (_, expr: string) => `$${expr.trim()}$`)
-    .replace(/\$([^$\n]+?)\$/g, (full, expr: string) => {
-      const trimmed = expr.trim();
-      if (!trimmed) return full;
-      return `$${trimmed}$`;
-    });
+  const protectedCode = /(```[\s\S]*?```|~~~[\s\S]*?~~~|`+[^`\n]+?`+)/g;
+  return text.split(protectedCode).map((part, index) => {
+    if (index % 2 === 1) return part;
+    return part
+      .replace(/\\\[([\s\S]*?)\\\]/g, (_, expr: string) => "\n\n$$\n" + expr.trim() + "\n$$\n\n")
+      .replace(/\\\(([^\n]*?)\\\)/g, (_, expr: string) => "$" + expr.trim() + "$")
+      .replace(/^[ \t]*\$\$([^$\n]+?)\$\$[ \t]*$/gm, (_, expr: string) => "\n\n$$\n" + expr.trim() + "\n$$\n\n");
+  }).join("");
 }
 
 interface HastLikeNode {
@@ -71,6 +72,59 @@ interface HastLikeNode {
     className?: string | string[];
   };
   children?: HastLikeNode[];
+}
+
+/** Repair only spacing-only array layout directives, preserving all values and operators. */
+export function repairKatexExpression(value: string): string {
+  return value.replace(
+    /\\begin\{array\}\s*\{((?:[lcr|: ]|@\{(?:\s|\\(?:quad|qquad|[,;:! ])|~)*\})+)\}/g,
+    (original, cols: string) => {
+      const repaired = cols.replace(/@\{(?:\s|\\(?:quad|qquad|[,;:! ])|~)*\}/g, "");
+      return /[lcr]/.test(repaired) ? "\\begin{array}{" + repaired + "}" : original;
+    }
+  );
+}
+
+function rehypeRepairMath() {
+  return (tree: HastLikeNode) => {
+    function walk(node: HastLikeNode) {
+      const classes = node.properties?.className;
+      const classList = Array.isArray(classes) ? classes : (classes ?? "").split(/\s+/);
+      if (classList.includes("math-inline") || classList.includes("math-display")) {
+        for (const child of node.children ?? []) {
+          if (child.type === "text" && typeof child.value === "string") {
+            child.value = repairKatexExpression(child.value);
+            try {
+              katex.renderToString(child.value, { strict: false, throwOnError: true });
+            } catch {
+              node.tagName = "span";
+              node.properties = { className: ["math-render-notice"] };
+              node.children = [{ type: "text", value: "تعذّر عرض هذه المعادلة. اطلب إعادة شرحها." }];
+              return;
+            }
+          }
+        }
+      }
+      for (const child of node.children ?? []) walk(child);
+    }
+    walk(tree);
+  };
+}
+
+function rehypeFriendlyMathErrors() {
+  return (tree: HastLikeNode) => {
+    function walk(node: HastLikeNode) {
+      const classes = node.properties?.className;
+      const classList = Array.isArray(classes) ? classes : (classes ?? "").split(/\s+/);
+      if (classList.includes("katex-error")) {
+        node.properties = { className: ["math-render-notice"] };
+        node.children = [{ type: "text", value: "تعذّر عرض هذه المعادلة. اطلب إعادة شرحها." }];
+        return;
+      }
+      for (const child of node.children ?? []) walk(child);
+    }
+    walk(tree);
+  };
 }
 
 function extractProseFromHast(node?: HastLikeNode): string {
@@ -392,7 +446,7 @@ export default function MathText({
       >
         <ReactMarkdown
           remarkPlugins={[remarkMath]}
-          rehypePlugins={[[rehypeKatex, KATEX_OPTIONS]]}
+          rehypePlugins={[rehypeRepairMath, [rehypeKatex, KATEX_OPTIONS], rehypeFriendlyMathErrors]}
           components={components}
         >
           {normalizedInline}
@@ -417,7 +471,7 @@ export default function MathText({
           >
             <ReactMarkdown
               remarkPlugins={[remarkMath]}
-              rehypePlugins={[[rehypeKatex, KATEX_OPTIONS]]}
+              rehypePlugins={[rehypeRepairMath, [rehypeKatex, KATEX_OPTIONS], rehypeFriendlyMathErrors]}
               components={components}
             >
               {normalized}

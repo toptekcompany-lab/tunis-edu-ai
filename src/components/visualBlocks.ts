@@ -1,3 +1,5 @@
+import { isVisualEnvelope } from "./visualCatalog";
+
 /** Recognize only the map command shape, not arbitrary JSON/programming examples.
  * Region and highlight values are still validated by RafiqiMap before rendering.
  */
@@ -14,7 +16,7 @@ export function isMapCommand(raw: string): boolean {
 }
 
 export interface VisualSegment {
-  type: "markdown" | "svg" | "map";
+  type: "markdown" | "svg" | "map" | "visual";
   value: string;
 }
 
@@ -56,9 +58,9 @@ function appendPlain(segments: VisualSegment[], text: string) {
     const raw = text.slice(start, end);
     const closing = match[1] ? end + 1 : end;
     if ((match[1] && text[end] !== "`") || !/^[ \t]*(?:\r?\n|$)/.test(text.slice(closing))) continue;
-    if (!isMapCommand(raw)) continue;
+    if (!isMapCommand(raw) && !isVisualEnvelope(raw)) continue;
     appendMarkdown(segments, text.slice(cursor, match.index));
-    segments.push({ type: "map", value: raw });
+    segments.push({ type: isVisualEnvelope(raw) ? "visual" : "map", value: raw });
     cursor = closing;
     candidate.lastIndex = closing;
   }
@@ -71,7 +73,7 @@ function appendPlain(segments: VisualSegment[], text: string) {
 export function splitVisualBlocks(content: string): VisualSegment[] {
   if (!content) return [];
   const segments: VisualSegment[] = [];
-  const opening = /(?:^[ \t]{0,3}(`{3,}|~{3,})[ \t]*([^\r\n]*)(?:\r?\n|$)|(`{3,}|~{3,})[ \t]*((?:svg|map)\b[^\r\n]*)(?:\r?\n|$))/gim;
+  const opening = /(?:^[ \t]{0,3}(`{3,}|~{3,})[ \t]*([^\r\n]*)(?:\r?\n|$)|(`{3,}|~{3,})[ \t]*((?:svg|map|visual)\b[^\r\n]*)(?:\r?\n|$))/gim;
   let cursor = 0;
   for (let match = opening.exec(content); match; match = opening.exec(content)) {
     appendPlain(segments, content.slice(cursor, match.index));
@@ -87,18 +89,21 @@ export function splitVisualBlocks(content: string): VisualSegment[] {
     const end = inlineEnd ? opening.lastIndex : endMatch ? close.lastIndex : content.length;
     let raw = inlineEnd
       ? afterTag.slice(0, -marker.length).trim()
-      : ((afterTag && (tag === "map" || tag === "svg" || tag === "json" || !tag) ? afterTag + "\n" : "") + content.slice(opening.lastIndex, endMatch ? endMatch.index : content.length)).trim();
+      : ((afterTag && (tag === "map" || tag === "visual" || tag === "svg" || tag === "json" || !tag) ? afterTag + "\n" : "") + content.slice(opening.lastIndex, endMatch ? endMatch.index : content.length)).trim();
     // If a reply was cut off before its closing fence, a complete command
     // followed by normal prose can still be rendered without swallowing the prose.
     let trailing = "";
-    if (!inlineEnd && !endMatch && (tag === "map" || tag === "json" || !tag) && raw.startsWith("{")) {
+    if (!inlineEnd && !endMatch && (tag === "map" || tag === "visual" || tag === "json" || !tag) && raw.startsWith("{")) {
       const endOfObject = objectEnd(raw, 0);
-      if (endOfObject > 0 && isMapCommand(raw.slice(0, endOfObject)) && /^\s*(?:\r?\n|$)/.test(raw.slice(endOfObject))) {
+      if (endOfObject > 0 && (isMapCommand(raw.slice(0, endOfObject)) || isVisualEnvelope(raw.slice(0, endOfObject))) && /^\s*(?:\r?\n|$)/.test(raw.slice(endOfObject))) {
         trailing = raw.slice(endOfObject);
         raw = raw.slice(0, endOfObject);
       }
     }
-    if (tag === "map" || ((tag === "json" || !tag) && isMapCommand(raw))) {
+    if (tag === "visual" || ((tag === "json" || !tag) && isVisualEnvelope(raw))) {
+      segments.push({ type: "visual", value: raw });
+      if (trailing) appendPlain(segments, trailing);
+    } else if (tag === "map" || ((tag === "json" || !tag) && isMapCommand(raw))) {
       segments.push({ type: "map", value: raw });
       if (trailing) appendPlain(segments, trailing);
     } else if (tag === "svg" && (inlineEnd || endMatch)) {

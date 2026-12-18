@@ -2,6 +2,7 @@
 
 import ReactMarkdown from "react-markdown";
 import RafiqiMap from "./RafiqiMap";
+import VisualCard from "./VisualCard";
 import { splitVisualBlocks, type VisualSegment } from "./visualBlocks";
 import type { Components } from "react-markdown";
 import remarkMath from "remark-math";
@@ -481,6 +482,9 @@ export default function MathText({
   return (
     <div className={`max-w-none leading-relaxed ${className}`}>
       {segments.map((seg, idx) => {
+        if (seg.type === "visual") {
+          return <VisualCard key={`visual-${idx}`} raw={seg.value} />;
+        }
         if (seg.type === "map") {
           return <RafiqiMap key={`map-${idx}`} raw={seg.value} />;
         }

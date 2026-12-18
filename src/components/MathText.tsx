@@ -176,6 +176,49 @@ interface ContentSegment {
 /**
  * تنظيف كود SVG من أي وسوم أو خصائص غير آمنة قبل عرضه بصرياً للتلميذ
  */
+// SVG labels are plain XML text, not Markdown or KaTeX. Convert only known
+// math tokens in label text; never touch SVG attributes, paths or styles.
+const SVG_MATH_SYMBOLS: Record<string, string> = {
+  times: "×", div: "÷", cdot: "·", pm: "±", mp: "∓",
+  le: "≤", leq: "≤", ge: "≥", geq: "≥", ne: "≠", neq: "≠",
+  approx: "≈", equiv: "≡", pi: "π", alpha: "α", beta: "β",
+  theta: "θ", Delta: "Δ", infty: "∞", degree: "°",
+  rightarrow: "→", leftarrow: "←", to: "→", perp: "⊥", parallel: "∥",
+};
+
+export function normalizeSvgMathLabels(markup: string): string {
+  function normalizeLabel(value: string): string {
+    const convert = (part: string) => part
+      .replace(/\\([A-Za-z]+)(?![A-Za-z])/g, (full, cmd: string) => Object.prototype.hasOwnProperty.call(SVG_MATH_SYMBOLS, cmd) ? SVG_MATH_SYMBOLS[cmd] : full)
+      .replace(/\\frac\{([\d.,]+)\}\{([\d.,]+)\}/g, "($1/$2)")
+      .replace(/\\sqrt\{([\d.,]+)\}/g, "√($1)")
+      .replace(/\^(?:\{(\d+)\}|(\d))/g, (_, braced: string | undefined, single: string | undefined) => [...(braced ?? single ?? "")].map(d => "⁰¹²³⁴⁵⁶⁷⁸⁹"[Number(d)]).join(""))
+      .replace(/_(?:\{(\d+)\}|(\d))/g, (_, braced: string | undefined, single: string | undefined) => [...(braced ?? single ?? "")].map(d => "₀₁₂₃₄₅₆₇₈₉"[Number(d)]).join(""));
+    const unwrap = (full: string, expression: string) => {
+      const converted = convert(expression);
+      if (/^[\s\d.,+−×÷·±∓=≤≥≠≈≡πθαβΔ∞°→←⊥∥√()/^%\-]+$/.test(converted) ||
+          (converted !== expression && !/[\\{}]/.test(converted))) return converted;
+      return full;
+    };
+    let normalized = value
+      .replace(/\$\$([^$\n]+)\$\$|\$([^$\n]+)\$(?!\d)/g,
+        (full, display: string | undefined, inline: string | undefined) => unwrap(full, display ?? inline ?? ""))
+      .replace(/\\\(([^\n]*?)\\\)|\\\[([^\n]*?)\\\]/g,
+        (full, inline: string | undefined, display: string | undefined) => unwrap(full, inline ?? display ?? ""));
+    normalized = convert(normalized);
+    // Numeric operations in Arabic or RTL SVG remain in left-to-right order.
+    if (!/[\u2066\u2069]/.test(normalized)) {
+      normalized = normalized.replace(
+        /[0-9٠-٩۰-۹]+(?:[.,٫][0-9٠-٩۰-۹]+)?(?:\s*[+−×÷·=≤≥≠≈-]\s*[0-9٠-٩۰-۹]+(?:[.,٫][0-9٠-٩۰-۹]+)?)+/g,
+        (expression) => "\u2066" + expression + "\u2069"
+      );
+    }
+    return normalized;
+  }
+  return markup.replace(/<(text|tspan|textPath)\b[^>]*>[\s\S]*?<\/\1\s*>/gi,
+    (label) => label.split(/(<[^>]*>)/g).map((part, i) => i % 2 ? part : normalizeLabel(part)).join(""));
+}
+
 export function sanitizeSvgMarkup(raw: string): string | null {
   const match = raw.match(/<svg\b[\s\S]*?<\/svg>/i);
   if (!match) return null;
@@ -198,7 +241,7 @@ export function sanitizeSvgMarkup(raw: string): string | null {
     );
   }
 
-  return svg;
+  return normalizeSvgMathLabels(svg);
 }
 
 /**

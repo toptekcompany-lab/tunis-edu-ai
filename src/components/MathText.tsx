@@ -2,6 +2,7 @@
 
 import ReactMarkdown from "react-markdown";
 import RafiqiMap from "./RafiqiMap";
+import { splitVisualBlocks, type VisualSegment } from "./visualBlocks";
 import type { Components } from "react-markdown";
 import remarkMath from "remark-math";
 import rehypeKatex from "rehype-katex";
@@ -169,10 +170,7 @@ function resolveBlockDir(
   return detectTextDirection(prose);
 }
 
-interface ContentSegment {
-  type: "markdown" | "svg" | "map";
-  value: string;
-}
+
 
 /**
  * تنظيف كود SVG من أي وسوم أو خصائص غير آمنة قبل عرضه بصرياً للتلميذ
@@ -248,38 +246,14 @@ export function sanitizeSvgMarkup(raw: string): string | null {
 /**
  * تقسيم الرسالة إلى مقاطع نصية وكتل رسوم SVG مستقلة
  */
-export function splitSvgSegments(content: string): ContentSegment[] {
-  if (!content) return [];
-  const regex = /```\s*(svg|map)\b[^\n]*\r?\n?([\s\S]*?)```/gi;
-  const segments: ContentSegment[] = [];
-  let lastIndex = 0;
-  let match: RegExpExecArray | null;
-
-  while ((match = regex.exec(content)) !== null) {
-    if (match.index > lastIndex) {
-      const before = content.slice(lastIndex, match.index).trim();
-      if (before) segments.push({ type: "markdown", value: before });
-    }
-    if (match[1].toLowerCase() === "map") {
-      segments.push({ type: "map", value: match[2].trim() });
-      lastIndex = regex.lastIndex;
-      continue;
-    }
-    const sanitized = sanitizeSvgMarkup(match[2]);
-    if (sanitized) {
-      segments.push({ type: "svg", value: sanitized });
-    } else {
-      segments.push({ type: "markdown", value: match[0] });
-    }
-    lastIndex = regex.lastIndex;
-  }
-
-  if (lastIndex < content.length) {
-    const tail = content.slice(lastIndex).trim();
-    if (tail) segments.push({ type: "markdown", value: tail });
-  }
-
-  return segments.length > 0 ? segments : [{ type: "markdown", value: content }];
+export function splitSvgSegments(content: string): VisualSegment[] {
+  return splitVisualBlocks(content).map((segment): VisualSegment => {
+    if (segment.type !== "svg") return segment;
+    const sanitized = sanitizeSvgMarkup(segment.value);
+    return sanitized
+      ? { type: "svg", value: sanitized }
+      : { type: "markdown", value: "\`\`\`svg\n" + segment.value + "\n\`\`\`" };
+  });
 }
 
 function SvgDiagramCard({ svgMarkup }: { svgMarkup: string }) {

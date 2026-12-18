@@ -8,6 +8,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { Square } from "lucide-react";
+import { omitVisualBlocksForSpeech } from "./visualBlocks";
 
 interface SpeechChunk {
   text: string;
@@ -20,7 +21,7 @@ const emptySubscribe = () => () => {};
  * تنظيف النص من رموز Markdown و LaTeX لقراءته صوتياً بسلاسة
  */
 export function cleanTextForSpeech(raw: string): string {
-  return raw
+  return omitVisualBlocksForSpeech(raw)
     .replace(/\[\[EARN_STARS:\d+\]\]/g, "")
     .replace(/```\s*(?:svg|map)\b[\s\S]*?```/gi, " ")
     .replace(/<svg\b[\s\S]*?<\/svg>/gi, " ")

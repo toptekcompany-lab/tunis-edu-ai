@@ -95,7 +95,7 @@ function rehypeRepairMath() {
           if (child.type === "text" && typeof child.value === "string") {
             child.value = repairKatexExpression(child.value);
             try {
-              katex.renderToString(child.value, { strict: false, throwOnError: true });
+              katex.renderToString(child.value, { strict: false, throwOnError: true, displayMode: classList.includes("math-display") });
             } catch {
               node.tagName = "span";
               node.properties = { className: ["math-render-notice"] };

@@ -1,0 +1,10 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { runProject, validateProject, example, makeBlock } from "../src/components/scratch-lab/engine.ts";
+const last = p => [...runProject(p)].at(-1).stage;
+test("square closes and draws four sides",()=>{const s=last(example("square"));assert.equal(s.lines.length,4);assert.ok(Math.abs(s.x)<1e-8&&Math.abs(s.y)<1e-8);assert.equal(s.speech,"Carré !");});
+test("repeat and condition update score",()=>{const s=last(example("score"));assert.equal(s.score,5);assert.equal(s.speech,"Bravo !");});
+test("false condition does not run body",()=>{const p=example("score");p.blocks[2].value=6;assert.equal(last(p).speech,"");});
+test("oversized nesting and unsupported input rejected",()=>{const p=example("hello");p.blocks[0].op="eval";assert.throws(()=>validateProject(p));const q=example("square");q.blocks[0].body=[makeBlock("move","bad")];assert.throws(()=>validateProject(q));});
+test("repeat execution budget",()=>{const p=example("square");p.blocks=[{...makeBlock("repeat","a"),value:30,body:[{...makeBlock("repeat","b"),value:30,body:[makeBlock("move","c")]}]}];assert.throws(()=>[...runProject(p)],/STEP_LIMIT/);});
+test("movement stays within scene",()=>{const p=example("hello");p.blocks=Array.from({length:10},(_,i)=>({...makeBlock("move","m"+i),value:200}));assert.equal(last(p).x,200);});

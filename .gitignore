@@ -23,3 +23,6 @@ yarn-error.log*
 # Local env files (تحتوي على مفاتيح API السرية)
 .env
 .env*.local
+
+# Generated local Code Lab runtimes
+/public/code-runtime/

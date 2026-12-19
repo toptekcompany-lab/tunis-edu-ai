@@ -288,6 +288,10 @@ export default function HomePage() {
             )}
           </div>
 
+          <Link href="/code-lab" className="mb-4 flex items-center justify-between gap-3 rounded-2xl border border-teal-200 bg-teal-50 p-4 text-teal-900 transition hover:bg-teal-100">
+            <span><strong className="block">المخبر البرمجي — Code Lab</strong><span className="text-xs">جرّب الأكواد مباشرة على الهاتف دون حاسوب</span></span>
+            <ArrowLeft className="h-5 w-5 shrink-0"/>
+          </Link>
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {activeGrade.subjects.map((subject) => {
               const allSubLessons = subject.trimesters.flatMap((t) => t.lessons);

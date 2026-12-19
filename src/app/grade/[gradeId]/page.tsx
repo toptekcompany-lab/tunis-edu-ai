@@ -139,6 +139,9 @@ export default function GradeSubjectsPage() {
           <h2 className="mb-3 text-lg font-extrabold text-slate-900">
             1. اختر المادة الدراسية ({grade.subjects.length} مواد)
           </h2>
+          {activeSubject && /إعلامية|الاعلامية|informatique|computer/i.test(activeSubject.name) && (
+            <Link href="/code-lab" className="mb-4 block rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm font-bold text-teal-900">فتح المخبر البرمجي — جرّب كودك مباشرة</Link>
+          )}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {grade.subjects.map((subject) => {
               const isSelected = activeSubject?.id === subject.id;

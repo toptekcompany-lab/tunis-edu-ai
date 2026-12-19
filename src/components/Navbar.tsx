@@ -9,6 +9,7 @@ import {
   GraduationCap,
   KeyRound,
   CheckCircle2,
+  Code2,
   CreditCard,
 } from "lucide-react";
 import { useGamification } from "@/lib/gamification";
@@ -82,6 +83,16 @@ export default function Navbar({
                 {backLabel}
               </Link>
             )}
+
+            <Link
+              href="/code-lab"
+              className="inline-flex items-center gap-1 rounded-2xl border border-indigo-200 bg-indigo-50/80 px-2.5 py-1.5 text-[11px] font-extrabold text-indigo-800 transition hover:bg-indigo-100 sm:gap-1.5 sm:px-3 sm:text-xs"
+              title="المخبر البرمجي (Python / JS / HTML / CSS / SQL)"
+            >
+              <Code2 className="h-3.5 w-3.5 text-indigo-600" />
+              <span className="hidden sm:inline">المخبر البرمجي</span>
+              <span className="sm:hidden">المخبر</span>
+            </Link>
 
             <Link
               href="/pricing"

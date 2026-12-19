@@ -270,7 +270,7 @@ const ThreeViewport = forwardRef<ThreeViewportHandle, ThreeViewportProps>(functi
     }
 
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
-    renderer.setSize(Math.max(container.clientWidth, 1), Math.max(container.clientHeight, 1));
+    renderer.setSize(Math.max(container.clientWidth, 1), Math.max(container.clientHeight, 1), false);
     renderer.domElement.style.width = "100%";
     renderer.domElement.style.height = "100%";
     renderer.domElement.style.display = "block";
@@ -325,7 +325,7 @@ const ThreeViewport = forwardRef<ThreeViewportHandle, ThreeViewportProps>(functi
       const w = Math.max(containerRef.current.clientWidth, 1);
       const h = Math.max(containerRef.current.clientHeight, 1);
       const a = w / h;
-      rendererRef.current.setSize(w, h);
+      rendererRef.current.setSize(w, h, false);
       if (perspCamRef.current) {
         perspCamRef.current.aspect = a;
         perspCamRef.current.updateProjectionMatrix();
@@ -767,7 +767,7 @@ const ThreeViewport = forwardRef<ThreeViewportHandle, ThreeViewportProps>(functi
   return (
     <div
       ref={containerRef}
-      className="relative h-full w-full overflow-hidden select-none"
+      className="relative h-full w-full min-w-0 overflow-hidden select-none"
       aria-label="مساحة التصميم ثلاثية الأبعاد"
     />
   );

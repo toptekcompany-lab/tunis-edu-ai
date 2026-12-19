@@ -744,7 +744,7 @@ export default function Lab3DWorkspace() {
     : "border-slate-200 bg-slate-50 text-slate-700 hover:bg-slate-100";
 
   return (
-    <main dir="rtl" className={`min-h-screen ${rootBg} transition-colors`}>
+    <main dir="rtl" className={`min-h-screen overflow-x-hidden ${rootBg} transition-colors`}>
       {/* Compact Header */}
       {!landscapeExpanded && (
         <header className={`border-b px-3 py-2.5 sm:px-6 ${panelClass}`}>
@@ -1005,9 +1005,9 @@ export default function Lab3DWorkspace() {
         )}
 
         {/* Main Workspace Grid */}
-        <div className="grid gap-3 lg:grid-cols-[200px_1fr_300px]">
+        <div className="grid gap-3 lg:grid-cols-[200px_minmax(0,1fr)_300px]">
           {/* Tool Palette (Left / Top scrollable on mobile) */}
-          <aside className={`rounded-2xl border p-2.5 ${panelClass}`}>
+          <aside className={`min-w-0 rounded-2xl border p-2.5 ${panelClass}`}>
             <div className="mb-2 flex items-center justify-between">
               <span className="text-xs font-extrabold opacity-80">أدوات الرسم والتصميم</span>
               <button
@@ -1121,7 +1121,7 @@ export default function Lab3DWorkspace() {
           </aside>
 
           {/* Central 3D Canvas */}
-          <section className={`relative flex flex-col overflow-hidden rounded-2xl border ${panelClass}`}>
+          <section className={`relative flex min-w-0 flex-col overflow-hidden rounded-2xl border ${panelClass}`}>
             <div className={landscapeExpanded ? "h-[78vh]" : "h-[360px] sm:h-[480px] lg:h-[560px]"}>
               <ThreeViewport
                 ref={viewportRef}

@@ -1,4 +1,5 @@
 import { isVisualEnvelope } from "./visualCatalog";
+import { is3DBlockEnvelope } from "@/lib/lab3d/schema";
 
 /** Recognize only the map command shape, not arbitrary JSON/programming examples.
  * Region and highlight values are still validated by RafiqiMap before rendering.
@@ -16,14 +17,14 @@ export function isMapCommand(raw: string): boolean {
 }
 
 export interface VisualSegment {
-  type: "markdown" | "svg" | "map" | "visual";
+  type: "markdown" | "svg" | "map" | "visual" | "model3d";
   value: string;
 }
 
 /** Find the end of a bounded JSON object, respecting quoted braces and escapes. */
-function objectEnd(text: string, start: number): number {
+function objectEnd(text: string, start: number, maxLen = 16_000): number {
   let depth = 0, quoted = false, escaped = false;
-  for (let i = start; i < Math.min(text.length, start + 1000); i++) {
+  for (let i = start; i < Math.min(text.length, start + maxLen); i++) {
     const ch = text[i];
     if (quoted) {
       if (escaped) escaped = false;
@@ -58,9 +59,14 @@ function appendBareCommands(segments: VisualSegment[], text: string) {
     const raw = text.slice(start, end);
     const closing = match[1] ? end + 1 : end;
     if ((match[1] && text[end] !== "`") || !/^[ \t]*(?:\r?\n|$)/.test(text.slice(closing))) continue;
-    if (!isMapCommand(raw) && !isVisualEnvelope(raw)) continue;
+    if (!isMapCommand(raw) && !isVisualEnvelope(raw) && !is3DBlockEnvelope(raw)) continue;
     appendMarkdown(segments, text.slice(cursor, match.index));
-    segments.push({ type: isVisualEnvelope(raw) ? "visual" : "map", value: raw });
+    const kind = is3DBlockEnvelope(raw)
+      ? "model3d"
+      : isVisualEnvelope(raw)
+      ? "visual"
+      : "map";
+    segments.push({ type: kind, value: raw });
     cursor = closing;
     candidate.lastIndex = closing;
   }
@@ -85,13 +91,13 @@ function appendPlain(segments: VisualSegment[], text: string) {
 export function splitVisualBlocks(content: string): VisualSegment[] {
   if (!content) return [];
   const segments: VisualSegment[] = [];
-  const opening = /(?:^[ \t]{0,3}(`{3,}|~{3,})[ \t]*([^\r\n]*)(?:\r?\n|$)|(`{3,}|~{3,})[ \t]*((?:svg|map|visual)\b[^\r\n]*)(?:\r?\n|$))/gim;
+  const opening = /(?:^[ \t]{0,3}(`{3,}|~{3,})[ \t]*([^\r\n]*)(?:\r?\n|$)|(`{3,}|~{3,})[ \t]*((?:svg|map|visual|3d|model3d)\b[^\r\n]*)(?:\r?\n|$))/gim;
   let cursor = 0;
   for (let match = opening.exec(content); match; match = opening.exec(content)) {
     appendPlain(segments, content.slice(cursor, match.index));
     const marker = match[1] ?? match[3];
     const header = (match[2] ?? match[4]).trim();
-    const tag = header.match(/^([a-z][\w-]*)\b/i)?.[1]?.toLowerCase() ?? "";
+    const tag = header.match(/^([a-z0-9][\w-]*)\b/i)?.[1]?.toLowerCase() ?? "";
     const afterTag = tag ? header.slice(tag.length).trim() : header;
     // Allow a compact one-line map/SVG fence, e.g. three backticks + map + JSON.
     const inlineEnd = afterTag.endsWith(marker);
@@ -99,20 +105,31 @@ export function splitVisualBlocks(content: string): VisualSegment[] {
     close.lastIndex = opening.lastIndex;
     const endMatch = inlineEnd ? null : close.exec(content);
     const end = inlineEnd ? opening.lastIndex : endMatch ? close.lastIndex : content.length;
+    const isStructuredTag =
+      tag === "map" ||
+      tag === "visual" ||
+      tag === "svg" ||
+      tag === "json" ||
+      tag === "3d" ||
+      tag === "model3d" ||
+      !tag;
     let raw = inlineEnd
       ? afterTag.slice(0, -marker.length).trim()
-      : ((afterTag && (tag === "map" || tag === "visual" || tag === "svg" || tag === "json" || !tag) ? afterTag + "\n" : "") + content.slice(opening.lastIndex, endMatch ? endMatch.index : content.length)).trim();
+      : ((afterTag && isStructuredTag ? afterTag + "\n" : "") + content.slice(opening.lastIndex, endMatch ? endMatch.index : content.length)).trim();
     // If a reply was cut off before its closing fence, a complete command
     // followed by normal prose can still be rendered without swallowing the prose.
     let trailing = "";
-    if (!inlineEnd && !endMatch && (tag === "map" || tag === "visual" || tag === "json" || !tag) && raw.startsWith("{")) {
+    if (!inlineEnd && !endMatch && (tag === "map" || tag === "visual" || tag === "json" || tag === "3d" || tag === "model3d" || !tag) && raw.startsWith("{")) {
       const endOfObject = objectEnd(raw, 0);
-      if (endOfObject > 0 && (isMapCommand(raw.slice(0, endOfObject)) || isVisualEnvelope(raw.slice(0, endOfObject))) && /^\s*(?:\r?\n|$)/.test(raw.slice(endOfObject))) {
+      if (endOfObject > 0 && (isMapCommand(raw.slice(0, endOfObject)) || isVisualEnvelope(raw.slice(0, endOfObject)) || is3DBlockEnvelope(raw.slice(0, endOfObject))) && /^\s*(?:\r?\n|$)/.test(raw.slice(endOfObject))) {
         trailing = raw.slice(endOfObject);
         raw = raw.slice(0, endOfObject);
       }
     }
-    if (tag === "visual" || ((tag === "json" || !tag) && isVisualEnvelope(raw))) {
+    if (tag === "3d" || tag === "model3d" || ((tag === "json" || !tag) && is3DBlockEnvelope(raw))) {
+      segments.push({ type: "model3d", value: raw });
+      if (trailing) appendPlain(segments, trailing);
+    } else if (tag === "visual" || ((tag === "json" || !tag) && isVisualEnvelope(raw))) {
       segments.push({ type: "visual", value: raw });
       if (trailing) appendPlain(segments, trailing);
     } else if (tag === "map" || ((tag === "json" || !tag) && isMapCommand(raw))) {

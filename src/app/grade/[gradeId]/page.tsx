@@ -140,7 +140,10 @@ export default function GradeSubjectsPage() {
             1. اختر المادة الدراسية ({grade.subjects.length} مواد)
           </h2>
           {activeSubject && /إعلامية|الاعلامية|informatique|computer/i.test(activeSubject.name) && (
-            <Link href="/code-lab" className="mb-4 block rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm font-bold text-teal-900">فتح المخبر البرمجي — جرّب كودك مباشرة</Link>
+            <Link href="/code-lab" className="mb-3 block rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm font-bold text-teal-900">فتح المخبر البرمجي — جرّب كودك مباشرة</Link>
+          )}
+          {activeSubject && /تكنولوج|تقني|هندس|رياضي|إعلامي|tech|math|info/i.test(activeSubject.name) && (
+            <Link href="/3d-lab" className="mb-4 block rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-bold text-amber-950">فتح مخبر التصميم ثلاثي الأبعاد (Rafiqi 3D Lab) — صمّم المجسمات والمساقط</Link>
           )}
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
             {grade.subjects.map((subject) => {

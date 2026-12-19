@@ -47,6 +47,24 @@ import { isValidTunisianPhone, normalizeTunisianPhone } from "../src/lib/phone.t
 import { checkGuardRateLimit, recordRejectedAttempt } from "../src/lib/rateLimiter.ts";
 import { estimateTokenCostUsd } from "../src/lib/adminConfigStore.ts";
 import { buildSystemInstruction } from "../src/lib/gemini.ts";
+import {
+  cmToUnit,
+  unitToCm,
+  snapValueCm,
+  formatLength,
+  formatVolume,
+} from "../src/lib/lab3d/units.ts";
+import {
+  computeNodeVolumeCm3,
+  computeSceneMetrics,
+  parseAI3DModelBlock,
+  parseScene3DJson,
+} from "../src/lib/lab3d/schema.ts";
+import { buildNodeGeometryWithCuts } from "../src/lib/lab3d/threeBuilder.ts";
+import {
+  LAB3D_EXERCISES,
+  evaluateExercise,
+} from "../src/lib/lab3d/curriculumExercises.ts";
 
 test("Educational Guardrails: blocks off-topic & prompt injections in AR/FR/EN/Darja", () => {
   const blockedInputs = [
@@ -314,4 +332,132 @@ test("Subscriptions phone validation, rate limiter, cost calculator, and Gemini 
   });
   assert.ok(sysPrompt.includes("حماية الأطفال") || sysPrompt.includes("UNTRUSTED") || sysPrompt.includes("محتوى معطى من التلميذ غير موثوق"));
   assert.ok(sysPrompt.includes("لا تعطِ الحل الجاهز"));
+  assert.ok(sysPrompt.includes("```3d"));
+});
+
+test("Rafiqi 3D Lab: unit conversions, snap-to-grid, volume math & schema security", () => {
+  assert.equal(cmToUnit(12, "mm"), 120);
+  assert.equal(unitToCm(120, "mm"), 12);
+  assert.equal(cmToUnit(250, "m"), 2.5);
+  assert.equal(unitToCm(2.5, "m"), 250);
+  assert.equal(snapValueCm(3.4, 0.5, true), 3.5);
+  assert.equal(formatLength(5, "mm"), "50 mm");
+  assert.equal(formatVolume(1, "mm"), "1000 mm³");
+
+  const validJson = JSON.stringify({
+    title: "<script>alert(1)</script> قطعة ميكانيكية",
+    unit: "cm",
+    nodes: [
+      {
+        id: "b1",
+        name: "<b>قاعدة</b>",
+        kind: "box",
+        role: "solid",
+        position: { x: 0, y: 2, z: 0 },
+        rotation: { x: 0, y: 0, z: 0 },
+        size: { x: 6, y: 4, z: 5 },
+        color: "#0f766e",
+        material: "metal",
+      },
+    ],
+  });
+  const parsed = parseScene3DJson(validJson);
+  assert.equal(parsed.ok, true);
+  if (parsed.ok) {
+    assert.ok(!parsed.doc.title.includes("<script>"));
+    assert.ok(!parsed.doc.nodes[0].name.includes("<b>"));
+    assert.equal(computeNodeVolumeCm3(parsed.doc.nodes[0]), 120);
+
+    // Subtract a 2x4x2 box hole => 120 - 16 = 104 cm³
+    const withHole = {
+      ...parsed.doc.nodes[0],
+      cuts: [
+        {
+          id: "c1",
+          kind: "box",
+          position: { x: 0, y: 0, z: 0 },
+          rotation: { x: 0, y: 0, z: 0 },
+          size: { x: 2, y: 4, z: 2 },
+        },
+      ],
+    };
+    assert.equal(computeNodeVolumeCm3(withHole), 104);
+
+    // Real Three.js + BVH CSG geometry generation check
+    const geom = buildNodeGeometryWithCuts(withHole);
+    geom.computeBoundingBox();
+    assert.ok((geom.getAttribute("position")?.count ?? 0) > 24);
+    assert.ok(geom.boundingBox);
+    assert.ok(Math.abs(geom.boundingBox.max.x - geom.boundingBox.min.x - 6) < 0.05);
+    geom.dispose();
+  }
+
+  assert.equal(parseScene3DJson("not-json").ok, false);
+  assert.equal(parseScene3DJson("{}").ok, false);
+  assert.equal(parseScene3DJson("x".repeat(200_005)).ok, false);
+});
+
+test("Rafiqi 3D Lab: visualBlocks 3d model fence, speech omission & quick actions", () => {
+  const actions = getExamQuickActions("الإسقاط المتعامد");
+  assert.ok(actions.some((a) => a.id === "model-3d" && a.label.includes("ثلاثي الأبعاد")));
+
+  const aiReply = [
+    "إليك شرح متوازي المستطيلات:",
+    "",
+    "```3d",
+    JSON.stringify({
+      title: "متوازي المستطيلات",
+      unit: "cm",
+      recommendedView: "isometric",
+      nodes: [
+        {
+          id: "pave",
+          name: "متوازي المستطيلات",
+          kind: "box",
+          role: "solid",
+          position: { x: 0, y: 2, z: 0 },
+          rotation: { x: 0, y: 0, z: 0 },
+          size: { x: 8, y: 4, z: 5 },
+          color: "#0284c7",
+          material: "plastic",
+        },
+      ],
+    }),
+    "```",
+    "",
+    "احسب حجمه بالسنتمتر المكعب.",
+  ].join("\n");
+
+  const segs = splitVisualBlocks(aiReply);
+  assert.ok(segs.some((s) => s.type === "model3d"));
+  const speech = omitVisualBlocksForSpeech(aiReply);
+  assert.ok(speech.includes("متوازي المستطيلات:"));
+  assert.ok(!speech.includes("recommendedView"));
+  assert.equal(parseAI3DModelBlock("{invalid"), null);
+  assert.equal(parseAI3DModelBlock("a".repeat(16_005)), null);
+});
+
+test("Rafiqi 3D Lab: 8 Tunisian curriculum exercises & validation checks", () => {
+  assert.equal(LAB3D_EXERCISES.length, 8);
+  const allLessonIds = new Set(
+    GRADES.flatMap((g) => g.subjects.flatMap((s) => s.trimesters.flatMap((t) => t.lessons.map((l) => l.id))))
+  );
+  for (const ex of LAB3D_EXERCISES) {
+    assert.ok(allLessonIds.has(ex.lessonId), `Exercise ${ex.id} uses unverified lessonId ${ex.lessonId}`);
+  }
+
+  // ex-dimensions-volume should pass at 6x5x4 = 120 cm3
+  const volEx = LAB3D_EXERCISES.find((e) => e.id === "ex-dimensions-volume");
+  assert.ok(volEx);
+  const passVol = evaluateExercise(volEx, {
+    ...volEx.starterScene,
+    nodes: [
+      {
+        ...volEx.starterScene.nodes[0],
+        size: { x: 6, y: 5, z: 4 },
+      },
+    ],
+  });
+  assert.equal(passVol.passed, true);
+  assert.equal(computeSceneMetrics(volEx.starterScene).solidCount >= 1, true);
 });

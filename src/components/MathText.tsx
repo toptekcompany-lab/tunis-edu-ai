@@ -1,8 +1,42 @@
 "use client";
 
+import { lazy, Suspense, useEffect, useState } from "react";
 import ReactMarkdown from "react-markdown";
 import RafiqiMap from "./RafiqiMap";
 import VisualCard from "./VisualCard";
+
+const LazyModel3DCard = lazy(() => import("./lab3d/Model3DCard"));
+
+function Model3DCardSlot({ raw }: { raw: string }) {
+  const [mounted, setMounted] = useState(false);
+  useEffect(() => {
+    setMounted(true);
+  }, []);
+  if (!mounted) {
+    return (
+      <div
+        dir="rtl"
+        className="my-3 flex h-[220px] items-center justify-center rounded-2xl border border-teal-100 bg-slate-50 text-xs font-bold text-slate-600"
+      >
+        جاري تحميل العارض ثلاثي الأبعاد...
+      </div>
+    );
+  }
+  return (
+    <Suspense
+      fallback={
+        <div
+          dir="rtl"
+          className="my-3 flex h-[220px] items-center justify-center rounded-2xl border border-teal-100 bg-slate-50 text-xs font-bold text-slate-600"
+        >
+          جاري تحميل العارض ثلاثي الأبعاد...
+        </div>
+      }
+    >
+      <LazyModel3DCard raw={raw} />
+    </Suspense>
+  );
+}
 import { parseVisualCommand, simpleCircuitFallback } from "./visualCatalog";
 import { splitVisualBlocks, type VisualSegment } from "./visualBlocks";
 import type { Components } from "react-markdown";
@@ -501,6 +535,9 @@ export default function MathText({
   return (
     <div className={`max-w-none leading-relaxed ${className}`}>
       {segments.map((seg, idx) => {
+        if (seg.type === "model3d") {
+          return <Model3DCardSlot key={`model3d-${idx}`} raw={seg.value} />;
+        }
         if (seg.type === "visual") {
           return <VisualCard key={`visual-${idx}`} raw={seg.value} />;
         }

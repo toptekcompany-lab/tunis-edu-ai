@@ -4,11 +4,11 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build",
+    "build": "node scripts/prepare-code-runtime.mjs && next build",
     "start": "next start",
     "lint": "eslint",
     "predev": "node scripts/prepare-code-runtime.mjs",
-    "prebuild": "node scripts/prepare-code-runtime.mjs"
+    "postinstall": "node scripts/prepare-code-runtime.mjs"
   },
   "dependencies": {
     "@google/genai": "^1.0.0",

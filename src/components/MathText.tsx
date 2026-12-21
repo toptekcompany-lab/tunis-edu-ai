@@ -79,7 +79,7 @@ export function detectTextDirection(text: string): "ltr" | "rtl" {
   if (
     arabicMatches.length > 0 &&
     latinMatches.length > arabicMatches.length * 2 &&
-    /^[A-Za-zÀ-ÖØ-öø-ÿ"«(\s]/.test(proseOnly.trim())
+    /^[\dA-Za-zÀ-ÖØ-öø-ÿ"«(\s\-•*]/.test(proseOnly.trim())
   ) {
     return "ltr";
   }

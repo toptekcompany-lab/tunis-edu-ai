@@ -637,6 +637,16 @@ export default function HomePage() {
                   />
                 </h2>
 
+                {selectedLesson.explanation_ar && (
+                  <p
+                    dir="rtl"
+                    lang="ar"
+                    className="rounded-xl border border-teal-100 bg-teal-50/50 px-3 py-1.5 text-right text-xs font-semibold text-teal-900"
+                  >
+                    التبسيط بالعربية: {selectedLesson.explanation_ar}
+                  </p>
+                )}
+
                 {selectedLesson.domain && (
                   <div className="flex flex-wrap items-center gap-2">
                     <span

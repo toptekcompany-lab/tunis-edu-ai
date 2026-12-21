@@ -739,24 +739,96 @@
       "name_ar": "الاقتصاد",
       "subtitle_ar": null,
       "name_fr": "Économie",
-      "language": "ar",
-      "direction": "rtl",
+      "language": "fr",
+      "direction": "ltr",
       "source_page": 4,
       "trimesters": {
         "t1": [
-          { "lesson_id": "2s_eco_economie_t1_01", "order": 1, "domain": "أسس الاقتصاد", "title": "المشكلة الاقتصادية: الحاجيات والموارد النادرة", "subtopics": [], "status": "ready_to_author" },
-          { "lesson_id": "2s_eco_economie_t1_02", "order": 2, "domain": "أسس الاقتصاد", "title": "الأعوان الاقتصاديون والعمليات الاقتصادية (الدورة الاقتصادية)", "subtopics": [], "status": "ready_to_author" },
-          { "lesson_id": "2s_eco_economie_t1_03", "order": 3, "domain": "أسس الاقتصاد", "title": "النشاط الاقتصادي والقطاعات الإنتاجية", "subtopics": [], "status": "ready_to_author" }
+          {
+            "lesson_id": "2s_eco_economie_t1_01",
+            "order": 1,
+            "domain": "Fondements de l'économie",
+            "title": "Le problème économique : besoins illimités et ressources rares",
+            "subtopics": [],
+            "explanation_ar": "المشكلة الاقتصادية: الحاجيات والموارد النادرة",
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_eco_economie_t1_02",
+            "order": 2,
+            "domain": "Fondements de l'économie",
+            "title": "Les agents économiques et le circuit économique",
+            "subtopics": [],
+            "explanation_ar": "الأعوان الاقتصاديون والعمليات الاقتصادية (الدورة الاقتصادية)",
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_eco_economie_t1_03",
+            "order": 3,
+            "domain": "Fondements de l'économie",
+            "title": "L'activité économique et les secteurs productifs",
+            "subtopics": [],
+            "explanation_ar": "النشاط الاقتصادي والقطاعات الإنتاجية",
+            "status": "ready_to_author"
+          }
         ],
         "t2": [
-          { "lesson_id": "2s_eco_economie_t2_01", "order": 1, "domain": "الإنتاج والدخل", "title": "الإنتاج وعوامله", "subtopics": ["العمل", "رأس المال", "الموارد الطبيعية"], "status": "ready_to_author" },
-          { "lesson_id": "2s_eco_economie_t2_02", "order": 2, "domain": "الإنتاج والدخل", "title": "المؤسسة الاقتصادية وتصنيفاتها", "subtopics": [], "status": "ready_to_author" },
-          { "lesson_id": "2s_eco_economie_t2_03", "order": 3, "domain": "الإنتاج والدخل", "title": "الدخل، الاستهلاك، والادخار والعوامل المؤثرة فيهما", "subtopics": [], "status": "ready_to_author" }
+          {
+            "lesson_id": "2s_eco_economie_t2_01",
+            "order": 1,
+            "domain": "Production et revenu",
+            "title": "La production et ses facteurs",
+            "subtopics": ["Travail", "Capital", "Ressources naturelles"],
+            "explanation_ar": "الإنتاج وعوامله: العمل، رأس المال، الموارد الطبيعية",
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_eco_economie_t2_02",
+            "order": 2,
+            "domain": "Production et revenu",
+            "title": "L'entreprise économique et ses classifications",
+            "subtopics": [],
+            "explanation_ar": "المؤسسة الاقتصادية وتصنيفاتها",
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_eco_economie_t2_03",
+            "order": 3,
+            "domain": "Production et revenu",
+            "title": "Revenu, consommation, épargne et leurs déterminants",
+            "subtopics": [],
+            "explanation_ar": "الدخل، الاستهلاك، والادخار والعوامل المؤثرة فيهما",
+            "status": "ready_to_author"
+          }
         ],
         "t3": [
-          { "lesson_id": "2s_eco_economie_t3_01", "order": 1, "domain": "السوق والنقود", "title": "السوق وتكون الأسعار (العرض والطلب)", "subtopics": [], "status": "ready_to_author" },
-          { "lesson_id": "2s_eco_economie_t3_02", "order": 2, "domain": "السوق والنقود", "title": "النقود: وظائفها وأشكالها", "subtopics": [], "status": "ready_to_author" },
-          { "lesson_id": "2s_eco_economie_t3_03", "order": 3, "domain": "السوق والنقود", "title": "تمويل الاقتصاد ودور البنوك والمؤسسات المالية", "subtopics": [], "status": "ready_to_author" }
+          {
+            "lesson_id": "2s_eco_economie_t3_01",
+            "order": 1,
+            "domain": "Marché et monnaie",
+            "title": "Le marché et la formation des prix (l'offre et la demande)",
+            "subtopics": [],
+            "explanation_ar": "السوق وتكون الأسعار (العرض والطلب)",
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_eco_economie_t3_02",
+            "order": 2,
+            "domain": "Marché et monnaie",
+            "title": "La monnaie : fonctions et formes",
+            "subtopics": [],
+            "explanation_ar": "النقود: وظائفها وأشكالها",
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_eco_economie_t3_03",
+            "order": 3,
+            "domain": "Marché et monnaie",
+            "title": "Le financement de l'économie : banques et institutions financières",
+            "subtopics": [],
+            "explanation_ar": "تمويل الاقتصاد ودور البنوك والمؤسسات المالية",
+            "status": "ready_to_author"
+          }
         ]
       }
     },
@@ -767,21 +839,69 @@
       "name_ar": "التصرف",
       "subtitle_ar": null,
       "name_fr": "Gestion",
-      "language": "ar",
-      "direction": "rtl",
+      "language": "fr",
+      "direction": "ltr",
       "source_page": 4,
       "trimesters": {
         "t1": [
-          { "lesson_id": "2s_eco_gestion_t1_01", "order": 1, "domain": "المؤسسة والتسويق", "title": "المؤسسة ومحيطها الاقتصادي والاجتماعي", "subtopics": [], "status": "ready_to_author" },
-          { "lesson_id": "2s_eco_gestion_t1_02", "order": 2, "domain": "المؤسسة والتسويق", "title": "الوظيفة التجارية", "subtopics": ["دراسة السوق", "المزيج التسويقي (المنتج، السعر، التوزيع، الترويج)"], "status": "ready_to_author" }
+          {
+            "lesson_id": "2s_eco_gestion_t1_01",
+            "order": 1,
+            "domain": "Entreprise et marketing",
+            "title": "L'entreprise et son environnement économique et social",
+            "subtopics": [],
+            "explanation_ar": "المؤسسة ومحيطها الاقتصادي والاجتماعي",
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_eco_gestion_t1_02",
+            "order": 2,
+            "domain": "Entreprise et marketing",
+            "title": "La fonction commerciale",
+            "subtopics": ["Étude de marché", "Marketing-mix (Produit, Prix, Distribution, Communication)"],
+            "explanation_ar": "الوظيفة التجارية: دراسة السوق والمزيج التسويقي",
+            "status": "ready_to_author"
+          }
         ],
         "t2": [
-          { "lesson_id": "2s_eco_gestion_t2_01", "order": 1, "domain": "التزويد والإنتاج", "title": "وظيفة التزويد: الشراء وتسيير المخزون", "subtopics": [], "status": "ready_to_author" },
-          { "lesson_id": "2s_eco_gestion_t2_02", "order": 2, "domain": "التزويد والإنتاج", "title": "وظيفة الإنتاج: تنظيم الإنتاج ومراقبة الجودة", "subtopics": [], "status": "ready_to_author" }
+          {
+            "lesson_id": "2s_eco_gestion_t2_01",
+            "order": 1,
+            "domain": "Approvisionnement et production",
+            "title": "La fonction approvisionnement : achat et gestion des stocks",
+            "subtopics": [],
+            "explanation_ar": "وظيفة التزويد: الشراء وتسيير المخزون",
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_eco_gestion_t2_02",
+            "order": 2,
+            "domain": "Approvisionnement et production",
+            "title": "La fonction production : organisation et contrôle de qualité",
+            "subtopics": [],
+            "explanation_ar": "وظيفة الإنتاج: تنظيم الإنتاج ومراقبة الجودة",
+            "status": "ready_to_author"
+          }
         ],
         "t3": [
-          { "lesson_id": "2s_eco_gestion_t3_01", "order": 1, "domain": "المالية والموارد البشرية", "title": "الوظيفة المالية والمحاسبية", "subtopics": ["الوثائق التجارية", "الميزانية", "حساب النتائج"], "status": "ready_to_author" },
-          { "lesson_id": "2s_eco_gestion_t3_02", "order": 2, "domain": "المالية والموارد البشرية", "title": "إدارة الموارد البشرية", "subtopics": ["التشغيل", "الأجور", "التحفيز"], "status": "ready_to_author" }
+          {
+            "lesson_id": "2s_eco_gestion_t3_01",
+            "order": 1,
+            "domain": "Finance et ressources humaines",
+            "title": "La fonction financière et comptable",
+            "subtopics": ["Documents commerciaux", "Le bilan", "L'état de résultat"],
+            "explanation_ar": "الوظيفة المالية والمحاسبية: الوثائق التجارية، الميزانية، حساب النتائج",
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_eco_gestion_t3_02",
+            "order": 2,
+            "domain": "Finance et ressources humaines",
+            "title": "La gestion des ressources humaines",
+            "subtopics": ["Recrutement", "Rémunération", "Motivation"],
+            "explanation_ar": "إدارة الموارد البشرية: التشغيل، الأجور، التحفيز",
+            "status": "ready_to_author"
+          }
         ]
       }
     },

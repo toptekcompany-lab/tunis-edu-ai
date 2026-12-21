@@ -11,7 +11,7 @@ export type GradeId = string;
 export type LevelId = string;
 export type TrimesterId = "t1" | "t2" | "t3";
 export type TrimesterName = "الثلاثي الأول" | "الثلاثي الثاني" | "الثلاثي الثالث";
-export type InstructionLanguage = "ar" | "fr" | "en";
+export type InstructionLanguage = "ar" | "fr" | "en" | "es" | "de" | "it";
 export type TextDirection = "rtl" | "ltr";
 
 /**
@@ -127,6 +127,7 @@ export interface Lesson {
   order?: number;
   domain?: string;
   subtopics?: string[];
+  explanation_ar?: string;
   lessonStatus?: string;
   trackId?: string | null;
   scope?: "common" | "specialized";
@@ -497,6 +498,7 @@ export function buildGrade2Secondary(overrides?: {
         order: l.order,
         domain: l.domain,
         subtopics: l.subtopics,
+        explanation_ar: l.explanation_ar,
         lessonStatus: l.status,
         trackId: sub.track_id,
         scope: sub.scope,
@@ -586,7 +588,7 @@ export function buildGradeFromCorrige(config: {
 
       for (const l of subNode.lessons) {
         const lang: InstructionLanguage = l.teaching_language || "ar";
-        const dir: TextDirection = lang === "fr" || lang === "en" ? "ltr" : "rtl";
+        const dir: TextDirection = lang === "ar" ? "rtl" : "ltr";
         const difficulty: Lesson["difficulty"] =
           trimNode.trimester_number === 1
             ? "سهل"
@@ -865,6 +867,7 @@ export function toTutorLessonPayload(lesson: {
   title: string;
   domain?: string;
   subtopics?: string[];
+  explanation_ar?: string;
   lessonStatus?: string;
   key_rule?: string;
   core_concepts?: string[];
@@ -883,6 +886,7 @@ export function toTutorLessonPayload(lesson: {
     title: lesson.title,
     domain: lesson.domain,
     subtopics: lesson.subtopics,
+    explanation_ar: lesson.explanation_ar,
     lessonStatus: lesson.lessonStatus,
     key_rule: lesson.key_rule,
     core_concepts: lesson.core_concepts,

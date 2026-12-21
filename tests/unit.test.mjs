@@ -366,6 +366,78 @@ test("2ème Secondaire curriculum: 5 tracks, 16 subjects (6+10), 120 unique less
   assert.equal(getSec2AuditNotesForAdminOnly().length, 5);
 });
 
+test("Secondary pedagogy rules: French instruction in 1sec/2sec sciences & Eco-Gestion, Arabic in literary, KaTeX LTR", () => {
+  // 1. Verify Économie et Gestion (2-secondary) use French textbook language + LTR + Arabic simplification preserved
+  const sec2Grade = GRADES.find((g) => g.id === "2-secondary");
+  assert.ok(sec2Grade);
+  const frSec2Ids = [
+    "2s_french",
+    "2s_sci_math",
+    "2s_sci_physics",
+    "2s_sci_svt",
+    "2s_sci_tech",
+    "2s_eco_economie",
+    "2s_eco_gestion",
+    "2s_eco_math",
+    "2s_ti_algo_python",
+    "2s_ti_sti",
+    "2s_ti_math_physics",
+  ];
+  for (const sid of frSec2Ids) {
+    const sub = sec2Grade.subjects.find((s) => s.id === sid);
+    assert.ok(sub, `Missing 2sec subject ${sid}`);
+    assert.equal(sub.language, "fr", `${sid} must have language=fr`);
+    assert.equal(sub.dir, "ltr", `${sid} must have dir=ltr`);
+    for (const trim of sub.trimesters) {
+      for (const l of trim.lessons) {
+        assert.equal(/[\u0600-\u06FF]/.test(l.title), false, `${l.lesson_id} title must be in French`);
+      }
+    }
+  }
+
+  const ecoLesson = sec2Grade.subjects.find((s) => s.id === "2s_eco_economie")?.trimesters[0]?.lessons[0];
+  assert.ok(ecoLesson?.explanation_ar && ecoLesson.explanation_ar.length > 0);
+
+  // 2. Verify 1-secondary French-taught subjects match official Tunisian textbook language
+  const sec1Grade = GRADES.find((g) => g.id === "1-secondary");
+  assert.ok(sec1Grade);
+  for (const sid of ["math", "physics", "chemistry", "svt", "computer_science", "technology", "french"]) {
+    const sub = sec1Grade.subjects.find((s) => s.id === sid);
+    assert.ok(sub, `Missing 1sec subject ${sid}`);
+    assert.equal(sub.language, "fr");
+    assert.equal(sub.dir, "ltr");
+  }
+
+  // 3. Verify System Prompt rules for 1sec & 2sec
+  const ecoPrompt = buildSystemInstruction({
+    gradeId: "2-secondary",
+    gradeName: "السنة الثانية ثانوي",
+    subjectId: "2s_eco_economie",
+    subjectName: "الاقتصاد",
+    subjectLanguage: "fr",
+  });
+  assert.ok(ecoPrompt.includes("الفرنسية"));
+  assert.ok(ecoPrompt.includes("العربية"));
+  assert.ok(ecoPrompt.includes("3 أسطر"));
+  assert.ok(ecoPrompt.includes("\\overrightarrow{AB}"));
+  assert.ok(ecoPrompt.includes("f(x)"));
+
+  const histPrompt = buildSystemInstruction({
+    gradeId: "2-secondary",
+    gradeName: "السنة الثانية ثانوي",
+    subjectId: "2s_history",
+    subjectName: "التاريخ",
+    subjectLanguage: "ar",
+  });
+  assert.ok(histPrompt.includes("باللغة العربية بالكامل"));
+
+  // 4. Verify numbered French math with KaTeX stays LTR cleanly
+  const frMath = "1) Calculer $\\overrightarrow{AB}$ et $f(x) = \\frac{x^2 + 1}{x}$";
+  assert.equal(detectTextDirection(frMath), "ltr");
+  const katexVec = katex.renderToString("\\overrightarrow{AB}", { throwOnError: true });
+  assert.ok(katexVec.includes("katex"));
+});
+
 test("Subscriptions phone validation, rate limiter, cost calculator, and Gemini prompt safety", () => {
   assert.equal(normalizeTunisianPhone("+216 20 123 456"), "20123456");
   assert.equal(isValidTunisianPhone("55123456"), true);

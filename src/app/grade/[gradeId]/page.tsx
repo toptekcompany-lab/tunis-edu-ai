@@ -366,6 +366,16 @@ export default function GradeSubjectsPage() {
                         <MathText content={lesson.title} dir={lesson.dir} inline />
                       </h3>
 
+                      {lesson.explanation_ar && (
+                        <p
+                          dir="rtl"
+                          lang="ar"
+                          className="mt-1 text-right text-xs font-semibold text-teal-800"
+                        >
+                          التبسيط بالعربية: {lesson.explanation_ar}
+                        </p>
+                      )}
+
                       {lesson.key_rule && (
                         <div className="mt-2 rounded-xl bg-teal-50/60 px-3 py-2">
                           <p className="mb-0.5 text-[11px] font-extrabold text-teal-900">

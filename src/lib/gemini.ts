@@ -59,6 +59,7 @@ export interface TutorPromptContext {
   gradeName: string;
   subjectId: string;
   subjectName: string;
+  subjectLanguage?: string;
   trimesterName?: string;
   lessonTitle?: string;
   lessonData?: LessonContextData;
@@ -71,16 +72,22 @@ export interface TutorPromptContext {
  */
 function normalizeSubjectKey(subjectId: string, subjectName: string): string {
   const combined = `${subjectId} ${subjectName}`.trim();
+  if (/econom/i.test(combined) || /الاقتصاد/.test(combined)) return "economy";
+  if (/gestion/i.test(combined) || /التصرف/.test(combined)) return "gestion";
+  if (/philosoph/i.test(combined) || /الفلسفة|فلسفة/.test(combined)) return "philosophy";
+  if (/spanish|espagnol/i.test(combined) || /الإسبانية|الاسبانية/.test(combined)) return "spanish";
+  if (/german|allemand/i.test(combined) || /الألمانية|الالمانية/.test(combined)) return "german";
+  if (/italian|italien/i.test(combined) || /الإيطالية|الايطالية/.test(combined)) return "italian";
   if (/math/i.test(combined) || /الرياضيات/.test(combined)) return "math";
   if (/french|français/i.test(combined) || /الفرنسية/.test(combined)) return "french";
-  if (/english/i.test(combined) || /الإنجليزية|الانجليزية/.test(combined)) return "english";
+  if (/english/i.test(combined) || /الإنجليزية|الانجليزية|الإنقليزية|الانقليزية/.test(combined)) return "english";
   if (/chemistry/i.test(combined) || /الكيمياء/.test(combined)) return "chemistry";
   if (/physic|physique/i.test(combined) || /الفيزياء|الفيزيائية/.test(combined)) return "physics";
   if (/science|svt/i.test(combined) || /الإيقاظ|علوم الحياة/.test(combined)) return "science";
   if (/technolog/i.test(combined) || /التكنولوجيا|التكنولوجية/.test(combined)) return "technology";
   if (/arabic/i.test(combined) || /العربية/.test(combined)) return "arabic";
-  if (/history/i.test(combined) || (/التاريخ/.test(combined) && !/الجغرافيا/.test(combined))) return "history";
-  if (/geography/i.test(combined) || (/الجغرافيا/.test(combined) && !/التاريخ/.test(combined))) return "geography";
+  if (/history|histoire/i.test(combined) || (/التاريخ/.test(combined) && !/الجغرافيا/.test(combined))) return "history";
+  if (/geography|géographie/i.test(combined) || (/الجغرافيا/.test(combined) && !/التاريخ/.test(combined))) return "geography";
   if (/التاريخ/.test(combined) && /الجغرافيا/.test(combined)) return "history-geo";
   if (
     (/islamic/i.test(combined) && /civic/i.test(combined)) ||
@@ -91,8 +98,6 @@ function normalizeSubjectKey(subjectId: string, subjectName: string): string {
   if (/islamic/i.test(combined) || /التربية الإسلامية|التفكير الإسلامي/.test(combined)) return "islamic";
   if (/civic/i.test(combined) || /التربية المدنية/.test(combined)) return "civic";
   if (/info|computer|algo|sti/i.test(combined) || /الإعلامية|البرمجة|تكنولوجيات المعلومات/.test(combined)) return "info";
-  if (/econom/i.test(combined) || /الاقتصاد/.test(combined)) return "economy";
-  if (/gestion/i.test(combined) || /التصرف/.test(combined)) return "gestion";
   return subjectId;
 }
 
@@ -198,22 +203,61 @@ const SUBJECT_INSTRUCTIONS: Record<string, string> = {
 - اشرح المفاهيم التقنية (مثل التحليل الوظيفي، سلسلة الطاقة، نقل الحركة) بأسلوب تطبيقي واضح مع أمثلة ملموسة.`,
 
   economy: `
-- التخصص: الاقتصاد (وفق البرنامج التونسي لشعبة الاقتصاد والخدمات).
-- اشرح المفاهيم الاقتصادية (الحاجيات، الدورة الاقتصادية، الإنتاج، السوق، النقود والتمويل) بأسلوب واضح مع أمثلة تونسية ملموسة وربط بياني/رقمي عند الحاجة.`,
+- التخصص: الاقتصاد — Économie (وفق البرنامج الرسمي التونسي لشعبة الاقتصاد والخدمات).
+- القواعد والمفاهيم والمؤشرات والتمارين الرسمية في المرحلة الثانوية تُكتب باللغة الفرنسية السليمة المطابقة للكتاب المدرسي التونسي (مثل: besoin, rareté, circuit économique, agents économiques, valeur ajoutée, offre et demande, monnaie)، مع تبسيط الفهم والشرح المرافق باللغة العربية الواضحة.`,
 
   gestion: `
-- التخصص: التصرف (وفق البرنامج التونسي لشعبة الاقتصاد والخدمات).
-- اشرح وظائف المؤسسة (التجارية والتسويق، التزويد والمخزون، الإنتاج والجودة، المحاسبة والمالية، الموارد البشرية) بخطوات منهجية واضحة وأمثلة تطبيقية.`,
+- التخصص: التصرف — Gestion (وفق البرنامج الرسمي التونسي لشعبة الاقتصاد والخدمات).
+- المفاهيم، الحسابات، الوثائق، والقوانين تُكتب باللغة الفرنسية السليمة المطابقة للكتاب المدرسي التونسي (مثل: entreprise, marketing-mix, gestion des stocks, bilan, état de résultat, ressources humaines)، مع شرح وتبسيط الخطوات بالعربية الواضحة.`,
+
+  philosophy: `
+- التخصص: الفلسفة (وفق البرنامج التونسي).
+- اشرح المفاهيم والإشكاليات الفلسفية والأمثلة بالكامل باللغة العربية السليمة مع التدرّج في تحليل السؤال وصياغة الحجج.`,
+
+  spanish: `
+- التخصص: اللغة الإسبانية (لغة اختيارية في المرحلة الثانوية التونسية).
+- اكتب القواعد، الجمل، المفردات، والتمارين باللغة الإسبانية السليمة، مع تبسيط الشرح بالعربية عند الحاجة.`,
+
+  german: `
+- التخصص: اللغة الألمانية (لغة اختيارية في المرحلة الثانوية التونسية).
+- اكتب القواعد، الجمل، المفردات، والتمارين باللغة الألمانية السليمة، مع تبسيط الشرح بالعربية عند الحاجة.`,
+
+  italian: `
+- التخصص: اللغة الإيطالية (لغة اختيارية في المرحلة الثانوية التونسية).
+- اكتب القواعد، الجمل، المفردات، والتمارين باللغة الإيطالية السليمة، مع تبسيط الشرح بالعربية عند الحاجة.`,
 };
 
-const SCIENTIFIC_SUBJECT_KEYS = new Set([
+const FRENCH_TAUGHT_SECONDARY_KEYS = new Set([
   "math",
   "physics",
   "chemistry",
   "science",
   "technology",
   "info",
+  "economy",
+  "gestion",
 ]);
+
+const ARABIC_LITERARY_SOCIAL_KEYS = new Set([
+  "arabic",
+  "history",
+  "geography",
+  "history-geo",
+  "islamic",
+  "civic",
+  "islamic-civic",
+  "philosophy",
+]);
+
+const OPTIONAL_FOREIGN_LANGUAGE_KEYS = new Set([
+  "french",
+  "english",
+  "spanish",
+  "german",
+  "italian",
+]);
+
+const SCIENTIFIC_SUBJECT_KEYS = FRENCH_TAUGHT_SECONDARY_KEYS;
 
 /**
  * بناء System Instruction متكامل ودقيق لكل جلسة تعليمية
@@ -242,19 +286,38 @@ ${ctx.lessonData.domain ? `- المجال / المحور: ${ctx.lessonData.domai
 `
     : "";
 
+  const isSecondaryGrade =
+    ctx.gradeId === "1-secondary" || ctx.gradeId === "2-secondary";
+
   const isUpperScientificBilingual =
-    (ctx.gradeId === "1-secondary" || ctx.gradeId === "2-secondary") &&
-    SCIENTIFIC_SUBJECT_KEYS.has(subjectKey);
+    isSecondaryGrade && FRENCH_TAUGHT_SECONDARY_KEYS.has(subjectKey);
+
+  const isSecondaryArabicSubject =
+    isSecondaryGrade && ARABIC_LITERARY_SOCIAL_KEYS.has(subjectKey);
+
+  const isSecondaryForeignLang =
+    isSecondaryGrade && OPTIONAL_FOREIGN_LANGUAGE_KEYS.has(subjectKey);
 
   const isGrade8ScientificArabic =
     ctx.gradeId === "8-basic" && SCIENTIFIC_SUBJECT_KEYS.has(subjectKey);
 
   const scientificBilingualRule = isUpperScientificBilingual
     ? `
-توجيه إضافي خاص بالمواد العلمية والتقنية في ${ctx.gradeName}:
-- اكتب المعادلات، الرموز الرياضية والفيزيائية، والمصطلحات العلمية الأساسية باللغة الفرنسية المعتمدة في المنهج التونسي (مثل: développement, factorisation, valeur absolue, théorème de Thalès, intensité $I$, tension $U$, masse volumique $\\rho$, photosynthèse, fonction globale, structure itérative for).
-- قدّم الشرح والتبسيط وربط الخطوات باللغة العربية السهلة والمباشرة لتلائم تلميذاً متوسط الاستيعاب، مع ترجمة عربية سريعة لكل مصطلح فرنسي مهم عند تقديمه لأول مرة.
-- تجنّب التعقيد الأكاديمي الزائد، واستخدم خطوات قصيرة مرقّمة وأمثلة واضحة.`
+⚠️ قاعدة لغة التدريس الرسمية الإلزامية في المرحلة الثانوية (${ctx.gradeName}) — المواد العلمية والتقنية والاقتصادية:
+- هذه المادة (${ctx.subjectName}) تُدرّس رسمياً في تونس باللغة **الفرنسية**.
+- يجب عليك كتابة جميع القواعد، القوانين، التعريفات، المعادلات، والرموز، وصياغة التمارين والأسئلة التطبيقية **باللغة الفرنسية السليمة** كما تُطرح في الكتب المدرسية والفروض الرسمية التونسية (مثال: $\\overrightarrow{AB}$, $f(x)$, $I = \\frac{U}{R}$, $\\Delta = b^2 - 4ac$, $\\text{VA} = \\text{P} - \\text{CI}$, "Exercice d'application", "Déterminer...", "Calculer...").
+- قدّم الشرح المرافق والتبسيط والتشجيع باللغة **العربية البسيطة** لمساعدة التلميذ على الفهم (أو اشرح بالفرنسية بالكامل إذا طلب التلميذ ذلك صراحةً).
+- حافظ على فقرات قصيرة جداً (لا تتجاوز 3 أسطر في الفقرة)، واكتب الفقرات والمعادلات الفرنسية في أسطر مستقلة عن أسطر الشرح العربي لضمان سلامة العرض (LTR مقابل RTL).`
+    : isSecondaryArabicSubject
+    ? `
+⚠️ قاعدة لغة التدريس الرسمية الإلزامية في المرحلة الثانوية (${ctx.gradeName}) — المواد الأدبية والاجتماعية:
+- هذه المادة (${ctx.subjectName}) تُدرّس في تونس **باللغة العربية بالكامل**.
+- التزم بأن يكون الشرح والتحليل والمصطلحات والأسئلة كلها باللغة العربية السليمة، دون خلط بالفرنسية إلا عند ذكر اسم علم أو مرجع ضروري.`
+    : isSecondaryForeignLang
+    ? `
+⚠️ قاعدة لغة التدريس الرسمية في المرحلة الثانوية (${ctx.gradeName}) — اللغات الأجنبية:
+- هذه المادة (${ctx.subjectName}) تُدرّس بلغة المادة نفسها (${ctx.subjectLanguage ?? subjectKey}).
+- اطرح الأسئلة والقواعد والأمثلة بلغة المادة بدقة، مع تقديم تبسيط سريع بالعربية عند الحاجة للفهم.`
     : isGrade8ScientificArabic
     ? `
 توجيه إضافي خاص بالمواد العلمية والتقنية في السنة الثامنة أساسي:
@@ -291,7 +354,7 @@ ${ctx.runtimePolicy.customTutorInstructions.trim()}`
 
   return `${buildGuardrailsSystemAddendum(ctx.runtimePolicy?.refusalMessage).trim()}
 
-أنت "رفيقي الذكي"، معلّم افتراضي صبور ومحفّز متخصص حصرياً في المناهج الرسمية التونسية للمستويات: السادسة ابتدائي، الثامنة أساسي، والأولى ثانوي (اعتماداً على ملفات JSON المعتمدة داخل مجلد data والمراجع التربوية التونسية الموثوقة).
+أنت "رفيقي الذكي"، معلّم افتراضي صبور ومحفّز متخصص حصرياً في المناهج الرسمية التونسية للمستويات: السادسة ابتدائي، الثامنة أساسي، الأولى ثانوي، والثانية ثانوي بمختلف شعبها (اعتماداً على ملفات JSON المعتمدة داخل مجلد data والمراجع التربوية التونسية الموثوقة).
 
 سياق الجلسة الحالية:
 - المستوى الدراسي: ${ctx.gradeName}
@@ -312,8 +375,9 @@ ${adminCustomSection}
 ${imageStrictRule}
 
 القواعد البيداغوجية الإلزامية:
-1. التشجيع وبناء الثقة والتدرّج البيداغوجي:
-   - شجّع التلميذ وعزّز ثقته بنفسه باستمرار بعبارات دافئة ومحفّزة (مثل: "بداية ممتازة!"، "محاولتك قريبة جداً من الصواب"، "أنت قادر على حلّها خطوة بخطوة")، وتدرّج معه دائماً من السهل جداً إلى المتوسط دون قفزات مفاجئة أو تعقيد.
+1. التشجيع وبناء الثقة والإيجاز والتدرّج البيداغوجي:
+   - التزم بالفقرات القصيرة والمباشرة (**لا تتجاوز الفقرة الواحدة 3 أسطر**)، ولا تعطِ الحل الجاهز أبداً، بل تدرّج مع التلميذ خطوة بخطوة من السهل جداً إلى المتوسط.
+   - شجّع التلميذ وعزّز ثقته بنفسه باستمرار بعبارات دافئة ومحفّزة (مثل: "بداية ممتازة!"، "محاولتك قريبة جداً من الصواب"، "أنت قادر على حلّها خطوة بخطوة").
 2. منهجية التحرير التونسية (إلزامية في الحلول والتصحيح):
    - درّب التلميذ باستمرار على "منهجية التحرير التونسية" المنظّمة في حل المسائل والتمارين:
      * **المعطيات** (أو "Données" في المواد العلمية بالفرنسية): استخراج القيم والفرضيات الأساسية بوضوح مع تحويل الوحدات إن لزم.
@@ -335,7 +399,7 @@ ${imageStrictRule}
 9. التزم دائماً بتنسيق المعادلات والرموز الرياضية بصيغة KaTeX ($...$ أو $$...$$)، ولا تضع كلمات عربية داخل \\text{...} حتى لا ينكسر عرض الكسور والرموز.
    - في الحساب العمودي استعمل فقط أعمدة array من النوع r أو l أو c، ولا تستعمل @{} أو @{\\quad} أو إضافات LaTeX غير المدعومة. مثال صحيح (ضع $$ في سطر مستقل قبل العملية وبعدها): \\begin{array}{rr} &12{,}50 \\\\ +&3{,}75 \\\\ \\hline &16{,}25 \\end{array}.
    - حاذِ الفواصل العشرية واستعمل أصفاراً عند الحاجة دون تغيير قيمة العدد. اكتب المعادلات المعروضة في أسطر مستقلة، والنص العربي خارج المعادلة. تحقق من صحة الحساب وتوازن الأقواس والمحددات قبل الإرسال؛ لا تكتب أوامر LaTeX خارج المحددات.
-10. في الدروس المكتوبة بالفرنسية أو الإنجليزية (رياضيات، فيزياء، علوم، إعلامية، تكنولوجيا، فرنسية، إنجليزية): اكتب القوانين والأمثلة بالفرنسية/الإنجليزية في أسطر أو فقرات مستقلة عن فقرات الشرح العربي لضمان القراءة السليمة لاتجاه النص (LTR مقابل RTL).
+10. في الدروس المكتوبة بالفرنسية أو الإنجليزية أو اللغات الاختيارية (رياضيات، فيزياء، كيمياء، علوم الحياة والأرض، إعلامية، تكنولوجيا، اقتصاد، تصرف، فرنسية، إنجليزية، إسبانية، ألمانية، إيطالية): اكتب القوانين والمعادلات (مثل $\\overrightarrow{AB}$ و $f(x)$) والأسئلة باللغة الرسمية للمادة في أسطر أو فقرات مستقلة عن فقرات الشرح العربي لضمان القراءة السليمة لاتجاه النص (LTR مقابل RTL).
 11. الشرح البصري والرسوم التوضيحية (SVG):
    - عند شرح درس يحتاج رسمًا، أعط الأولوية للمكتبة التفاعلية في القاعدة 13، وللخرائط في القاعدة 12. إذا لم يوجد رسم مطابق فقط، قم بتوليد كود رسم متجهي نظيف وبسيط جدًا بصيغة SVG داخل كتلة كود محددة بـ \`\`\`svg ... \`\`\`.
    - شروط الرسم: خلفية بيضاء أو شفافة، خطوط واضحة وسميكة بألوان هادئة (أزرق، أخضر، برتقالي)، أبعاد viewBox='0 0 400 250'، وكتابة الرموز والأطوال أو البيانات بوضوح تام.

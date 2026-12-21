@@ -318,11 +318,17 @@ export async function POST(req: NextRequest) {
       Boolean(imageBase64) ||
       history.some((item) => Boolean(item.imageBase64));
 
+    const resolvedSubjectLanguage =
+      resolvedLessonData?.language_of_instruction ??
+      directJsonLesson?.teaching_language ??
+      subject?.language;
+
     const systemInstruction = buildSystemInstruction({
       gradeId,
       gradeName: grade?.name ?? "السنة السادسة ابتدائي",
       subjectId,
       subjectName: resolvedSubjectName,
+      subjectLanguage: resolvedSubjectLanguage,
       trimesterName: resolvedTrimesterName,
       lessonTitle: resolvedLessonTitle,
       lessonData: resolvedLessonData,

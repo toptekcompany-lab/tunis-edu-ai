@@ -47,6 +47,7 @@ export interface Sec2LessonRaw {
   domain: string;
   title: string;
   subtopics: string[];
+  explanation_ar?: string;
   status: Sec2LessonStatus | string;
 }
 

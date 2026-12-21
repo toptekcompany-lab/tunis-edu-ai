@@ -106,6 +106,223 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t1_arab_sup01",
+              "title": "المدينة والريف",
+              "core_concepts": [
+                "خصائص المدينة والريف",
+                "الوصف والمقارنة",
+                "قراءة النص"
+              ],
+              "key_rule": "أستخرج خصائص كل فضاء من النص ثم أقارن بينها مستندًا إلى شواهد.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_arab_sup02",
+              "title": "الطبيعة",
+              "core_concepts": [
+                "وصف الطبيعة",
+                "المعجم الوصفي",
+                "علاقة الإنسان بالمحيط"
+              ],
+              "key_rule": "أصف المشاهد الطبيعية بألفاظ دقيقة وأربطها بأحاسيس الكاتب.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_arab_sup03",
+              "title": "الفاعل مركّبًا موصوليًا حرفيًا أو اسميًا",
+              "core_concepts": [
+                "الموصول الاسمي",
+                "الموصول الحرفي",
+                "محل الرفع"
+              ],
+              "key_rule": "قد يشغل المركب الموصولي كله وظيفة الفاعل، ويُحدد محله بحسب وظيفته.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_arab_sup04",
+              "title": "المفعول به مركّبًا موصوليًا حرفيًا أو اسميًا",
+              "core_concepts": [
+                "صلة الموصول",
+                "المصدر المؤول",
+                "محل النصب"
+              ],
+              "key_rule": "قد يكون المفعول به مركبًا موصوليًا في محل نصب.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_arab_sup05",
+              "title": "نائب الفاعل مركّبًا موصوليًا حرفيًا أو اسميًا",
+              "core_concepts": [
+                "البناء للمجهول",
+                "نائب الفاعل",
+                "المركب الموصولي"
+              ],
+              "key_rule": "يقوم المركب الموصولي مقام الفاعل في الجملة المبنية للمجهول عندما يؤدي وظيفة نائب الفاعل.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_arab_sup06",
+              "title": "أفعال القلوب والتحويل وأثرها في الجملة",
+              "core_concepts": [
+                "ظن وأخواتها",
+                "أفعال التحويل",
+                "المفعولان"
+              ],
+              "key_rule": "تنصب أفعال القلوب والتحويل مفعولين أصلهما المبتدأ والخبر في الاستعمال المقصود.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_arab_sup07",
+              "title": "تصريف الفعل المزيد مسندًا إلى المعلوم والمجهول",
+              "core_concepts": [
+                "الفعل المزيد",
+                "المعلوم والمجهول",
+                "الإسناد"
+              ],
+              "key_rule": "تتغير صيغة الفعل عند البناء للمجهول وفق وزنه وزمنه.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_arab_sup08",
+              "title": "اشتقاق اسم الفاعل واسم المفعول من الفعل المزيد",
+              "core_concepts": [
+                "اسم الفاعل",
+                "اسم المفعول",
+                "وزن المضارع"
+              ],
+              "key_rule": "يصاغان من غير الثلاثي غالبًا من المضارع بإبدال حرف المضارعة ميمًا مضمومة وكسر ما قبل الآخر للفاعل وفتحه للمفعول.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_arab_sup09",
+              "title": "مصادر الأفعال المزيدة وأهم أوزانها",
+              "core_concepts": [
+                "المصدر",
+                "الإفعال",
+                "التفعيل",
+                "المفاعلة"
+              ],
+              "key_rule": "تختلف أوزان المصادر بحسب صيغة الفعل المزيد؛ مثل أكرم إكرامًا وعلّم تعليمًا.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -232,6 +449,54 @@
               "content_verified": false,
               "teaching_language": "fr",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t1_fr_sup01",
+              "title": "Les années collège",
+              "core_concepts": [
+                "Vie au collège",
+                "Récit d'expérience",
+                "Lexique scolaire"
+              ],
+              "key_rule": "Lire un récit lié au collège et raconter une expérience scolaire de façon cohérente.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "fr",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_fr_sup02",
+              "title": "Allons voir un spectacle",
+              "core_concepts": [
+                "Spectacle",
+                "Personnages",
+                "Appréciation"
+              ],
+              "key_rule": "Décrire un spectacle et exprimer son appréciation en la justifiant.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "fr",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -310,6 +575,30 @@
               "content_verified": false,
               "teaching_language": "en",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t1_en_sup01",
+              "title": "English secondary schools 2",
+              "core_concepts": [
+                "School vocabulary",
+                "Comparing school routines",
+                "Reading comprehension"
+              ],
+              "key_rule": "Practise comparing school routines using clear sentences and evidence from a short text.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "en",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -542,6 +831,54 @@
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية.",
               "previous_trimester": 2,
               "previous_title": "التكاثر الجنسي عند النباتات الزهرية (Reproduction sexuée des plantes à fleurs)"
+            },
+            {
+              "lesson_id": "8_t1_svt_sup01",
+              "title": "تحسين الإنتاج النباتي بالتأثير على شروط التركيب الضوئي",
+              "core_concepts": [
+                "الضوء",
+                "ثنائي أكسيد الكربون",
+                "العوامل المحددة"
+              ],
+              "key_rule": "تؤثر شروط التركيب الضوئي في إنتاج المادة العضوية؛ نغيّر عاملًا واحدًا في التجربة ونقارن النتائج.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_svt_sup02",
+              "title": "التكاثر الخضري عند النبات الزهري",
+              "core_concepts": [
+                "العقلة",
+                "الترقيد",
+                "التكاثر اللاجنسي"
+              ],
+              "key_rule": "يمكن إكثار بعض النباتات من أجزاء خضرية دون اتحاد أمشاج.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -746,6 +1083,30 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t1_hist_sup01",
+              "title": "إفريقية في العهد الحفصي",
+              "core_concepts": [
+                "الدولة الحفصية",
+                "تونس",
+                "الحياة الاقتصادية والثقافية"
+              ],
+              "key_rule": "نحلل الوثائق التاريخية للتعرف على مظاهر الحكم والحياة الاقتصادية والثقافية في إفريقية الحفصية.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -878,6 +1239,30 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t1_civ_sup01",
+              "title": "مجالات مشاركة الأطفال في الحياة العامة",
+              "core_concepts": [
+                "المدرسة",
+                "الحي",
+                "المبادرات"
+              ],
+              "key_rule": "يمكن للأطفال المشاركة بطرق ملائمة لأعمارهم تحترم حقوقهم وسلامتهم.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -956,6 +1341,78 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t1_isl_sup01",
+              "title": "آثار الإيمان بالغيب",
+              "core_concepts": [
+                "المسؤولية",
+                "مراقبة السلوك",
+                "الأمل"
+              ],
+              "key_rule": "نستخلص من النصوص المدروسة أثر الإيمان في القيم والسلوك.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_isl_sup02",
+              "title": "صلاة الجماعة",
+              "core_concepts": [
+                "الاقتداء بالإمام",
+                "آداب الجماعة",
+                "التعاون"
+              ],
+              "key_rule": "نتعرف إلى أحكام وآداب صلاة الجماعة وفق الكتاب المدرسي.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_isl_sup03",
+              "title": "صلاة الجمعة",
+              "core_concepts": [
+                "الجمعة",
+                "الخطبة",
+                "آداب المسجد"
+              ],
+              "key_rule": "نميز صلاة الجمعة عن الصلاة اليومية ونتعلم أحكامها وفق المقرر.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -1088,6 +1545,54 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t1_tech_sup01",
+              "title": "كراس الشروط الوظيفي",
+              "core_concepts": [
+                "الحاجة",
+                "الوظائف",
+                "القيود ومعايير التقييم"
+              ],
+              "key_rule": "يصف كراس الشروط الوظائف والقيود ومعايير التحقق قبل اختيار الحل التقني.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t1_tech_sup02",
+              "title": "القطاع البسيط في الرسم التقني",
+              "core_concepts": [
+                "مستوى القطع",
+                "التهشير",
+                "الأجزاء الداخلية"
+              ],
+              "key_rule": "يبين القطاع البسيط تفاصيل داخلية لا تظهر بوضوح في المسقط الخارجي.",
+              "trimester": 1,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         }
@@ -1196,6 +1701,221 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t2_arab_sup01",
+              "title": "الثقافة والترفيه",
+              "core_concepts": [
+                "الممارسات الثقافية",
+                "أوقات الفراغ",
+                "إبداء الرأي"
+              ],
+              "key_rule": "أحدد الفكرة الرئيسة للنص وأبرر رأيي في دور الثقافة والترفيه بأمثلة.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_arab_sup02",
+              "title": "أعلام ومشاهير",
+              "core_concepts": [
+                "السيرة",
+                "الإنجازات",
+                "تسلسل الأحداث"
+              ],
+              "key_rule": "أرتب مراحل سيرة الشخصية وأميز بين الوقائع والرأي.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_arab_sup03",
+              "title": "المبتدأ أو اسم الناسخ مركّبًا موصوليًا",
+              "core_concepts": [
+                "المبتدأ",
+                "اسم الناسخ",
+                "الموصول الحرفي والاسمي"
+              ],
+              "key_rule": "يحدد محل المركب الموصولي وفق موقعه مبتدأ أو اسمًا للناسخ.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_arab_sup04",
+              "title": "الخبر أو خبر الناسخ مركّبًا إسناديًا فرعيًا أو موصوليًا",
+              "core_concepts": [
+                "الخبر الجملة",
+                "الموصول",
+                "الرابط"
+              ],
+              "key_rule": "قد يأتي الخبر جملة أو مركبًا موصوليًا؛ ويحدد محله بحسب التركيب والناسخ.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_arab_sup05",
+              "title": "أفعال المقاربة والشروع وأثرها في الجملة",
+              "core_concepts": [
+                "كاد",
+                "شرع",
+                "خبر الفعل"
+              ],
+              "key_rule": "تدل أفعال المقاربة على قرب وقوع الفعل، وأفعال الشروع على البدء فيه، ويكون خبرها جملة فعلية مضارعية في الاستعمال المدروس.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_arab_sup06",
+              "title": "المفعول فيه المشتمل على مركّب إسنادي فرعي",
+              "core_concepts": [
+                "ظرف الزمان والمكان",
+                "الإسناد الفرعي"
+              ],
+              "key_rule": "قد يتضمن المفعول فيه مركبًا إسناديًا فرعيًا يوضح زمن الحدث أو مكانه.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_arab_sup07",
+              "title": "المفعول المطلق المشتمل على مركّب إسنادي فرعي",
+              "core_concepts": [
+                "المصدر",
+                "بيان النوع",
+                "الإسناد الفرعي"
+              ],
+              "key_rule": "يؤكد المفعول المطلق الفعل أو يبين نوعه أو عدده، وقد يتضمن تركيبًا إسناديًا فرعيًا.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_arab_sup08",
+              "title": "المفعول لأجله المشتمل على مركّب إسنادي فرعي",
+              "core_concepts": [
+                "سبب الفعل",
+                "المصدر",
+                "التعليل"
+              ],
+              "key_rule": "يدل المفعول لأجله على سبب وقوع الفعل، وقد يشتمل تركيبه على إسناد فرعي.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_arab_sup09",
+              "title": "الحال المشتملة على مركّب إسنادي فرعي",
+              "core_concepts": [
+                "صاحب الحال",
+                "الجملة الحالية",
+                "الرابط"
+              ],
+              "key_rule": "تبين الحال هيئة صاحبها عند حدوث الفعل؛ وقد تكون جملة ترتبط بصاحبها.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -1322,6 +2042,54 @@
               "content_verified": false,
               "teaching_language": "fr",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t2_fr_sup01",
+              "title": "Voyages et découvertes",
+              "core_concepts": [
+                "Itinéraire",
+                "Lieux",
+                "Récit de voyage"
+              ],
+              "key_rule": "Raconter une découverte en situant les événements dans l'espace et le temps.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "fr",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_fr_sup02",
+              "title": "Lectures inoubliables",
+              "core_concepts": [
+                "Compréhension",
+                "Personnages",
+                "Réaction personnelle"
+              ],
+              "key_rule": "Identifier les événements marquants d'un récit et justifier son impression de lecture.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "fr",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -1424,6 +2192,30 @@
               "content_verified": false,
               "teaching_language": "en",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t2_en_sup01",
+              "title": "Planning Easter holidays",
+              "core_concepts": [
+                "Holiday plans",
+                "Invitations",
+                "Going to"
+              ],
+              "key_rule": "Use going to for planned activities and make or respond to a simple invitation.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "en",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -1704,6 +2496,30 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t2_svt_sup01",
+              "title": "تحسين الإنتاج الحيواني بالتأثير على الغذاء",
+              "core_concepts": [
+                "حاجات الحيوان الغذائية",
+                "عليقة متوازنة",
+                "الإنتاج"
+              ],
+              "key_rule": "تساعد التغذية الملائمة لحاجات الحيوان على تحسين نموه وإنتاجه دون الإضرار بصحته.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -1988,6 +2804,30 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t2_geo_sup01",
+              "title": "الصين: الثقل الديمغرافي والسياسة السكانية",
+              "core_concepts": [
+                "عدد السكان",
+                "التوزع",
+                "السياسة السكانية وآثارها"
+              ],
+              "key_rule": "نفسر التفاوت في توزع السكان ونربط السياسات السكانية بنتائجها باستخدام وثائق مؤرخة.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -2042,6 +2882,78 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t2_civ_sup01",
+              "title": "التنظيم الحزبي والجمعياتي",
+              "core_concepts": [
+                "الحزب السياسي",
+                "الجمعية",
+                "التنظيم المدني"
+              ],
+              "key_rule": "نميز أهداف التنظيمات الحزبية والجمعياتية وطرق المشاركة فيها من خلال النصوص المدروسة.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_civ_sup02",
+              "title": "الانتظام تجسيم للمشاركة والتعددية",
+              "core_concepts": [
+                "التنظيم",
+                "التنوع",
+                "المشاركة"
+              ],
+              "key_rule": "يسمح التنظيم الجماعي بالتعبير عن المصالح والآراء المختلفة في إطار احترام القانون.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_civ_sup03",
+              "title": "التعددية السياسية والتداول السلمي على السلطة",
+              "core_concepts": [
+                "التعددية",
+                "الانتخابات",
+                "التداول السلمي"
+              ],
+              "key_rule": "يدعم احترام التعددية والقواعد الديمقراطية التداول السلمي على السلطة.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -2120,6 +3032,54 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t2_isl_sup01",
+              "title": "أنواع الزكاة ومصارفها",
+              "core_concepts": [
+                "الزكاة",
+                "أنواع الأموال",
+                "المستحقون"
+              ],
+              "key_rule": "نتعلم أنواع الزكاة والمصارف الواردة في الدرس مع التمييز بين أمثلة الأموال والمستحقين.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_isl_sup02",
+              "title": "آداب الجوار",
+              "core_concepts": [
+                "حق الجار",
+                "عدم الإيذاء",
+                "المساعدة"
+              ],
+              "key_rule": "نطبق احترام الجار والإحسان إليه في مواقف الحياة اليومية.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -2228,6 +3188,54 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t2_tech_sup01",
+              "title": "الدارات الكهربائية للإنارة المنزلية",
+              "core_concepts": [
+                "المخطط الرمزي",
+                "القاطعة",
+                "التوصيل والحماية"
+              ],
+              "key_rule": "نقرأ رموز دارة الإنارة ونميّز وظيفة عناصرها باستخدام مخططات أو محاكاة تعليمية فقط، دون توصيل كهرباء المنزل.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t2_tech_sup02",
+              "title": "خصائص المواد المعدنية",
+              "core_concepts": [
+                "الصلابة",
+                "الموصلية",
+                "مقاومة التآكل"
+              ],
+              "key_rule": "نختار المعدن وفق خصائصه ووظيفة القطعة.",
+              "trimester": 2,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         }
@@ -2336,6 +3344,198 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t3_arab_sup01",
+              "title": "أحلام ومطامح",
+              "core_concepts": [
+                "المشروع الشخصي",
+                "التعبير عن الطموح",
+                "الحجاج"
+              ],
+              "key_rule": "أعبّر عن طموحي وأعلّل اختياراتي بأسباب مترابطة.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t3_arab_sup02",
+              "title": "المصدر الميمي واسما الزمان والمكان",
+              "core_concepts": [
+                "المصدر الميمي",
+                "اسم الزمان",
+                "اسم المكان"
+              ],
+              "key_rule": "يحدد السياق والوزن ما إذا كانت الصيغة تدل على الحدث أو زمانه أو مكانه.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t3_arab_sup03",
+              "title": "اسما المرّة والهيئة",
+              "core_concepts": [
+                "اسم المرة",
+                "اسم الهيئة",
+                "فَعْلة وفِعْلة"
+              ],
+              "key_rule": "يدل اسم المرة على حدوث الفعل مرة واحدة، واسم الهيئة على كيفية حدوثه.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t3_arab_sup04",
+              "title": "اسم التفضيل",
+              "core_concepts": [
+                "أفعل",
+                "المفضّل",
+                "المفضّل عليه"
+              ],
+              "key_rule": "يدل اسم التفضيل على اشتراك شيئين في صفة وزيادة أحدهما فيها.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t3_arab_sup05",
+              "title": "صيغ المبالغة",
+              "core_concepts": [
+                "فعّال",
+                "فعيل",
+                "مفعال"
+              ],
+              "key_rule": "تدل صيغ المبالغة على كثرة وقوع الفعل أو شدة الصفة.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t3_arab_sup06",
+              "title": "اسم الآلة",
+              "core_concepts": [
+                "مِفعل",
+                "مِفعال",
+                "مِفعلة"
+              ],
+              "key_rule": "اسم الآلة يدل على الأداة التي يُنجز بها الفعل، وله أوزان قياسية وسماعية.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t3_arab_sup07",
+              "title": "الاسم من حيث الجنس: التذكير والتأنيث",
+              "core_concepts": [
+                "المذكر",
+                "المؤنث",
+                "علامات التأنيث"
+              ],
+              "key_rule": "أميز المذكر والمؤنث وأراعي المطابقة بين الاسم وما يتصل به.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t3_arab_sup08",
+              "title": "جمع التكسير وأوزانه",
+              "core_concepts": [
+                "المفرد",
+                "جمع التكسير",
+                "الأوزان"
+              ],
+              "key_rule": "يتغير بناء المفرد في جمع التكسير، مثل كتاب وكتب.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -2438,6 +3638,30 @@
               "content_verified": false,
               "teaching_language": "fr",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t3_fr_sup01",
+              "title": "Les amis de la nature",
+              "core_concepts": [
+                "Nature",
+                "Protection de l'environnement",
+                "Argumentation"
+              ],
+              "key_rule": "Décrire un problème environnemental et proposer une action avec une justification.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "fr",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -2771,6 +3995,30 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t3_svt_sup01",
+              "title": "مراقبة النمو عند الحيوان وتحسين الإنتاج",
+              "core_concepts": [
+                "قياس الكتلة",
+                "منحنى النمو",
+                "ظروف التربية"
+              ],
+              "key_rule": "نقيس تغير الكتلة أو الطول عبر الزمن ونربط النتائج بظروف التربية الملائمة.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -3083,6 +4331,78 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t3_civ_sup01",
+              "title": "الضمانات الدستورية والقانونية للمشاركة في الحياة العامة",
+              "core_concepts": [
+                "الدستور",
+                "القانون",
+                "الحقوق"
+              ],
+              "key_rule": "نفهم وظيفة الضمانات الدستورية والقانونية في حماية الحقوق والمشاركة اعتمادًا على وثائق موثقة.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t3_civ_sup02",
+              "title": "القانون وتجسيم الحريات الأساسية",
+              "core_concepts": [
+                "الحريات",
+                "القواعد القانونية",
+                "احترام حقوق الغير"
+              ],
+              "key_rule": "نميز بين الحق في ممارسة الحرية وواجب احترام حقوق الآخرين والقواعد القانونية.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t3_civ_sup03",
+              "title": "التشريع في مجال الحريات",
+              "core_concepts": [
+                "التشريع",
+                "الضمانات",
+                "حدود ممارسة الحرية"
+              ],
+              "key_rule": "نحلل أمثلة من النصوص التشريعية المدروسة لفهم ضمانات الحريات دون افتراض أحكام قانونية غير موثقة.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -3161,6 +4481,30 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t3_isl_sup01",
+              "title": "التوازن البيئي والثروات الطبيعية",
+              "core_concepts": [
+                "الاعتدال",
+                "الماء والموارد",
+                "عدم الإفساد"
+              ],
+              "key_rule": "نربط المحافظة على الموارد وعدم الإسراف بمسؤولية الإنسان تجاه المحيط.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         },
@@ -3269,6 +4613,54 @@
               "content_verified": false,
               "teaching_language": "ar",
               "verification_note": "ترتيب تعليمي مقترح اعتمادا على الفهرس السنوي؛ لم يثبت الثلاثي رسميا للسنة الحالية."
+            },
+            {
+              "lesson_id": "8_t3_tech_sup01",
+              "title": "الطاقة الشمسية وطاقة الرياح",
+              "core_concepts": [
+                "الخلايا الشمسية",
+                "العنفة الريحية",
+                "تحويل الطاقة"
+              ],
+              "key_rule": "تحول الخلايا الكهروضوئية الطاقة الضوئية إلى كهربائية، ويمكن للعنفة الريحية تحويل حركة الرياح إلى طاقة نافعة.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
+            },
+            {
+              "lesson_id": "8_t3_tech_sup02",
+              "title": "تقديم المشروع وتنظيم العمل",
+              "core_concepts": [
+                "تحديد المهام",
+                "مراحل الإنجاز",
+                "توزيع المسؤوليات"
+              ],
+              "key_rule": "ننظم المشروع بتحديد العمل والموارد وترتيب خطوات الإنجاز والتحقق من النتائج.",
+              "trimester": 3,
+              "source_id": "8_user_index_20261220",
+              "source_type": "user_supplied_index",
+              "source_title": "فهرس السنة الثامنة أساسي — curricula_8eme_annee.json (مرجع مرفق)",
+              "source_url": null,
+              "source_year": null,
+              "source_page": null,
+              "curriculum_status": "pending_verification",
+              "documented_trimester": null,
+              "trimester_status": "proposed",
+              "verified_for_2026_2027": false,
+              "content_verified": false,
+              "teaching_language": "ar",
+              "verification_note": "عنوان أو تفصيل من فهرس المستخدم؛ الشرح صياغة تعليمية أصلية. إلحاق بالثلاثي الأنسب حسب الدروس الحالية، دون إثبات توزيع وزاري؛ يلزم التثبت من المستوى والعنوان في الفهرس الأصلي."
             }
           ]
         }
@@ -3315,11 +4707,18 @@
         "source_type": "educational_index",
         "source_year": null,
         "scope": "إثبات المحور أو ترتيب مرجعي فقط؛ الملخصات من إعدادنا وليست نقلا حرفيا."
+      },
+      "8_user_index_20261220": {
+        "title": "curricula_8eme_annee.json — فهرس مرفق من المستخدم",
+        "url": null,
+        "source_type": "user_supplied_index",
+        "source_year": null,
+        "scope": "عناوين ومحاور من الفهارس المرفقة؛ لا يحدد المصدر الثلاثيات صراحة وبعض العناوين أو المستويات غير مثبتة. الملخصات صياغة أصلية للتحضير للتعلم، وليست نصوص الكتاب."
       }
     },
-    "count": 126,
+    "count": 184,
     "tri_status_counts": {
-      "proposed": 126
+      "proposed": 184
     },
     "summary": {
       "original_lessons": 127,
@@ -3453,6 +4852,13 @@
     "scope": "إعادة بناء المحاور ونطاق الدروس؛ المعرّفات غير المعاد استعمالها قد تكون مستبعدة أو أعيد دمجها أو تقسيمها؛ لا يعني عدم استعمال معرف حذف الدرس رسميا. المحتوى في core_concepts/key_rule ملخص أصلي وليس نصا من الكتاب.",
     "integration_warning": "البنية متوافقة شكليا مع الملفات المرفقة؛ لم يختبر مستودع التطبيق. لا تعرض المقترح على أنه توزيع وزاري أو موضوع مؤكد للسنة الدراسية. لا ترسل وثائق المصادر إلى المعلم باعتبارها whitelist تلقائيا. إذا كان التطبيق يعتمد على lesson_id في بيانات أخرى فأنشئ ترحيل معرفات قبل الاستبدال.",
     "publication_ready": false,
-    "official_full_coverage_verified": false
+    "official_full_coverage_verified": false,
+    "supplemental_audit": {
+      "date": "2026-12-21",
+      "source": "curricula_8eme_annee.json",
+      "added_lessons": 58,
+      "previous_lessons": 126,
+      "policy": "Append only; original lesson objects and relative order preserved. Proposed trimester based on related existing units; unverified."
+    }
   }
 }

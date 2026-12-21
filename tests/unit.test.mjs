@@ -250,12 +250,12 @@ test("Visual blocks, catalog simulations, licensed photos, maps, and quick actio
   assert.ok(segs.some((s) => s.type === "visual" && s.value === '{"visual":"circuit"}'));
 });
 
-test("Curriculum JSON datasets (403 + 120 2ème secondaire lessons), overrides up to Baccalaureate, and validator", () => {
+test("Curriculum JSON datasets (461 + 120 2ème secondaire lessons), overrides up to Baccalaureate, and validator", () => {
   assert.equal(GRADES.length, 4);
   const counts = GRADES.map((g) =>
     g.subjects.reduce((s, sub) => s + sub.trimesters.reduce((t, tr) => t + tr.lessons.length, 0), 0)
   );
-  assert.deepEqual(counts, [128, 126, 149, 120]);
+  assert.deepEqual(counts, [128, 184, 149, 120]);
 
   // All 3 *_corrige.json JSONs pass strict validator
   for (const raw of Object.values(RAW_CORRIGE_CURRICULA)) {

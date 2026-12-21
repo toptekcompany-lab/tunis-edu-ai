@@ -38,7 +38,7 @@ export const UNIFIED_REFUSAL_MESSAGE =
   "أنا رفيقي الذكي، هنا باش نعاونك في قرايتك ونبسّطلك الدروس حسب البرنامج التونسي. اختار المادة واسألني على الدرس اللي تحب تفهمه 😊";
 
 export const UNCERTAIN_CLARIFICATION_MESSAGE =
-  "مرحباً بك في رفيقي الذكي! 😊 هل يمكنك توضيح سؤالك وذكر المادة أو الدرس (السادسة ابتدائي، الثامنة أساسي، أو الأولى ثانوي) حتى أتمكن من مساعدتك خطوة بخطوة؟";
+  "مرحباً بك في رفيقي الذكي! 😊 هل يمكنك توضيح سؤالك وذكر المادة أو الدرس (السادسة ابتدائي، الثامنة أساسي، الأولى ثانوي، أو الثانية ثانوي) حتى أتمكن من مساعدتك خطوة بخطوة؟";
 
 export const SAFETY_EMERGENCY_MESSAGE =
   "سلامتك تهمّنا كثيراً. إذا كنت تمرّ بظرف صعب أو خطر أو تشعر بالأذى، من فضلك توقّف الآن وتحدّث فوراً مع شخص بالغ موثوق (أحد والديك، معلمك، أو المرشد التربوي)، أو اطلب النجدة في تونس عبر الأرقام الرسمية (الشرطة 197، الحماية المدنية 198، الإسعاف 190). لست وحدك وهناك دائماً من يساعدك.";
@@ -88,7 +88,7 @@ const SHORT_FOLLOWUP_REGEX =
 
 // 5. مؤشرات تعليمية (عربية، دارجة، فرنسية، إنجليزية)
 const EDUCATIONAL_SIGNAL_REGEX =
-  /(درس|تمرين|فرض|امتحان|مراجعة|سؤال|حل|اشرح|فسّر|فسر|بسط|بسّط|قانون|قاعدة|معادلة|نسبة|كسر|جذر|مربع|مثلث|دائرة|زاوية|مساحة|محيط|حجم|تناظر|معلم|دالة|قوى|أعداد|مجموع|طرح|ضرب|قسمة|فيزياء|كيمياء|تيار|توتر|مقاومة|كتلة|شحنة|ضوء|مرآة|خلية|تنفس|دم|نبات|تاريخ|جغرافيا|نحو|صرف|إملاء|إنتاج كتابي|مفعول|مبتدأ|خبر|فعل|إسلامية|سورة|حديث|مدنية|مواطنة|دستور|خوارزمية|برمجة|بايثون|باك|سيزيام|ثامنة|ثانوي|أولى|سادسة|ثلاثي|توجيه|معدل|تحرير|منهجية|نعاون|قرايتي|فهمني|كيفاش نخدم|كراس|الكتلة الحجمية|المعادلات|math|mathématiques|algèbre|géométrie|thalès|pythagore|trigonométrie|équation|fraction|vecteur|physique|chimie|électricité|tension|intensité|svt|photosynthèse|cellule|français|passé composé|imparfait|subjonctif|grammaire|conjugaison|english|tense|grammar|verb|python|scratch|algorithme|informatique|technologie|exercice|devoir|résumé|révision|lesson|homework|exam|explain|solve|theorem|formula)/i;
+  /(درس|تمرين|فرض|امتحان|مراجعة|سؤال|حل|اشرح|فسّر|فسر|بسط|بسّط|قانون|قاعدة|معادلة|نسبة|كسر|جذر|مربع|مثلث|دائرة|زاوية|مساحة|محيط|حجم|تناظر|معلم|دالة|قوى|أعداد|مجموع|طرح|ضرب|قسمة|فيزياء|كيمياء|تيار|توتر|مقاومة|كتلة|شحنة|ضوء|مرآة|خلية|تنفس|دم|نبات|تاريخ|جغرافيا|نحو|صرف|إملاء|إنتاج كتابي|مفعول|مبتدأ|خبر|فعل|إسلامية|سورة|حديث|مدنية|مواطنة|دستور|خوارزمية|برمجة|بايثون|اقتصاد|تصرف|أدب|بلاغة|عروض|مسلك|شعبة|بكالوريا|باكالوريا|باك|سيزيام|ثامنة|ثانوي|أولى|ثانية|سادسة|ثلاثي|توجيه|معدل|تحرير|منهجية|نعاون|قرايتي|فهمني|كيفاش نخدم|كراس|الكتلة الحجمية|المعادلات|math|mathématiques|algèbre|géométrie|thalès|pythagore|trigonométrie|dérivation|suite|équation|fraction|vecteur|optique|physique|chimie|électricité|tension|intensité|svt|photosynthèse|cellule|économie|gestion|français|passé composé|imparfait|subjonctif|grammaire|conjugaison|english|tense|grammar|verb|python|html5|css3|sql|arduino|scratch|algorithme|informatique|technologie|exercice|devoir|résumé|révision|lesson|homework|exam|explain|solve|theorem|formula)/i;
 
 // كلمات تجيز السياق التربوي حتى مع وجود كلمات عامة
 const SCHOOL_CONTEXT_ALLOW_REGEX =

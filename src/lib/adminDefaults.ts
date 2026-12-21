@@ -87,7 +87,7 @@ export const DEFAULT_MANAGED_BRANCHES: ManagedBranchItem[] = [
     id: "sport",
     name: "رياضة",
     applicableLevelIds: ["2eme_secondaire", "3eme_secondaire", "4eme_bac"],
-    enabled: false,
+    enabled: true,
   },
 ];
 
@@ -223,11 +223,12 @@ export const DEFAULT_MANAGED_LEVELS: ManagedLevelItem[] = [
     shortLabel: "2 ثانوي",
     cycle: "secondary",
     order: 11,
-    enabled: false,
-    hasCurriculumData: false,
-    badge: "التعليم الثانوي • قريباً",
-    description: "السنة الثانية ثانوي حسب الشعب التونسية.",
-    branchIds: ["lettres", "sciences_exp", "tech", "info", "eco"],
+    enabled: true,
+    hasCurriculumData: true,
+    badge: "5 شعب • 16 مادة",
+    description:
+      "برنامج السنة الثانية ثانوي (تونس) موزّع حسب المسالك والشعب والثلاثيات الثلاث مع إرشادات التوجيه.",
+    branchIds: ["sciences_exp", "eco", "info", "lettres", "sport"],
   },
   {
     id: "3-secondary",

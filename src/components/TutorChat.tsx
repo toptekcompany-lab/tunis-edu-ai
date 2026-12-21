@@ -494,16 +494,31 @@ export default function TutorChat({
                 )}
                 {activeLesson && (
                   <>
-                    <div className="mt-2.5 rounded-xl border border-teal-100 bg-white/90 p-3">
-                      <p className="mb-1 text-[11px] font-extrabold text-teal-900">
-                        القاعدة الجوهرية
-                      </p>
-                      <MathText
-                        content={activeLesson.key_rule || activeLesson.summary}
-                        dir={sideDir}
-                        className="text-xs text-slate-700"
-                      />
-                    </div>
+                    {activeLesson.domain && (
+                      <div className="mt-2 flex flex-wrap items-center gap-1.5">
+                        <span
+                          dir={sideDir}
+                          lang={activeLesson.language}
+                          className="rounded-lg border border-slate-200 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-700"
+                        >
+                          {activeLesson.domain}
+                        </span>
+                      </div>
+                    )}
+                    {(activeLesson.key_rule || activeLesson.summary) && (
+                      <div className="mt-2.5 rounded-xl border border-teal-100 bg-white/90 p-3">
+                        <p className="mb-1 text-[11px] font-extrabold text-teal-900">
+                          {activeLesson.key_rule
+                            ? "القاعدة الجوهرية"
+                            : "محاور الدرس"}
+                        </p>
+                        <MathText
+                          content={activeLesson.key_rule || activeLesson.summary}
+                          dir={sideDir}
+                          className="text-xs text-slate-700"
+                        />
+                      </div>
+                    )}
                     {activeLesson.core_concepts.length > 0 && (
                       <div className="mt-2">
                         <p className="mb-1 text-[11px] font-extrabold text-slate-700">
@@ -511,6 +526,7 @@ export default function TutorChat({
                         </p>
                         <ul
                           dir={sideDir}
+                          lang={activeLesson.language}
                           className={`space-y-1 text-[11px] text-slate-600 ${
                             sideDir === "ltr" ? "text-left" : "text-right"
                           }`}

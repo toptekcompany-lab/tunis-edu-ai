@@ -32,6 +32,9 @@ export interface LessonContextData {
   title: string;
   title_ar?: string;
   title_fr?: string;
+  domain?: string;
+  subtopics?: string[];
+  lessonStatus?: string;
   key_rule?: string;
   core_concepts?: string[];
   summary?: string;
@@ -87,7 +90,9 @@ function normalizeSubjectKey(subjectId: string, subjectName: string): string {
   }
   if (/islamic/i.test(combined) || /التربية الإسلامية|التفكير الإسلامي/.test(combined)) return "islamic";
   if (/civic/i.test(combined) || /التربية المدنية/.test(combined)) return "civic";
-  if (/info|computer/i.test(combined) || /الإعلامية/.test(combined)) return "info";
+  if (/info|computer|algo|sti/i.test(combined) || /الإعلامية|البرمجة|تكنولوجيات المعلومات/.test(combined)) return "info";
+  if (/econom/i.test(combined) || /الاقتصاد/.test(combined)) return "economy";
+  if (/gestion/i.test(combined) || /التصرف/.test(combined)) return "gestion";
   return subjectId;
 }
 
@@ -112,6 +117,12 @@ const GRADE_INSTRUCTIONS: Record<string, string> = {
 - استعمل لغة علمية دقيقة ومنظمة تلائم المرحلة الثانوية، مع تبسيط الخطوات الصعبة.
 - درّبه على الصياغة البرهانية والمنهجية (الفرضيات، القوانين، البرهان، الاستنتاج).
 - اربط الدرس بالتحضير للتوجيه المدرسي نحو الشعب العلمية والأدبية والتقنية.`,
+
+  "2-secondary": `
+- المتعلم تلميذ في السنة الثانية ثانوي في تونس (حسب المسلك المختار: العلوم، الاقتصاد والخدمات، تكنولوجيا الإعلامية، الآداب، أو الرياضة).
+- استعمل لغة دقيقة ومنهجية تلائم التوجيه المدرسي نحو شعب البكالوريا وفروض المراقبة والتأليف.
+- للمواد العلمية والتقنية والإعلامية (Mathématiques, Physique-Chimie, SVT, Technologie, Algorithme & Python, STI): اكتب المصطلحات والقواعد والمعادلات والأكواد بالفرنسية المعتمدة في الكتاب المدرسي التونسي مع الشرح والتبسيط باللغة العربية.
+- لمواد الاقتصاد والتصرف والآداب واللغات: التزم بلغة المادة الرسمية مع منهجية التحليل التونسية.`,
 };
 
 const SUBJECT_INSTRUCTIONS: Record<string, string> = {
@@ -185,6 +196,14 @@ const SUBJECT_INSTRUCTIONS: Record<string, string> = {
   technology: `
 - التخصص: التكنولوجيا والأنظمة التقنية الآلية (وفق البرنامج التونسي).
 - اشرح المفاهيم التقنية (مثل التحليل الوظيفي، سلسلة الطاقة، نقل الحركة) بأسلوب تطبيقي واضح مع أمثلة ملموسة.`,
+
+  economy: `
+- التخصص: الاقتصاد (وفق البرنامج التونسي لشعبة الاقتصاد والخدمات).
+- اشرح المفاهيم الاقتصادية (الحاجيات، الدورة الاقتصادية، الإنتاج، السوق، النقود والتمويل) بأسلوب واضح مع أمثلة تونسية ملموسة وربط بياني/رقمي عند الحاجة.`,
+
+  gestion: `
+- التخصص: التصرف (وفق البرنامج التونسي لشعبة الاقتصاد والخدمات).
+- اشرح وظائف المؤسسة (التجارية والتسويق، التزويد والمخزون، الإنتاج والجودة، المحاسبة والمالية، الموارد البشرية) بخطوات منهجية واضحة وأمثلة تطبيقية.`,
 };
 
 const SCIENTIFIC_SUBJECT_KEYS = new Set([
@@ -209,23 +228,22 @@ export function buildSystemInstruction(ctx: TutorPromptContext): string {
     "- اشرح الدرس بأسلوب تربوي واضح ومنظم وفق البرنامج التونسي.";
 
   const resolvedRule = ctx.lessonData?.key_rule ?? ctx.lessonData?.summary ?? "";
-  const resolvedConcepts = ctx.lessonData?.core_concepts ?? ctx.lessonData?.rules ?? [];
+  const resolvedConcepts =
+    ctx.lessonData?.core_concepts ??
+    ctx.lessonData?.subtopics ??
+    ctx.lessonData?.rules ??
+    [];
 
   const lessonSection = ctx.lessonData
     ? `
 المحتوى الرسمي المعتمد للدرس الحالي:
 - عنوان الدرس: ${ctx.lessonData.title}${ctx.lessonData.title_ar ? ` (${ctx.lessonData.title_ar})` : ctx.lessonData.title_fr ? ` (${ctx.lessonData.title_fr})` : ""}
-- القاعدة الجوهرية / خلاصة الدرس: ${resolvedRule}
-- المفاهيم الأساسية:
-${resolvedConcepts.map((r, i) => `  ${i + 1}. ${r}`).join("\n")}
-${ctx.lessonData.example ? `- المثال / التطبيق الموجّه: ${ctx.lessonData.example}` : ""}
-${ctx.lessonData.explanation_ar ? `- الشرح المبسّط بالعربية: ${ctx.lessonData.explanation_ar}` : ""}
-${ctx.lessonData.common_mistakes ? `- الأخطاء الشائعة التي يجب تنبيه التلميذ إليها بلطف: ${ctx.lessonData.common_mistakes}` : ""}
+${ctx.lessonData.domain ? `- المجال / المحور: ${ctx.lessonData.domain}\n` : ""}${resolvedRule ? `- القاعدة الجوهرية / خلاصة الدرس: ${resolvedRule}\n` : ""}${resolvedConcepts.length > 0 ? `- المفاهيم والعناصر الفرعية:\n${resolvedConcepts.map((r, i) => `  ${i + 1}. ${r}`).join("\n")}\n` : ""}${ctx.lessonData.example ? `- المثال / التطبيق الموجّه: ${ctx.lessonData.example}\n` : ""}${ctx.lessonData.explanation_ar ? `- الشرح المبسّط بالعربية: ${ctx.lessonData.explanation_ar}\n` : ""}${ctx.lessonData.common_mistakes ? `- الأخطاء الشائعة التي يجب تنبيه التلميذ إليها بلطف: ${ctx.lessonData.common_mistakes}` : ""}
 `
     : "";
 
   const isUpperScientificBilingual =
-    ctx.gradeId === "1-secondary" &&
+    (ctx.gradeId === "1-secondary" || ctx.gradeId === "2-secondary") &&
     SCIENTIFIC_SUBJECT_KEYS.has(subjectKey);
 
   const isGrade8ScientificArabic =

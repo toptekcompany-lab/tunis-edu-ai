@@ -17,6 +17,7 @@ import {
   Upload,
 } from "lucide-react";
 import type { CorrigeCurriculumData, CorrigeLessonNode } from "@/data/curriculum";
+import { getSec2AuditNotesForAdminOnly } from "@/data/curriculum2Sec";
 import type {
   AdminApiCaller,
   AdminOverviewResponse,
@@ -616,7 +617,46 @@ export default function EducationalSettingsTab({
         </div>
       </div>
 
-      {/* 2. استيراد ملفات JSON والتحقق منها دون لمس data/*.json */}
+      {/* 2. ملاحظات التدقيق الداخلي للسنة الثانية ثانوي (للمراجعة الإدارية فقط) */}
+      <div className="rounded-3xl border border-amber-200/80 bg-amber-50/50 p-5 shadow-xs sm:p-6">
+        <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 className="text-base font-extrabold text-amber-950">
+              ملاحظات المراجعة الداخلية — منهاج السنة الثانية ثانوي (لا تظهر للتلاميذ)
+            </h2>
+            <p className="text-xs text-amber-900/80">
+              مستخرجة من audit_notes داخل ملف منهاج_السنة_الثانية_ثانوي_تونس_منظم_للمنصة.json للمراجعة التربوية قبل تحرير الدروس.
+            </p>
+          </div>
+          <span className="rounded-full border border-amber-300 bg-white px-3 py-1 text-[11px] font-extrabold text-amber-900">
+            {getSec2AuditNotesForAdminOnly().length} ملاحظات تدقيق
+          </span>
+        </div>
+        <div className="grid gap-2.5 md:grid-cols-2">
+          {getSec2AuditNotesForAdminOnly().map((note) => (
+            <div
+              key={note.id}
+              className="rounded-2xl border border-amber-200/70 bg-white p-3.5 text-xs"
+            >
+              <div className="mb-1 flex items-center justify-between gap-2">
+                <span className="font-extrabold text-slate-900">{note.topic}</span>
+                <span
+                  className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                    note.severity === "warning"
+                      ? "bg-amber-100 text-amber-900"
+                      : "bg-sky-100 text-sky-800"
+                  }`}
+                >
+                  {note.severity}
+                </span>
+              </div>
+              <p className="leading-relaxed text-slate-600">{note.detail}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* 3. استيراد ملفات JSON والتحقق منها دون لمس data/*.json */}
       <form
         id="curriculum-json-import"
         onSubmit={handleImportJson}

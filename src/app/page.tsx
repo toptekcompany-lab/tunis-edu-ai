@@ -20,6 +20,7 @@ import {
 import Navbar from "@/components/Navbar";
 import MathText from "@/components/MathText";
 import SubjectIcon from "@/components/SubjectIcon";
+import Sec2TrackSection from "@/components/Sec2TrackSection";
 import LessonTutorWidget, {
   SixthGradeLesson,
 } from "@/components/LessonTutorWidget";
@@ -45,6 +46,7 @@ export default function HomePage() {
   );
 
   const [selectedGradeId, setSelectedGradeId] = useState<GradeId>("6-primary");
+  const [selectedTrackId, setSelectedTrackId] = useState<string>("sciences");
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(
     GRADES[0].subjects[0].id
   );
@@ -62,6 +64,14 @@ export default function HomePage() {
     [availableGrades, selectedGradeId]
   );
 
+  const activeSec2Track = useMemo(() => {
+    if (!activeGrade.sec2Meta) return undefined;
+    return (
+      activeGrade.sec2Meta.tracks.find((t) => t.track_id === selectedTrackId) ??
+      activeGrade.sec2Meta.tracks[0]
+    );
+  }, [activeGrade, selectedTrackId]);
+
   const totalGradeLessons = useMemo(
     () =>
       activeGrade.subjects.reduce(
@@ -72,21 +82,45 @@ export default function HomePage() {
     [activeGrade]
   );
 
-  const activeSubject: Subject | undefined = useMemo(
-    () =>
-      activeGrade.subjects.find((s) => s.id === selectedSubjectId) ??
-      activeGrade.subjects[0],
-    [activeGrade, selectedSubjectId]
-  );
+  const activeSubject: Subject | undefined = useMemo(() => {
+    if (!activeSec2Track) {
+      return (
+        activeGrade.subjects.find((s) => s.id === selectedSubjectId) ??
+        activeGrade.subjects[0]
+      );
+    }
+    const allowedIds = new Set([
+      ...activeSec2Track.common_subject_ids,
+      ...activeSec2Track.specialized_subject_ids,
+    ]);
+    const match = activeGrade.subjects.find(
+      (s) => s.id === selectedSubjectId && allowedIds.has(s.id)
+    );
+    if (match) return match;
+    const firstId =
+      activeSec2Track.specialized_subject_ids[0] ??
+      activeSec2Track.common_subject_ids[0];
+    return (
+      activeGrade.subjects.find((s) => s.id === firstId) ?? activeGrade.subjects[0]
+    );
+  }, [activeGrade, selectedSubjectId, activeSec2Track]);
 
   const subjectAllLessons = useMemo(
-    () => activeSubject?.trimesters.flatMap((t) => t.lessons) ?? [],
+    () =>
+      (activeSubject?.trimesters.flatMap((t) => t.lessons) ?? []).sort((a, b) => {
+        if (a.trimesterNumber !== b.trimesterNumber) {
+          return a.trimesterNumber - b.trimesterNumber;
+        }
+        return (a.order ?? 999) - (b.order ?? 999);
+      }),
     [activeSubject]
   );
 
   const filteredLessons = useMemo(() => {
     if (selectedTrimester === "الكل") return subjectAllLessons;
-    return subjectAllLessons.filter((l) => l.trimester === selectedTrimester);
+    return subjectAllLessons.filter(
+      (l) => l.trimester === selectedTrimester || l.trimesterId === selectedTrimester
+    );
   }, [subjectAllLessons, selectedTrimester]);
 
   const handleSelectGrade = (gradeId: GradeId) => {
@@ -95,14 +129,26 @@ export default function HomePage() {
       availableGrades[0] ??
       GRADES[0];
     setSelectedGradeId(gradeId);
-    setSelectedSubjectId(nextGrade.subjects[0]?.id ?? "arabic");
-    setSelectedTrimester("الكل");
+    if (nextGrade.sec2Meta) {
+      const defTrack = nextGrade.sec2Meta.tracks[0];
+      setSelectedTrackId(defTrack.track_id);
+      setSelectedSubjectId(
+        defTrack.specialized_subject_ids[0] ??
+          defTrack.common_subject_ids[0] ??
+          nextGrade.subjects[0]?.id ??
+          "2s_arabic"
+      );
+      setSelectedTrimester("t1");
+    } else {
+      setSelectedSubjectId(nextGrade.subjects[0]?.id ?? "arabic");
+      setSelectedTrimester("الكل");
+    }
     setSelectedLesson(null);
   };
 
   const handleSelectSubject = (subjectId: string) => {
     setSelectedSubjectId(subjectId);
-    setSelectedTrimester("الكل");
+    setSelectedTrimester(activeGrade.sec2Meta ? "t1" : "الكل");
     setSelectedLesson(null);
     setTimeout(() => {
       lessonsSectionRef.current?.scrollIntoView({
@@ -202,7 +248,11 @@ export default function HomePage() {
                 </h2>
               </div>
 
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
+              <div
+                className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${
+                  availableGrades.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+                }`}
+              >
                 {availableGrades.map((grade) => {
                   const isActive = selectedGradeId === grade.id;
                   const count = grade.subjects.reduce(
@@ -317,74 +367,91 @@ export default function HomePage() {
               <ArrowLeft className="h-5 w-5 shrink-0"/>
             </Link>
           </div>
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {activeGrade.subjects.map((subject) => {
-              const allSubLessons = subject.trimesters.flatMap((t) => t.lessons);
-              const isSelected = activeSubject?.id === subject.id;
-              const avgProgress =
-                mounted && allSubLessons.length > 0
-                  ? Math.round(
-                      allSubLessons.reduce(
-                        (sum, l) => sum + getLessonProgress(l.id),
-                        0
-                      ) / allSubLessons.length
-                    )
-                  : 0;
+          {activeGrade.sec2Meta ? (
+            <Sec2TrackSection
+              grade={activeGrade}
+              selectedTrackId={selectedTrackId}
+              onSelectTrack={(trackId, defaultSubId) => {
+                setSelectedTrackId(trackId);
+                if (defaultSubId) setSelectedSubjectId(defaultSubId);
+                setSelectedTrimester("t1");
+                setSelectedLesson(null);
+              }}
+              activeSubjectId={activeSubject?.id ?? ""}
+              onSelectSubject={handleSelectSubject}
+              mounted={mounted}
+              getLessonProgress={getLessonProgress}
+            />
+          ) : (
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+              {activeGrade.subjects.map((subject) => {
+                const allSubLessons = subject.trimesters.flatMap((t) => t.lessons);
+                const isSelected = activeSubject?.id === subject.id;
+                const avgProgress =
+                  mounted && allSubLessons.length > 0
+                    ? Math.round(
+                        allSubLessons.reduce(
+                          (sum, l) => sum + getLessonProgress(l.id),
+                          0
+                        ) / allSubLessons.length
+                      )
+                    : 0;
 
-              return (
-                <button
-                  key={`${activeGrade.id}-${subject.id}`}
-                  type="button"
-                  onClick={() => handleSelectSubject(subject.id)}
-                  className={`group flex flex-col justify-between rounded-2xl border p-4 text-right transition-all duration-150 ${
-                    isSelected
-                      ? "border-teal-500 bg-white ring-2 ring-teal-500/25 shadow-md -translate-y-0.5"
-                      : "border-slate-200/90 bg-white hover:border-teal-300 hover:shadow-sm"
-                  }`}
-                >
-                  <div className="w-full">
-                    <div className="flex items-center justify-between gap-2">
-                      <div
-                        className={`flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-xs ${subject.accentColor}`}
-                      >
-                        <SubjectIcon name={subject.iconName} className="h-5 w-5" />
+                return (
+                  <button
+                    key={`${activeGrade.id}-${subject.id}`}
+                    type="button"
+                    onClick={() => handleSelectSubject(subject.id)}
+                    className={`group flex flex-col justify-between rounded-2xl border p-4 text-right transition-all duration-150 ${
+                      isSelected
+                        ? "border-teal-500 bg-white ring-2 ring-teal-500/25 shadow-md -translate-y-0.5"
+                        : "border-slate-200/90 bg-white hover:border-teal-300 hover:shadow-sm"
+                    }`}
+                  >
+                    <div className="w-full">
+                      <div className="flex items-center justify-between gap-2">
+                        <div
+                          className={`flex h-10 w-10 items-center justify-center rounded-xl text-white shadow-xs ${subject.accentColor}`}
+                        >
+                          <SubjectIcon name={subject.iconName} className="h-5 w-5" />
+                        </div>
+                        <span
+                          className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${subject.bgSoft} ${subject.borderSoft} ${subject.textAccent}`}
+                        >
+                          {allSubLessons.length} دروس
+                        </span>
                       </div>
-                      <span
-                        className={`rounded-full border px-2.5 py-0.5 text-[11px] font-bold ${subject.bgSoft} ${subject.borderSoft} ${subject.textAccent}`}
-                      >
-                        {allSubLessons.length} دروس
-                      </span>
+
+                      <h3 className="mt-3 text-sm font-extrabold text-slate-900 sm:text-base">
+                        {subject.name}
+                      </h3>
+                      <p className="mt-1 text-[11px] font-semibold text-slate-500">
+                        {subject.language === "fr"
+                          ? "تدريس بالفرنسية + تبسيط بالعربية"
+                          : subject.language === "en"
+                          ? "تدريس بالإنجليزية + تبسيط بالعربية"
+                          : "دروس باللغة العربية • 3 ثلاثيات"}
+                      </p>
                     </div>
 
-                    <h3 className="mt-3 text-sm font-extrabold text-slate-900 sm:text-base">
-                      {subject.name}
-                    </h3>
-                    <p className="mt-1 text-[11px] font-semibold text-slate-500">
-                      {subject.language === "fr"
-                        ? "تدريس بالفرنسية + تبسيط بالعربية"
-                        : subject.language === "en"
-                        ? "تدريس بالإنجليزية + تبسيط بالعربية"
-                        : "دروس باللغة العربية • 3 ثلاثيات"}
-                    </p>
-                  </div>
-
-                  {/* شريط تقدم المادة */}
-                  <div className="mt-3 w-full border-t border-slate-100 pt-2">
-                    <div className="mb-1 flex justify-between text-[10px] font-bold text-slate-500">
-                      <span>التقدّم</span>
-                      <span className="text-teal-700">{avgProgress}%</span>
+                    {/* شريط تقدم المادة */}
+                    <div className="mt-3 w-full border-t border-slate-100 pt-2">
+                      <div className="mb-1 flex justify-between text-[10px] font-bold text-slate-500">
+                        <span>التقدّم</span>
+                        <span className="text-teal-700">{avgProgress}%</span>
+                      </div>
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
+                        <div
+                          className={`h-full rounded-full ${subject.accentColor} transition-all duration-300`}
+                          style={{ width: `${avgProgress}%` }}
+                        />
+                      </div>
                     </div>
-                    <div className="h-1.5 w-full overflow-hidden rounded-full bg-slate-100">
-                      <div
-                        className={`h-full rounded-full ${subject.accentColor} transition-all duration-300`}
-                        style={{ width: `${avgProgress}%` }}
-                      />
-                    </div>
-                  </div>
-                </button>
-              );
-            })}
-          </div>
+                  </button>
+                );
+              })}
+            </div>
+          )}
         </section>
 
         {/* الخطوة 2: دروس المادة حسب الثلاثي */}
@@ -418,14 +485,29 @@ export default function HomePage() {
 
               {/* أزرار التصفية حسب الثلاثي */}
               <div className="mb-5 flex flex-wrap items-center gap-2">
-                {["الكل", ...TRIMESTERS.map((t) => t.name)].map((trim) => {
-                  const active = selectedTrimester === trim;
+                {(activeGrade.sec2Meta
+                  ? [
+                      ...activeGrade.sec2Meta.trimesters.map((tm) => ({
+                        id: tm.id,
+                        label:
+                          activeSubject.language !== "ar"
+                            ? `${tm.label_ar} (${tm.label_fr})`
+                            : tm.label_ar,
+                      })),
+                      { id: "الكل", label: "كل الثلاثيات" },
+                    ]
+                  : ["الكل", ...TRIMESTERS.map((t) => t.name)].map((t) => ({
+                      id: t,
+                      label: t,
+                    }))
+                ).map((trim) => {
+                  const active = selectedTrimester === trim.id;
                   return (
                     <button
-                      key={trim}
+                      key={trim.id}
                       type="button"
                       onClick={() => {
-                        setSelectedTrimester(trim);
+                        setSelectedTrimester(trim.id);
                         setSelectedLesson(null);
                       }}
                       className={`rounded-xl px-3.5 py-1.5 text-xs font-bold transition ${
@@ -434,7 +516,7 @@ export default function HomePage() {
                           : "border border-slate-200 bg-slate-50 text-slate-700 hover:border-teal-300 hover:bg-white"
                       }`}
                     >
-                      {trim}
+                      {trim.label}
                     </button>
                   );
                 })}
@@ -459,13 +541,22 @@ export default function HomePage() {
                   >
                     <div className="w-full">
                       <div className="flex flex-wrap items-center justify-between gap-1.5">
-                        <div className="flex items-center gap-1.5">
+                        <div className="flex flex-wrap items-center gap-1.5">
                           <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-white text-xs font-extrabold text-teal-700 shadow-xs">
-                            {idx + 1}
+                            {lesson.order ?? idx + 1}
                           </span>
                           <span className="rounded-lg border border-slate-200/80 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600">
                             {lesson.trimester}
                           </span>
+                          {lesson.domain && (
+                            <span
+                              dir={lesson.dir}
+                              lang={lesson.language}
+                              className="rounded-lg border border-teal-200/70 bg-teal-50 px-2 py-0.5 text-[10px] font-bold text-teal-800"
+                            >
+                              {lesson.domain}
+                            </span>
+                          )}
                         </div>
                         {progress >= 75 ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-100 px-2 py-0.5 text-[10px] font-bold text-emerald-800">
@@ -481,6 +572,7 @@ export default function HomePage() {
 
                       <h3
                         dir={lesson.dir}
+                        lang={lesson.language}
                         className={`mt-2.5 text-sm font-extrabold leading-snug text-slate-900 ${
                           lesson.dir === "ltr" ? "text-left" : "text-right"
                         }`}
@@ -488,18 +580,24 @@ export default function HomePage() {
                         <MathText content={lesson.title} dir={lesson.dir} inline />
                       </h3>
 
-                      <div
-                        dir={lesson.dir}
-                        className={`mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 ${
-                          lesson.dir === "ltr" ? "text-left" : "text-right"
-                        }`}
-                      >
-                        <MathText
-                          content={lesson.key_rule}
+                      {(lesson.key_rule || (lesson.subtopics && lesson.subtopics.length > 0)) && (
+                        <div
                           dir={lesson.dir}
-                          inline
-                        />
-                      </div>
+                          lang={lesson.language}
+                          className={`mt-1.5 line-clamp-2 text-xs leading-relaxed text-slate-600 ${
+                            lesson.dir === "ltr" ? "text-left" : "text-right"
+                          }`}
+                        >
+                          <MathText
+                            content={
+                              lesson.key_rule ||
+                              (lesson.subtopics?.join(" • ") ?? "")
+                            }
+                            dir={lesson.dir}
+                            inline
+                          />
+                        </div>
+                      )}
 
                       {/* شارة حالة التوثيق والمصدر */}
                       <div className="mt-2.5 flex flex-wrap items-center gap-1.5">
@@ -556,6 +654,7 @@ export default function HomePage() {
 
                 <h2
                   dir={selectedLesson.dir}
+                  lang={selectedLesson.language}
                   className={`text-lg font-extrabold leading-snug text-slate-900 sm:text-xl ${
                     selectedLesson.dir === "ltr" ? "text-left" : "text-right"
                   }`}
@@ -566,6 +665,25 @@ export default function HomePage() {
                     inline
                   />
                 </h2>
+
+                {selectedLesson.domain && (
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span
+                      dir={selectedLesson.dir}
+                      lang={selectedLesson.language}
+                      className="rounded-lg border border-teal-200 bg-teal-50 px-2.5 py-0.5 text-xs font-bold text-teal-800"
+                    >
+                      {selectedLesson.domain}
+                    </span>
+                    {selectedDocBadge && (
+                      <span
+                        className={`rounded-full border px-2.5 py-0.5 text-[10px] font-bold ${selectedDocBadge.className}`}
+                      >
+                        {selectedDocBadge.label}
+                      </span>
+                    )}
+                  </div>
+                )}
 
                 {/* شريط تقدم الدرس */}
                 <div>
@@ -587,25 +705,29 @@ export default function HomePage() {
                   </div>
                 </div>
 
-                {/* القاعدة الجوهرية */}
-                <div className="rounded-2xl border border-teal-100 bg-teal-50/70 p-4">
-                  <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-teal-900">
-                    <Lightbulb className="h-4 w-4 text-teal-600" />
-                    القاعدة الجوهرية
-                  </h3>
-                  <MathText
-                    content={selectedLesson.key_rule}
-                    dir={selectedLesson.dir}
-                    className="text-sm text-slate-700"
-                  />
-                </div>
+                {/* القاعدة الجوهرية (عند توفر محتوى محرّر) */}
+                {selectedLesson.key_rule && (
+                  <div className="rounded-2xl border border-teal-100 bg-teal-50/70 p-4">
+                    <h3 className="mb-1.5 flex items-center gap-1.5 text-xs font-extrabold text-teal-900">
+                      <Lightbulb className="h-4 w-4 text-teal-600" />
+                      القاعدة الجوهرية
+                    </h3>
+                    <MathText
+                      content={selectedLesson.key_rule}
+                      dir={selectedLesson.dir}
+                      className="text-sm text-slate-700"
+                    />
+                  </div>
+                )}
 
-                {/* المفاهيم الأساسية */}
+                {/* المفاهيم الأساسية / العناصر الفرعية */}
                 {selectedLesson.core_concepts.length > 0 && (
                   <div>
                     <h3 className="mb-2.5 flex items-center gap-1.5 text-sm font-extrabold text-slate-900">
                       <CheckCircle2 className="h-4 w-4 text-emerald-600" />
-                      المفاهيم الأساسية
+                      {selectedLesson.lessonStatus === "ready_to_author"
+                        ? "العناصر الفرعية للمحور"
+                        : "المفاهيم الأساسية"}
                     </h3>
                     <ul className="space-y-2">
                       {selectedLesson.core_concepts.map((concept, i) => (
@@ -693,7 +815,11 @@ export default function HomePage() {
                 تصفّح جميع الثلاثيات في صفحة مخصّصة
               </h2>
             </div>
-            <div className="grid gap-3 sm:grid-cols-3">
+            <div
+              className={`grid gap-3 sm:grid-cols-2 ${
+                availableGrades.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
+              }`}
+            >
               {availableGrades.map((grade) => (
                 <Link
                   key={grade.id}

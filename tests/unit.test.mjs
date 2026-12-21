@@ -37,7 +37,13 @@ import {
   RAW_CORRIGE_CURRICULA,
   applyPublicConfigToGrades,
   findLessonWithOverrides,
+  getLessonVerificationBadge,
 } from "../src/data/curriculum.ts";
+import {
+  SEC2_CURRICULUM_PUBLIC,
+  getSec2AuditNotesForAdminOnly,
+  getSubjectsFor2SecTrack,
+} from "../src/data/curriculum2Sec.ts";
 import {
   DEFAULT_MANAGED_BRANCHES,
   DEFAULT_MANAGED_LEVELS,
@@ -244,14 +250,14 @@ test("Visual blocks, catalog simulations, licensed photos, maps, and quick actio
   assert.ok(segs.some((s) => s.type === "visual" && s.value === '{"visual":"circuit"}'));
 });
 
-test("Curriculum JSON datasets (403 lessons), overrides up to Baccalaureate, and validator", () => {
-  assert.equal(GRADES.length, 3);
+test("Curriculum JSON datasets (403 + 120 2ème secondaire lessons), overrides up to Baccalaureate, and validator", () => {
+  assert.equal(GRADES.length, 4);
   const counts = GRADES.map((g) =>
     g.subjects.reduce((s, sub) => s + sub.trimesters.reduce((t, tr) => t + tr.lessons.length, 0), 0)
   );
-  assert.deepEqual(counts, [128, 126, 149]);
+  assert.deepEqual(counts, [128, 126, 149, 120]);
 
-  // All 3 official JSONs pass strict validator
+  // All 3 *_corrige.json JSONs pass strict validator
   for (const raw of Object.values(RAW_CORRIGE_CURRICULA)) {
     const check = validateCurriculumJsonPayload(raw);
     assert.equal(check.valid, true, `Validation failed for ${raw.level_id}: ${check.error}`);
@@ -303,6 +309,61 @@ test("Curriculum JSON datasets (403 lessons), overrides up to Baccalaureate, and
   assert.equal(emptyLookup.lesson, undefined);
   assert.equal(emptyLookup.grade?.id, "6-primary");
   assert.equal(emptyLookup.subject?.id, "math");
+});
+
+test("2ème Secondaire curriculum: 5 tracks, 16 subjects (6+10), 120 unique lessons, directions & guidelines", () => {
+  const filePath = path.join(
+    process.cwd(),
+    "data",
+    "منهاج_السنة_الثانية_ثانوي_تونس_منظم_للمنصة.json"
+  );
+  const raw = JSON.parse(fs.readFileSync(filePath, "utf8"));
+  assert.equal(raw.tracks.length, 5);
+  assert.equal(raw.subjects.length, 16);
+  assert.equal(raw.subjects.filter((s) => s.scope === "common").length, 6);
+  assert.equal(raw.subjects.filter((s) => s.scope === "specialized").length, 10);
+
+  const allSec2Lessons = SEC2_CURRICULUM_PUBLIC.subjects.flatMap((s) => [
+    ...s.trimesters.t1,
+    ...s.trimesters.t2,
+    ...s.trimesters.t3,
+  ]);
+  assert.equal(allSec2Lessons.length, 120);
+  assert.equal(new Set(allSec2Lessons.map((l) => l.lesson_id)).size, 120);
+
+  // Track filtering without subject duplication & dedicated notes for Lettres / Sport
+  const sciencesTrack = getSubjectsFor2SecTrack("sciences");
+  assert.equal(sciencesTrack.commonSubjects.length, 6);
+  assert.equal(sciencesTrack.specializedSubjects.length, 4);
+
+  const lettresTrack = getSubjectsFor2SecTrack("lettres");
+  assert.equal(lettresTrack.track.has_dedicated_table, false);
+  assert.equal(lettresTrack.commonSubjects.length, 6);
+  assert.equal(lettresTrack.specializedSubjects.length, 0);
+  assert.ok(lettresTrack.track.notes_ar && lettresTrack.track.notes_ar.length > 20);
+
+  const sportTrack = getSubjectsFor2SecTrack("sport");
+  assert.equal(sportTrack.track.has_dedicated_table, false);
+  assert.equal(sportTrack.commonSubjects.length, 6);
+  assert.ok(sportTrack.track.notes_ar && sportTrack.track.notes_ar.includes("التربية البدنية"));
+
+  // Direction, language, status badge & evaluation guidelines vs admin-only audit notes
+  const sec2Grade = GRADES.find((g) => g.id === "2-secondary");
+  assert.ok(sec2Grade && sec2Grade.sec2Meta);
+  const frSub = sec2Grade.subjects.find((s) => s.id === "2s_french");
+  const arSub = sec2Grade.subjects.find((s) => s.id === "2s_arabic");
+  assert.equal(frSub?.dir, "ltr");
+  assert.equal(frSub?.language, "fr");
+  assert.equal(arSub?.dir, "rtl");
+  assert.equal(arSub?.language, "ar");
+  const sampleLesson = frSub?.trimesters[0]?.lessons[0];
+  assert.ok(sampleLesson);
+  assert.equal(getLessonVerificationBadge(sampleLesson).label, "قيد الإعداد");
+
+  assert.equal(sec2Grade.sec2Meta.metadata.evaluation_guidelines.title_ar, "إرشادات تنظيمية للتلميذ");
+  assert.equal(sec2Grade.sec2Meta.metadata.evaluation_guidelines.bac_orientation_tracks.length, 7);
+  assert.equal(Object.hasOwn(sec2Grade.sec2Meta, "audit_notes"), false);
+  assert.equal(getSec2AuditNotesForAdminOnly().length, 5);
 });
 
 test("Subscriptions phone validation, rate limiter, cost calculator, and Gemini prompt safety", () => {

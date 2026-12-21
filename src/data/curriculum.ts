@@ -1,6 +1,10 @@
 import grade6CorrigeRaw from "../../data/6eme_primaire_corrige.json";
 import grade8CorrigeRaw from "../../data/8eme_base_corrige.json";
 import grade1SecCorrigeRaw from "../../data/1ere_secondaire_corrige.json";
+import {
+  SEC2_CURRICULUM_PUBLIC,
+  type Sec2PublicCurriculum,
+} from "./curriculum2Sec";
 
 export type BuiltInGradeId = "6-primary" | "8-basic" | "1-secondary";
 export type GradeId = string;
@@ -119,6 +123,13 @@ export interface Lesson {
   previous_trimester?: number | string | null;
   previous_title?: string | null;
   alternative_source_id?: string | null;
+  // حقول السنة الثانية ثانوي (المسالك والمجالات وحالة التحرير)
+  order?: number;
+  domain?: string;
+  subtopics?: string[];
+  lessonStatus?: string;
+  trackId?: string | null;
+  scope?: "common" | "specialized";
 }
 
 export interface TrimesterContent {
@@ -126,12 +137,17 @@ export interface TrimesterContent {
   number: 1 | 2 | 3;
   key: TrimesterName;
   name: TrimesterName;
+  labelFr?: string;
   lessons: Lesson[];
 }
 
 export interface Subject {
   id: string;
   name: string;
+  nameFr?: string;
+  subtitleAr?: string | null;
+  scope?: "common" | "specialized";
+  trackId?: string | null;
   language: InstructionLanguage;
   dir: TextDirection;
   iconName:
@@ -163,6 +179,7 @@ export interface GradeLevel {
   description: string;
   gradient: string;
   documentation?: CurriculumDocumentation;
+  sec2Meta?: Sec2PublicCurriculum;
   subjects: Subject[];
 }
 
@@ -303,7 +320,227 @@ const SUBJECT_STYLES: Record<
     borderSoft: "border-slate-300",
     textAccent: "text-slate-800",
   },
+  // أنماط مواد السنة الثانية ثانوي (16 مادة: 6 مشتركة + 10 اختصاص)
+  "2s_arabic": {
+    iconName: "book",
+    accentColor: "bg-amber-600",
+    bgSoft: "bg-amber-50",
+    borderSoft: "border-amber-200",
+    textAccent: "text-amber-800",
+  },
+  "2s_french": {
+    iconName: "languages",
+    accentColor: "bg-indigo-600",
+    bgSoft: "bg-indigo-50",
+    borderSoft: "border-indigo-200",
+    textAccent: "text-indigo-700",
+  },
+  "2s_english": {
+    iconName: "globe",
+    accentColor: "bg-sky-600",
+    bgSoft: "bg-sky-50",
+    borderSoft: "border-sky-200",
+    textAccent: "text-sky-700",
+  },
+  "2s_history": {
+    iconName: "landmark",
+    accentColor: "bg-orange-600",
+    bgSoft: "bg-orange-50",
+    borderSoft: "border-orange-200",
+    textAccent: "text-orange-800",
+  },
+  "2s_geography": {
+    iconName: "globe",
+    accentColor: "bg-amber-700",
+    bgSoft: "bg-amber-50",
+    borderSoft: "border-amber-200",
+    textAccent: "text-amber-900",
+  },
+  "2s_islamic_civic": {
+    iconName: "scale",
+    accentColor: "bg-cyan-700",
+    bgSoft: "bg-cyan-50",
+    borderSoft: "border-cyan-200",
+    textAccent: "text-cyan-900",
+  },
+  "2s_sci_math": {
+    iconName: "calculator",
+    accentColor: "bg-teal-600",
+    bgSoft: "bg-teal-50",
+    borderSoft: "border-teal-200",
+    textAccent: "text-teal-700",
+  },
+  "2s_sci_physics": {
+    iconName: "atom",
+    accentColor: "bg-indigo-600",
+    bgSoft: "bg-indigo-50",
+    borderSoft: "border-indigo-200",
+    textAccent: "text-indigo-700",
+  },
+  "2s_sci_svt": {
+    iconName: "leaf",
+    accentColor: "bg-emerald-600",
+    bgSoft: "bg-emerald-50",
+    borderSoft: "border-emerald-200",
+    textAccent: "text-emerald-700",
+  },
+  "2s_sci_tech": {
+    iconName: "wrench",
+    accentColor: "bg-slate-700",
+    bgSoft: "bg-slate-100",
+    borderSoft: "border-slate-300",
+    textAccent: "text-slate-800",
+  },
+  "2s_eco_economie": {
+    iconName: "landmark",
+    accentColor: "bg-emerald-700",
+    bgSoft: "bg-emerald-50",
+    borderSoft: "border-emerald-200",
+    textAccent: "text-emerald-800",
+  },
+  "2s_eco_gestion": {
+    iconName: "scale",
+    accentColor: "bg-violet-600",
+    bgSoft: "bg-violet-50",
+    borderSoft: "border-violet-200",
+    textAccent: "text-violet-800",
+  },
+  "2s_eco_math": {
+    iconName: "calculator",
+    accentColor: "bg-teal-600",
+    bgSoft: "bg-teal-50",
+    borderSoft: "border-teal-200",
+    textAccent: "text-teal-700",
+  },
+  "2s_ti_algo_python": {
+    iconName: "cpu",
+    accentColor: "bg-cyan-600",
+    bgSoft: "bg-cyan-50",
+    borderSoft: "border-cyan-200",
+    textAccent: "text-cyan-700",
+  },
+  "2s_ti_sti": {
+    iconName: "cpu",
+    accentColor: "bg-indigo-600",
+    bgSoft: "bg-indigo-50",
+    borderSoft: "border-indigo-200",
+    textAccent: "text-indigo-700",
+  },
+  "2s_ti_math_physics": {
+    iconName: "atom",
+    accentColor: "bg-sky-600",
+    bgSoft: "bg-sky-50",
+    borderSoft: "border-sky-200",
+    textAccent: "text-sky-700",
+  },
 };
+
+export function buildGrade2Secondary(overrides?: {
+  nameOverride?: string;
+  shortLabel?: string;
+  badge?: string;
+  description?: string;
+  gradient?: string;
+}): GradeLevel {
+  const { metadata, subjects: rawSubjects, trimesters: metaTrimesters } =
+    SEC2_CURRICULUM_PUBLIC;
+
+  const subjects: Subject[] = rawSubjects.map((sub) => {
+    const style = SUBJECT_STYLES[sub.subject_id] ?? SUBJECT_STYLES.arabic;
+    const trimesters: TrimesterContent[] = metaTrimesters.map((trimMeta) => {
+      const trimesterId = trimMeta.id;
+      const trimesterName = trimMeta.label_ar as TrimesterName;
+      const rawLessons = [...(sub.trimesters[trimesterId] ?? [])].sort(
+        (a, b) => a.order - b.order
+      );
+
+      const lessons: Lesson[] = rawLessons.map((l) => ({
+        lesson_id: l.lesson_id,
+        id: l.lesson_id,
+        platform: "Rafiqi Smart",
+        level_id: "2eme_secondaire",
+        level_name: metadata.grade_level_ar,
+        gradeId: "2-secondary",
+        subjectId: sub.subject_id,
+        subject: sub.name_ar,
+        trimesterId,
+        trimesterNumber: trimMeta.order,
+        trimester: trimesterName,
+        trimesterShort: trimesterName,
+        key: trimesterName,
+        teaching_language: sub.language,
+        language: sub.language,
+        language_of_instruction: sub.language,
+        dir: sub.direction,
+        title: l.title,
+        core_concepts: l.subtopics,
+        key_rule: "",
+        summary: l.subtopics.length > 0 ? l.subtopics.join(" • ") : l.domain,
+        rules: l.subtopics,
+        durationMinutes: 35,
+        difficulty:
+          trimMeta.order === 1 ? "سهل" : trimMeta.order === 2 ? "متوسط" : "متقدم",
+        samplePrompt: `اشرح لي محور "${l.title}" (${l.domain}) في مادة ${sub.name_ar} للسنة الثانية ثانوي بأسلوب مبسط مع أمثلة تطبيقية.`,
+        source: `${metadata.authority} (${metadata.source_pdf})`,
+        source_id: metadata.id,
+        source_type: "official_curriculum",
+        source_title: `${metadata.authority} • ${metadata.source_pdf}`,
+        source_url: null,
+        source_year: "2026-2027",
+        source_page: sub.source_page,
+        curriculum_status: l.status,
+        documented_trimester: trimMeta.order,
+        trimester_status: "aligned",
+        verified_for_2026_2027: true,
+        content_verified: l.status === "published",
+        verification_note: "",
+        order: l.order,
+        domain: l.domain,
+        subtopics: l.subtopics,
+        lessonStatus: l.status,
+        trackId: sub.track_id,
+        scope: sub.scope,
+      }));
+
+      return {
+        id: trimesterId,
+        number: trimMeta.order,
+        key: trimesterName,
+        name: trimesterName,
+        labelFr: trimMeta.label_fr,
+        lessons,
+      };
+    });
+
+    return {
+      id: sub.subject_id,
+      name: sub.name_ar,
+      nameFr: sub.name_fr,
+      subtitleAr: sub.subtitle_ar,
+      scope: sub.scope,
+      trackId: sub.track_id,
+      language: sub.language,
+      dir: sub.direction,
+      ...style,
+      trimesters,
+    };
+  });
+
+  return {
+    id: "2-secondary",
+    levelId: "2eme_secondaire",
+    platform: "Rafiqi Smart",
+    name: overrides?.nameOverride || metadata.grade_level_ar,
+    shortLabel: overrides?.shortLabel || "2 ثانوي",
+    badge: overrides?.badge || "5 شعب • 16 مادة",
+    description:
+      overrides?.description ||
+      "برنامج السنة الثانية ثانوي (تونس) موزّع حسب المسالك والشعب والثلاثيات الثلاث مع إرشادات التوجيه نحو البكالوريا.",
+    gradient: overrides?.gradient || "from-emerald-600 to-teal-700",
+    sec2Meta: SEC2_CURRICULUM_PUBLIC,
+    subjects,
+  };
+}
 
 export function buildGradeFromCorrige(config: {
   id: GradeId;
@@ -470,6 +707,7 @@ export const GRADES: GradeLevel[] = [
       "دروس السنة الأولى ثانوي موزّعة على الثلاثيات الثلاث مع بيانات التوثيق والمراجعة.",
     gradient: "from-violet-600 to-purple-700",
   }),
+  buildGrade2Secondary(),
 ];
 
 export const LESSONS_BY_GRADE: Record<GradeId, Lesson[]> = {
@@ -482,12 +720,16 @@ export const LESSONS_BY_GRADE: Record<GradeId, Lesson[]> = {
   "1-secondary": GRADES[2].subjects.flatMap((s) =>
     s.trimesters.flatMap((t) => t.lessons)
   ),
+  "2-secondary": GRADES[3].subjects.flatMap((s) =>
+    s.trimesters.flatMap((t) => t.lessons)
+  ),
 };
 
 export const ALL_LESSONS: Lesson[] = [
   ...LESSONS_BY_GRADE["6-primary"],
   ...LESSONS_BY_GRADE["8-basic"],
   ...LESSONS_BY_GRADE["1-secondary"],
+  ...LESSONS_BY_GRADE["2-secondary"],
 ];
 
 const RETIRED_IDS_BY_GRADE: Record<GradeId, Set<string>> = {
@@ -621,6 +863,9 @@ export function toTutorLessonPayload(lesson: {
   trimester?: string | number;
   language_of_instruction?: string;
   title: string;
+  domain?: string;
+  subtopics?: string[];
+  lessonStatus?: string;
   key_rule?: string;
   core_concepts?: string[];
   summary?: string;
@@ -636,6 +881,9 @@ export function toTutorLessonPayload(lesson: {
         : lesson.trimester,
     language_of_instruction: lesson.language_of_instruction,
     title: lesson.title,
+    domain: lesson.domain,
+    subtopics: lesson.subtopics,
+    lessonStatus: lesson.lessonStatus,
     key_rule: lesson.key_rule,
     core_concepts: lesson.core_concepts,
     summary: lesson.summary,
@@ -651,10 +899,20 @@ export function getLessonVerificationBadge(lesson: {
   content_verified?: boolean;
   curriculum_status?: string;
   trimester_status?: string;
+  lessonStatus?: string;
 }): {
   label: string;
   className: string;
 } {
+  if (
+    lesson.lessonStatus === "ready_to_author" ||
+    lesson.curriculum_status === "ready_to_author"
+  ) {
+    return {
+      label: "قيد الإعداد",
+      className: "border-sky-200 bg-sky-50 text-sky-800",
+    };
+  }
   if (lesson.verified_for_2026_2027 && lesson.content_verified) {
     return {
       label: "موثّق 2026-2027",
@@ -707,6 +965,7 @@ const DEFAULT_LEVEL_GRADIENTS: Record<string, string> = {
   "6-primary": "from-teal-500 to-emerald-600",
   "8-basic": "from-blue-600 to-indigo-700",
   "1-secondary": "from-violet-600 to-purple-700",
+  "2-secondary": "from-emerald-600 to-teal-700",
 };
 
 /**
@@ -777,19 +1036,31 @@ export function applyPublicConfigToGrades(
         ? "from-sky-600 to-indigo-600"
         : "from-violet-600 to-fuchsia-700");
 
-    const built = buildGradeFromCorrige({
-      id: lvl.id,
-      levelId: lvl.levelId,
-      nameOverride: lvl.name,
-      shortLabel: lvl.shortLabel || lvl.name,
-      badge: lvl.badge || baseGrade?.badge || "المنهج التونسي",
-      description: lvl.description || baseGrade?.description || "",
-      gradient,
-      rawOverride:
-        overrideRaw ??
-        RAW_CORRIGE_CURRICULA[lvl.id] ??
-        (baseGrade ? RAW_CORRIGE_CURRICULA[baseGrade.id] : undefined),
-    });
+    const built =
+      lvl.id === "2-secondary" && !overrideRaw
+        ? buildGrade2Secondary({
+            nameOverride: lvl.name,
+            shortLabel: lvl.shortLabel || "2 ثانوي",
+            badge:
+              lvl.badge && !lvl.badge.includes("قريباً")
+                ? lvl.badge
+                : "5 شعب • 16 مادة",
+            description: lvl.description || baseGrade?.description,
+            gradient,
+          })
+        : buildGradeFromCorrige({
+            id: lvl.id,
+            levelId: lvl.levelId,
+            nameOverride: lvl.name,
+            shortLabel: lvl.shortLabel || lvl.name,
+            badge: lvl.badge || baseGrade?.badge || "المنهج التونسي",
+            description: lvl.description || baseGrade?.description || "",
+            gradient,
+            rawOverride:
+              overrideRaw ??
+              RAW_CORRIGE_CURRICULA[lvl.id] ??
+              (baseGrade ? RAW_CORRIGE_CURRICULA[baseGrade.id] : undefined),
+          });
 
     if (hidden.size === 0) return built;
     return {

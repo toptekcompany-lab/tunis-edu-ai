@@ -189,7 +189,18 @@ export async function getPublicPlatformConfigServer(): Promise<PublicPlatformCon
           levels:
             Array.isArray(rpc.educational?.levels) &&
             rpc.educational.levels.length > 0
-              ? rpc.educational.levels
+              ? rpc.educational.levels.map((lvl) =>
+                  lvl.id === "2-secondary" && lvl.hasCurriculumData === false
+                    ? {
+                        ...lvl,
+                        enabled: true,
+                        hasCurriculumData: true,
+                        badge: "5 شعب • 16 مادة",
+                        description:
+                          "برنامج السنة الثانية ثانوي (تونس) موزّع حسب المسالك والشعب والثلاثيات الثلاث مع إرشادات التوجيه.",
+                      }
+                    : lvl
+                )
               : fallback.educational.levels,
           branches:
             Array.isArray(rpc.educational?.branches) &&

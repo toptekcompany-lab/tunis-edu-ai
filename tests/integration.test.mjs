@@ -184,6 +184,7 @@ test("End-to-End SSR routes return 200 with RTL Arabic HTML and zero leaked secr
     "/grade/6-primary",
     "/grade/8-basic",
     "/grade/1-secondary",
+    "/grade/2-secondary",
   ];
 
   for (const r of routes) {
@@ -192,5 +193,8 @@ test("End-to-End SSR routes return 200 with RTL Arabic HTML and zero leaked secr
     const html = await res.text();
     assert.ok(html.includes('lang="ar"') && html.includes('dir="rtl"'), `Missing RTL on ${r}`);
     assert.equal(/AIza[0-9A-Za-z_-]{15,}|sk-[0-9A-Za-z_-]{15,}|SUPABASE_SERVICE_ROLE_KEY/i.test(html), false);
+    if (r === "/grade/2-secondary") {
+      assert.ok(html.includes("السنة الثانية ثانوي"));
+    }
   }
 });

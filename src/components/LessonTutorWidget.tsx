@@ -41,6 +41,10 @@ export interface SixthGradeLesson extends LessonContextData {
   verified_for_2026_2027?: boolean;
   content_verified?: boolean;
   verification_note?: string;
+  lessonStatus?: string;
+  domain?: string;
+  subtopics?: string[];
+  subjectId?: string;
   previous_trimester?: number | string | null;
   previous_title?: string | null;
 }
@@ -78,16 +82,21 @@ interface SpeechRecognitionLike {
 function mapSubjectToId(subjectName: string): string {
   switch (subjectName) {
     case "الرياضيات":
+    case "الرياضيات والعلوم الفيزيائية":
     case "Mathématiques":
+    case "Mathématiques Éco":
+    case "Maths & Physique TI":
       return "math";
     case "الإيقاظ العلمي":
     case "علوم الحياة والأرض":
     case "Sciences de la Vie et de la Terre (SVT)":
+    case "SVT":
       return "science";
     case "الفيزياء":
     case "العلوم الفيزيائية":
     case "العلوم الفيزيائية والكيمياء":
     case "Sciences Physiques":
+    case "Physique-Chimie":
       return "physics";
     case "الكيمياء":
       return "chemistry";
@@ -96,13 +105,24 @@ function mapSubjectToId(subjectName: string): string {
     case "Technologie":
       return "technology";
     case "الإعلامية":
+    case "الخوارزميات والبرمجة":
+    case "أنظمة وتكنولوجيات المعلومات":
     case "Informatique":
+    case "Algorithme & Python":
+    case "STI":
       return "info";
+    case "الاقتصاد":
+    case "Économie":
+      return "economy";
+    case "التصرف":
+    case "Gestion":
+      return "gestion";
     case "الفرنسية":
     case "اللغة الفرنسية":
     case "Français":
       return "french";
     case "الإنجليزية":
+    case "الإنقليزية":
     case "اللغة الإنجليزية":
     case "English":
       return "english";
@@ -179,7 +199,7 @@ export default function LessonTutorWidget({
     stopSpeech,
   } = useTutorSpeech();
 
-  const subjectId = mapSubjectToId(lesson.subject);
+  const subjectId = lesson.subjectId || mapSubjectToId(lesson.subject);
   const progress = mounted ? getLessonProgress(lesson.id) : 0;
 
   useEffect(() => {
@@ -218,7 +238,7 @@ export default function LessonTutorWidget({
           signal: controller.signal,
           body: JSON.stringify({
             gradeId,
-            subjectId: mapSubjectToId(targetLesson.subject),
+            subjectId: targetLesson.subjectId || mapSubjectToId(targetLesson.subject),
             subjectName: targetLesson.subject,
             lessonId: targetLesson.id,
             lessonData: toTutorLessonPayload(targetLesson),
@@ -324,6 +344,7 @@ export default function LessonTutorWidget({
         ? "fr-FR"
         : lesson.subject === "English" ||
           lesson.subject === "الإنجليزية" ||
+          lesson.subject === "الإنقليزية" ||
           lesson.subject === "اللغة الإنجليزية"
         ? "en-US"
         : "ar-TN";

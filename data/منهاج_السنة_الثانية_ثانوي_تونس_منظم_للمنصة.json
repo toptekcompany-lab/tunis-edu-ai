@@ -1,0 +1,924 @@
+{
+  "metadata": {
+    "id": "tn_2s_curriculum",
+    "country": "Tunisia",
+    "authority": "Ministère de l'Éducation (Tunisia)",
+    "grade_level_ar": "السنة الثانية ثانوي",
+    "grade_level_fr": "2ème année secondaire",
+    "source_pdf": "Programme_2eme_Secondaire_Tunisie_Trimestres.pdf",
+    "pages": 5,
+    "schema_version": "1.0",
+    "trimesters": [
+      { "id": "t1", "order": 1, "label_ar": "الثلاثي الأول", "label_fr": "1er Trimestre" },
+      { "id": "t2", "order": 2, "label_ar": "الثلاثي الثاني", "label_fr": "2ème Trimestre" },
+      { "id": "t3", "order": 3, "label_ar": "الثلاثي الثالث", "label_fr": "3ème Trimestre" }
+    ],
+    "evaluation_guidelines": {
+      "title_ar": "إرشادات تنظيمية للتلميذ",
+      "text_ar": "يعتمد التقييم في كل ثلاثي على فروض مراقبة (Devoirs de contrôle) وفرض تأليفي (Devoir de synthèse) يغطي محاور الثلاثي. يُنصح بمراجعة الدروس المشتركة ومواد الاختصاص بانتظام نظراً لدور معدل السنة الثانية ثانوي في التوجيه المدرسي نحو شعب البكالوريا (الرياضيات، العلوم التجريبية، العلوم التقنية، الاقتصاد والتصرف، الآداب، علوم الإعلامية، الرياضة).",
+      "bac_orientation_tracks": [
+        "الرياضيات",
+        "العلوم التجريبية",
+        "العلوم التقنية",
+        "الاقتصاد والتصرف",
+        "الآداب",
+        "علوم الإعلامية",
+        "الرياضة"
+      ]
+    }
+  },
+  "tracks": [
+    {
+      "track_id": "sciences",
+      "name_ar": "مسلك العلوم",
+      "name_fr": "Sciences",
+      "source_page": 3,
+      "has_dedicated_table": true,
+      "common_subject_ids": [
+        "2s_arabic",
+        "2s_french",
+        "2s_english",
+        "2s_history",
+        "2s_geography",
+        "2s_islamic_civic"
+      ],
+      "specialized_subject_ids": [
+        "2s_sci_math",
+        "2s_sci_physics",
+        "2s_sci_svt",
+        "2s_sci_tech"
+      ],
+      "notes_ar": null
+    },
+    {
+      "track_id": "economie_services",
+      "name_ar": "مسلك الاقتصاد والخدمات",
+      "name_fr": "Économie et Services",
+      "source_page": 4,
+      "has_dedicated_table": true,
+      "common_subject_ids": [
+        "2s_arabic",
+        "2s_french",
+        "2s_english",
+        "2s_history",
+        "2s_geography",
+        "2s_islamic_civic"
+      ],
+      "specialized_subject_ids": [
+        "2s_eco_economie",
+        "2s_eco_gestion",
+        "2s_eco_math"
+      ],
+      "notes_ar": null
+    },
+    {
+      "track_id": "technologies_info",
+      "name_ar": "مسلك تكنولوجيا الإعلامية",
+      "name_fr": "Technologies de l'Informatique",
+      "source_page": 5,
+      "has_dedicated_table": true,
+      "common_subject_ids": [
+        "2s_arabic",
+        "2s_french",
+        "2s_english",
+        "2s_history",
+        "2s_geography",
+        "2s_islamic_civic"
+      ],
+      "specialized_subject_ids": [
+        "2s_ti_algo_python",
+        "2s_ti_sti",
+        "2s_ti_math_physics"
+      ],
+      "notes_ar": null
+    },
+    {
+      "track_id": "lettres",
+      "name_ar": "مسلك الآداب",
+      "name_fr": "Lettres",
+      "source_page": 2,
+      "has_dedicated_table": false,
+      "common_subject_ids": [
+        "2s_arabic",
+        "2s_french",
+        "2s_english",
+        "2s_history",
+        "2s_geography",
+        "2s_islamic_civic"
+      ],
+      "specialized_subject_ids": [],
+      "notes_ar": "يدرس تلاميذ مسلك الآداب نفس محاور المواد الأدبية واللغات والتاريخ والجغرافيا المذكورة في المواد المشتركة، ولكن بضوارب مرتفعة وحجم ساعي أكبر مع التعمق في دراسة المؤلفات الكاملة والنقد الأدبي، بالإضافة إلى مبادئ في الفلسفة والرياضيات المبسطة (الإحصاء والاحتمالات)."
+    },
+    {
+      "track_id": "sport",
+      "name_ar": "شعبة الرياضة",
+      "name_fr": "Sport",
+      "source_page": 2,
+      "has_dedicated_table": false,
+      "common_subject_ids": [
+        "2s_arabic",
+        "2s_french",
+        "2s_english",
+        "2s_history",
+        "2s_geography",
+        "2s_islamic_civic"
+      ],
+      "specialized_subject_ids": [],
+      "notes_ar": "تجمع شعبة الرياضة بين المواد المشتركة ومواد الاختصاص الرياضي (التربية البدنية والعلوم البيولوجية)."
+    }
+  ],
+  "subjects": [
+    {
+      "subject_id": "2s_arabic",
+      "scope": "common",
+      "track_id": null,
+      "name_ar": "العربية",
+      "subtitle_ar": "أدب، لغة، بلاغة",
+      "name_fr": "Arabe",
+      "language": "ar",
+      "direction": "rtl",
+      "source_page": 1,
+      "trimesters": {
+        "t1": [
+          {
+            "lesson_id": "2s_arabic_t1_01",
+            "order": 1,
+            "domain": "الأدب",
+            "title": "الشعر الجاهلي",
+            "subtopics": ["الوقوف على الأطلال", "الغزل", "الفخر والحماسة", "الوصف"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_arabic_t1_02",
+            "order": 2,
+            "domain": "اللغة",
+            "title": "المشتقات وعملها والجملة المركبة",
+            "subtopics": ["اسم الفاعل", "اسم المفعول", "الصفة المشبهة", "الجملة المركبة"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_arabic_t1_03",
+            "order": 3,
+            "domain": "الإنتاج الكتابي",
+            "title": "تحليل نص شعري وبناء الفقرة الحجاجية",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t2": [
+          {
+            "lesson_id": "2s_arabic_t2_01",
+            "order": 1,
+            "domain": "الأدب",
+            "title": "شعر صدر الإسلام والعصر الأموي والنثر القديم",
+            "subtopics": ["شعر الفتوحات", "النقائض", "الغزل العذري والإباحي", "الخطابة والرسائل"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_arabic_t2_02",
+            "order": 2,
+            "domain": "اللغة",
+            "title": "التلازم والشرط، الاستثناء، التمييز والحال",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_arabic_t2_03",
+            "order": 3,
+            "domain": "الإنتاج الكتابي",
+            "title": "الموازنة بين النصوص وإبداء الرأي",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t3": [
+          {
+            "lesson_id": "2s_arabic_t3_01",
+            "order": 1,
+            "domain": "الأدب",
+            "title": "الأدب العباسي",
+            "subtopics": ["التجديد في الشعر: الخمريات والزهد", "النثر الفني", "المقامات"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_arabic_t3_02",
+            "order": 2,
+            "domain": "اللغة والبلاغة",
+            "title": "التشبيه والاستعارة، الكناية، بحور الشعر والعروض",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_arabic_t3_03",
+            "order": 3,
+            "domain": "الإنتاج الكتابي",
+            "title": "تحرير مقال أدبي متكامل",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_french",
+      "scope": "common",
+      "track_id": null,
+      "name_ar": "الفرنسية",
+      "subtitle_ar": null,
+      "name_fr": "Français",
+      "language": "fr",
+      "direction": "ltr",
+      "source_page": 1,
+      "trimesters": {
+        "t1": [
+          {
+            "lesson_id": "2s_french_t1_01",
+            "order": 1,
+            "domain": "Lecture",
+            "title": "Le récit réaliste et la nouvelle",
+            "subtopics": ["cadre spatio-temporel", "personnages", "narration"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_french_t1_02",
+            "order": 2,
+            "domain": "Langue",
+            "title": "Les temps du récit et les propositions subordonnées",
+            "subtopics": ["imparfait / passé simple", "subordonnées relatives et conjonctives"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_french_t1_03",
+            "order": 3,
+            "domain": "Écrit",
+            "title": "Rédiger un récit cohérent",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t2": [
+          {
+            "lesson_id": "2s_french_t2_01",
+            "order": 1,
+            "domain": "Lecture",
+            "title": "Le texte argumentatif",
+            "subtopics": ["thèse", "arguments", "exemples", "connecteurs logiques"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_french_t2_02",
+            "order": 2,
+            "domain": "Langue",
+            "title": "L'expression de la cause, de la conséquence, de l'opposition et de la concession",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_french_t2_03",
+            "order": 3,
+            "domain": "Écrit",
+            "title": "Rédiger un essai argumentatif",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t3": [
+          {
+            "lesson_id": "2s_french_t3_01",
+            "order": 1,
+            "domain": "Lecture",
+            "title": "Le théâtre ou la poésie engagée",
+            "subtopics": ["scène d'exposition", "dialogue", "monologue"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_french_t3_02",
+            "order": 2,
+            "domain": "Langue",
+            "title": "Le discours rapporté et les figures de style",
+            "subtopics": ["discours direct / indirect", "les figures de style"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_french_t3_03",
+            "order": 3,
+            "domain": "Écrit",
+            "title": "Résumé et commentaire composé",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_english",
+      "scope": "common",
+      "track_id": null,
+      "name_ar": "الإنقليزية",
+      "subtitle_ar": null,
+      "name_fr": "English",
+      "language": "en",
+      "direction": "ltr",
+      "source_page": 1,
+      "trimesters": {
+        "t1": [
+          {
+            "lesson_id": "2s_english_t1_01",
+            "order": 1,
+            "domain": "Themes",
+            "title": "Family Life, Generation Gap, Social Relationships",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_english_t1_02",
+            "order": 2,
+            "domain": "Themes",
+            "title": "Technology, Mass Media & Communication",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_english_t1_03",
+            "order": 3,
+            "domain": "Grammar",
+            "title": "Tenses review, comparatives, relative pronouns, modals",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t2": [
+          {
+            "lesson_id": "2s_english_t2_01",
+            "order": 1,
+            "domain": "Themes",
+            "title": "Health, Lifestyle & Eating Habits",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_english_t2_02",
+            "order": 2,
+            "domain": "Themes",
+            "title": "Environment, Pollution & Nature Protection; School Life & Education",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_english_t2_03",
+            "order": 3,
+            "domain": "Grammar",
+            "title": "Passive voice, conditionals (Type 1 & 2), reported speech",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t3": [
+          {
+            "lesson_id": "2s_english_t3_01",
+            "order": 1,
+            "domain": "Themes",
+            "title": "Tourism, Travel & Cultural Heritage",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_english_t3_02",
+            "order": 2,
+            "domain": "Themes",
+            "title": "Human Rights, Citizenship & Voluntary Work",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_english_t3_03",
+            "order": 3,
+            "domain": "Writing",
+            "title": "Formal/informal letters, argumentative paragraphs",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_history",
+      "scope": "common",
+      "track_id": null,
+      "name_ar": "التاريخ",
+      "subtitle_ar": null,
+      "name_fr": "Histoire",
+      "language": "ar",
+      "direction": "rtl",
+      "source_page": 2,
+      "trimesters": {
+        "t1": [
+          {
+            "lesson_id": "2s_history_t1_01",
+            "order": 1,
+            "domain": "الحضارة الإسلامية",
+            "title": "الحضارة العربية الإسلامية في أوجها وتوسعها الجغرافي",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_history_t1_02",
+            "order": 2,
+            "domain": "الحضارة الإسلامية",
+            "title": "التنظيم الإداري والاقتصادي والاجتماعي للدولة الإسلامية",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_history_t1_03",
+            "order": 3,
+            "domain": "الحضارة الإسلامية",
+            "title": "الإشعاع الثقافي والعلمي للحضارة الإسلامية",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t2": [
+          {
+            "lesson_id": "2s_history_t2_01",
+            "order": 1,
+            "domain": "التحولات الأوروبية",
+            "title": "التحولات في أوروبا في العصر الحديث: النهضة الأوروبية",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_history_t2_02",
+            "order": 2,
+            "domain": "التحولات الأوروبية",
+            "title": "الإصلاح الديني والاكتشافات الجغرافية الكبرى",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_history_t2_03",
+            "order": 3,
+            "domain": "التحولات الأوروبية",
+            "title": "بداية الهيمنة الأوروبية على العالم",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t3": [
+          {
+            "lesson_id": "2s_history_t3_01",
+            "order": 1,
+            "domain": "تونس والمغرب العربي",
+            "title": "البلاد التونسية والمغرب العربي في العهد الحديث",
+            "subtopics": ["العهد العثماني", "العهد المرادي", "العهد الحسيني"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_history_t3_02",
+            "order": 2,
+            "domain": "تونس والمغرب العربي",
+            "title": "المجتمع والاقتصاد والثقافة في تونس الحديثة",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_geography",
+      "scope": "common",
+      "track_id": null,
+      "name_ar": "الجغرافيا",
+      "subtitle_ar": null,
+      "name_fr": "Géographie",
+      "language": "ar",
+      "direction": "rtl",
+      "source_page": 2,
+      "trimesters": {
+        "t1": [
+          {
+            "lesson_id": "2s_geography_t1_01",
+            "order": 1,
+            "domain": "المجال العالمي",
+            "title": "المجال العالمي وتفاوت التقدم: مؤشرات التنمية والتصنيف",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_geography_t1_02",
+            "order": 2,
+            "domain": "المجال العالمي",
+            "title": "توزع السكان في العالم والهجرة الدولية",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_geography_t1_03",
+            "order": 3,
+            "domain": "المجال العالمي",
+            "title": "التمدين والتحولات الحضرية الكبرى",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t2": [
+          {
+            "lesson_id": "2s_geography_t2_01",
+            "order": 1,
+            "domain": "الأقطاب الاقتصادية والعولمة",
+            "title": "الأقطاب الاقتصادية الكبرى في العالم",
+            "subtopics": ["الولايات المتحدة الأمريكية", "الاتحاد الأوروبي"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_geography_t2_02",
+            "order": 2,
+            "domain": "الأقطاب الاقتصادية والعولمة",
+            "title": "العولمة والمبادلات التجارية والمالية العالمية",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t3": [
+          {
+            "lesson_id": "2s_geography_t3_01",
+            "order": 1,
+            "domain": "بلدان الجنوب وتونس",
+            "title": "بلدان الجنوب وتحديات التنمية",
+            "subtopics": ["النمو الديمغرافي", "المديونية", "التبعية"],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_geography_t3_02",
+            "order": 2,
+            "domain": "بلدان الجنوب وتونس",
+            "title": "دراسة حالة: الاقتصاد التونسي ورهانات التنمية المستدامة",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_islamic_civic",
+      "scope": "common",
+      "track_id": null,
+      "name_ar": "التربية الإسلامية والمدنية",
+      "subtitle_ar": null,
+      "name_fr": "Pensée islamique et Éducation civique",
+      "language": "ar",
+      "direction": "rtl",
+      "source_page": 2,
+      "trimesters": {
+        "t1": [
+          {
+            "lesson_id": "2s_islamic_civic_t1_01",
+            "order": 1,
+            "domain": "الإسلامية",
+            "title": "مقاصد الشريعة الإسلامية، العقيدة والعمل، السنن الإلهية",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_islamic_civic_t1_02",
+            "order": 2,
+            "domain": "المدنية",
+            "title": "الدولة والقانون، المواطنة الفاعلة، الدستور والمؤسسات",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t2": [
+          {
+            "lesson_id": "2s_islamic_civic_t2_01",
+            "order": 1,
+            "domain": "الإسلامية",
+            "title": "المعاملات المالية والاجتماعية في الإسلام، قيم التضامن والتكافل",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_islamic_civic_t2_02",
+            "order": 2,
+            "domain": "المدنية",
+            "title": "حقوق الإنسان والحريات العامة، المساواة وتكافؤ الفرص",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ],
+        "t3": [
+          {
+            "lesson_id": "2s_islamic_civic_t3_01",
+            "order": 1,
+            "domain": "الإسلامية",
+            "title": "الإسلام والبيئة، الوسطية والاعتدال، الحوار مع الآخر",
+            "subtopics": [],
+            "status": "ready_to_author"
+          },
+          {
+            "lesson_id": "2s_islamic_civic_t3_02",
+            "order": 2,
+            "domain": "المدنية",
+            "title": "السلم الاجتماعي، حل النزاعات سلمياً، المجتمع المدني",
+            "subtopics": [],
+            "status": "ready_to_author"
+          }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_sci_math",
+      "scope": "specialized",
+      "track_id": "sciences",
+      "name_ar": "الرياضيات",
+      "subtitle_ar": null,
+      "name_fr": "Mathématiques",
+      "language": "fr",
+      "direction": "ltr",
+      "source_page": 3,
+      "trimesters": {
+        "t1": [
+          { "lesson_id": "2s_sci_math_t1_01", "order": 1, "domain": "Algèbre", "title": "Calcul dans ℝ, valeur absolue et encadrement", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_math_t1_02", "order": 2, "domain": "Algèbre", "title": "Équations et inéquations du 1er et 2nd degré", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_math_t1_03", "order": 3, "domain": "Analyse", "title": "Généralités sur les fonctions et fonctions de référence", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_math_t1_04", "order": 4, "domain": "Géométrie", "title": "Calcul vectoriel et barycentre dans le plan", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t2": [
+          { "lesson_id": "2s_sci_math_t2_01", "order": 1, "domain": "Géométrie", "title": "Géométrie analytique", "subtopics": ["droites", "cercles", "produit scalaire"], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_math_t2_02", "order": 2, "domain": "Trigonométrie", "title": "Trigonométrie", "subtopics": ["cercle trigonométrique", "formules et équations"], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_math_t2_03", "order": 3, "domain": "Analyse", "title": "Suites numériques", "subtopics": ["arithmétiques", "géométriques"], "status": "ready_to_author" }
+        ],
+        "t3": [
+          { "lesson_id": "2s_sci_math_t3_01", "order": 1, "domain": "Analyse", "title": "Dérivation et applications à l'étude des fonctions", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_math_t3_02", "order": 2, "domain": "Probabilités & Statistiques", "title": "Statistiques et probabilités", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_math_t3_03", "order": 3, "domain": "Géométrie", "title": "Géométrie dans l'espace", "subtopics": ["droites", "plans", "parallélisme et orthogonalité"], "status": "ready_to_author" }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_sci_physics",
+      "scope": "specialized",
+      "track_id": "sciences",
+      "name_ar": "العلوم الفيزيائية",
+      "subtitle_ar": null,
+      "name_fr": "Physique-Chimie",
+      "language": "fr",
+      "direction": "ltr",
+      "source_page": 3,
+      "trimesters": {
+        "t1": [
+          { "lesson_id": "2s_sci_physics_t1_01", "order": 1, "domain": "Physique", "title": "Interactions mécaniques, forces, équilibre d'un solide", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_physics_t1_02", "order": 2, "domain": "Physique", "title": "Le courant électrique continu, loi d'Ohm, dipôles", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_physics_t1_03", "order": 3, "domain": "Chimie", "title": "Structure de l'atome, tableau périodique, liaisons chimiques", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t2": [
+          { "lesson_id": "2s_sci_physics_t2_01", "order": 1, "domain": "Physique", "title": "Travail et puissance d'une force, énergie cinétique et potentielle", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_physics_t2_02", "order": 2, "domain": "Chimie", "title": "Quantité de matière (mole), concentration molaire, réactions acide-base et oxydoréduction", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t3": [
+          { "lesson_id": "2s_sci_physics_t3_01", "order": 1, "domain": "Physique", "title": "Optique géométrique", "subtopics": ["réflexion", "réfraction", "lentilles minces"], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_physics_t3_02", "order": 2, "domain": "Chimie", "title": "Introduction à la chimie organique", "subtopics": ["alcanes", "alcènes", "alcynes"], "status": "ready_to_author" }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_sci_svt",
+      "scope": "specialized",
+      "track_id": "sciences",
+      "name_ar": "علوم الحياة والأرض",
+      "subtitle_ar": null,
+      "name_fr": "SVT",
+      "language": "fr",
+      "direction": "ltr",
+      "source_page": 3,
+      "trimesters": {
+        "t1": [
+          { "lesson_id": "2s_sci_svt_t1_01", "order": 1, "domain": "Nutrition", "title": "La nutrition chez l'Homme : besoins alimentaires et rations", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_svt_t1_02", "order": 2, "domain": "Nutrition", "title": "La digestion et l'absorption intestinale des nutriments", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t2": [
+          { "lesson_id": "2s_sci_svt_t2_01", "order": 1, "domain": "Fonctions vitales", "title": "La respiration et les échanges gazeux cellulaires", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_svt_t2_02", "order": 2, "domain": "Fonctions vitales", "title": "La circulation sanguine et l'activité cardiaque", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_svt_t2_03", "order": 3, "domain": "Fonctions vitales", "title": "L'excrétion urinaire et le maintien de l'équilibre du milieu intérieur", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t3": [
+          { "lesson_id": "2s_sci_svt_t3_01", "order": 1, "domain": "Système nerveux", "title": "Le système nerveux : structure, réflexes et communication nerveuse", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_svt_t3_02", "order": 2, "domain": "Écologie", "title": "Écologie : les écosystèmes et la préservation de la biodiversité", "subtopics": [], "status": "ready_to_author" }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_sci_tech",
+      "scope": "specialized",
+      "track_id": "sciences",
+      "name_ar": "التكنولوجيا",
+      "subtitle_ar": null,
+      "name_fr": "Technologie",
+      "language": "fr",
+      "direction": "ltr",
+      "source_page": 3,
+      "trimesters": {
+        "t1": [
+          { "lesson_id": "2s_sci_tech_t1_01", "order": 1, "domain": "Analyse fonctionnelle", "title": "Analyse fonctionnelle d'un produit technique", "subtopics": ["bête à cornes", "diagramme pieuvre", "FAST"], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_tech_t1_02", "order": 2, "domain": "Dessin technique", "title": "Dessin technique et représentation orthographique", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t2": [
+          { "lesson_id": "2s_sci_tech_t2_01", "order": 1, "domain": "Mécanique", "title": "Étude des liaisons mécaniques et schémas cinématiques", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_tech_t2_02", "order": 2, "domain": "Mécanique", "title": "Transmission de puissance", "subtopics": ["engrenages", "poulies-courroies"], "status": "ready_to_author" }
+        ],
+        "t3": [
+          { "lesson_id": "2s_sci_tech_t3_01", "order": 1, "domain": "Automatique", "title": "Systèmes automatisés : capteurs, actionneurs et logique combinatoire", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_sci_tech_t3_02", "order": 2, "domain": "Projet", "title": "Réalisation d'un mini-projet technique", "subtopics": [], "status": "ready_to_author" }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_eco_economie",
+      "scope": "specialized",
+      "track_id": "economie_services",
+      "name_ar": "الاقتصاد",
+      "subtitle_ar": null,
+      "name_fr": "Économie",
+      "language": "ar",
+      "direction": "rtl",
+      "source_page": 4,
+      "trimesters": {
+        "t1": [
+          { "lesson_id": "2s_eco_economie_t1_01", "order": 1, "domain": "أسس الاقتصاد", "title": "المشكلة الاقتصادية: الحاجيات والموارد النادرة", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_economie_t1_02", "order": 2, "domain": "أسس الاقتصاد", "title": "الأعوان الاقتصاديون والعمليات الاقتصادية (الدورة الاقتصادية)", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_economie_t1_03", "order": 3, "domain": "أسس الاقتصاد", "title": "النشاط الاقتصادي والقطاعات الإنتاجية", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t2": [
+          { "lesson_id": "2s_eco_economie_t2_01", "order": 1, "domain": "الإنتاج والدخل", "title": "الإنتاج وعوامله", "subtopics": ["العمل", "رأس المال", "الموارد الطبيعية"], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_economie_t2_02", "order": 2, "domain": "الإنتاج والدخل", "title": "المؤسسة الاقتصادية وتصنيفاتها", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_economie_t2_03", "order": 3, "domain": "الإنتاج والدخل", "title": "الدخل، الاستهلاك، والادخار والعوامل المؤثرة فيهما", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t3": [
+          { "lesson_id": "2s_eco_economie_t3_01", "order": 1, "domain": "السوق والنقود", "title": "السوق وتكون الأسعار (العرض والطلب)", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_economie_t3_02", "order": 2, "domain": "السوق والنقود", "title": "النقود: وظائفها وأشكالها", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_economie_t3_03", "order": 3, "domain": "السوق والنقود", "title": "تمويل الاقتصاد ودور البنوك والمؤسسات المالية", "subtopics": [], "status": "ready_to_author" }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_eco_gestion",
+      "scope": "specialized",
+      "track_id": "economie_services",
+      "name_ar": "التصرف",
+      "subtitle_ar": null,
+      "name_fr": "Gestion",
+      "language": "ar",
+      "direction": "rtl",
+      "source_page": 4,
+      "trimesters": {
+        "t1": [
+          { "lesson_id": "2s_eco_gestion_t1_01", "order": 1, "domain": "المؤسسة والتسويق", "title": "المؤسسة ومحيطها الاقتصادي والاجتماعي", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_gestion_t1_02", "order": 2, "domain": "المؤسسة والتسويق", "title": "الوظيفة التجارية", "subtopics": ["دراسة السوق", "المزيج التسويقي (المنتج، السعر، التوزيع، الترويج)"], "status": "ready_to_author" }
+        ],
+        "t2": [
+          { "lesson_id": "2s_eco_gestion_t2_01", "order": 1, "domain": "التزويد والإنتاج", "title": "وظيفة التزويد: الشراء وتسيير المخزون", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_gestion_t2_02", "order": 2, "domain": "التزويد والإنتاج", "title": "وظيفة الإنتاج: تنظيم الإنتاج ومراقبة الجودة", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t3": [
+          { "lesson_id": "2s_eco_gestion_t3_01", "order": 1, "domain": "المالية والموارد البشرية", "title": "الوظيفة المالية والمحاسبية", "subtopics": ["الوثائق التجارية", "الميزانية", "حساب النتائج"], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_gestion_t3_02", "order": 2, "domain": "المالية والموارد البشرية", "title": "إدارة الموارد البشرية", "subtopics": ["التشغيل", "الأجور", "التحفيز"], "status": "ready_to_author" }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_eco_math",
+      "scope": "specialized",
+      "track_id": "economie_services",
+      "name_ar": "الرياضيات",
+      "subtitle_ar": null,
+      "name_fr": "Mathématiques Éco",
+      "language": "fr",
+      "direction": "ltr",
+      "source_page": 4,
+      "trimesters": {
+        "t1": [
+          { "lesson_id": "2s_eco_math_t1_01", "order": 1, "domain": "Calcul", "title": "Calcul numérique, pourcentages et indices", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_math_t1_02", "order": 2, "domain": "Algèbre", "title": "Équations, inéquations et systèmes linéaires", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_math_t1_03", "order": 3, "domain": "Analyse", "title": "Généralités sur les fonctions", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t2": [
+          { "lesson_id": "2s_eco_math_t2_01", "order": 1, "domain": "Analyse", "title": "Fonctions polynômes et rationnelles", "subtopics": ["variations et courbes"], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_math_t2_02", "order": 2, "domain": "Analyse", "title": "Suites arithmétiques et géométriques", "subtopics": ["applications financières"], "status": "ready_to_author" }
+        ],
+        "t3": [
+          { "lesson_id": "2s_eco_math_t3_01", "order": 1, "domain": "Statistiques", "title": "Statistiques descriptives à une variable", "subtopics": ["moyenne", "médiane", "variance"], "status": "ready_to_author" },
+          { "lesson_id": "2s_eco_math_t3_02", "order": 2, "domain": "Probabilités", "title": "Dénombrement et probabilités élémentaires", "subtopics": [], "status": "ready_to_author" }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_ti_algo_python",
+      "scope": "specialized",
+      "track_id": "technologies_info",
+      "name_ar": "الخوارزميات والبرمجة",
+      "subtitle_ar": null,
+      "name_fr": "Algorithme & Python",
+      "language": "fr",
+      "direction": "ltr",
+      "source_page": 5,
+      "trimesters": {
+        "t1": [
+          { "lesson_id": "2s_ti_algo_t1_01", "order": 1, "domain": "Algorithmique", "title": "Les objets et structures de données simples", "subtopics": ["entier", "réel", "booléen", "caractère"], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_algo_t1_02", "order": 2, "domain": "Algorithmique", "title": "Les structures de contrôle conditionnelles", "subtopics": ["Si...Sinon", "Selon"], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_algo_t1_03", "order": 3, "domain": "Algorithmique", "title": "Les structures itératives", "subtopics": ["Pour", "Tant que", "Répéter"], "status": "ready_to_author" }
+        ],
+        "t2": [
+          { "lesson_id": "2s_ti_algo_t2_01", "order": 1, "domain": "Structures de données", "title": "Les structures de données composées", "subtopics": ["tableaux à une dimension", "chaînes de caractères"], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_algo_t2_02", "order": 2, "domain": "Modularité", "title": "La décomposition modulaire", "subtopics": ["fonctions", "procédures"], "status": "ready_to_author" }
+        ],
+        "t3": [
+          { "lesson_id": "2s_ti_algo_t3_01", "order": 1, "domain": "Algorithmes classiques", "title": "Les algorithmes de recherche et de tri", "subtopics": ["recherche séquentielle et dichotomique", "tri par sélection et à bulles"], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_algo_t3_02", "order": 2, "domain": "Python", "title": "Implémentation complète et mini-projets en langage Python", "subtopics": [], "status": "ready_to_author" }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_ti_sti",
+      "scope": "specialized",
+      "track_id": "technologies_info",
+      "name_ar": "أنظمة وتكنولوجيات المعلومات",
+      "subtitle_ar": null,
+      "name_fr": "STI",
+      "language": "fr",
+      "direction": "ltr",
+      "source_page": 5,
+      "trimesters": {
+        "t1": [
+          { "lesson_id": "2s_ti_sti_t1_01", "order": 1, "domain": "Systèmes", "title": "Architecture matérielle et logicielle d'un ordinateur et systèmes d'exploitation", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_sti_t1_02", "order": 2, "domain": "Réseaux", "title": "Les réseaux informatiques locaux", "subtopics": ["topologies", "adressage IP", "protocoles"], "status": "ready_to_author" }
+        ],
+        "t2": [
+          { "lesson_id": "2s_ti_sti_t2_01", "order": 1, "domain": "Développement Web statique", "title": "Structuration de pages avec HTML5", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_sti_t2_02", "order": 2, "domain": "Développement Web statique", "title": "Mise en forme et design avec CSS3", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_sti_t2_03", "order": 3, "domain": "Développement Web statique", "title": "Introduction à l'interactivité côté client avec JavaScript", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t3": [
+          { "lesson_id": "2s_ti_sti_t3_01", "order": 1, "domain": "Bases de données", "title": "Introduction aux bases de données relationnelles", "subtopics": ["tables", "clés", "requêtes SQL de base"], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_sti_t3_02", "order": 2, "domain": "Systèmes embarqués", "title": "Systèmes embarqués et cartes programmables", "subtopics": ["Arduino / Micro:bit"], "status": "ready_to_author" }
+        ]
+      }
+    },
+    {
+      "subject_id": "2s_ti_math_physics",
+      "scope": "specialized",
+      "track_id": "technologies_info",
+      "name_ar": "الرياضيات والعلوم الفيزيائية",
+      "subtitle_ar": null,
+      "name_fr": "Maths & Physique TI",
+      "language": "fr",
+      "direction": "ltr",
+      "source_page": 5,
+      "trimesters": {
+        "t1": [
+          { "lesson_id": "2s_ti_mp_t1_01", "order": 1, "domain": "Maths", "title": "Calcul dans ℝ, équations, fonctions de référence, calcul vectoriel", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_mp_t1_02", "order": 2, "domain": "Physique", "title": "Courant continu, lois des circuits électriques, structure de la matière", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t2": [
+          { "lesson_id": "2s_ti_mp_t2_01", "order": 1, "domain": "Maths", "title": "Géométrie analytique, trigonométrie, suites numériques", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_mp_t2_02", "order": 2, "domain": "Physique", "title": "Énergie mécanique, signaux périodiques et logique électronique", "subtopics": [], "status": "ready_to_author" }
+        ],
+        "t3": [
+          { "lesson_id": "2s_ti_mp_t3_01", "order": 1, "domain": "Maths", "title": "Dérivation, statistiques, probabilités et géométrie dans l'espace", "subtopics": [], "status": "ready_to_author" },
+          { "lesson_id": "2s_ti_mp_t3_02", "order": 2, "domain": "Physique", "title": "Optique géométrique et notions de chimie générale", "subtopics": [], "status": "ready_to_author" }
+        ]
+      }
+    }
+  ],
+  "audit_notes": [
+    {
+      "id": "audit_01",
+      "severity": "info",
+      "topic": "دمج مادتين في صف واحد بالملف الأصلي",
+      "detail": "تم دمج «التربية الإسلامية والمدنية» في صف واحد (صفحة 2) و«الرياضيات والعلوم الفيزيائية» لمسلك الإعلامية في صف واحد (صفحة 5). تم فصلهما منطقيًا داخل حقل domain لضمان سهولة العرض أو الفلترة في المنصة."
+    },
+    {
+      "id": "audit_02",
+      "severity": "info",
+      "topic": "تسمية مادة التفكير الإسلامي",
+      "detail": "وردت المادة في الـ PDF بعنوان «التربية الإسلامية والمدنية»، بينما تُسمّى رسميًا في التعليم الثانوي التونسي «التفكير الإسلامي» و«التربية المدنية». أبقينا عنوان الـ PDF مع توضيح الاسم الفرنسي الرسمي."
+    },
+    {
+      "id": "audit_03",
+      "severity": "warning",
+      "topic": "غياب جدول منفصل لمسلك الآداب وشعبة الرياضة",
+      "detail": "لا يتضمن الـ PDF جدولاً مخصصاً لمواد اختصاص «مسلك الآداب» (الفلسفة، المؤلفات الكاملة، الرياضيات المبسطة) أو «شعبة الرياضة» (التربية البدنية، العلوم البيولوجية)، بل يكتفي بملاحظة نصية في الصفحة 2. تم توثيقها في كائن tracks ضمن حقل notes_ar."
+    },
+    {
+      "id": "audit_04",
+      "severity": "warning",
+      "topic": "مراجعة التداخل مع الأولى ثانوي قبل تحرير المحتوى الكامل",
+      "detail": "بعض العناوين العامة في الـ PDF (مثل محاور الأدب في العربية ومقاصد الشريعة وقضايا التاريخ) قريبة من عناوين السنة الأولى ثانوي في ملف التوزيع السابق. يُنصح بمطابقة المحتوى التفصيلي لكل lesson_id مع الكتب الرسمية والمنشور السنوي للمركز الوطني البيداغوجي (CNP) عند كتابة الشرح الكامل."
+    },
+    {
+      "id": "audit_05",
+      "severity": "info",
+      "topic": "جاهزية الربط البرمجي في المنصة",
+      "detail": "حُدِّد لكل درس معرّف فريد (lesson_id) وحقل status='ready_to_author' وحقل language وdirection (rtl/ltr) لتسهيل ربطه لاحقًا بصفحات الدروس والتمارين والاختبارات دون أي تكرار للمواد المشتركة."
+    }
+  ]
+}

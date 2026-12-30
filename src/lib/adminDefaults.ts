@@ -5,6 +5,7 @@ import type {
   EducationalSettingsConfig,
   ManagedBranchItem,
   ManagedLevelItem,
+  PublicPlatformConfig,
   SubscriptionSettingsConfig,
 } from "@/lib/adminTypes";
 
@@ -241,7 +242,7 @@ export const DEFAULT_MANAGED_LEVELS: ManagedLevelItem[] = [
     hasCurriculumData: false,
     badge: "التعليم الثانوي • قريباً",
     description: "السنة الثالثة ثانوي حسب الشعب التونسية.",
-    branchIds: ["lettres", "sciences_exp", "math", "tech", "info", "eco"],
+    branchIds: ["lettres", "sciences_exp", "math", "tech", "info", "eco", "sport"],
   },
   {
     id: "baccalaureate",
@@ -254,7 +255,7 @@ export const DEFAULT_MANAGED_LEVELS: ManagedLevelItem[] = [
     hasCurriculumData: false,
     badge: "البكالوريا الوطنية • قريباً",
     description: "التحضير للامتحان الوطني للبكالوريا حسب جميع الشعب.",
-    branchIds: ["lettres", "sciences_exp", "math", "tech", "info", "eco"],
+    branchIds: ["lettres", "sciences_exp", "math", "tech", "info", "eco", "sport"],
   },
 ];
 
@@ -313,6 +314,7 @@ export function validateCurriculumJsonPayload(raw: unknown): {
   let lessonCount = 0;
   const seenLessonIds = new Set<string>();
   const subjectIds = new Set<string>();
+  const trimesterNumbers = new Set<number>();
 
   for (const trim of obj.trimesters) {
     if (!trim || ![1, 2, 3].includes(Number(trim.trimester_number))) {
@@ -323,6 +325,12 @@ export function validateCurriculumJsonPayload(raw: unknown): {
         subjectCount: 0,
       };
     }
+    const trimesterNumber = Number(trim.trimester_number);
+    if (trimesterNumbers.has(trimesterNumber)) {
+      return { valid: false, error: `ثلاثي مكرر: ${trimesterNumber}`, lessonCount: 0, subjectCount: 0 };
+    }
+    trimesterNumbers.add(trimesterNumber);
+    const trimesterSubjectIds = new Set<string>();
     if (!Array.isArray(trim.subjects)) {
       return {
         valid: false,
@@ -333,7 +341,8 @@ export function validateCurriculumJsonPayload(raw: unknown): {
     }
 
     for (const sub of trim.subjects) {
-      if (!sub.subject_id || !sub.subject_name || !Array.isArray(sub.lessons)) {
+      if (!sub || typeof sub.subject_id !== "string" || !sub.subject_id.trim() ||
+          typeof sub.subject_name !== "string" || !sub.subject_name.trim() || !Array.isArray(sub.lessons)) {
         return {
           valid: false,
           error: `بنية المادة غير مكتملة في الثلاثي ${trim.trimester_number}.`,
@@ -341,16 +350,25 @@ export function validateCurriculumJsonPayload(raw: unknown): {
           subjectCount: 0,
         };
       }
+      if (trimesterSubjectIds.has(sub.subject_id)) {
+        return { valid: false, error: `مادة مكررة في الثلاثي ${trimesterNumber}: ${sub.subject_id}`, lessonCount: 0, subjectCount: 0 };
+      }
+      trimesterSubjectIds.add(sub.subject_id);
       subjectIds.add(sub.subject_id);
 
       for (const lesson of sub.lessons) {
-        if (!lesson.lesson_id || !lesson.title || !lesson.key_rule) {
+        if (!lesson || typeof lesson.lesson_id !== "string" || !lesson.lesson_id.trim() ||
+            typeof lesson.title !== "string" || !lesson.title.trim() ||
+            typeof lesson.key_rule !== "string" || !lesson.key_rule.trim()) {
           return {
             valid: false,
             error: `درس ناقص (lesson_id / title / key_rule) في مادة ${sub.subject_name}.`,
             lessonCount: 0,
             subjectCount: 0,
           };
+        }
+        if (lesson.trimester != null && Number(lesson.trimester) !== trimesterNumber) {
+          return { valid: false, error: `ثلاثي الدرس لا يطابق موضعه: ${lesson.lesson_id}`, lessonCount: 0, subjectCount: 0 };
         }
         if (seenLessonIds.has(lesson.lesson_id)) {
           return {
@@ -379,5 +397,27 @@ export function validateCurriculumJsonPayload(raw: unknown): {
     lessonCount,
     subjectCount: subjectIds.size,
     data: obj as CorrigeCurriculumData,
+  };
+}
+
+/** Correct stale availability flags without changing enablement or writing to Supabase. */
+export function withActiveCurriculumAvailability(config: PublicPlatformConfig): PublicPlatformConfig {
+  const nonemptyLevels = new Set(
+    config.active_curricula.filter(({ level_id, payload }) => {
+      if (!payload || payload.level_id !== level_id) return false;
+      const check = validateCurriculumJsonPayload(payload);
+      return check.valid && check.lessonCount > 0;
+    }).map(({ level_id }) => level_id)
+  );
+  return {
+    ...config,
+    educational: {
+      ...config.educational,
+      levels: config.educational.levels.map((level) =>
+        !level.hasCurriculumData && nonemptyLevels.has(level.levelId)
+          ? { ...level, hasCurriculumData: true }
+          : level
+      ),
+    },
   };
 }

@@ -1,0 +1,81 @@
+{
+  "schema_version": "curriculum-reference-inventory-v1",
+  "platform": "Rafiqi Smart",
+  "level_id": "3eme_primaire",
+  "level_name": "السنة الثالثة ابتدائي",
+  "grade_id": "3-primary",
+  "status": "draft_reference_only",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "verified_for_2026_2027": false,
+  "trimester_distribution_verified": false,
+  "source_scope": "الجداول القانونية تحدّد المواد، ولا تثبت الدروس ولا توزيعها الثلاثي؛ فهارس GoBac مصادر مساندة فقط.",
+  "sources": {
+    "jort2019": {
+      "title": "الأمر الحكومي عدد 1085 لسنة 2019: جداول توقيت الدراسة",
+      "url": "https://jort.tn/view/journal-officiel/fr/2019/095/decret-gouvernemental-2019-1085/",
+      "role": "subject_inventory",
+      "year": 2019
+    },
+    "ministry2026": {
+      "title": "وزارة التربية: إعلانات القوائم المدرسية 2026-2027 (15 جويلية 2026)",
+      "url": "https://education.gov.tn/?paged=9&s=2026",
+      "role": "current_book_lists_and_branch_names",
+      "year": 2026
+    },
+    "cnp": {
+      "title": "المركز الوطني البيداغوجي: القوائم والكتب المدرسية",
+      "url": "https://www.cnp.com.tn/",
+      "role": "reference_for_followup",
+      "year": null
+    }
+  },
+  "required_subjects": [
+    {
+      "subject_id": "arabic",
+      "name": "العربية"
+    },
+    {
+      "subject_id": "math",
+      "name": "الرياضيات"
+    },
+    {
+      "subject_id": "science",
+      "name": "الإيقاظ العلمي"
+    },
+    {
+      "subject_id": "technology",
+      "name": "التربية التقنية"
+    },
+    {
+      "subject_id": "islamic_education",
+      "name": "التربية الإسلامية"
+    },
+    {
+      "subject_id": "music",
+      "name": "التربية الموسيقية"
+    },
+    {
+      "subject_id": "arts",
+      "name": "التربية التشكيلية"
+    },
+    {
+      "subject_id": "physical_education",
+      "name": "التربية البدنية"
+    },
+    {
+      "subject_id": "french",
+      "name": "Français"
+    }
+  ],
+  "conditional_subjects": [],
+  "tracks": [],
+  "annual_topic_candidates": [],
+  "pending": [
+    "مطابقة قائمة المواد مع منشورات 2026-2027",
+    "تثبيت عناوين الدروس من الكتب والبرامج الرسمية",
+    "مطابقة توزيع الثلاثيات",
+    "كتابة الشروح والقواعد والأمثلة الأصلية والتحقق التربوي",
+    "تحويل المسودة إلى بنية CorrigeCurriculumData بعد الموافقة"
+  ]
+}

@@ -4,6 +4,7 @@ import {
   DEFAULT_AI_SETTINGS,
   DEFAULT_EDUCATIONAL_SETTINGS,
   DEFAULT_SUBSCRIPTION_SETTINGS,
+  withActiveCurriculumAvailability,
 } from "@/lib/adminDefaults";
 import type {
   AiSettingsConfig,
@@ -213,8 +214,9 @@ export async function getPublicPlatformConfigServer(): Promise<PublicPlatformCon
           ? rpc.active_curricula
           : [],
       };
-      cachedPublicConfig = { data: merged, expiresAt: Date.now() + CACHE_TTL_MS };
-      return merged;
+      const available = withActiveCurriculumAvailability(merged);
+      cachedPublicConfig = { data: available, expiresAt: Date.now() + CACHE_TTL_MS };
+      return available;
     }
 
     // محاولة القراءة المباشرة في حال ضبط SERVICE_ROLE_KEY بدون تفعيل دالة RPC
@@ -268,8 +270,9 @@ export async function getPublicPlatformConfigServer(): Promise<PublicPlatformCon
       active_curricula: Array.isArray(curRes.data) ? curRes.data : [],
     };
 
-    cachedPublicConfig = { data: merged, expiresAt: Date.now() + CACHE_TTL_MS };
-    return merged;
+    const available = withActiveCurriculumAvailability(merged);
+    cachedPublicConfig = { data: available, expiresAt: Date.now() + CACHE_TTL_MS };
+    return available;
   } catch {
     return fallback;
   }

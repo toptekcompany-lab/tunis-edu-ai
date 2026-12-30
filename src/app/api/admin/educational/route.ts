@@ -252,6 +252,10 @@ export async function POST(req: NextRequest) {
         );
       }
 
+      if (validation.data.level_id !== existing.level_id) {
+        return NextResponse.json({ error: "معرّف المستوى داخل JSON لا يطابق مستوى النسخة." }, { status: 400 });
+      }
+
       // إذا كانت النسخة معتمدة ونشطة، نُنشئ مسودة جديدة حفاظاً على النسخة الاحتياطية والرجوع للخلف
       if (existing.is_active || existing.status === "approved") {
         const forkedLabel = `${existing.version_label}-rev-${Date.now().toString().slice(-4)}`;
@@ -339,10 +343,10 @@ export async function POST(req: NextRequest) {
 
       if (shouldActivate) {
         const validation = validateCurriculumJsonPayload(target.payload);
-        if (!validation.valid) {
+        if (!validation.valid || validation.lessonCount === 0 || validation.data?.level_id !== target.level_id) {
           return NextResponse.json(
             {
-              error: `لا يمكن اعتماد نسخة غير سليمة: ${validation.error}`,
+              error: `لا يمكن اعتماد نسخة غير سليمة: ${validation.error || "المنهج فارغ أو معرّف المستوى غير مطابق."}`,
             },
             { status: 400 }
           );

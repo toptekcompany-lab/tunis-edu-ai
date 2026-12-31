@@ -778,6 +778,8 @@ test("phase 11 offline science filters distinguish historical and secondary cand
   assert.equal((html.match(/class="lesson"/g)||[]).length,2483);
   assert.equal((html.match(/data-support="phase11"/g)||[]).length,13);
   assert.ok(html.includes("https://cnp.com.tn/arabic/PDF/228362P01.pdf")&&html.includes("https://missioncarthage.tn/")&&html.includes("https://page-svt-benguerdene-91.webself.net/")&&!html.includes("fetch("));
+  assert.ok(html.includes("مسودات المناهج للطلاب")&&html.includes("هذه مواد أولية للمراجعة والتجربة")&&html.includes("لا تدخل في المنهج النشط أو المساعد الذكي"));
+  assert.ok(html.includes("مسودة معروضة — غير معتمدة")&&!html.includes("نسخة محلية للمراجعة فقط")&&!html.includes("مسودة غير منشورة"));
   // Test actual rendered attributes, not an independently constructed dataset.
   const cards=[...html.matchAll(/<article class="lesson" ([^>]+)>/g)].map(m=>({textContent:"",dataset:Object.fromEntries([...m[1].matchAll(/data-([a-z-]+)="([^"]*)"/g)].map(x=>[x[1].replace(/-([a-z])/g,(_,a)=>a.toUpperCase()),x[2]])),hidden:false}));
   const ids=new Map(["search","grade","branch","subject","evidence","period","term","applicability","subdiscipline","support","historicalTerm","scienceAudit","scienceTerm","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));

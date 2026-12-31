@@ -26,3 +26,4 @@ yarn-error.log*
 
 # Generated local Code Lab runtimes
 /public/code-runtime/
+/public/curriculum-review.html

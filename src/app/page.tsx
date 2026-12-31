@@ -172,7 +172,7 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar activeGradeLabel={`${activeGrade.name} • جميع الثلاثيات`} />
+      <Navbar activeGradeLabel={`${activeGrade.name} • ${activeGrade.documentation?.status === "student_visible_drafts" ? "الثلاثي غير مثبت" : "جميع الثلاثيات"}`} />
 
       <main className="flex-1">
         {/* الترويسة + اختيار المستوى الدراسي */}
@@ -237,67 +237,33 @@ export default function HomePage() {
               </div>
             </div>
 
-            {/* أزرار اختيار المستوى الدراسي */}
+            {/* قائمة التنقل بين السنوات */}
             <div className="rounded-3xl border border-teal-100 bg-white p-4 shadow-xs sm:p-5">
-              <div className="mb-3 flex items-center gap-2">
+              <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
+                <div className="flex items-center gap-2">
                 <GraduationCap className="h-5 w-5 text-teal-600" />
                 <h2 className="text-sm font-extrabold text-slate-900 sm:text-base">
-                  اختر قسمك الدراسي أولاً:
+                    اختر السنة الدراسية:
                 </h2>
+                </div>
+                <label htmlFor="grade-selector" className="sr-only">التنقل بين السنوات الدراسية</label>
+                <select
+                  id="grade-selector"
+                  value={selectedGradeId}
+                  onChange={(event) => handleSelectGrade(event.target.value)}
+                  className="min-w-56 rounded-xl border border-teal-200 bg-teal-50 px-4 py-2.5 text-sm font-extrabold text-slate-900 outline-none transition focus:border-teal-500 focus:ring-2 focus:ring-teal-500/20"
+                  aria-label="التنقل بين السنوات الدراسية من الأولى ابتدائي إلى البكالوريا"
+                >
+                  {availableGrades.map((grade) => {
+                    const count = grade.subjects.reduce(
+                      (sum, subject) => sum + subject.trimesters.reduce((termSum, term) => termSum + term.lessons.length, 0),
+                      0
+                    );
+                    return <option key={grade.id} value={grade.id}>{grade.name} — {count} درساً</option>;
+                  })}
+                </select>
               </div>
-
-              <div
-                className={`grid grid-cols-1 gap-3 sm:grid-cols-2 ${
-                  availableGrades.length >= 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"
-                }`}
-              >
-                {availableGrades.map((grade) => {
-                  const isActive = selectedGradeId === grade.id;
-                  const count = grade.subjects.reduce(
-                    (sum, s) =>
-                      sum +
-                      s.trimesters.reduce((tSum, t) => tSum + t.lessons.length, 0),
-                    0
-                  );
-                  return (
-                    <button
-                      key={grade.id}
-                      type="button"
-                      onClick={() => handleSelectGrade(grade.id)}
-                      className={`relative flex items-center justify-between gap-3 overflow-hidden rounded-2xl border p-4 text-right transition-all ${
-                        isActive
-                          ? "border-transparent bg-slate-900 text-white shadow-md ring-2 ring-teal-500/30"
-                          : "border-slate-200 bg-slate-50/70 text-slate-900 hover:border-teal-300 hover:bg-white"
-                      }`}
-                    >
-                      <div
-                        className={`absolute inset-y-0 right-0 w-1.5 bg-gradient-to-b ${grade.gradient}`}
-                      />
-                      <div className="min-w-0 pr-2">
-                        <p className="text-sm font-extrabold sm:text-base">
-                          {grade.name}
-                        </p>
-                        <p
-                          className={`mt-0.5 truncate text-xs ${
-                            isActive ? "text-slate-300" : "text-slate-500"
-                          }`}
-                        >
-                          {grade.badge}
-                        </p>
-                      </div>
-                      <span
-                        className={`shrink-0 rounded-xl px-2.5 py-1 text-[11px] font-bold ${
-                          isActive
-                            ? "bg-teal-500/20 text-teal-200"
-                            : "border border-slate-200 bg-white text-slate-600"
-                        }`}
-                      >
-                        {count} درساً
-                      </span>
-                    </button>
-                  );
-                })}
-              </div>
+              <p className="text-xs text-slate-500">تصفح السنوات من الأولى ابتدائي حتى البكالوريا من هذه القائمة.</p>
 
               {/* تنبيه توثيقي شفاف عند وجود دروس قيد المراجعة التربوية */}
               {activeGrade.documentation &&
@@ -471,7 +437,7 @@ export default function HomePage() {
                       id: t,
                       label: t,
                     }))
-                ).map((trim) => {
+                ).filter((trim) => trim.id !== "غير مثبت" || subjectAllLessons.some((lesson) => lesson.trimesterId === "unassigned")).map((trim) => {
                   const active = selectedTrimester === trim.id;
                   return (
                     <button
@@ -645,6 +611,24 @@ export default function HomePage() {
                   >
                     التبسيط بالعربية: {selectedLesson.explanation_ar}
                   </p>
+                )}
+
+                {selectedLesson.worked_example && (
+                  <div className="rounded-2xl border border-indigo-100 bg-indigo-50/60 p-4">
+                    <h3 className="mb-1.5 text-xs font-extrabold text-indigo-900">مثال توضيحي</h3>
+                    <MathText content={selectedLesson.worked_example} dir={selectedLesson.dir} className="text-sm text-slate-700" />
+                  </div>
+                )}
+
+                {selectedLesson.practice && (
+                  <div className="rounded-2xl border border-amber-100 bg-amber-50/60 p-4">
+                    <h3 className="mb-1.5 text-xs font-extrabold text-amber-900">تدرّب</h3>
+                    <MathText content={selectedLesson.practice.question} dir={selectedLesson.dir} className="text-sm text-slate-700" />
+                    <details className="mt-2 text-xs text-slate-600">
+                      <summary className="cursor-pointer font-bold">إظهار إجابة المسودة</summary>
+                      <MathText content={selectedLesson.practice.answer} dir={selectedLesson.dir} className="mt-2" />
+                    </details>
+                  </div>
                 )}
 
                 {selectedLesson.domain && (

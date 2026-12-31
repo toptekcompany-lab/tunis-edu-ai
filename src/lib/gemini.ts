@@ -42,6 +42,8 @@ export interface LessonContextData {
   example?: string;
   explanation_ar?: string;
   common_mistakes?: string;
+  practice?: { question: string; answer: string };
+  curriculum_status?: string;
 }
 
 export interface TutorRuntimePolicy {
@@ -280,9 +282,9 @@ export function buildSystemInstruction(ctx: TutorPromptContext): string {
 
   const lessonSection = ctx.lessonData
     ? `
-المحتوى الرسمي المعتمد للدرس الحالي:
+${ctx.lessonData.curriculum_status === "student_visible_draft" ? "مسودة تعليمية غير معتمدة للدرس الحالي (لا تعرضها كبرنامج رسمي ولا تفترض ثلاثياً لها):" : "المحتوى الرسمي المعتمد للدرس الحالي:"}
 - عنوان الدرس: ${ctx.lessonData.title}${ctx.lessonData.title_ar ? ` (${ctx.lessonData.title_ar})` : ctx.lessonData.title_fr ? ` (${ctx.lessonData.title_fr})` : ""}
-${ctx.lessonData.domain ? `- المجال / المحور: ${ctx.lessonData.domain}\n` : ""}${resolvedRule ? `- القاعدة الجوهرية / خلاصة الدرس: ${resolvedRule}\n` : ""}${resolvedConcepts.length > 0 ? `- المفاهيم والعناصر الفرعية:\n${resolvedConcepts.map((r, i) => `  ${i + 1}. ${r}`).join("\n")}\n` : ""}${ctx.lessonData.example ? `- المثال / التطبيق الموجّه: ${ctx.lessonData.example}\n` : ""}${ctx.lessonData.explanation_ar ? `- الشرح المبسّط بالعربية: ${ctx.lessonData.explanation_ar}\n` : ""}${ctx.lessonData.common_mistakes ? `- الأخطاء الشائعة التي يجب تنبيه التلميذ إليها بلطف: ${ctx.lessonData.common_mistakes}` : ""}
+${ctx.lessonData.domain ? `- المجال / المحور: ${ctx.lessonData.domain}\n` : ""}${resolvedRule ? `- القاعدة الجوهرية / خلاصة الدرس: ${resolvedRule}\n` : ""}${resolvedConcepts.length > 0 ? `- المفاهيم والعناصر الفرعية:\n${resolvedConcepts.map((r, i) => `  ${i + 1}. ${r}`).join("\n")}\n` : ""}${ctx.lessonData.example ? `- المثال / التطبيق الموجّه: ${ctx.lessonData.example}\n` : ""}${ctx.lessonData.explanation_ar ? `- الشرح المبسّط بالعربية: ${ctx.lessonData.explanation_ar}\n` : ""}${ctx.lessonData.practice ? `- تمرين مقترح مع حل مرجعي: ${ctx.lessonData.practice.question}\n- إجابة المسودة: ${ctx.lessonData.practice.answer}\n` : ""}${ctx.lessonData.common_mistakes ? `- الأخطاء الشائعة التي يجب تنبيه التلميذ إليها بلطف: ${ctx.lessonData.common_mistakes}` : ""}
 `
     : "";
 

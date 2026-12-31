@@ -2,6 +2,7 @@ import { isCurriculumReviewPreview } from "@/lib/curriculumPreviewGuard";
 import grade6CorrigeRaw from "../../data/6eme_primaire_corrige.json";
 import grade8CorrigeRaw from "../../data/8eme_base_corrige.json";
 import grade1SecCorrigeRaw from "../../data/1ere_secondaire_corrige.json";
+import studentRuntimeRaw from "../../data/curriculum-drafts/student-runtime-curricula-v1.json";
 import {
   SEC2_CURRICULUM_PUBLIC,
   type Sec2PublicCurriculum,
@@ -10,9 +11,9 @@ import {
 export type BuiltInGradeId = "6-primary" | "8-basic" | "1-secondary";
 export type GradeId = string;
 export type LevelId = string;
-export type TrimesterId = "t1" | "t2" | "t3";
-export type TrimesterName = "الثلاثي الأول" | "الثلاثي الثاني" | "الثلاثي الثالث";
-export type InstructionLanguage = "ar" | "fr" | "en" | "es" | "de" | "it";
+export type TrimesterId = "t1" | "t2" | "t3" | "unassigned";
+export type TrimesterName = "الثلاثي الأول" | "الثلاثي الثاني" | "الثلاثي الثالث" | "غير مثبت";
+export type InstructionLanguage = "ar" | "fr" | "en" | "es" | "de" | "it" | "pt" | "ru" | "zh" | "tr";
 export type TextDirection = "rtl" | "ltr";
 
 /**
@@ -23,7 +24,7 @@ export interface CorrigeLessonNode {
   title: string;
   core_concepts: string[];
   key_rule: string;
-  trimester: number;
+  trimester: 0 | 1 | 2 | 3;
   source_id: string;
   source_type: string;
   source_title: string;
@@ -40,6 +41,8 @@ export interface CorrigeLessonNode {
   previous_trimester?: number | string | null;
   previous_title?: string | null;
   alternative_source_id?: string | null;
+  worked_example?: string;
+  practice?: { question: string; answer: string };
 }
 
 export interface CorrigeSubjectNode {
@@ -49,7 +52,7 @@ export interface CorrigeSubjectNode {
 }
 
 export interface CorrigeTrimesterNode {
-  trimester_number: 1 | 2 | 3;
+  trimester_number: 0 | 1 | 2 | 3;
   trimester_name: TrimesterName;
   subjects: CorrigeSubjectNode[];
 }
@@ -91,7 +94,7 @@ export interface Lesson {
   subjectId: string;
   subject: string;
   trimesterId: TrimesterId;
-  trimesterNumber: 1 | 2 | 3;
+  trimesterNumber: 0 | 1 | 2 | 3;
   trimester: TrimesterName;
   trimesterShort: TrimesterName;
   key: TrimesterName;
@@ -107,6 +110,8 @@ export interface Lesson {
   durationMinutes: number;
   difficulty: "سهل" | "متوسط" | "متقدم";
   samplePrompt: string;
+  worked_example?: string;
+  practice?: { question: string; answer: string };
   // حقول التوثيق والتدقيق المحفوظة من ملفات JSON الجديدة
   source: string;
   source_id: string;
@@ -136,7 +141,7 @@ export interface Lesson {
 
 export interface TrimesterContent {
   id: TrimesterId;
-  number: 1 | 2 | 3;
+  number: 0 | 1 | 2 | 3;
   key: TrimesterName;
   name: TrimesterName;
   labelFr?: string;
@@ -187,9 +192,10 @@ export interface GradeLevel {
 
 export const TRIMESTERS: {
   id: TrimesterId;
-  number: 1 | 2 | 3;
+  number: 0 | 1 | 2 | 3;
   name: TrimesterName;
 }[] = [
+  { id: "unassigned", number: 0, name: "غير مثبت" },
   { id: "t1", number: 1, name: "الثلاثي الأول" },
   { id: "t2", number: 2, name: "الثلاثي الثاني" },
   { id: "t3", number: 3, name: "الثلاثي الثالث" },
@@ -202,12 +208,14 @@ export const RAW_CORRIGE_CURRICULA: Record<GradeId, CorrigeCurriculumData> = {
 };
 
 const TRIMESTER_ID_BY_NUMBER: Record<number, TrimesterId> = {
+  0: "unassigned",
   1: "t1",
   2: "t2",
   3: "t3",
 };
 
 const TRIMESTER_NAME_BY_NUMBER: Record<number, TrimesterName> = {
+  0: "غير مثبت",
   1: "الثلاثي الأول",
   2: "الثلاثي الثاني",
   3: "الثلاثي الثالث",
@@ -572,17 +580,17 @@ export function buildGradeFromCorrige(config: {
   >();
 
   for (const trimNode of raw.trimesters) {
-    const trimesterId = TRIMESTER_ID_BY_NUMBER[trimNode.trimester_number] ?? "t1";
+    const trimesterId = TRIMESTER_ID_BY_NUMBER[trimNode.trimester_number] ?? "unassigned";
     const trimesterName =
       TRIMESTER_NAME_BY_NUMBER[trimNode.trimester_number] ??
-      trimNode.trimester_name;
+      "غير مثبت";
 
     for (const subNode of trimNode.subjects) {
       let bucket = bySubject.get(subNode.subject_id);
       if (!bucket) {
         bucket = {
           name: subNode.subject_name,
-          lessonsByTrim: { t1: [], t2: [], t3: [] },
+          lessonsByTrim: { t1: [], t2: [], t3: [], unassigned: [] },
         };
         bySubject.set(subNode.subject_id, bucket);
       }
@@ -593,9 +601,9 @@ export function buildGradeFromCorrige(config: {
         const difficulty: Lesson["difficulty"] =
           trimNode.trimester_number === 1
             ? "سهل"
-            : trimNode.trimester_number === 2
-            ? "متوسط"
-            : "متقدم";
+            : trimNode.trimester_number === 3
+            ? "متقدم"
+            : "متوسط";
 
         bucket.lessonsByTrim[trimesterId].push({
           lesson_id: l.lesson_id,
@@ -623,6 +631,8 @@ export function buildGradeFromCorrige(config: {
           durationMinutes: config.id === "1-secondary" ? 35 : 25,
           difficulty,
           samplePrompt: `اشرح لي درس "${l.title}" في مادة ${subNode.subject_name} بأسلوب مبسط مع مثال تطبيقي.`,
+          worked_example: l.worked_example,
+          practice: l.practice,
           source: l.source_title || l.source_id,
           source_id: l.source_id,
           source_type: l.source_type,
@@ -685,7 +695,48 @@ export function buildGradeFromCorrige(config: {
   };
 }
 
+const studentRuntime = studentRuntimeRaw as unknown as {
+  levels: Array<CorrigeCurriculumData & { id: GradeId; level_id: LevelId; level_name: string }>;
+};
+const studentDraftMetadata: Record<string, { shortLabel: string; gradient: string }> = {
+  "1-primary": { shortLabel: "1 ابتدائي", gradient: "from-emerald-500 to-teal-600" },
+  "2-primary": { shortLabel: "2 ابتدائي", gradient: "from-emerald-500 to-teal-600" },
+  "3-primary": { shortLabel: "3 ابتدائي", gradient: "from-emerald-500 to-teal-600" },
+  "5-primary": { shortLabel: "5 ابتدائي", gradient: "from-emerald-500 to-teal-600" },
+  "7-basic": { shortLabel: "7 أساسي", gradient: "from-sky-600 to-indigo-600" },
+  "9-basic": { shortLabel: "9 أساسي", gradient: "from-sky-600 to-indigo-600" },
+  "3-secondary": { shortLabel: "3 ثانوي", gradient: "from-violet-600 to-purple-700" },
+  baccalaureate: { shortLabel: "البكالوريا", gradient: "from-violet-600 to-purple-700" },
+};
+function buildStudentDraftGrade(id: string): GradeLevel {
+  const raw = studentRuntime.levels.find((level) => level.id === id);
+  const meta = studentDraftMetadata[id];
+  if (!raw || !meta) throw new Error(`Missing student curriculum data for ${id}`);
+  return buildGradeFromCorrige({
+    id,
+    levelId: raw.level_id,
+    nameOverride: raw.level_name,
+    shortLabel: meta.shortLabel,
+    badge: "مسودات تعليمية • قيد التثبت",
+    description: "محتوى تعليمي أولي متاح للطلاب؛ غير معتمد رسمياً واكتمال التغطية والثلاثيات غير مثبت.",
+    gradient: meta.gradient,
+    rawOverride: raw,
+  });
+}
+
 export const GRADES: GradeLevel[] = [
+  ...(["1-primary", "2-primary", "3-primary"] as const).map((id) =>
+    buildStudentDraftGrade(id)
+  ),
+  buildGradeFromCorrige({
+    id: "4-primary",
+    levelId: "4eme_primaire",
+    shortLabel: "4 ابتدائي",
+    badge: "التعليم الابتدائي • 10 مواد",
+    description: "دروس السنة الرابعة ابتدائي المفعّلة في إعدادات المنصة.",
+    gradient: "from-amber-500 to-orange-600",
+  }),
+  buildStudentDraftGrade("5-primary"),
   buildGradeFromCorrige({
     id: "6-primary",
     shortLabel: "6 ابتدائي",
@@ -694,6 +745,7 @@ export const GRADES: GradeLevel[] = [
       "دروس السنة السادسة ابتدائي موزّعة على الثلاثيات الثلاث مع بيانات التوثيق والمراجعة.",
     gradient: "from-teal-500 to-emerald-600",
   }),
+  buildStudentDraftGrade("7-basic"),
   buildGradeFromCorrige({
     id: "8-basic",
     shortLabel: "8 أساسي",
@@ -702,6 +754,7 @@ export const GRADES: GradeLevel[] = [
       "دروس السنة الثامنة أساسي موزّعة على الثلاثيات الثلاث مع بيانات التوثيق والمراجعة.",
     gradient: "from-sky-500 to-indigo-600",
   }),
+  buildStudentDraftGrade("9-basic"),
   buildGradeFromCorrige({
     id: "1-secondary",
     shortLabel: "1 ثانوي",
@@ -711,29 +764,18 @@ export const GRADES: GradeLevel[] = [
     gradient: "from-violet-600 to-purple-700",
   }),
   buildGrade2Secondary(),
+  buildStudentDraftGrade("3-secondary"),
+  buildStudentDraftGrade("baccalaureate"),
 ];
 
-export const LESSONS_BY_GRADE: Record<GradeId, Lesson[]> = {
-  "6-primary": GRADES[0].subjects.flatMap((s) =>
-    s.trimesters.flatMap((t) => t.lessons)
-  ),
-  "8-basic": GRADES[1].subjects.flatMap((s) =>
-    s.trimesters.flatMap((t) => t.lessons)
-  ),
-  "1-secondary": GRADES[2].subjects.flatMap((s) =>
-    s.trimesters.flatMap((t) => t.lessons)
-  ),
-  "2-secondary": GRADES[3].subjects.flatMap((s) =>
-    s.trimesters.flatMap((t) => t.lessons)
-  ),
-};
+export const LESSONS_BY_GRADE: Record<GradeId, Lesson[]> = Object.fromEntries(
+  GRADES.map((grade) => [
+    grade.id,
+    grade.subjects.flatMap((subject) => subject.trimesters.flatMap((trimester) => trimester.lessons)),
+  ])
+);
 
-export const ALL_LESSONS: Lesson[] = [
-  ...LESSONS_BY_GRADE["6-primary"],
-  ...LESSONS_BY_GRADE["8-basic"],
-  ...LESSONS_BY_GRADE["1-secondary"],
-  ...LESSONS_BY_GRADE["2-secondary"],
-];
+export const ALL_LESSONS: Lesson[] = GRADES.flatMap((grade) => LESSONS_BY_GRADE[grade.id]);
 
 const RETIRED_IDS_BY_GRADE: Record<GradeId, Set<string>> = {
   "6-primary": new Set(
@@ -874,6 +916,9 @@ export function toTutorLessonPayload(lesson: {
   core_concepts?: string[];
   summary?: string;
   rules?: string[];
+  worked_example?: string;
+  practice?: { question: string; answer: string };
+  curriculum_status?: string;
 }) {
   return {
     id: lesson.id,
@@ -893,6 +938,9 @@ export function toTutorLessonPayload(lesson: {
     core_concepts: lesson.core_concepts,
     summary: lesson.summary,
     rules: lesson.rules,
+    example: lesson.worked_example,
+    practice: lesson.practice,
+    curriculum_status: lesson.curriculum_status,
   };
 }
 
@@ -1053,6 +1101,23 @@ export function applyPublicConfigToGrades(
             description: lvl.description || baseGrade?.description,
             gradient,
           })
+        : baseGrade && !overrideRaw
+        ? {
+            ...baseGrade,
+            subjects: baseGrade.subjects.map((subject) => ({
+              ...subject,
+              trimesters: subject.trimesters.map((trimester) => ({
+                ...trimester,
+                lessons: trimester.lessons.map((lesson) => ({ ...lesson })),
+              })),
+            })),
+            levelId: lvl.levelId,
+            name: lvl.name || baseGrade.name,
+            shortLabel: lvl.shortLabel || baseGrade.shortLabel,
+            badge: lvl.badge || baseGrade.badge,
+            description: lvl.description || baseGrade.description,
+            gradient,
+          }
         : buildGradeFromCorrige({
             id: lvl.id,
             levelId: lvl.levelId,

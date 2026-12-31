@@ -250,12 +250,13 @@ test("Visual blocks, catalog simulations, licensed photos, maps, and quick actio
   assert.ok(segs.some((s) => s.type === "visual" && s.value === '{"visual":"circuit"}'));
 });
 
-test("Curriculum JSON datasets (461 + 120 2ème secondaire lessons), overrides up to Baccalaureate, and validator", () => {
-  assert.equal(GRADES.length, 4);
-  const counts = GRADES.map((g) =>
+test("Curriculum datasets expose all 13 years, preserve active sources, and validate imports", () => {
+  assert.equal(GRADES.length, 13);
+  const countByGrade = Object.fromEntries(GRADES.map((g) => [g.id,
     g.subjects.reduce((s, sub) => s + sub.trimesters.reduce((t, tr) => t + tr.lessons.length, 0), 0)
-  );
-  assert.deepEqual(counts, [128, 184, 149, 120]);
+  ]));
+  assert.deepEqual([countByGrade["6-primary"], countByGrade["8-basic"], countByGrade["1-secondary"], countByGrade["2-secondary"]], [128, 184, 149, 120]);
+  assert.equal(Object.values(countByGrade).reduce((sum, count) => sum + count, 0) >= 2690, true);
 
   // All 3 *_corrige.json JSONs pass strict validator
   for (const raw of Object.values(RAW_CORRIGE_CURRICULA)) {
@@ -309,6 +310,26 @@ test("Curriculum JSON datasets (461 + 120 2ème secondaire lessons), overrides u
   assert.equal(emptyLookup.lesson, undefined);
   assert.equal(emptyLookup.grade?.id, "6-primary");
   assert.equal(emptyLookup.subject?.id, "math");
+});
+
+test("student draft lesson context is sent to the tutor as unapproved material", () => {
+  const prompt = buildSystemInstruction({
+    gradeId: "1-primary",
+    gradeName: "السنة الأولى ابتدائي",
+    subjectId: "arabic",
+    subjectName: "العربية",
+    lessonData: {
+      id: "draft-v4:1ere-primaire:ARAB:1",
+      title: "أنيسي في مدرستي",
+      curriculum_status: "student_visible_draft",
+      key_rule: "قاعدة تجريبية",
+      example: "مثال توضيحي",
+      practice: { question: "سؤال تدريب", answer: "جواب مسودة" },
+    },
+  });
+  assert.ok(prompt.includes("مسودة تعليمية غير معتمدة"));
+  assert.ok(prompt.includes("مثال توضيحي"));
+  assert.ok(prompt.includes("سؤال تدريب") && prompt.includes("جواب مسودة"));
 });
 
 test("2ème Secondaire curriculum: 5 tracks, 16 subjects (6+10), 120 unique lessons, directions & guidelines", () => {

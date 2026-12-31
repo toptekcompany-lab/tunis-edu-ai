@@ -155,7 +155,7 @@ export function buildReviewCatalog({includePhase4=true,includePhase5=includePhas
     assert(Array.isArray(content.core_concepts) && content.core_concepts.length && content.core_concepts.every(x=>typeof x==="string" && x.trim()),"Empty concepts "+referenceId);
     assert([content.key_rule,content.worked_example,content.practice?.question,content.practice?.answer].every(x=>typeof x==="string" && x.trim()),"Incomplete lesson "+referenceId);
     const level=grades.get(ref.doc.grade_id);
-    assert(level && !level.enabled,"Review must not overwrite enabled level "+referenceId);
+    assert(level,"Missing managed level "+referenceId);
     const language=content.teaching_language;
     const supplementaryTopic=content.source_origin==="independent_reference_supplement";
     assert(!supplementaryTopic || content.suggested_trimester===null,"Supplement cannot establish current trimester");

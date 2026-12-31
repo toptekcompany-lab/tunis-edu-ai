@@ -15,7 +15,7 @@ export function isCurriculumReviewPreview(value: unknown): boolean {
     Array.isArray(term?.subjects) && term.subjects.some((subject: { lessons?: unknown }) =>
       Array.isArray(subject?.lessons) && subject.lessons.some((lesson: { lesson_id?: unknown }) =>
         typeof lesson?.lesson_id === "string" &&
-        /^(draft-v[23]:|review-v3:)/.test(lesson.lesson_id)
+        /^(draft-v\d+:|review-v\d+:)/.test(lesson.lesson_id)
       )
     )
   );

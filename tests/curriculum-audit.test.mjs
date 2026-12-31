@@ -225,7 +225,7 @@ test("phase 2 classification mapping preserves the 12 original second-secondary 
 
 test("phase 3 expands all 58 second-primary math references without overwriting five original drafts", async () => {
   const {buildReviewCatalog}=await import("../scripts/curriculum-review.mjs");
-  const c=buildReviewCatalog();
+  const c=buildReviewCatalog({includePhase4:false});
   assert.equal(c.lessons.length,94);
   assert.equal(new Set(c.lessons.map(l=>l.lesson_id)).size,94);
   assert.equal(new Set(c.lessons.map(l=>l.reference_id)).size,94);
@@ -249,7 +249,7 @@ test("phase 3 expands all 58 second-primary math references without overwriting 
 
 test("phase 3 tests the actual runtime grade builder and tutor payload only for sourced trimester suggestions",async()=>{
   const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
-  const catalog=buildReviewCatalog(), results=buildPreviewPayloads(catalog);
+  const catalog=buildReviewCatalog({includePhase4:false}), results=buildPreviewPayloads(catalog);
   assert.deepEqual(results.map(r=>r.grade_id),["1-primary","2-primary","3-primary"]);
   const expected=catalog.lessons.filter(l=>l.suggested_trimester!==null);
   const actual=results.flatMap(r=>r.tutorLessons);
@@ -271,7 +271,7 @@ test("phase 3 tests the actual runtime grade builder and tutor payload only for 
 test("phase 3 preview marker and reserved IDs cannot be imported or activated via runtime overrides",async()=>{
   const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
   const {isCurriculumReviewPreview}=await import("../src/lib/curriculumPreviewGuard.ts");
-  const preview=buildPreviewPayloads(buildReviewCatalog())[1].raw;
+  const preview=buildPreviewPayloads(buildReviewCatalog({includePhase4:false}))[1].raw;
   assert.ok(isCurriculumReviewPreview(preview));
   assert.match(validateCurriculumJsonPayload(preview).error,/معاينة/);
   const withoutMarker=structuredClone(preview); delete withoutMarker.preview_only; delete withoutMarker.documentation;
@@ -294,7 +294,7 @@ test("phase 3 preview marker and reserved IDs cannot be imported or activated vi
 
 test("phase 3 offline renderer includes all lessons, exercises and evidence and escapes arbitrary lesson text",async()=>{
   const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
-  const c=buildReviewCatalog();
+  const c=buildReviewCatalog({includePhase4:false});
   const html=renderReviewHtml(c);
   assert.equal((html.match(/class="lesson"/g)||[]).length,94);
   assert.equal((html.match(/class="station"/g)||[]).length,6);
@@ -312,14 +312,14 @@ test("phase 3 offline renderer includes all lessons, exercises and evidence and 
 test("phase 3 executes the browser filter script against local DOM doubles",async()=>{
   const {runInNewContext}=await import("node:vm");
   const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
-  const catalog=buildReviewCatalog();
+  const catalog=buildReviewCatalog({includePhase4:false});
   const html=renderReviewHtml(catalog);
   const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
   const cards=catalog.lessons.map(l=>({
     textContent:l.title+" "+l.key_rule+" "+l.worked_example+" "+l.practice.question,
-    dataset:{grade:l.grade_id,period:String(l.historical_period??"none"),term:String(l.suggested_trimester??"none")},hidden:false
+    dataset:{grade:l.grade_id,subject:l.subject_code,period:String(l.historical_period??"none"),term:String(l.suggested_trimester??"none")},hidden:false
   }));
-  const ids=new Map(["search","grade","period","term","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
+  const ids=new Map(["search","grade","subject","period","term","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
   runInNewContext(script,{document:{getElementById:id=>ids.get(id),querySelectorAll:()=>cards}});
   const select=(id,value)=>{const el=ids.get(id);el.value=value;el.callback();};
   const shown=()=>cards.filter(c=>!c.hidden).length;
@@ -329,4 +329,64 @@ test("phase 3 executes the browser filter script against local DOM doubles",asyn
   select("search","not-a-real-title-2026");assert.equal(shown(),0);assert.equal(ids.get("empty").hidden,false);
   select("search","");select("period","");select("grade","baccalaureate");
   assert.equal(shown(),7); assert.equal(ids.get("stations").hidden,true);
+});
+
+test("phase 4 adds 173 indexed drafts and 12 distinct historical topics while preserving the complete phase 3 catalog",async()=>{
+  const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog(), old=buildReviewCatalog({includePhase4:false});
+  const doc=JSON.parse(fs.readFileSync("data/curriculum-drafts/primary-expansion-v4.json"));
+  assert.equal(doc.lessons.length,173);
+  assert.equal(doc.historical_topics.length,12);
+  assert.equal(validateCurriculumJsonPayload(doc).valid,false);
+  assert.equal(c.lessons.length,279);
+  assert.deepEqual(c.lessons.filter(l=>!l.lesson_id.startsWith("draft-v4:")),old.lessons);
+  for(const field of ["lesson_id","reference_id"]) assert.equal(new Set(c.lessons.map(l=>l[field])).size,279);
+  for(const g of ["1-primary","3-primary","5-primary"]){
+    const ref=JSON.parse(fs.readFileSync("data/curriculum-reference/"+g+".json"));
+    for(const sub of ref.sections[0].subjects.filter(s=>["ARAB","MATH","EVEIL"].includes(s.subject_code))){
+      const indexed=c.lessons.filter(l=>l.grade_id===g&&l.subject_code===sub.subject_code&&!l.historical_plan);
+      assert.deepEqual(indexed.map(l=>l.reference_id),sub.chapters.map(l=>l.reference_id));
+      assert.deepEqual(indexed.map(l=>l.title),sub.chapters.map(l=>l.title));
+    }
+  }
+  const historical=c.lessons.filter(l=>l.historical_plan);
+  assert.equal(historical.length,12);
+  assert.ok(historical.every(l=>l.grade_id==="1-primary" && l.subject_code==="EVEIL" && l.reference_source.role==="historical_reduced_program_mirrored_third_party" && l.reference_id.includes(":historical:")));
+  assert.equal(historical.filter(l=>l.historical_plan.conflict&&l.historical_plan.trimester===null).length,2);
+  assert.ok(c.lessons.every(l=>l.documented_trimester===null&&!l.publication_ready&&!l.content_verified&&!l.verified_for_2026_2027));
+  assert.ok(c.lessons.filter(l=>l.lesson_id.startsWith("draft-v4:")).every(l=>l.suggested_trimester===null));
+  assert.deepEqual(buildPreviewPayloads(c),buildPreviewPayloads(old));
+});
+
+test("phase 4 reserved IDs are rejected even without preview marker",async()=>{
+  const {isCurriculumReviewPreview}=await import("../src/lib/curriculumPreviewGuard.ts");
+  const raw=sample();
+  delete raw.documentation;
+  raw.trimesters[0].subjects[0].lessons[0].lesson_id="draft-v4:1ere-primaire:EVEIL:historical:1";
+  assert.ok(isCurriculumReviewPreview(raw));
+  assert.equal(validateCurriculumJsonPayload(raw).valid,false);
+  const config={active_curricula:[{level_id:raw.level_id,payload:raw}]};
+  assert.ok(!applyPublicConfigToGrades(config).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v4:")));
+});
+
+test("phase 4 offline subject filter distinguishes historical evidence and independent reading exercises",async()=>{
+  const {runInNewContext}=await import("node:vm");
+  const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
+  const catalog=buildReviewCatalog(), html=renderReviewHtml(catalog);
+  assert.equal((html.match(/class="lesson"/g)||[]).length,279);
+  assert.equal((html.match(/نشاط قراءة أو لغة أصلي مستقل/g)||[]).length,36);
+  assert.equal((html.match(/توزيع تاريخي متعارض/g)||[]).length,2);
+  assert.equal((html.match(/توزيع تاريخي مخفف – نسخة Classi.tn/g)||[]).length,12);
+  const cards=catalog.lessons.map(l=>({textContent:l.title,dataset:{grade:l.grade_id,subject:l.subject_code,period:String(l.historical_period??"none"),term:String(l.suggested_trimester??"none")},hidden:false}));
+  const ids=new Map(["search","grade","subject","period","term","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
+  runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>ids.get(id),querySelectorAll:()=>cards}});
+  const select=(id,value)=>{const el=ids.get(id);el.value=value;el.callback();};
+  const shown=()=>cards.filter(c=>!c.hidden).length;
+  select("grade","1-primary");select("subject","EVEIL");assert.equal(shown(),12);
+  select("grade","3-primary");assert.equal(shown(),8);
+  select("grade","5-primary");assert.equal(shown(),4);
+  select("subject","ARAB");assert.equal(shown(),38);
+  select("subject","MATH");assert.equal(shown(),37);
+  select("grade","2-primary");assert.equal(shown(),58);
+  select("subject","EVEIL");assert.equal(ids.get("stations").hidden,true);
 });

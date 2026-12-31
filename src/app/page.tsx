@@ -36,30 +36,7 @@ import {
 import { useGamification } from "@/lib/gamification";
 import { usePublicPlatformConfig } from "@/lib/subscription";
 
-const DRAFT_SECONDARY_TRACKS = [
-  { id: "eco", name: "اقتصاد وتصرف" },
-  { id: "info", name: "علوم الإعلامية" },
-  { id: "let", name: "آداب" },
-  { id: "math", name: "رياضيات" },
-  { id: "scexp", name: "علوم تجريبية" },
-  { id: "sport", name: "رياضة" },
-  { id: "tech", name: "علوم تقنية" },
-] as const;
-
-const DRAFT_TRACK_ONLY_SUBJECTS: Record<string, Record<string, string[]>> = {
-  "3-secondary": {
-    eco: ["review_eco", "management"],
-    info: ["review_algo", "review_sti"],
-    sport: ["biology"],
-    tech: ["technology"],
-  },
-  baccalaureate: {
-    eco: ["review_eco", "management"],
-    info: ["review_algo", "review_sti"],
-    sport: ["biology", "review_sportspec"],
-    tech: ["technology"],
-  },
-};
+import { getDraftTrackOptions, getDraftTrackSubjects } from "@/data/draftSecondaryTracks";
 
 export default function HomePage() {
   const { state, mounted, getLessonProgress } = useGamification();
@@ -98,22 +75,10 @@ export default function HomePage() {
     );
   }, [activeGrade, selectedTrackId]);
 
-  const draftTrackOptions = DRAFT_SECONDARY_TRACKS.filter((track) =>
-    activeGrade.subjects.some(
-      (subject) =>
-        subject.id.endsWith(`__${track.id}`) ||
-        DRAFT_TRACK_ONLY_SUBJECTS[activeGrade.id]?.[track.id]?.includes(subject.id)
-    )
-  );
-  const activeDraftTrack = draftTrackOptions.find(
-    (track) => track.id === selectedDraftTrackId
-  ) ?? draftTrackOptions[0];
-  const visibleGradeSubjects = activeGrade.id === "3-secondary" || activeGrade.id === "baccalaureate"
-    ? activeGrade.subjects.filter(
-        (subject) =>
-          subject.id.endsWith(`__${activeDraftTrack?.id}`) ||
-          DRAFT_TRACK_ONLY_SUBJECTS[activeGrade.id]?.[activeDraftTrack?.id ?? ""]?.includes(subject.id)
-      )
+  const draftTrackOptions = getDraftTrackOptions(activeGrade.id, activeGrade.subjects);
+  const activeDraftTrack = draftTrackOptions.find(track => track.id === selectedDraftTrackId) ?? draftTrackOptions[0];
+  const visibleGradeSubjects = activeDraftTrack
+    ? getDraftTrackSubjects(activeGrade.id, activeGrade.subjects, activeDraftTrack.id)
     : activeGrade.subjects;
 
   const totalGradeLessons = useMemo(
@@ -173,9 +138,7 @@ export default function HomePage() {
       availableGrades[0] ??
       GRADES[0];
     setSelectedGradeId(gradeId);
-    const firstDraftTrack = DRAFT_SECONDARY_TRACKS.find((track) =>
-      nextGrade.subjects.some((subject) => subject.id.endsWith(`__${track.id}`))
-    );
+    const firstDraftTrack = getDraftTrackOptions(nextGrade.id, nextGrade.subjects)[0];
     setSelectedDraftTrackId(firstDraftTrack?.id ?? "scexp");
     if (nextGrade.sec2Meta) {
       const defTrack = nextGrade.sec2Meta.tracks[0];
@@ -222,7 +185,7 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar activeGradeLabel={`${activeGrade.name} • ${activeGrade.documentation?.status === "student_visible_drafts" ? "الثلاثي غير مثبت" : "جميع الثلاثيات"}`} />
+      <Navbar activeGradeLabel={`${activeGrade.name} • ${activeGrade.documentation?.status === "student_visible_drafts" ? "توزيع استرشادي • قيد التثبت" : "جميع الثلاثيات"}`} />
 
       <main className="flex-1">
         {/* الترويسة + اختيار المستوى الدراسي */}

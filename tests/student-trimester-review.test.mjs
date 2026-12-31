@@ -80,3 +80,22 @@ test("secondary round reconciles all seven sections at both levels", () => {
   assert.equal(n,round.total);
   assert.equal(assigned,round.after);
 });
+
+import { getDraftTrackOptions, getDraftTrackSubjects } from "../src/data/draftSecondaryTracks.ts";
+test("all secondary curriculum subjects and lessons are reachable by exactly one track", () => {
+  const expected = { "3-secondary": 0, baccalaureate: 0 };
+  for (const level of runtime.levels.filter(l => Object.hasOwn(expected, l.id))) {
+    const subjects = [...new Map(level.trimesters.flatMap(term => term.subjects).map(s => [s.subject_id, { id: s.subject_id }])).values()];
+    const options = getDraftTrackOptions(level.id, subjects);
+    assert.equal(options.length, 7);
+    const shown = options.flatMap(track => getDraftTrackSubjects(level.id, subjects, track.id).map(s => s.id));
+    assert.equal(shown.length, subjects.length);
+    assert.equal(new Set(shown).size, subjects.length);
+    assert.deepEqual(new Set(shown), new Set(subjects.map(s => s.id)));
+    if (level.id === "baccalaureate") {
+      const sports = getDraftTrackSubjects(level.id, subjects, "sport").map(s => s.id);
+      for (const id of ["geography", "history", "biology", "review_sportspec"]) assert.ok(sports.includes(id));
+      assert.ok(getDraftTrackSubjects(level.id, subjects, "let").some(s => s.id === "islamic"));
+    }
+  }
+});

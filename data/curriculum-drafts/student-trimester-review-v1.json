@@ -334,6 +334,186 @@
       "label": "Devoirat — Bac sciences expérimentales, sujets du trimestre 3",
       "year": 2024,
       "type": "supporting_platform"
+    },
+    "mc3info": {
+      "url": "https://missioncarthage.tn/informatique/3eme-sciences-de-l-informatique/",
+      "label": "Mission Carthage — 3e sciences de l'informatique, répartition explicite",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "mc3sci": {
+      "url": "https://missioncarthage.tn/informatique/3eme-maths-sciences-technique/",
+      "label": "Mission Carthage — 3e maths, sciences, technique, répartition explicite",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "mc4info": {
+      "url": "https://missioncarthage.tn/informatique/bac-sciences-de-l-informatique/",
+      "label": "Mission Carthage — bac sciences de l'informatique, répartition explicite",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "mc4sci": {
+      "url": "https://missioncarthage.tn/informatique/bac-maths-sciences-technique/",
+      "label": "Mission Carthage — bac maths, sciences, technique, répartition explicite",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbfreco": {
+      "url": "https://www.reviserbac.tn/section/economie-gestion/francais/introduction/resumes",
+      "label": "ReviserBac — français bac economie-gestion, répartition explicite des modules par trimestre",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbfrinfo": {
+      "url": "https://www.reviserbac.tn/section/informatique/francais/introduction/resumes",
+      "label": "ReviserBac — français bac informatique, répartition explicite des modules par trimestre",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbfrmath": {
+      "url": "https://www.reviserbac.tn/section/mathematiques/francais/introduction/resumes",
+      "label": "ReviserBac — français bac mathematiques, répartition explicite des modules par trimestre",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbfrscexp": {
+      "url": "https://www.reviserbac.tn/section/sciences-experimentales/francais/introduction/resumes",
+      "label": "ReviserBac — français bac sciences-experimentales, répartition explicite des modules par trimestre",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbfrtech": {
+      "url": "https://www.reviserbac.tn/section/technique/francais/introduction/resumes",
+      "label": "ReviserBac — français bac technique, répartition explicite des modules par trimestre",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbfrlet": {
+      "url": "https://www.reviserbac.tn/section/lettre/francais/introduction/resumes",
+      "label": "ReviserBac — français bac lettre, répartition explicite des modules par trimestre",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbg4": {
+      "url": "https://www.reviserbac.tn/section/economie-gestion/gestion/introduction/resumes",
+      "label": "ReviserBac — Gestion bac, six chapitres et trois trimestres",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbe4": {
+      "url": "https://www.reviserbac.tn/section/economie-gestion/economie/introduction/resumes",
+      "label": "ReviserBac — Économie bac, huit chapitres par trimestre",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbphyinfo1": {
+      "url": "https://www.reviserbac.tn/devoirs/informatique/sciences-physiques/devoir-de-synthese-n1",
+      "label": "ReviserBac — sciences physiques bac info, DS1 et archives de lycées",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbphytech1": {
+      "url": "https://www.reviserbac.tn/devoirs/technique/sciences-physiques/devoir-de-synthese-n1/lycee-zahrouni-2016-2017",
+      "label": "ReviserBac — DS1 physique bac technique, Lycée Zahrouni",
+      "year": 2016,
+      "type": "supporting_platform"
+    },
+    "svt3math1": {
+      "url": "https://taalimtn.com/devoir-de-synthese-n1-svt-3eme-annee-secondaire/",
+      "label": "Taalim TN — DS1 SVT 3e Mathématiques, nutrition et régulation glycémie",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbsvtmath3": {
+      "url": "https://www.reviserbac.tn/section/mathematiques/svt/neurophysiologie/resumes",
+      "label": "ReviserBac — SVT bac math, réflexe moteur annoncé au troisième trimestre",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "rbphyexp1": {
+      "url": "https://www.reviserbac.tn/devoirs/sciences-experimentales/sciences-physiques/devoir-de-synthese-n1/devoir-2020-2021",
+      "label": "ReviserBac — DS1 bac sciences expérimentales",
+      "year": 2020,
+      "type": "supporting_platform"
+    },
+    "mg2324": {
+      "url": "https://fr.scribd.com/document/921414739/Repartition-Des-Programmes-de-Gestion-2023-2024",
+      "label": "Répartition de la charge horaire des programmes de gestion — document attribué au ministère, copie d'archive",
+      "year": 2023,
+      "type": "archived_ministry_mirror"
+    },
+    "sport3svt": {
+      "url": "https://fr.scribd.com/document/1041244806/Inbound-1130055646722431990",
+      "label": "Lycée 2 Mars 1934, Kef — 3e sport, DS3 biologie, mai 2026",
+      "year": 2026,
+      "type": "archived_school_exam"
+    },
+    "gobac3svt": {
+      "url": "https://gobac.tn/devoirs/3eme-secondaire/svt",
+      "label": "GoBac — sujets types 3e SVT par section et trimestre, non officiels",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "phy3exp1": {
+      "url": "https://www.devoir.tn/secondaire/Doc/3-%C3%A8me-ann%C3%A9es/Sciences-exp%C3%A9rimentales/Physique/Devoirs/Devoirs-de-synth%C3%A8se-n%C2%B01/devoir-de-synth%C3%A8se-n%C2%B01--2019-2020%5Blyc%C3%A9e-tataouine-2%5D.pdf",
+      "label": "Lycée Tataouine 2 — physique 3e sciences expérimentales DS1",
+      "year": 2019,
+      "type": "archived_school_exam"
+    },
+    "phy3tech1": {
+      "url": "https://www.devoir.tn/secondaire/Doc/3-%C3%A8me-ann%C3%A9es/Sciences-Techniques/Physique/Devoirs/Devoirs-de-synth%C3%A8se-n%C2%B01/devoir-de-synth%C3%A8se-n%C2%B01--2011-2012%28mohamed-mourad%29.pdf",
+      "label": "Devoir.tn — DS1 physique 3e sciences techniques",
+      "year": 2011,
+      "type": "archived_school_exam"
+    },
+    "svt4exp1": {
+      "url": "https://taalimtn.com/wp-content/uploads/2026/11/examen-01-devoir-synthese-svt-bac-sciences.pdf",
+      "label": "Taalim TN — sujet type DS1 SVT Bac Sciences exp., reproduction et génétique",
+      "year": 2025,
+      "type": "supporting_platform"
+    },
+    "svt3exp2": {
+      "url": "https://www.devoir.tn/secondaire/Doc/3-%C3%A8me-ann%C3%A9es/Sciences-exp%C3%A9rimentales/Sciences-SVT/Devoirs/Devoirs-de-synth%C3%A8se-n%C2%B02/devoir-de-synth%C3%A8se-n%C2%B02-avec-correction--2012-2013%28said-mounir%29%5Bmhamdia%5D.pdf",
+      "label": "Lycée M'hamdia — SVT 3e Sciences expérimentales DS2 (mars 2013)",
+      "year": 2013,
+      "type": "archived_school_exam"
+    },
+    "svt3exp2024": {
+      "url": "https://fr.scribd.com/document/1006037927/Devoir-de-Synthese-n2-3eme-Sc-Ex-2024",
+      "label": "DS2 3e sciences expérimentales 2024 — nutrition et digestion (copie)",
+      "year": 2024,
+      "type": "archived_school_exam"
+    },
+    "gobac4svt": {
+      "url": "https://gobac.tn/devoirs/4eme-bac/svt",
+      "label": "GoBac — sujets types SVT bac par section et trimestre (non officiels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "sport4exam23": {
+      "url": "https://www.ecoles.com.tn/sites/default/files/devoirs/files/bac-sport-2023-principale-biologiques.pdf",
+      "label": "Ministère — épreuve officielle sciences biologiques bac sport 2023, copie",
+      "year": 2023,
+      "type": "archived_ministry_exam"
+    },
+    "sport4exam22": {
+      "url": "https://www.ecoles.com.tn/sites/default/files/devoirs/files/concours_bac_2022_sport_sciences_biologique_session_controle.pdf",
+      "label": "Ministère — épreuve officielle sciences biologiques bac sport 2022, copie",
+      "year": 2022,
+      "type": "archived_ministry_exam"
+    },
+    "cnp3lettsvt": {
+      "url": "https://www.sigmaths.net/manuels/svt/svt_3L.pdf",
+      "label": "CNP — SVT 3e Lettres, manuel officiel archivé (sommaire p.95)",
+      "year": null,
+      "type": "archived_ministry_mirror"
+    },
+    "svt3exp2023": {
+      "url": "https://examanet.net/wp-admin/admin-post.php?_wpnonce=88573dad7d&action=exm_document_download&document_id=16851",
+      "label": "Lycée M.M. Bardo 2 — DC1 SVT 3e sciences expérimentales, 06/11/2023",
+      "year": 2023,
+      "type": "archived_school_exam"
     }
   },
   "assignments": {
@@ -6471,6 +6651,1661 @@
         "devoiratBacSciT3"
       ],
       "note": "محور وارد في عنوان فرض أو مراجعة للثلاثي؛ دليل تقييم تاريخي، لا يثبت تاريخ بدء التدريس أو حصرية الثلاثي ولا السنة الحالية."
+    },
+    "draft-v6:3eme-informatique:ALGO:supplement-v6:1": {
+      "level_id": "3-secondary",
+      "subject_id": "review_algo",
+      "title": "Tableaux à deux dimensions",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "mc3info"
+      ]
+    },
+    "draft-v6:3eme-informatique:ALGO:supplement-v6:3": {
+      "level_id": "3-secondary",
+      "subject_id": "review_algo",
+      "title": "Recherche séquentielle et dichotomique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc3info"
+      ]
+    },
+    "draft-v6:3eme-informatique:ALGO:supplement-v6:4": {
+      "level_id": "3-secondary",
+      "subject_id": "review_algo",
+      "title": "Algorithmes de tri",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc3info"
+      ]
+    },
+    "draft-v6:3eme-informatique:ALGO:supplement-v6:2": {
+      "level_id": "3-secondary",
+      "subject_id": "review_algo",
+      "title": "Enregistrements",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc3info"
+      ]
+    },
+    "draft-v6:3eme-informatique:ALGO:supplement-v6:5": {
+      "level_id": "3-secondary",
+      "subject_id": "review_algo",
+      "title": "Algorithmes arithmétiques",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc3info"
+      ]
+    },
+    "draft-v6:3eme-informatique:ALGO:supplement-v6:6": {
+      "level_id": "3-secondary",
+      "subject_id": "review_algo",
+      "title": "Approximation numérique",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "mc3info"
+      ]
+    },
+    "draft-v6:3eme-informatique:ALGO:supplement-v6:7": {
+      "level_id": "3-secondary",
+      "subject_id": "review_algo",
+      "title": "Interface graphique et événements",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "mc3info"
+      ]
+    },
+    "draft-v8:3eme-mathematiques:INFO:supplement-v8:1": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__math",
+      "title": "Chaînes : extraire et supprimer une partie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:1": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__scexp",
+      "title": "Chaînes : extraire et supprimer une partie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-techniques:INFO:supplement-v8:1": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__tech",
+      "title": "Chaînes : extraire et supprimer une partie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-mathematiques:INFO:supplement-v8:3": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__math",
+      "title": "Choix multiples et boucles conditionnelles",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "mc3sci"
+      ],
+      "note": "Les structures de contrôle sont étudiées au T1; choix multiples (Selon) aussi en devoir au T2."
+    },
+    "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:3": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__scexp",
+      "title": "Choix multiples et boucles conditionnelles",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "mc3sci"
+      ],
+      "note": "Les structures de contrôle sont étudiées au T1; choix multiples (Selon) aussi en devoir au T2."
+    },
+    "draft-v8:3eme-techniques:INFO:supplement-v8:3": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__tech",
+      "title": "Choix multiples et boucles conditionnelles",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "mc3sci"
+      ],
+      "note": "Les structures de contrôle sont étudiées au T1; choix multiples (Selon) aussi en devoir au T2."
+    },
+    "draft-v8:3eme-mathematiques:INFO:supplement-v8:2": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__math",
+      "title": "Parcours d'un tableau à une dimension",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-mathematiques:INFO:supplement-v8:5": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__math",
+      "title": "Fonctions, procédures et portée",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:2": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__scexp",
+      "title": "Parcours d'un tableau à une dimension",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:5": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__scexp",
+      "title": "Fonctions, procédures et portée",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-techniques:INFO:supplement-v8:2": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__tech",
+      "title": "Parcours d'un tableau à une dimension",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-techniques:INFO:supplement-v8:5": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__tech",
+      "title": "Fonctions, procédures et portée",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-mathematiques:INFO:supplement-v8:7": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__math",
+      "title": "Nombres premiers et facteurs",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:7": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__scexp",
+      "title": "Nombres premiers et facteurs",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v8:3eme-techniques:INFO:supplement-v8:7": {
+      "level_id": "3-secondary",
+      "subject_id": "informatics__tech",
+      "title": "Nombres premiers et facteurs",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "mc3sci"
+      ]
+    },
+    "draft-v6:bac-informatique:ALGO:supplement-v6:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_algo",
+      "title": "Algorithmes de tri",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4info"
+      ]
+    },
+    "draft-v6:bac-informatique:ALGO:supplement-v6:8": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_algo",
+      "title": "Fichiers et traitements de données",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4info"
+      ]
+    },
+    "draft-v6:bac-informatique:ALGO:supplement-v6:9": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_algo",
+      "title": "Récursivité simple",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4info"
+      ]
+    },
+    "draft-v6:bac-informatique:ALGO:supplement-v6:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_algo",
+      "title": "Algorithmes arithmétiques",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc4info"
+      ]
+    },
+    "draft-v6:bac-informatique:ALGO:supplement-v6:10": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_algo",
+      "title": "Algorithmes récurrents",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc4info"
+      ]
+    },
+    "draft-v11:bac-informatique:ALGO:supplement-v11:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_algo",
+      "title": "Conversions entre bases de numération",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc4info"
+      ]
+    },
+    "draft-v6:bac-informatique:ALGO:supplement-v6:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_algo",
+      "title": "Approximation numérique",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "mc4info"
+      ]
+    },
+    "draft-v6:bac-informatique:ALGO:supplement-v6:7": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_algo",
+      "title": "Interface graphique et événements",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "mc4info"
+      ]
+    },
+    "draft-v8:bac-mathematiques:INFO:supplement-v8:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__math",
+      "title": "Traitement d'un tableau par sous-programmes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-mathematiques:INFO:supplement-v8:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__math",
+      "title": "Tri par sélection",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-mathematiques:INFO:supplement-v8:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__math",
+      "title": "Tri par insertion",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__scexp",
+      "title": "Traitement d'un tableau par sous-programmes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__scexp",
+      "title": "Tri par sélection",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__scexp",
+      "title": "Tri par insertion",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-techniques:INFO:supplement-v8:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__tech",
+      "title": "Traitement d'un tableau par sous-programmes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-techniques:INFO:supplement-v8:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__tech",
+      "title": "Tri par sélection",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-techniques:INFO:supplement-v8:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__tech",
+      "title": "Tri par insertion",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-mathematiques:INFO:supplement-v8:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__math",
+      "title": "Recherche dichotomique",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__scexp",
+      "title": "Recherche dichotomique",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-techniques:INFO:supplement-v8:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__tech",
+      "title": "Recherche dichotomique",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-mathematiques:INFO:supplement-v8:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__math",
+      "title": "Petite interface graphique avec PyQt5",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__scexp",
+      "title": "Petite interface graphique avec PyQt5",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v8:bac-techniques:INFO:supplement-v8:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "informatics__tech",
+      "title": "Petite interface graphique avec PyQt5",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mc4sci"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:FRAN:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__eco",
+      "title": "Souvenirs et nostalgie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfreco"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:FRAN:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__eco",
+      "title": "Histoires d'amour",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfreco"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:FRAN:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__eco",
+      "title": "Liberté, j'écris ton nom...",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbfreco"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:FRAN:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__eco",
+      "title": "Guerre et Paix",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfreco"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:FRAN:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__eco",
+      "title": "L'Homme et la Science",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfreco"
+      ]
+    },
+    "draft-v6:bac-informatique:FRAN:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__info",
+      "title": "Souvenirs et nostalgie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfrinfo"
+      ]
+    },
+    "draft-v6:bac-informatique:FRAN:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__info",
+      "title": "Histoires d'amour",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfrinfo"
+      ]
+    },
+    "draft-v6:bac-informatique:FRAN:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__info",
+      "title": "Liberté, j'écris ton nom...",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbfrinfo"
+      ]
+    },
+    "draft-v6:bac-informatique:FRAN:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__info",
+      "title": "Guerre et Paix",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfrinfo"
+      ]
+    },
+    "draft-v6:bac-informatique:FRAN:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__info",
+      "title": "L'Homme et la Science",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfrinfo"
+      ]
+    },
+    "draft-v6:bac-mathematiques:FRAN:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__math",
+      "title": "Souvenirs et nostalgie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfrmath"
+      ]
+    },
+    "draft-v6:bac-mathematiques:FRAN:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__math",
+      "title": "Histoires d'amour",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfrmath"
+      ]
+    },
+    "draft-v6:bac-mathematiques:FRAN:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__math",
+      "title": "Liberté, j'écris ton nom...",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbfrmath"
+      ]
+    },
+    "draft-v6:bac-mathematiques:FRAN:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__math",
+      "title": "Guerre et Paix",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfrmath"
+      ]
+    },
+    "draft-v6:bac-mathematiques:FRAN:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__math",
+      "title": "L'Homme et la Science",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfrmath"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:FRAN:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__scexp",
+      "title": "Souvenirs et nostalgie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfrscexp"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:FRAN:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__scexp",
+      "title": "Histoires d'amour",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfrscexp"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:FRAN:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__scexp",
+      "title": "Liberté, j'écris ton nom...",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbfrscexp"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:FRAN:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__scexp",
+      "title": "Guerre et Paix",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfrscexp"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:FRAN:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__scexp",
+      "title": "L'Homme et la Science",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfrscexp"
+      ]
+    },
+    "draft-v6:bac-techniques:FRAN:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__tech",
+      "title": "Souvenirs et nostalgie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfrtech"
+      ]
+    },
+    "draft-v6:bac-techniques:FRAN:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__tech",
+      "title": "Histoires d'amour",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfrtech"
+      ]
+    },
+    "draft-v6:bac-techniques:FRAN:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__tech",
+      "title": "Liberté, j'écris ton nom...",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbfrtech"
+      ]
+    },
+    "draft-v6:bac-techniques:FRAN:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__tech",
+      "title": "Guerre et Paix",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfrtech"
+      ]
+    },
+    "draft-v6:bac-techniques:FRAN:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__tech",
+      "title": "L'Homme et la Science",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfrtech"
+      ]
+    },
+    "draft-v6:bac-lettres:FRAN:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__let",
+      "title": "Partage",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfrlet"
+      ]
+    },
+    "draft-v6:bac-lettres:FRAN:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__let",
+      "title": "L'engagement en littérature",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbfrlet"
+      ]
+    },
+    "draft-v6:bac-lettres:FRAN:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__let",
+      "title": "L'appel de la modernité",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbfrlet"
+      ]
+    },
+    "draft-v6:bac-lettres:FRAN:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__let",
+      "title": "À la lumière de la raison",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfrlet"
+      ]
+    },
+    "draft-v6:bac-lettres:FRAN:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "french__let",
+      "title": "Poésies",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbfrlet"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:GEST:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "management",
+      "title": "Module évaluation-consolidation",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbg4"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:GEST:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "management",
+      "title": "Gestion de la production",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbg4"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:GEST:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "management",
+      "title": "Gestion commerciale",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbg4"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:GEST:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "management",
+      "title": "Gestion des ressources humaines",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbg4"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:GEST:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "management",
+      "title": "Gestion financière",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbg4"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:ECO:supplement-v6:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_eco",
+      "title": "Choix et équilibre du consommateur",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbe4"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:ECO:supplement-v6:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_eco",
+      "title": "Choix et équilibre du producteur",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbe4"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:ECO:supplement-v6:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_eco",
+      "title": "Croissance économique et PIB réel",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbe4"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:ECO:supplement-v6:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_eco",
+      "title": "Déséquilibres macroéconomiques et rôle de l'État",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbe4"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:ECO:supplement-v6:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_eco",
+      "title": "Développement humain et durabilité",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbe4"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:ECO:supplement-v6:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "review_eco",
+      "title": "Facteurs de la croissance",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "rbe4"
+      ]
+    },
+    "draft-v6:bac-informatique:PHYS:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__info",
+      "title": "Le condensateur ; le dipôle RC",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphyinfo1"
+      ],
+      "note": "Sujet de synthèse du T1; atteste l'étude au plus tard à la fin du T1, sans exclure sa révision ultérieure."
+    },
+    "draft-v6:bac-informatique:PHYS:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__info",
+      "title": "La bobine ; le dipôle RL",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphyinfo1"
+      ],
+      "note": "Sujet de synthèse du T1; atteste l'étude au plus tard à la fin du T1, sans exclure sa révision ultérieure."
+    },
+    "draft-v6:bac-informatique:PHYS:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__info",
+      "title": "Oscillations électriques libres",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphyinfo1"
+      ],
+      "note": "Sujet de synthèse du T1; atteste l'étude au plus tard à la fin du T1, sans exclure sa révision ultérieure."
+    },
+    "draft-v6:bac-informatique:PHYS:15": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__info",
+      "title": "Détermination d'une quantité de matière par mesure d'une grandeur physique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphyinfo1"
+      ],
+      "note": "Sujet de synthèse du T1; atteste l'étude au plus tard à la fin du T1, sans exclure sa révision ultérieure."
+    },
+    "draft-v6:bac-techniques:PHYS:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__tech",
+      "title": "Le condensateur ; le dipôle RC",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphytech1"
+      ],
+      "note": "Thèmes attestés dans un devoir du T1 (2016–2017), pas une répartition officielle 2026–2027."
+    },
+    "draft-v6:bac-techniques:PHYS:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__tech",
+      "title": "La bobine ; le dipôle RL",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphytech1"
+      ],
+      "note": "Thèmes attestés dans un devoir du T1 (2016–2017), pas une répartition officielle 2026–2027."
+    },
+    "draft-v6:bac-techniques:PHYS:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__tech",
+      "title": "Oscillations électriques libres",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphytech1"
+      ],
+      "note": "Thèmes attestés dans un devoir du T1 (2016–2017), pas une répartition officielle 2026–2027."
+    },
+    "draft-v6:bac-techniques:PHYS:10": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__tech",
+      "title": "Notion d'équilibre chimique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphytech1"
+      ],
+      "note": "Thèmes attestés dans un devoir du T1 (2016–2017), pas une répartition officielle 2026–2027."
+    },
+    "draft-v6:bac-techniques:PHYS:11": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__tech",
+      "title": "Loi d'action de masse - Conditions d'évolution spontanée",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphytech1"
+      ],
+      "note": "Thèmes attestés dans un devoir du T1 (2016–2017), pas une répartition officielle 2026–2027."
+    },
+    "draft-v6:bac-techniques:PHYS:12": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__tech",
+      "title": "Déplacement des équilibres chimiques - Loi de modération",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphytech1"
+      ],
+      "note": "Thèmes attestés dans un devoir du T1 (2016–2017), pas une répartition officielle 2026–2027."
+    },
+    "draft-v6:3eme-mathematiques:SVT:2": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__math",
+      "title": "Les besoins nutritionnels de l'Homme",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "svt3math1"
+      ],
+      "note": "Notions effectivement évaluées en DS1."
+    },
+    "draft-v6:3eme-mathematiques:SVT:3": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__math",
+      "title": "La ration alimentaire équilibrée",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "svt3math1"
+      ],
+      "note": "Notions effectivement évaluées en DS1."
+    },
+    "draft-v6:3eme-mathematiques:SVT:5": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__math",
+      "title": "La régulation de la glycémie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "svt3math1"
+      ],
+      "note": "Notions effectivement évaluées en DS1."
+    },
+    "draft-v6:bac-mathematiques:SVT:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "svt__math",
+      "title": "L'activité réflexe",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "rbsvtmath3"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:PHYS:15": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__scexp",
+      "title": "Notion d'équilibre chimique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphyexp1"
+      ],
+      "note": "Devoir de synthèse T1 en 2020–2021; répartition historique non certifiée pour 2026–2027."
+    },
+    "draft-v6:bac-sciences-experimentales:PHYS:20": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__scexp",
+      "title": "Variation du pH au cours d'une réaction entre un acide et une base",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "rbphyexp1"
+      ],
+      "note": "Devoir de synthèse T1 en 2020–2021; répartition historique non certifiée pour 2026–2027."
+    },
+    "draft-v6:3eme-economie-gestion:GEST:1": {
+      "level_id": "3-secondary",
+      "subject_id": "management",
+      "title": "Module évaluation consolidation",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mg2324"
+      ]
+    },
+    "draft-v2:3eme-economie-gestion:GEST:2": {
+      "level_id": "3-secondary",
+      "subject_id": "management",
+      "title": "La fonction approvisionnement",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mg2324"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:GEST:3": {
+      "level_id": "3-secondary",
+      "subject_id": "management",
+      "title": "La fonction production",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mg2324"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:GEST:6": {
+      "level_id": "3-secondary",
+      "subject_id": "management",
+      "title": "La fonction financière",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "mg2324"
+      ],
+      "note": "Les moyens et besoins de financement au T2, calculs financiers et équilibre au T3."
+    },
+    "draft-v2:3eme-sport:BIO:1": {
+      "level_id": "3-secondary",
+      "subject_id": "biology",
+      "title": "Le milieu intérieur et ses caractéristiques",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "gobac3svt",
+        "sport3svt"
+      ],
+      "note": "GoBac prévoit ces notions au T2; le DS3 du Kef les évalue également. Les sujets ne prouvent pas une affectation exclusive."
+    },
+    "draft-v6:3eme-sport:BIO:2": {
+      "level_id": "3-secondary",
+      "subject_id": "biology",
+      "title": "Le rôle du néphron dans la régulation de l'équilibre hydrominéral",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "gobac3svt",
+        "sport3svt"
+      ],
+      "note": "GoBac prévoit ces notions au T2; le DS3 du Kef les évalue également. Les sujets ne prouvent pas une affectation exclusive."
+    },
+    "draft-v6:3eme-sciences-experimentales:PHYS:2": {
+      "level_id": "3-secondary",
+      "subject_id": "physics__scexp",
+      "title": "Interaction magnétique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "phy3exp1"
+      ],
+      "note": "Notions évaluées au T1 dans le DS1 de 2019–20."
+    },
+    "draft-v6:3eme-sciences-experimentales:PHYS:3": {
+      "level_id": "3-secondary",
+      "subject_id": "physics__scexp",
+      "title": "Interaction gravitationnelle",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "phy3exp1"
+      ],
+      "note": "Notions évaluées au T1 dans le DS1 de 2019–20."
+    },
+    "draft-v6:3eme-sciences-experimentales:PHYS:14": {
+      "level_id": "3-secondary",
+      "subject_id": "physics__scexp",
+      "title": "Les acides et les bases de Bronsted",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "phy3exp1"
+      ],
+      "note": "Notions évaluées au T1 dans le DS1 de 2019–20."
+    },
+    "draft-v6:3eme-sciences-experimentales:PHYS:15": {
+      "level_id": "3-secondary",
+      "subject_id": "physics__scexp",
+      "title": "Les couples acide base et les réactions acide base",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "phy3exp1"
+      ],
+      "note": "Notions évaluées au T1 dans le DS1 de 2019–20."
+    },
+    "draft-v6:3eme-sciences-experimentales:PHYS:16": {
+      "level_id": "3-secondary",
+      "subject_id": "physics__scexp",
+      "title": "Analyse des composés organiques",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "phy3exp1"
+      ],
+      "note": "Notions évaluées au T1 dans le DS1 de 2019–20."
+    },
+    "draft-v6:3eme-techniques:PHYS:4": {
+      "level_id": "3-secondary",
+      "subject_id": "physics__tech",
+      "title": "Champ magnétique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "phy3tech1"
+      ],
+      "note": "Notions évaluées au T1, devoir 2011–12."
+    },
+    "draft-v6:3eme-techniques:PHYS:5": {
+      "level_id": "3-secondary",
+      "subject_id": "physics__tech",
+      "title": "Force de Laplace",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "phy3tech1"
+      ],
+      "note": "Notions évaluées au T1, devoir 2011–12."
+    },
+    "draft-v6:3eme-techniques:PHYS:6": {
+      "level_id": "3-secondary",
+      "subject_id": "physics__tech",
+      "title": "Etude cinématique d'un solide en translation",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "phy3tech1"
+      ],
+      "note": "Notions évaluées au T1, devoir 2011–12."
+    },
+    "draft-v6:3eme-techniques:PHYS:14": {
+      "level_id": "3-secondary",
+      "subject_id": "physics__tech",
+      "title": "Phénomène d'oxydoréduction",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "phy3tech1"
+      ],
+      "note": "Notions évaluées au T1, devoir 2011–12."
+    },
+    "draft-v6:3eme-techniques:PHYS:16": {
+      "level_id": "3-secondary",
+      "subject_id": "physics__tech",
+      "title": "Etude de quelques réactions d'oxydoréduction",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "phy3tech1"
+      ],
+      "note": "Notions évaluées au T1, devoir 2011–12."
+    },
+    "draft-v6:bac-sciences-experimentales:SVT:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "svt__scexp",
+      "title": "La fonction reproductrice chez l'homme",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "svt4exp1"
+      ],
+      "note": "Sujet type de synthèse du T1; non officiel."
+    },
+    "draft-v6:bac-sciences-experimentales:SVT:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "svt__scexp",
+      "title": "La fonction reproductrice chez la femme",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "svt4exp1"
+      ],
+      "note": "Sujet type de synthèse du T1; non officiel."
+    },
+    "draft-v6:bac-sciences-experimentales:SVT:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "svt__scexp",
+      "title": "La procréation",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "svt4exp1"
+      ],
+      "note": "Sujet type de synthèse du T1; non officiel."
+    },
+    "draft-v2:bac-sciences-experimentales:SVT:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "svt__scexp",
+      "title": "Le brassage de l'information génétique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "svt4exp1"
+      ],
+      "note": "Sujet type de synthèse du T1; non officiel."
+    },
+    "draft-v6:3eme-sciences-experimentales:SVT:9": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__scexp",
+      "title": "La régulation de la glycémie",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "svt3exp2"
+      ],
+      "note": "Notion évaluée au T2; la date d'introduction varie."
+    },
+    "draft-v6:3eme-sciences-experimentales:SVT:2": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__scexp",
+      "title": "Les besoins nutritionnels de l'Homme",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "svt3exp2024",
+        "gobac3svt"
+      ],
+      "note": "DS2 et sujet type T2 concordants."
+    },
+    "draft-v2:3eme-sciences-experimentales:SVT:3": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__scexp",
+      "title": "Des aliments aux nutriments : la digestion",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "svt3exp2024",
+        "gobac3svt"
+      ],
+      "note": "DS2 et sujet type T2 concordants."
+    },
+    "draft-v6:bac-sport:BIO:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "biology",
+      "title": "La fonction reproductrice chez l'homme",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "gobac4svt",
+        "sport4exam23",
+        "sport4exam22"
+      ],
+      "note": "Placement proposé d'après les sujets types GoBac par trimestre; les annales officielles 2022/2023 confirment le thème dans cette section, pas sa répartition trimestrielle."
+    },
+    "draft-v6:bac-sport:BIO:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "biology",
+      "title": "La fonction reproductrice chez la femme",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "gobac4svt",
+        "sport4exam23",
+        "sport4exam22"
+      ],
+      "note": "Placement proposé d'après les sujets types GoBac par trimestre; les annales officielles 2022/2023 confirment le thème dans cette section, pas sa répartition trimestrielle."
+    },
+    "draft-v6:bac-sport:BIO:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "biology",
+      "title": "La procréation",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "gobac4svt",
+        "sport4exam23",
+        "sport4exam22"
+      ],
+      "note": "Placement proposé d'après les sujets types GoBac par trimestre; les annales officielles 2022/2023 confirment le thème dans cette section, pas sa répartition trimestrielle."
+    },
+    "draft-v6:bac-sport:BIO:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "biology",
+      "title": "Transmission des caractères héréditaires",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "gobac4svt",
+        "sport4exam23",
+        "sport4exam22"
+      ],
+      "note": "Placement proposé d'après les sujets types GoBac par trimestre; les annales officielles 2022/2023 confirment le thème dans cette section, pas sa répartition trimestrielle."
+    },
+    "draft-v6:bac-sport:BIO:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "biology",
+      "title": "Le tissu nerveux",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "gobac4svt",
+        "sport4exam23",
+        "sport4exam22"
+      ],
+      "note": "Placement proposé d'après les sujets types GoBac par trimestre; les annales officielles 2022/2023 confirment le thème dans cette section, pas sa répartition trimestrielle."
+    },
+    "draft-v6:bac-sport:BIO:9": {
+      "level_id": "baccalaureate",
+      "subject_id": "biology",
+      "title": "Le muscle squelettique",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "gobac4svt",
+        "sport4exam23",
+        "sport4exam22"
+      ],
+      "note": "Placement proposé d'après les sujets types GoBac par trimestre; les annales officielles 2022/2023 confirment le thème dans cette section, pas sa répartition trimestrielle."
+    },
+    "draft-v6:bac-sport:BIO:10": {
+      "level_id": "baccalaureate",
+      "subject_id": "biology",
+      "title": "La régulation de la pression artérielle",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "gobac4svt",
+        "sport4exam23",
+        "sport4exam22"
+      ],
+      "note": "Placement proposé d'après les sujets types GoBac par trimestre; les annales officielles 2022/2023 confirment le thème dans cette section, pas sa répartition trimestrielle."
+    },
+    "draft-v6:3eme-lettres:SVT:1": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__let",
+      "title": "La cellule, unité de structure des êtres vivants",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "cnp3lettsvt",
+        "gobac3svt"
+      ],
+      "note": "Le manuel du CNP confirme le thème annuel; les sujets types GoBac indiquent le trimestre proposé, pas une répartition ministérielle 2026–2027."
+    },
+    "draft-v6:3eme-lettres:SVT:2": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__let",
+      "title": "La mitose, mécanisme de reproduction conforme",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "cnp3lettsvt",
+        "gobac3svt"
+      ],
+      "note": "Le manuel du CNP confirme le thème annuel; les sujets types GoBac indiquent le trimestre proposé, pas une répartition ministérielle 2026–2027."
+    },
+    "draft-v6:3eme-lettres:SVT:3": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__let",
+      "title": "Les caractères héréditaires : espèce, lignée, individu",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "cnp3lettsvt",
+        "gobac3svt"
+      ],
+      "note": "Le manuel du CNP confirme le thème annuel; les sujets types GoBac indiquent le trimestre proposé, pas une répartition ministérielle 2026–2027."
+    },
+    "draft-v6:3eme-lettres:SVT:4": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__let",
+      "title": "L'information génétique : sa nature et sa structure",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "cnp3lettsvt",
+        "gobac3svt"
+      ],
+      "note": "Le manuel du CNP confirme le thème annuel; les sujets types GoBac indiquent le trimestre proposé, pas une répartition ministérielle 2026–2027."
+    },
+    "draft-v6:3eme-lettres:SVT:5": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__let",
+      "title": "Origine de la diversité génétique : mutation et reproduction sexuée",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "cnp3lettsvt",
+        "gobac3svt"
+      ],
+      "note": "Le manuel du CNP confirme le thème annuel; les sujets types GoBac indiquent le trimestre proposé, pas une répartition ministérielle 2026–2027."
+    },
+    "draft-v6:3eme-lettres:SVT:6": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__let",
+      "title": "Mécanisme de la transmission des caractères héréditaires chez l'espèce humaine",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "cnp3lettsvt",
+        "gobac3svt"
+      ],
+      "note": "Le manuel du CNP confirme le thème annuel; les sujets types GoBac indiquent le trimestre proposé, pas une répartition ministérielle 2026–2027."
+    },
+    "draft-v6:3eme-lettres:SVT:7": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__let",
+      "title": "La prévention des maladies héréditaires",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "cnp3lettsvt",
+        "gobac3svt"
+      ],
+      "note": "Le manuel du CNP confirme le thème annuel; les sujets types GoBac indiquent le trimestre proposé, pas une répartition ministérielle 2026–2027."
+    },
+    "draft-v6:3eme-sciences-experimentales:SVT:10": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__scexp",
+      "title": "L'information génétique : des caractères aux gènes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "svt3exp2023",
+        "gobac3svt"
+      ],
+      "note": "DC1 de novembre 2023 et sujets types GoBac concordants."
+    },
+    "draft-v6:3eme-sciences-experimentales:SVT:11": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__scexp",
+      "title": "L'information génétique : mécanisme de l'expression",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "svt3exp2023",
+        "gobac3svt"
+      ],
+      "note": "DC1 de novembre 2023 et sujets types GoBac concordants."
+    },
+    "draft-v6:3eme-sciences-experimentales:SVT:12": {
+      "level_id": "3-secondary",
+      "subject_id": "svt__scexp",
+      "title": "L'information génétique : ses manipulations en génie génétique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "svt3exp2023",
+        "gobac3svt"
+      ],
+      "note": "DC1 de novembre 2023 et sujets types GoBac concordants."
     }
   }
 }

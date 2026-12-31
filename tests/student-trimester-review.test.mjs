@@ -46,3 +46,37 @@ test("round two audit reconciles all remaining lessons without hiding them", () 
   assert.equal(Object.keys(audit.existing).length, 5);
   assert.equal(audit.official_current_year_verified, false);
 });
+
+test("secondary round reconciles all seven sections at both levels", () => {
+  const audit = JSON.parse(fs.readFileSync(new URL("../data/curriculum-drafts/existing-trimester-audit-2026-12-31.json", import.meta.url), "utf8"));
+  const round = audit.secondary_round3;
+  const special = {management:"eco",review_eco:"eco",review_algo:"info",review_sti:"info",technology:"tech",biology:"sport",review_sportspec:"sport",geography:"sport",history:"sport",islamic:"let"};
+  const sections = ["eco","info","let","math","scexp","sport","tech"];
+  assert.equal(round.total,1863);
+  assert.equal(round.before,204);
+  assert.equal(round.added,142);
+  assert.equal(round.after,346);
+  assert.equal(round.pending,1517);
+  let n = 0, assigned = 0;
+  for (const level of ["3-secondary","baccalaureate"]) {
+    assert.deepEqual(Object.keys(round.by_branch[level]).sort(), sections.slice().sort());
+    for (const section of sections) {
+      const group = round.by_branch[level][section];
+      const records = entries.filter(r => r.level.id === level && (r.subject.subject_id.split("__")[1] || special[r.subject.subject_id]) === section);
+      assert.equal(group.total, records.length);
+      assert.equal(group.after, records.filter(r=>r.term.trimester_number>0).length);
+      assert.equal(group.pending, records.filter(r=>r.term.trimester_number===0).length);
+      assert.equal(group.after, group.before + group.added);
+      assert.ok(group.added>0, "No new reviewed records for "+level+" "+section);
+      for (const [subject, stats] of Object.entries(group.by_subject)) {
+        const sr=records.filter(r=>r.subject.subject_id===subject);
+        assert.equal(stats.total,sr.length);
+        assert.equal(stats.assigned,sr.filter(r=>r.term.trimester_number>0).length);
+        assert.equal(stats.pending,sr.filter(r=>r.term.trimester_number===0).length);
+      }
+      n+=group.total; assigned+=group.after;
+    }
+  }
+  assert.equal(n,round.total);
+  assert.equal(assigned,round.after);
+});

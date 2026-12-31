@@ -7,8 +7,8 @@
   "drafts": {
     "total": 2483,
     "before": 389,
-    "after": 548,
-    "pending": 1935,
+    "after": 690,
+    "pending": 1793,
     "by_level": {
       "1-primary": {
         "total": 79,
@@ -422,9 +422,9 @@
       "3-secondary": {
         "total": 994,
         "before": 103,
-        "new": 2,
-        "after": 105,
-        "pending": 889,
+        "new": 56,
+        "after": 159,
+        "pending": 835,
         "by_subject": {
           "review_allem__eco": {
             "total": 6,
@@ -478,8 +478,8 @@
           },
           "management": {
             "total": 6,
-            "assigned": 2,
-            "pending": 4
+            "assigned": 6,
+            "pending": 0
           },
           "history__eco": {
             "total": 5,
@@ -518,8 +518,8 @@
           },
           "review_algo": {
             "total": 7,
-            "assigned": 0,
-            "pending": 7
+            "assigned": 7,
+            "pending": 0
           },
           "review_allem__info": {
             "total": 6,
@@ -698,8 +698,8 @@
           },
           "svt__let": {
             "total": 7,
-            "assigned": 0,
-            "pending": 7
+            "assigned": 7,
+            "pending": 0
           },
           "review_allem__math": {
             "total": 6,
@@ -753,8 +753,8 @@
           },
           "informatics__math": {
             "total": 7,
-            "assigned": 0,
-            "pending": 7
+            "assigned": 5,
+            "pending": 2
           },
           "islamic__math": {
             "total": 3,
@@ -798,8 +798,8 @@
           },
           "svt__math": {
             "total": 9,
-            "assigned": 0,
-            "pending": 9
+            "assigned": 3,
+            "pending": 6
           },
           "review_allem__scexp": {
             "total": 6,
@@ -853,8 +853,8 @@
           },
           "informatics__scexp": {
             "total": 7,
-            "assigned": 0,
-            "pending": 7
+            "assigned": 5,
+            "pending": 2
           },
           "islamic__scexp": {
             "total": 3,
@@ -878,8 +878,8 @@
           },
           "physics__scexp": {
             "total": 24,
-            "assigned": 0,
-            "pending": 24
+            "assigned": 5,
+            "pending": 19
           },
           "review_port__scexp": {
             "total": 4,
@@ -893,8 +893,8 @@
           },
           "svt__scexp": {
             "total": 17,
-            "assigned": 0,
-            "pending": 17
+            "assigned": 6,
+            "pending": 11
           },
           "english__sport": {
             "total": 6,
@@ -908,8 +908,8 @@
           },
           "biology": {
             "total": 14,
-            "assigned": 0,
-            "pending": 14
+            "assigned": 2,
+            "pending": 12
           },
           "civic__sport": {
             "total": 2,
@@ -1008,8 +1008,8 @@
           },
           "informatics__tech": {
             "total": 7,
-            "assigned": 0,
-            "pending": 7
+            "assigned": 5,
+            "pending": 2
           },
           "review_ital__tech": {
             "total": 6,
@@ -1028,8 +1028,8 @@
           },
           "physics__tech": {
             "total": 25,
-            "assigned": 0,
-            "pending": 25
+            "assigned": 5,
+            "pending": 20
           },
           "review_port__tech": {
             "total": 4,
@@ -1081,9 +1081,9 @@
       "baccalaureate": {
         "total": 869,
         "before": 90,
-        "new": 9,
-        "after": 99,
-        "pending": 770,
+        "new": 97,
+        "after": 187,
+        "pending": 682,
         "by_subject": {
           "review_allem__eco": {
             "total": 5,
@@ -1112,8 +1112,8 @@
           },
           "review_eco": {
             "total": 6,
-            "assigned": 0,
-            "pending": 6
+            "assigned": 6,
+            "pending": 0
           },
           "review_eps__eco": {
             "total": 2,
@@ -1127,13 +1127,13 @@
           },
           "french__eco": {
             "total": 7,
-            "assigned": 0,
-            "pending": 7
+            "assigned": 5,
+            "pending": 2
           },
           "management": {
             "total": 6,
-            "assigned": 1,
-            "pending": 5
+            "assigned": 6,
+            "pending": 0
           },
           "review_histgeo__eco": {
             "total": 26,
@@ -1177,8 +1177,8 @@
           },
           "review_algo": {
             "total": 11,
-            "assigned": 0,
-            "pending": 11
+            "assigned": 8,
+            "pending": 3
           },
           "review_allem__info": {
             "total": 5,
@@ -1217,8 +1217,8 @@
           },
           "french__info": {
             "total": 7,
-            "assigned": 0,
-            "pending": 7
+            "assigned": 5,
+            "pending": 2
           },
           "review_ital__info": {
             "total": 6,
@@ -1237,8 +1237,8 @@
           },
           "physics__info": {
             "total": 19,
-            "assigned": 0,
-            "pending": 19
+            "assigned": 4,
+            "pending": 15
           },
           "review_port__info": {
             "total": 5,
@@ -1297,8 +1297,8 @@
           },
           "french__let": {
             "total": 6,
-            "assigned": 0,
-            "pending": 6
+            "assigned": 5,
+            "pending": 1
           },
           "review_histgeo__let": {
             "total": 26,
@@ -1387,13 +1387,13 @@
           },
           "french__math": {
             "total": 7,
-            "assigned": 0,
-            "pending": 7
+            "assigned": 5,
+            "pending": 2
           },
           "informatics__math": {
             "total": 6,
-            "assigned": 0,
-            "pending": 6
+            "assigned": 5,
+            "pending": 1
           },
           "review_ital__math": {
             "total": 6,
@@ -1427,8 +1427,8 @@
           },
           "svt__math": {
             "total": 10,
-            "assigned": 0,
-            "pending": 10
+            "assigned": 1,
+            "pending": 9
           },
           "review_turc__math": {
             "total": 8,
@@ -1472,13 +1472,13 @@
           },
           "french__scexp": {
             "total": 7,
-            "assigned": 0,
-            "pending": 7
+            "assigned": 5,
+            "pending": 2
           },
           "informatics__scexp": {
             "total": 6,
-            "assigned": 0,
-            "pending": 6
+            "assigned": 5,
+            "pending": 1
           },
           "review_ital__scexp": {
             "total": 6,
@@ -1497,8 +1497,8 @@
           },
           "physics__scexp": {
             "total": 24,
-            "assigned": 8,
-            "pending": 16
+            "assigned": 10,
+            "pending": 14
           },
           "review_port__scexp": {
             "total": 5,
@@ -1512,8 +1512,8 @@
           },
           "svt__scexp": {
             "total": 19,
-            "assigned": 0,
-            "pending": 19
+            "assigned": 4,
+            "pending": 15
           },
           "review_turc__scexp": {
             "total": 8,
@@ -1532,8 +1532,8 @@
           },
           "biology": {
             "total": 10,
-            "assigned": 0,
-            "pending": 10
+            "assigned": 7,
+            "pending": 3
           },
           "review_eps__sport": {
             "total": 2,
@@ -1612,13 +1612,13 @@
           },
           "french__tech": {
             "total": 7,
-            "assigned": 0,
-            "pending": 7
+            "assigned": 5,
+            "pending": 2
           },
           "informatics__tech": {
             "total": 6,
-            "assigned": 0,
-            "pending": 6
+            "assigned": 5,
+            "pending": 1
           },
           "review_ital__tech": {
             "total": 6,
@@ -1637,8 +1637,8 @@
           },
           "physics__tech": {
             "total": 19,
-            "assigned": 0,
-            "pending": 19
+            "assigned": 6,
+            "pending": 13
           },
           "review_port__tech": {
             "total": 5,
@@ -4095,34 +4095,6 @@
       },
       {
         "level_id": "3-secondary",
-        "subject_id": "management",
-        "lesson_id": "draft-v6:3eme-economie-gestion:GEST:1",
-        "title": "Module évaluation consolidation",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "management",
-        "lesson_id": "draft-v2:3eme-economie-gestion:GEST:2",
-        "title": "La fonction approvisionnement",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "management",
-        "lesson_id": "draft-v6:3eme-economie-gestion:GEST:3",
-        "title": "La fonction production",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "management",
-        "lesson_id": "draft-v6:3eme-economie-gestion:GEST:6",
-        "title": "La fonction financière",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
         "subject_id": "history__eco",
         "lesson_id": "draft-v7:3eme-economie-gestion:HIST:1",
         "title": "أوروبا والعالم المتوسطي في القرن السادس عشر",
@@ -4364,55 +4336,6 @@
         "subject_id": "review_russe__eco",
         "lesson_id": "draft-v7:3eme-economie-gestion:RUSSE:10",
         "title": "Спорт",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:3eme-informatique:ALGO:supplement-v6:1",
-        "title": "Tableaux à deux dimensions",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:3eme-informatique:ALGO:supplement-v6:2",
-        "title": "Enregistrements",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:3eme-informatique:ALGO:supplement-v6:3",
-        "title": "Recherche séquentielle et dichotomique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:3eme-informatique:ALGO:supplement-v6:4",
-        "title": "Algorithmes de tri",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:3eme-informatique:ALGO:supplement-v6:5",
-        "title": "Algorithmes arithmétiques",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:3eme-informatique:ALGO:supplement-v6:6",
-        "title": "Approximation numérique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:3eme-informatique:ALGO:supplement-v6:7",
-        "title": "Interface graphique et événements",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -6174,55 +6097,6 @@
       },
       {
         "level_id": "3-secondary",
-        "subject_id": "svt__let",
-        "lesson_id": "draft-v6:3eme-lettres:SVT:1",
-        "title": "La cellule, unité de structure des êtres vivants",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__let",
-        "lesson_id": "draft-v6:3eme-lettres:SVT:2",
-        "title": "La mitose, mécanisme de reproduction conforme",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__let",
-        "lesson_id": "draft-v6:3eme-lettres:SVT:3",
-        "title": "Les caractères héréditaires : espèce, lignée, individu",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__let",
-        "lesson_id": "draft-v6:3eme-lettres:SVT:4",
-        "title": "L'information génétique : sa nature et sa structure",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__let",
-        "lesson_id": "draft-v6:3eme-lettres:SVT:5",
-        "title": "Origine de la diversité génétique : mutation et reproduction sexuée",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__let",
-        "lesson_id": "draft-v6:3eme-lettres:SVT:6",
-        "title": "Mécanisme de la transmission des caractères héréditaires chez l'espèce humaine",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__let",
-        "lesson_id": "draft-v6:3eme-lettres:SVT:7",
-        "title": "La prévention des maladies héréditaires",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
         "subject_id": "review_allem__math",
         "lesson_id": "draft-v7:3eme-mathematiques:ALLEM:1",
         "title": "Soziale Beziehungen / Gegenseitiges Kennenlernen",
@@ -6784,27 +6658,6 @@
       {
         "level_id": "3-secondary",
         "subject_id": "informatics__math",
-        "lesson_id": "draft-v8:3eme-mathematiques:INFO:supplement-v8:1",
-        "title": "Chaînes : extraire et supprimer une partie",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__math",
-        "lesson_id": "draft-v8:3eme-mathematiques:INFO:supplement-v8:2",
-        "title": "Parcours d'un tableau à une dimension",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__math",
-        "lesson_id": "draft-v8:3eme-mathematiques:INFO:supplement-v8:3",
-        "title": "Choix multiples et boucles conditionnelles",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__math",
         "lesson_id": "draft-v8:3eme-mathematiques:INFO:supplement-v8:4",
         "title": "Recherche séquentielle dans une liste",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
@@ -6812,22 +6665,8 @@
       {
         "level_id": "3-secondary",
         "subject_id": "informatics__math",
-        "lesson_id": "draft-v8:3eme-mathematiques:INFO:supplement-v8:5",
-        "title": "Fonctions, procédures et portée",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__math",
         "lesson_id": "draft-v8:3eme-mathematiques:INFO:supplement-v8:6",
         "title": "Divisibilité, PGCD et PPCM",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__math",
-        "lesson_id": "draft-v8:3eme-mathematiques:INFO:supplement-v8:7",
-        "title": "Nombres premiers et facteurs",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -7218,29 +7057,8 @@
       {
         "level_id": "3-secondary",
         "subject_id": "svt__math",
-        "lesson_id": "draft-v6:3eme-mathematiques:SVT:2",
-        "title": "Les besoins nutritionnels de l'Homme",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__math",
-        "lesson_id": "draft-v6:3eme-mathematiques:SVT:3",
-        "title": "La ration alimentaire équilibrée",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__math",
         "lesson_id": "draft-v6:3eme-mathematiques:SVT:4",
         "title": "L'alimentation et le développement durable : l'agriculture biologique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__math",
-        "lesson_id": "draft-v6:3eme-mathematiques:SVT:5",
-        "title": "La régulation de la glycémie",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -7834,27 +7652,6 @@
       {
         "level_id": "3-secondary",
         "subject_id": "informatics__scexp",
-        "lesson_id": "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:1",
-        "title": "Chaînes : extraire et supprimer une partie",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__scexp",
-        "lesson_id": "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:2",
-        "title": "Parcours d'un tableau à une dimension",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__scexp",
-        "lesson_id": "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:3",
-        "title": "Choix multiples et boucles conditionnelles",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__scexp",
         "lesson_id": "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:4",
         "title": "Recherche séquentielle dans une liste",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
@@ -7862,22 +7659,8 @@
       {
         "level_id": "3-secondary",
         "subject_id": "informatics__scexp",
-        "lesson_id": "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:5",
-        "title": "Fonctions, procédures et portée",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__scexp",
         "lesson_id": "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:6",
         "title": "Divisibilité, PGCD et PPCM",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__scexp",
-        "lesson_id": "draft-v8:3eme-sciences-experimentales:INFO:supplement-v8:7",
-        "title": "Nombres premiers et facteurs",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -7988,20 +7771,6 @@
       {
         "level_id": "3-secondary",
         "subject_id": "physics__scexp",
-        "lesson_id": "draft-v6:3eme-sciences-experimentales:PHYS:2",
-        "title": "Interaction magnétique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "physics__scexp",
-        "lesson_id": "draft-v6:3eme-sciences-experimentales:PHYS:3",
-        "title": "Interaction gravitationnelle",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "physics__scexp",
         "lesson_id": "draft-v6:3eme-sciences-experimentales:PHYS:4",
         "title": "Interaction forte",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
@@ -8067,27 +7836,6 @@
         "subject_id": "physics__scexp",
         "lesson_id": "draft-v6:3eme-sciences-experimentales:PHYS:13",
         "title": "Etude de quelques réactions d'oxydoréduction",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "physics__scexp",
-        "lesson_id": "draft-v6:3eme-sciences-experimentales:PHYS:14",
-        "title": "Les acides et les bases de Bronsted",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "physics__scexp",
-        "lesson_id": "draft-v6:3eme-sciences-experimentales:PHYS:15",
-        "title": "Les couples acide base et les réactions acide base",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "physics__scexp",
-        "lesson_id": "draft-v6:3eme-sciences-experimentales:PHYS:16",
-        "title": "Analyse des composés organiques",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -8254,20 +8002,6 @@
       {
         "level_id": "3-secondary",
         "subject_id": "svt__scexp",
-        "lesson_id": "draft-v6:3eme-sciences-experimentales:SVT:2",
-        "title": "Les besoins nutritionnels de l'Homme",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__scexp",
-        "lesson_id": "draft-v2:3eme-sciences-experimentales:SVT:3",
-        "title": "Des aliments aux nutriments : la digestion",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__scexp",
         "lesson_id": "draft-v6:3eme-sciences-experimentales:SVT:4",
         "title": "Dégradation des nutriments : la respiration",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
@@ -8298,34 +8032,6 @@
         "subject_id": "svt__scexp",
         "lesson_id": "draft-v6:3eme-sciences-experimentales:SVT:8",
         "title": "L'excrétion urinaire",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__scexp",
-        "lesson_id": "draft-v6:3eme-sciences-experimentales:SVT:9",
-        "title": "La régulation de la glycémie",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__scexp",
-        "lesson_id": "draft-v6:3eme-sciences-experimentales:SVT:10",
-        "title": "L'information génétique : des caractères aux gènes",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__scexp",
-        "lesson_id": "draft-v6:3eme-sciences-experimentales:SVT:11",
-        "title": "L'information génétique : mécanisme de l'expression",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "svt__scexp",
-        "lesson_id": "draft-v6:3eme-sciences-experimentales:SVT:12",
-        "title": "L'information génétique : ses manipulations en génie génétique",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -8424,20 +8130,6 @@
         "subject_id": "arabic__sport",
         "lesson_id": "draft-v6:3eme-sport:ARAB:3",
         "title": "السيرة الذاتية",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "biology",
-        "lesson_id": "draft-v2:3eme-sport:BIO:1",
-        "title": "Le milieu intérieur et ses caractéristiques",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "biology",
-        "lesson_id": "draft-v6:3eme-sport:BIO:2",
-        "title": "Le rôle du néphron dans la régulation de l'équilibre hydrominéral",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -9346,27 +9038,6 @@
       {
         "level_id": "3-secondary",
         "subject_id": "informatics__tech",
-        "lesson_id": "draft-v8:3eme-techniques:INFO:supplement-v8:1",
-        "title": "Chaînes : extraire et supprimer une partie",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__tech",
-        "lesson_id": "draft-v8:3eme-techniques:INFO:supplement-v8:2",
-        "title": "Parcours d'un tableau à une dimension",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__tech",
-        "lesson_id": "draft-v8:3eme-techniques:INFO:supplement-v8:3",
-        "title": "Choix multiples et boucles conditionnelles",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__tech",
         "lesson_id": "draft-v8:3eme-techniques:INFO:supplement-v8:4",
         "title": "Recherche séquentielle dans une liste",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
@@ -9374,22 +9045,8 @@
       {
         "level_id": "3-secondary",
         "subject_id": "informatics__tech",
-        "lesson_id": "draft-v8:3eme-techniques:INFO:supplement-v8:5",
-        "title": "Fonctions, procédures et portée",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__tech",
         "lesson_id": "draft-v8:3eme-techniques:INFO:supplement-v8:6",
         "title": "Divisibilité, PGCD et PPCM",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "informatics__tech",
-        "lesson_id": "draft-v8:3eme-techniques:INFO:supplement-v8:7",
-        "title": "Nombres premiers et facteurs",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -9493,27 +9150,6 @@
       {
         "level_id": "3-secondary",
         "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:3eme-techniques:PHYS:4",
-        "title": "Champ magnétique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:3eme-techniques:PHYS:5",
-        "title": "Force de Laplace",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:3eme-techniques:PHYS:6",
-        "title": "Etude cinématique d'un solide en translation",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "physics__tech",
         "lesson_id": "draft-v6:3eme-techniques:PHYS:7",
         "title": "Etude dynamique d'un solide en mouvement de translation",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
@@ -9563,22 +9199,8 @@
       {
         "level_id": "3-secondary",
         "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:3eme-techniques:PHYS:14",
-        "title": "Phénomène d'oxydoréduction",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "physics__tech",
         "lesson_id": "draft-v6:3eme-techniques:PHYS:15",
         "title": "Classification électrochimique des métaux par rapport au dihydrogène",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "3-secondary",
-        "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:3eme-techniques:PHYS:16",
-        "title": "Etude de quelques réactions d'oxydoréduction",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -10045,48 +9667,6 @@
       },
       {
         "level_id": "baccalaureate",
-        "subject_id": "review_eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:ECO:supplement-v6:1",
-        "title": "Choix et équilibre du consommateur",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:ECO:supplement-v6:2",
-        "title": "Choix et équilibre du producteur",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:ECO:supplement-v6:3",
-        "title": "Croissance économique et PIB réel",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:ECO:supplement-v6:4",
-        "title": "Déséquilibres macroéconomiques et rôle de l'État",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:ECO:supplement-v6:5",
-        "title": "Développement humain et durabilité",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:ECO:supplement-v6:6",
-        "title": "Facteurs de la croissance",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
         "subject_id": "review_eps__eco",
         "lesson_id": "draft-v8:bac-economie-gestion:EPS:supplement-v8:1",
         "title": "مراجعة معرفية: تنظيم النشاط والقياس",
@@ -10186,27 +9766,6 @@
       {
         "level_id": "baccalaureate",
         "subject_id": "french__eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:FRAN:1",
-        "title": "Souvenirs et nostalgie",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:FRAN:2",
-        "title": "Histoires d'amour",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:FRAN:3",
-        "title": "Liberté, j'écris ton nom...",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__eco",
         "lesson_id": "draft-v6:bac-economie-gestion:FRAN:4",
         "title": "Module de lecture : Le silence de la mer",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
@@ -10214,57 +9773,8 @@
       {
         "level_id": "baccalaureate",
         "subject_id": "french__eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:FRAN:5",
-        "title": "Guerre et Paix",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__eco",
-        "lesson_id": "draft-v6:bac-economie-gestion:FRAN:6",
-        "title": "L'Homme et la Science",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__eco",
         "lesson_id": "draft-v6:bac-economie-gestion:FRAN:7",
         "title": "Module de lecture : La Cantatrice chauve",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "management",
-        "lesson_id": "draft-v6:bac-economie-gestion:GEST:1",
-        "title": "Module évaluation-consolidation",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "management",
-        "lesson_id": "draft-v6:bac-economie-gestion:GEST:3",
-        "title": "Gestion de la production",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "management",
-        "lesson_id": "draft-v6:bac-economie-gestion:GEST:4",
-        "title": "Gestion commerciale",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "management",
-        "lesson_id": "draft-v6:bac-economie-gestion:GEST:5",
-        "title": "Gestion des ressources humaines",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "management",
-        "lesson_id": "draft-v6:bac-economie-gestion:GEST:6",
-        "title": "Gestion financière",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -10710,62 +10220,6 @@
       },
       {
         "level_id": "baccalaureate",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:bac-informatique:ALGO:supplement-v6:4",
-        "title": "Algorithmes de tri",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:bac-informatique:ALGO:supplement-v6:5",
-        "title": "Algorithmes arithmétiques",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:bac-informatique:ALGO:supplement-v6:6",
-        "title": "Approximation numérique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:bac-informatique:ALGO:supplement-v6:7",
-        "title": "Interface graphique et événements",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:bac-informatique:ALGO:supplement-v6:8",
-        "title": "Fichiers et traitements de données",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:bac-informatique:ALGO:supplement-v6:9",
-        "title": "Récursivité simple",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v6:bac-informatique:ALGO:supplement-v6:10",
-        "title": "Algorithmes récurrents",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "review_algo",
-        "lesson_id": "draft-v11:bac-informatique:ALGO:supplement-v11:1",
-        "title": "Conversions entre bases de numération",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
         "subject_id": "review_allem__info",
         "lesson_id": "draft-v7:bac-informatique:ALLEM:1",
         "title": "Feste und fröhliche Ereignisse",
@@ -11054,43 +10508,8 @@
       {
         "level_id": "baccalaureate",
         "subject_id": "french__info",
-        "lesson_id": "draft-v6:bac-informatique:FRAN:1",
-        "title": "Souvenirs et nostalgie",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__info",
-        "lesson_id": "draft-v6:bac-informatique:FRAN:2",
-        "title": "Histoires d'amour",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__info",
-        "lesson_id": "draft-v6:bac-informatique:FRAN:3",
-        "title": "Liberté, j'écris ton nom...",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__info",
         "lesson_id": "draft-v6:bac-informatique:FRAN:4",
         "title": "Module de lecture : Le silence de la mer",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__info",
-        "lesson_id": "draft-v6:bac-informatique:FRAN:5",
-        "title": "Guerre et Paix",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__info",
-        "lesson_id": "draft-v6:bac-informatique:FRAN:6",
-        "title": "L'Homme et la Science",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -11194,27 +10613,6 @@
       {
         "level_id": "baccalaureate",
         "subject_id": "physics__info",
-        "lesson_id": "draft-v6:bac-informatique:PHYS:1",
-        "title": "Le condensateur ; le dipôle RC",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__info",
-        "lesson_id": "draft-v6:bac-informatique:PHYS:2",
-        "title": "La bobine ; le dipôle RL",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__info",
-        "lesson_id": "draft-v6:bac-informatique:PHYS:3",
-        "title": "Oscillations électriques libres",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__info",
         "lesson_id": "draft-v6:bac-informatique:PHYS:4",
         "title": "Oscillations électriques entretenues",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
@@ -11287,13 +10685,6 @@
         "subject_id": "physics__info",
         "lesson_id": "draft-v6:bac-informatique:PHYS:14",
         "title": "Détermination d'une quantité de matière à l'aide d'une réaction chimique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__info",
-        "lesson_id": "draft-v6:bac-informatique:PHYS:15",
-        "title": "Détermination d'une quantité de matière par mesure d'une grandeur physique",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -11805,41 +11196,6 @@
         "subject_id": "review_espa__let",
         "lesson_id": "draft-v7:bac-lettres:ESPA:12",
         "title": "¿Qué te pasa?",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__let",
-        "lesson_id": "draft-v6:bac-lettres:FRAN:1",
-        "title": "Partage",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__let",
-        "lesson_id": "draft-v6:bac-lettres:FRAN:2",
-        "title": "L'engagement en littérature",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__let",
-        "lesson_id": "draft-v6:bac-lettres:FRAN:3",
-        "title": "L'appel de la modernité",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__let",
-        "lesson_id": "draft-v6:bac-lettres:FRAN:4",
-        "title": "À la lumière de la raison",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__let",
-        "lesson_id": "draft-v6:bac-lettres:FRAN:5",
-        "title": "Poésies",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -12706,43 +12062,8 @@
       {
         "level_id": "baccalaureate",
         "subject_id": "french__math",
-        "lesson_id": "draft-v6:bac-mathematiques:FRAN:1",
-        "title": "Souvenirs et nostalgie",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__math",
-        "lesson_id": "draft-v6:bac-mathematiques:FRAN:2",
-        "title": "Histoires d'amour",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__math",
-        "lesson_id": "draft-v6:bac-mathematiques:FRAN:3",
-        "title": "Liberté, j'écris ton nom...",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__math",
         "lesson_id": "draft-v6:bac-mathematiques:FRAN:4",
         "title": "Module de lecture : Le silence de la mer",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__math",
-        "lesson_id": "draft-v6:bac-mathematiques:FRAN:5",
-        "title": "Guerre et Paix",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__math",
-        "lesson_id": "draft-v6:bac-mathematiques:FRAN:6",
-        "title": "L'Homme et la Science",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -12757,41 +12078,6 @@
         "subject_id": "informatics__math",
         "lesson_id": "draft-v8:bac-mathematiques:INFO:supplement-v8:1",
         "title": "Consolidation : types, choix et itérations",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__math",
-        "lesson_id": "draft-v8:bac-mathematiques:INFO:supplement-v8:2",
-        "title": "Traitement d'un tableau par sous-programmes",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__math",
-        "lesson_id": "draft-v8:bac-mathematiques:INFO:supplement-v8:3",
-        "title": "Tri par sélection",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__math",
-        "lesson_id": "draft-v8:bac-mathematiques:INFO:supplement-v8:4",
-        "title": "Tri par insertion",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__math",
-        "lesson_id": "draft-v8:bac-mathematiques:INFO:supplement-v8:5",
-        "title": "Recherche dichotomique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__math",
-        "lesson_id": "draft-v8:bac-mathematiques:INFO:supplement-v8:6",
-        "title": "Petite interface graphique avec PyQt5",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -13114,13 +12400,6 @@
         "subject_id": "svt__math",
         "lesson_id": "draft-v6:bac-mathematiques:SVT:1",
         "title": "Le tissu nerveux",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "svt__math",
-        "lesson_id": "draft-v6:bac-mathematiques:SVT:2",
-        "title": "L'activité réflexe",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -13525,43 +12804,8 @@
       {
         "level_id": "baccalaureate",
         "subject_id": "french__scexp",
-        "lesson_id": "draft-v6:bac-sciences-experimentales:FRAN:1",
-        "title": "Souvenirs et nostalgie",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__scexp",
-        "lesson_id": "draft-v6:bac-sciences-experimentales:FRAN:2",
-        "title": "Histoires d'amour",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__scexp",
-        "lesson_id": "draft-v6:bac-sciences-experimentales:FRAN:3",
-        "title": "Liberté, j'écris ton nom...",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__scexp",
         "lesson_id": "draft-v6:bac-sciences-experimentales:FRAN:4",
         "title": "Module de lecture : Le silence de la mer",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__scexp",
-        "lesson_id": "draft-v6:bac-sciences-experimentales:FRAN:5",
-        "title": "Guerre et Paix",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__scexp",
-        "lesson_id": "draft-v6:bac-sciences-experimentales:FRAN:6",
-        "title": "L'Homme et la Science",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -13576,41 +12820,6 @@
         "subject_id": "informatics__scexp",
         "lesson_id": "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:1",
         "title": "Consolidation : types, choix et itérations",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__scexp",
-        "lesson_id": "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:2",
-        "title": "Traitement d'un tableau par sous-programmes",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__scexp",
-        "lesson_id": "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:3",
-        "title": "Tri par sélection",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__scexp",
-        "lesson_id": "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:4",
-        "title": "Tri par insertion",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__scexp",
-        "lesson_id": "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:5",
-        "title": "Recherche dichotomique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__scexp",
-        "lesson_id": "draft-v8:bac-sciences-experimentales:INFO:supplement-v8:6",
-        "title": "Petite interface graphique avec PyQt5",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -13756,13 +12965,6 @@
       {
         "level_id": "baccalaureate",
         "subject_id": "physics__scexp",
-        "lesson_id": "draft-v6:bac-sciences-experimentales:PHYS:15",
-        "title": "Notion d'équilibre chimique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__scexp",
         "lesson_id": "draft-v6:bac-sciences-experimentales:PHYS:16",
         "title": "Loi d'action de masse - Conditions d'évolution spontanée",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
@@ -13786,13 +12988,6 @@
         "subject_id": "physics__scexp",
         "lesson_id": "draft-v6:bac-sciences-experimentales:PHYS:19",
         "title": "pH des solutions aqueuses",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__scexp",
-        "lesson_id": "draft-v6:bac-sciences-experimentales:PHYS:20",
-        "title": "Variation du pH au cours d'une réaction entre un acide et une base",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -13877,34 +13072,6 @@
         "subject_id": "review_russe__scexp",
         "lesson_id": "draft-v8:bac-sciences-experimentales:RUSSE:supplement-v8:4",
         "title": "Путешествия и повседневная жизнь",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "svt__scexp",
-        "lesson_id": "draft-v6:bac-sciences-experimentales:SVT:1",
-        "title": "La fonction reproductrice chez l'homme",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "svt__scexp",
-        "lesson_id": "draft-v6:bac-sciences-experimentales:SVT:2",
-        "title": "La fonction reproductrice chez la femme",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "svt__scexp",
-        "lesson_id": "draft-v6:bac-sciences-experimentales:SVT:3",
-        "title": "La procréation",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "svt__scexp",
-        "lesson_id": "draft-v2:bac-sciences-experimentales:SVT:4",
-        "title": "Le brassage de l'information génétique",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -14127,43 +13294,8 @@
       {
         "level_id": "baccalaureate",
         "subject_id": "biology",
-        "lesson_id": "draft-v6:bac-sport:BIO:1",
-        "title": "La fonction reproductrice chez l'homme",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "biology",
-        "lesson_id": "draft-v6:bac-sport:BIO:2",
-        "title": "La fonction reproductrice chez la femme",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "biology",
-        "lesson_id": "draft-v6:bac-sport:BIO:3",
-        "title": "La procréation",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "biology",
-        "lesson_id": "draft-v6:bac-sport:BIO:4",
-        "title": "Transmission des caractères héréditaires",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "biology",
         "lesson_id": "draft-v6:bac-sport:BIO:5",
         "title": "Prévention des maladies héréditaires",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "biology",
-        "lesson_id": "draft-v6:bac-sport:BIO:6",
-        "title": "Le tissu nerveux",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -14178,20 +13310,6 @@
         "subject_id": "biology",
         "lesson_id": "draft-v6:bac-sport:BIO:8",
         "title": "Les réflexes conditionnels",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "biology",
-        "lesson_id": "draft-v6:bac-sport:BIO:9",
-        "title": "Le muscle squelettique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "biology",
-        "lesson_id": "draft-v6:bac-sport:BIO:10",
-        "title": "La régulation de la pression artérielle",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -14729,43 +13847,8 @@
       {
         "level_id": "baccalaureate",
         "subject_id": "french__tech",
-        "lesson_id": "draft-v6:bac-techniques:FRAN:1",
-        "title": "Souvenirs et nostalgie",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__tech",
-        "lesson_id": "draft-v6:bac-techniques:FRAN:2",
-        "title": "Histoires d'amour",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__tech",
-        "lesson_id": "draft-v6:bac-techniques:FRAN:3",
-        "title": "Liberté, j'écris ton nom...",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__tech",
         "lesson_id": "draft-v6:bac-techniques:FRAN:4",
         "title": "Module de lecture : Le silence de la mer",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__tech",
-        "lesson_id": "draft-v6:bac-techniques:FRAN:5",
-        "title": "Guerre et Paix",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "french__tech",
-        "lesson_id": "draft-v6:bac-techniques:FRAN:6",
-        "title": "L'Homme et la Science",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -14780,41 +13863,6 @@
         "subject_id": "informatics__tech",
         "lesson_id": "draft-v8:bac-techniques:INFO:supplement-v8:1",
         "title": "Consolidation : types, choix et itérations",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__tech",
-        "lesson_id": "draft-v8:bac-techniques:INFO:supplement-v8:2",
-        "title": "Traitement d'un tableau par sous-programmes",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__tech",
-        "lesson_id": "draft-v8:bac-techniques:INFO:supplement-v8:3",
-        "title": "Tri par sélection",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__tech",
-        "lesson_id": "draft-v8:bac-techniques:INFO:supplement-v8:4",
-        "title": "Tri par insertion",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__tech",
-        "lesson_id": "draft-v8:bac-techniques:INFO:supplement-v8:5",
-        "title": "Recherche dichotomique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "informatics__tech",
-        "lesson_id": "draft-v8:bac-techniques:INFO:supplement-v8:6",
-        "title": "Petite interface graphique avec PyQt5",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -14911,27 +13959,6 @@
       {
         "level_id": "baccalaureate",
         "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:bac-techniques:PHYS:1",
-        "title": "Le condensateur ; le dipôle RC",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:bac-techniques:PHYS:2",
-        "title": "La bobine ; le dipôle RL",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:bac-techniques:PHYS:3",
-        "title": "Oscillations électriques libres",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__tech",
         "lesson_id": "draft-v6:bac-techniques:PHYS:4",
         "title": "Oscillations électriques forcées en régime sinusoïdal",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
@@ -14969,27 +13996,6 @@
         "subject_id": "physics__tech",
         "lesson_id": "draft-v6:bac-techniques:PHYS:9",
         "title": "Ondes mécaniques progressives",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:bac-techniques:PHYS:10",
-        "title": "Notion d'équilibre chimique",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:bac-techniques:PHYS:11",
-        "title": "Loi d'action de masse - Conditions d'évolution spontanée",
-        "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
-      },
-      {
-        "level_id": "baccalaureate",
-        "subject_id": "physics__tech",
-        "lesson_id": "draft-v6:bac-techniques:PHYS:12",
-        "title": "Déplacement des équilibres chimiques - Loi de modération",
         "reason": "No unambiguous course-specific trimester evidence yet; remain unassigned."
       },
       {
@@ -16401,6 +15407,1449 @@
     "unique_ids": true,
     "previous_389_records_preserved": true,
     "overlay_idempotent": true,
-    "official_claims_not_added": true
+    "official_claims_not_added": true,
+    "previous_548_records_preserved": true,
+    "all_14_level_branch_pairs_accounted_for": true,
+    "student_runtime_content_and_order_unchanged": true
+  },
+  "secondary_round3": {
+    "target_levels": [
+      "3-secondary",
+      "baccalaureate"
+    ],
+    "before": 204,
+    "added": 142,
+    "after": 346,
+    "total": 1863,
+    "pending": 1517,
+    "by_branch": {
+      "3-secondary": {
+        "eco": {
+          "total": 119,
+          "before": 14,
+          "added": 4,
+          "after": 18,
+          "pending": 101,
+          "by_subject": {
+            "review_allem__eco": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "english__eco": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "arabic__eco": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_artpl__eco": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_chin__eco": {
+              "total": 11,
+              "assigned": 0,
+              "pending": 11
+            },
+            "review_eco": {
+              "total": 7,
+              "assigned": 0,
+              "pending": 7
+            },
+            "review_eps__eco": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_espa__eco": {
+              "total": 14,
+              "assigned": 0,
+              "pending": 14
+            },
+            "french__eco": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "geography__eco": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "history__eco": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "informatics__eco": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_ital__eco": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__eco": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__eco": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_port__eco": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_russe__eco": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "management": {
+              "total": 6,
+              "assigned": 6,
+              "pending": 0
+            },
+            "math__eco": {
+              "total": 12,
+              "assigned": 12,
+              "pending": 0
+            }
+          }
+        },
+        "info": {
+          "total": 166,
+          "before": 15,
+          "added": 7,
+          "after": 22,
+          "pending": 144,
+          "by_subject": {
+            "review_allem__info": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "english__info": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "arabic__info": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_artpl__info": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_chin__info": {
+              "total": 11,
+              "assigned": 0,
+              "pending": 11
+            },
+            "review_eps__info": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_espa__info": {
+              "total": 14,
+              "assigned": 0,
+              "pending": 14
+            },
+            "french__info": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "geography__info": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "history__info": {
+              "total": 16,
+              "assigned": 0,
+              "pending": 16
+            },
+            "review_ital__info": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__info": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__info": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "physics__info": {
+              "total": 31,
+              "assigned": 0,
+              "pending": 31
+            },
+            "review_port__info": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_russe__info": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "review_sti": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "review_algo": {
+              "total": 7,
+              "assigned": 7,
+              "pending": 0
+            },
+            "math__info": {
+              "total": 15,
+              "assigned": 15,
+              "pending": 0
+            }
+          }
+        },
+        "let": {
+          "total": 121,
+          "before": 7,
+          "added": 7,
+          "after": 14,
+          "pending": 107,
+          "by_subject": {
+            "review_allem__let": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "english__let": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "arabic__let": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "review_artpl__let": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_chin__let": {
+              "total": 11,
+              "assigned": 0,
+              "pending": 11
+            },
+            "civic__let": {
+              "total": 9,
+              "assigned": 0,
+              "pending": 9
+            },
+            "review_eps__let": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_espa__let": {
+              "total": 14,
+              "assigned": 0,
+              "pending": 14
+            },
+            "french__let": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "geography__let": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "history__let": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "informatics__let": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "islamic__let": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_ital__let": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__let": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__let": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_port__let": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_russe__let": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "svt__let": {
+              "total": 7,
+              "assigned": 7,
+              "pending": 0
+            },
+            "math__let": {
+              "total": 7,
+              "assigned": 7,
+              "pending": 0
+            }
+          }
+        },
+        "math": {
+          "total": 172,
+          "before": 22,
+          "added": 8,
+          "after": 30,
+          "pending": 142,
+          "by_subject": {
+            "review_allem__math": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "english__math": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "arabic__math": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_artpl__math": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_chin__math": {
+              "total": 11,
+              "assigned": 0,
+              "pending": 11
+            },
+            "review_eps__math": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_espa__math": {
+              "total": 14,
+              "assigned": 0,
+              "pending": 14
+            },
+            "french__math": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "geography__math": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "history__math": {
+              "total": 16,
+              "assigned": 0,
+              "pending": 16
+            },
+            "informatics__math": {
+              "total": 7,
+              "assigned": 5,
+              "pending": 2
+            },
+            "islamic__math": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_ital__math": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "math__math": {
+              "total": 23,
+              "assigned": 22,
+              "pending": 1
+            },
+            "review_musiq__math": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__math": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "physics__math": {
+              "total": 25,
+              "assigned": 0,
+              "pending": 25
+            },
+            "review_port__math": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_russe__math": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "svt__math": {
+              "total": 9,
+              "assigned": 3,
+              "pending": 6
+            }
+          }
+        },
+        "scexp": {
+          "total": 176,
+          "before": 20,
+          "added": 16,
+          "after": 36,
+          "pending": 140,
+          "by_subject": {
+            "review_allem__scexp": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "english__scexp": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "arabic__scexp": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_artpl__scexp": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_chin__scexp": {
+              "total": 11,
+              "assigned": 0,
+              "pending": 11
+            },
+            "review_eps__scexp": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_espa__scexp": {
+              "total": 14,
+              "assigned": 0,
+              "pending": 14
+            },
+            "french__scexp": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "geography__scexp": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "history__scexp": {
+              "total": 16,
+              "assigned": 0,
+              "pending": 16
+            },
+            "informatics__scexp": {
+              "total": 7,
+              "assigned": 5,
+              "pending": 2
+            },
+            "islamic__scexp": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_ital__scexp": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__scexp": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__scexp": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "physics__scexp": {
+              "total": 24,
+              "assigned": 5,
+              "pending": 19
+            },
+            "review_port__scexp": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_russe__scexp": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "svt__scexp": {
+              "total": 17,
+              "assigned": 6,
+              "pending": 11
+            },
+            "math__scexp": {
+              "total": 20,
+              "assigned": 20,
+              "pending": 0
+            }
+          }
+        },
+        "sport": {
+          "total": 68,
+          "before": 8,
+          "added": 2,
+          "after": 10,
+          "pending": 58,
+          "by_subject": {
+            "english__sport": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "arabic__sport": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "biology": {
+              "total": 14,
+              "assigned": 2,
+              "pending": 12
+            },
+            "civic__sport": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_eps__sport": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "french__sport": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "geography__sport": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "history__sport": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "informatics__sport": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "islamic__sport": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__sport": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "physics__sport": {
+              "total": 12,
+              "assigned": 0,
+              "pending": 12
+            },
+            "math__sport": {
+              "total": 8,
+              "assigned": 8,
+              "pending": 0
+            }
+          }
+        },
+        "tech": {
+          "total": 172,
+          "before": 19,
+          "added": 10,
+          "after": 29,
+          "pending": 143,
+          "by_subject": {
+            "review_allem__tech": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "english__tech": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "arabic__tech": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_artpl__tech": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_chin__tech": {
+              "total": 11,
+              "assigned": 0,
+              "pending": 11
+            },
+            "review_eps__tech": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "review_espa__tech": {
+              "total": 14,
+              "assigned": 0,
+              "pending": 14
+            },
+            "french__tech": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "geography__tech": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "history__tech": {
+              "total": 16,
+              "assigned": 0,
+              "pending": 16
+            },
+            "informatics__tech": {
+              "total": 7,
+              "assigned": 5,
+              "pending": 2
+            },
+            "review_ital__tech": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__tech": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__tech": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "physics__tech": {
+              "total": 25,
+              "assigned": 5,
+              "pending": 20
+            },
+            "review_port__tech": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_russe__tech": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "technology": {
+              "total": 16,
+              "assigned": 0,
+              "pending": 16
+            },
+            "math__tech": {
+              "total": 19,
+              "assigned": 19,
+              "pending": 0
+            }
+          }
+        }
+      },
+      "baccalaureate": {
+        "eco": {
+          "total": 130,
+          "before": 11,
+          "added": 16,
+          "after": 27,
+          "pending": 103,
+          "by_subject": {
+            "review_allem__eco": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "english__eco": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "arabic__eco": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_artpl__eco": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_chin__eco": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "review_eps__eco": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_espa__eco": {
+              "total": 12,
+              "assigned": 0,
+              "pending": 12
+            },
+            "french__eco": {
+              "total": 7,
+              "assigned": 5,
+              "pending": 2
+            },
+            "review_histgeo__eco": {
+              "total": 26,
+              "assigned": 0,
+              "pending": 26
+            },
+            "informatics__eco": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_ital__eco": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__eco": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__eco": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_port__eco": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_russe__eco": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_turc__eco": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "review_eco": {
+              "total": 6,
+              "assigned": 6,
+              "pending": 0
+            },
+            "management": {
+              "total": 6,
+              "assigned": 6,
+              "pending": 0
+            },
+            "math__eco": {
+              "total": 10,
+              "assigned": 10,
+              "pending": 0
+            }
+          }
+        },
+        "info": {
+          "total": 129,
+          "before": 13,
+          "added": 17,
+          "after": 30,
+          "pending": 99,
+          "by_subject": {
+            "review_algo": {
+              "total": 11,
+              "assigned": 8,
+              "pending": 3
+            },
+            "review_allem__info": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "english__info": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "arabic__info": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_artpl__info": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_chin__info": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "review_eps__info": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_espa__info": {
+              "total": 12,
+              "assigned": 0,
+              "pending": 12
+            },
+            "french__info": {
+              "total": 7,
+              "assigned": 5,
+              "pending": 2
+            },
+            "review_ital__info": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__info": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__info": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "physics__info": {
+              "total": 19,
+              "assigned": 4,
+              "pending": 15
+            },
+            "review_port__info": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_russe__info": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "review_sti": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "review_turc__info": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "math__info": {
+              "total": 13,
+              "assigned": 13,
+              "pending": 0
+            }
+          }
+        },
+        "let": {
+          "total": 139,
+          "before": 8,
+          "added": 5,
+          "after": 13,
+          "pending": 126,
+          "by_subject": {
+            "review_allem__let": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "english__let": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "arabic__let": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_artpl__let": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_chin__let": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "review_eps__let": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_espa__let": {
+              "total": 12,
+              "assigned": 0,
+              "pending": 12
+            },
+            "french__let": {
+              "total": 6,
+              "assigned": 5,
+              "pending": 1
+            },
+            "review_histgeo__let": {
+              "total": 26,
+              "assigned": 0,
+              "pending": 26
+            },
+            "informatics__let": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "islamic": {
+              "total": 7,
+              "assigned": 0,
+              "pending": 7
+            },
+            "review_ital__let": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__let": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__let": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "review_port__let": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_russe__let": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "svt__let": {
+              "total": 11,
+              "assigned": 0,
+              "pending": 11
+            },
+            "review_turc__let": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "math__let": {
+              "total": 8,
+              "assigned": 8,
+              "pending": 0
+            }
+          }
+        },
+        "math": {
+          "total": 136,
+          "before": 19,
+          "added": 11,
+          "after": 30,
+          "pending": 106,
+          "by_subject": {
+            "review_allem__math": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "english__math": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "arabic__math": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_artpl__math": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_chin__math": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "review_eps__math": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_espa__math": {
+              "total": 12,
+              "assigned": 0,
+              "pending": 12
+            },
+            "french__math": {
+              "total": 7,
+              "assigned": 5,
+              "pending": 2
+            },
+            "informatics__math": {
+              "total": 6,
+              "assigned": 5,
+              "pending": 1
+            },
+            "review_ital__math": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__math": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__math": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "physics__math": {
+              "total": 23,
+              "assigned": 0,
+              "pending": 23
+            },
+            "review_port__math": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_russe__math": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "svt__math": {
+              "total": 10,
+              "assigned": 1,
+              "pending": 9
+            },
+            "review_turc__math": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "math__math": {
+              "total": 19,
+              "assigned": 19,
+              "pending": 0
+            }
+          }
+        },
+        "scexp": {
+          "total": 144,
+          "before": 25,
+          "added": 16,
+          "after": 41,
+          "pending": 103,
+          "by_subject": {
+            "review_allem__scexp": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "english__scexp": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "arabic__scexp": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_artpl__scexp": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_chin__scexp": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "review_eps__scexp": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_espa__scexp": {
+              "total": 12,
+              "assigned": 0,
+              "pending": 12
+            },
+            "french__scexp": {
+              "total": 7,
+              "assigned": 5,
+              "pending": 2
+            },
+            "informatics__scexp": {
+              "total": 6,
+              "assigned": 5,
+              "pending": 1
+            },
+            "review_ital__scexp": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__scexp": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__scexp": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "physics__scexp": {
+              "total": 24,
+              "assigned": 10,
+              "pending": 14
+            },
+            "review_port__scexp": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_russe__scexp": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "svt__scexp": {
+              "total": 19,
+              "assigned": 4,
+              "pending": 15
+            },
+            "review_turc__scexp": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "math__scexp": {
+              "total": 17,
+              "assigned": 17,
+              "pending": 0
+            }
+          }
+        },
+        "sport": {
+          "total": 60,
+          "before": 7,
+          "added": 7,
+          "after": 14,
+          "pending": 46,
+          "by_subject": {
+            "english__sport": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "arabic__sport": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "biology": {
+              "total": 10,
+              "assigned": 7,
+              "pending": 3
+            },
+            "review_eps__sport": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "french__sport": {
+              "total": 7,
+              "assigned": 0,
+              "pending": 7
+            },
+            "geography": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "history": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "informatics__sport": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "philosophy__sport": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "physics__sport": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "review_sportspec": {
+              "total": 3,
+              "assigned": 0,
+              "pending": 3
+            },
+            "math__sport": {
+              "total": 7,
+              "assigned": 7,
+              "pending": 0
+            }
+          }
+        },
+        "tech": {
+          "total": 131,
+          "before": 16,
+          "added": 16,
+          "after": 32,
+          "pending": 99,
+          "by_subject": {
+            "review_allem__tech": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "english__tech": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "arabic__tech": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_artpl__tech": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_chin__tech": {
+              "total": 10,
+              "assigned": 0,
+              "pending": 10
+            },
+            "review_eps__tech": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "review_espa__tech": {
+              "total": 12,
+              "assigned": 0,
+              "pending": 12
+            },
+            "french__tech": {
+              "total": 7,
+              "assigned": 5,
+              "pending": 2
+            },
+            "informatics__tech": {
+              "total": 6,
+              "assigned": 5,
+              "pending": 1
+            },
+            "review_ital__tech": {
+              "total": 6,
+              "assigned": 0,
+              "pending": 6
+            },
+            "review_musiq__tech": {
+              "total": 2,
+              "assigned": 0,
+              "pending": 2
+            },
+            "philosophy__tech": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "physics__tech": {
+              "total": 19,
+              "assigned": 6,
+              "pending": 13
+            },
+            "review_port__tech": {
+              "total": 5,
+              "assigned": 0,
+              "pending": 5
+            },
+            "review_russe__tech": {
+              "total": 4,
+              "assigned": 0,
+              "pending": 4
+            },
+            "technology": {
+              "total": 12,
+              "assigned": 0,
+              "pending": 12
+            },
+            "review_turc__tech": {
+              "total": 8,
+              "assigned": 0,
+              "pending": 8
+            },
+            "math__tech": {
+              "total": 16,
+              "assigned": 16,
+              "pending": 0
+            }
+          }
+        }
+      }
+    },
+    "source_notes": [
+      "Current official 2026–27 trimester allocation not verified. Source-backed proposals include historical teacher distributions, dated school assessments and explicitly labelled third-party model assessments; official past examination confirms annual scope only. A subject assessed in a trimester does not establish an exclusive placement.",
+      "French sports track and optional language modules remain pending unless exact branch-specific term evidence is available.",
+      "No missing lesson titles invented; archived ministry distribution for 3e maths lists divisibilité dans N in trimester 2, whereas draft title says divisibilité dans Z. Keep unassigned pending title correction/verification."
+    ],
+    "classification_candidates": [
+      {
+        "level_id": "3-secondary",
+        "subject_id": "math__math",
+        "title": "Divisibilité dans ℤ",
+        "issue": "Archived 2024–25 distribution names Divisibilité dans N, not Z; validate scope before assigning.",
+        "source_url": "https://fr.scribd.com/document/843113312/67d4c40f3ee1b-Re-partition-3e-me-Maths"
+      },
+      {
+        "level_id": "3-secondary",
+        "subject_id": "management",
+        "title": "La fonction « Ressources Humaines »",
+        "issue": "Previous T3 placement retained; 2023–24 archived allocation lists this theme within T2. Reconcile before moving.",
+        "source_url": "https://fr.scribd.com/document/921414739/Repartition-Des-Programmes-de-Gestion-2023-2024"
+      },
+      {
+        "level_id": "3-secondary",
+        "subject_ids": [
+          "history__info",
+          "history__math",
+          "history__scexp",
+          "history__tech",
+          "geography__info",
+          "geography__math",
+          "geography__scexp",
+          "geography__tech"
+        ],
+        "issue": "Several titles overlap Bac annual curriculum; the CNP third-year science textbook confirms some overlaps are legitimate. Reconcile each title with current official program before changing classifications.",
+        "source_url": "https://edumedia-depot.gei.de/server/api/core/bitstreams/18a10cf7-f82f-4fcd-ba86-925478a82ce4/content"
+      }
+    ],
+    "remaining_by_subject": "See by_branch and drafts.unresolved"
   }
 }

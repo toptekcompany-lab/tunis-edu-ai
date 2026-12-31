@@ -34,6 +34,31 @@ import {
 import { useGamification } from "@/lib/gamification";
 import { usePublicPlatformConfig } from "@/lib/subscription";
 
+const DRAFT_SECONDARY_TRACKS = [
+  { id: "eco", name: "اقتصاد وتصرف" },
+  { id: "info", name: "علوم الإعلامية" },
+  { id: "let", name: "آداب" },
+  { id: "math", name: "رياضيات" },
+  { id: "scexp", name: "علوم تجريبية" },
+  { id: "sport", name: "رياضة" },
+  { id: "tech", name: "علوم تقنية" },
+] as const;
+
+const DRAFT_TRACK_ONLY_SUBJECTS: Record<string, Record<string, string[]>> = {
+  "3-secondary": {
+    eco: ["review_eco", "management"],
+    info: ["review_algo", "review_sti"],
+    sport: ["biology"],
+    tech: ["technology"],
+  },
+  baccalaureate: {
+    eco: ["review_eco", "management"],
+    info: ["review_algo", "review_sti"],
+    sport: ["biology", "review_sportspec"],
+    tech: ["technology"],
+  },
+};
+
 export default function HomePage() {
   const { state, mounted, getLessonProgress } = useGamification();
   const { config: publicConfig } = usePublicPlatformConfig();
@@ -45,6 +70,7 @@ export default function HomePage() {
 
   const [selectedGradeId, setSelectedGradeId] = useState<GradeId>("6-primary");
   const [selectedTrackId, setSelectedTrackId] = useState<string>("sciences");
+  const [selectedDraftTrackId, setSelectedDraftTrackId] = useState("scexp");
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(
     GRADES[0].subjects[0].id
   );
@@ -70,6 +96,24 @@ export default function HomePage() {
     );
   }, [activeGrade, selectedTrackId]);
 
+  const draftTrackOptions = DRAFT_SECONDARY_TRACKS.filter((track) =>
+    activeGrade.subjects.some(
+      (subject) =>
+        subject.id.endsWith(`__${track.id}`) ||
+        DRAFT_TRACK_ONLY_SUBJECTS[activeGrade.id]?.[track.id]?.includes(subject.id)
+    )
+  );
+  const activeDraftTrack = draftTrackOptions.find(
+    (track) => track.id === selectedDraftTrackId
+  ) ?? draftTrackOptions[0];
+  const visibleGradeSubjects = activeGrade.id === "3-secondary" || activeGrade.id === "baccalaureate"
+    ? activeGrade.subjects.filter(
+        (subject) =>
+          subject.id.endsWith(`__${activeDraftTrack?.id}`) ||
+          DRAFT_TRACK_ONLY_SUBJECTS[activeGrade.id]?.[activeDraftTrack?.id ?? ""]?.includes(subject.id)
+      )
+    : activeGrade.subjects;
+
   const totalGradeLessons = useMemo(
     () =>
       activeGrade.subjects.reduce(
@@ -83,8 +127,8 @@ export default function HomePage() {
   const activeSubject: Subject | undefined = useMemo(() => {
     if (!activeSec2Track) {
       return (
-        activeGrade.subjects.find((s) => s.id === selectedSubjectId) ??
-        activeGrade.subjects[0]
+        visibleGradeSubjects.find((s) => s.id === selectedSubjectId) ??
+        visibleGradeSubjects[0]
       );
     }
     const allowedIds = new Set([
@@ -101,7 +145,7 @@ export default function HomePage() {
     return (
       activeGrade.subjects.find((s) => s.id === firstId) ?? activeGrade.subjects[0]
     );
-  }, [activeGrade, selectedSubjectId, activeSec2Track]);
+  }, [activeGrade, selectedSubjectId, activeSec2Track, visibleGradeSubjects]);
 
   const subjectAllLessons = useMemo(
     () =>
@@ -127,6 +171,10 @@ export default function HomePage() {
       availableGrades[0] ??
       GRADES[0];
     setSelectedGradeId(gradeId);
+    const firstDraftTrack = DRAFT_SECONDARY_TRACKS.find((track) =>
+      nextGrade.subjects.some((subject) => subject.id.endsWith(`__${track.id}`))
+    );
+    setSelectedDraftTrackId(firstDraftTrack?.id ?? "scexp");
     if (nextGrade.sec2Meta) {
       const defTrack = nextGrade.sec2Meta.tracks[0];
       setSelectedTrackId(defTrack.track_id);
@@ -263,6 +311,28 @@ export default function HomePage() {
                   })}
                 </select>
               </div>
+              {draftTrackOptions.length > 0 && (
+                <div className="mt-3 flex flex-wrap items-center gap-2">
+                  <label htmlFor="secondary-track-selector" className="text-xs font-bold text-slate-700">
+                    الشعبة:
+                  </label>
+                  <select
+                    id="secondary-track-selector"
+                    value={activeDraftTrack?.id ?? ""}
+                    onChange={(event) => {
+                      setSelectedDraftTrackId(event.target.value);
+                      setSelectedSubjectId("");
+                      setSelectedTrimester("الكل");
+                      setSelectedLesson(null);
+                    }}
+                    className="min-w-52 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-extrabold text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+                  >
+                    {draftTrackOptions.map((track) => (
+                      <option key={track.id} value={track.id}>{track.name}</option>
+                    ))}
+                  </select>
+                </div>
+              )}
               <p className="text-xs text-slate-500">تصفح السنوات من الأولى ابتدائي حتى البكالوريا من هذه القائمة.</p>
 
               {/* تنبيه توثيقي شفاف عند وجود دروس قيد المراجعة التربوية */}
@@ -293,7 +363,7 @@ export default function HomePage() {
                 1. اختر المادة الدراسية — {activeGrade.name}
               </h2>
               <p className="text-xs text-slate-500 sm:text-sm">
-                اضغط على إحدى المواد ({activeGrade.subjects.length} مواد) لعرض
+                اضغط على إحدى المواد ({visibleGradeSubjects.length} مواد) لعرض
                 دروسها حسب الثلاثيات
               </p>
             </div>
@@ -321,7 +391,7 @@ export default function HomePage() {
             />
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-              {activeGrade.subjects.map((subject) => {
+              {visibleGradeSubjects.map((subject) => {
                 const allSubLessons = subject.trimesters.flatMap((t) => t.lessons);
                 const isSelected = activeSubject?.id === subject.id;
                 const avgProgress =

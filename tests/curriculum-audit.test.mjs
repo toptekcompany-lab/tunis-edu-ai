@@ -524,7 +524,7 @@ test("phase 6 preview filters all 14 paths by branch, grade, subject and indepen
 
 test("phase 7 covers every remaining indexed title for third secondary and all seven Bac branches without touching earlier entries",async()=>{
   const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
-  const c=buildReviewCatalog(),before=buildReviewCatalog({includePhase7:false});
+  const c=buildReviewCatalog({includePhase8:false}),before=buildReviewCatalog({includePhase7:false});
   const d=JSON.parse(fs.readFileSync("data/curriculum-drafts/humanities-languages-v7.json","utf8"));
   assert.equal(Object.keys(d.modules).length,160);assert.equal(d.lessons.length,669);
   assert.equal(validateCurriculumJsonPayload(d).valid,false);
@@ -551,7 +551,7 @@ test("phase 7 covers every remaining indexed title for third secondary and all s
 });
 test("phase 7 preserves optional language status, exact original titles and unresolved Bac geography rotation",async()=>{
   const {buildReviewCatalog}=await import("../scripts/curriculum-review.mjs");
-  const c=buildReviewCatalog(),added=c.lessons.filter(l=>l.lesson_id.startsWith("draft-v7:"));
+  const c=buildReviewCatalog({includePhase8:false}),added=c.lessons.filter(l=>l.lesson_id.startsWith("draft-v7:"));
   const opts=added.filter(l=>l.applicability_status==="optional_language_review");
   assert.equal(opts.length,480);
   assert.deepEqual([...new Set(opts.map(l=>l.teaching_language))].sort(),["de","es","it","ru","zh"]);
@@ -565,7 +565,7 @@ test("phase 7 preserves optional language status, exact original titles and unre
 test("phase 7 preview localizes language labels and filters option and history/geography review without network calls",async()=>{
   const {runInNewContext}=await import("node:vm");
   const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
-  const c=buildReviewCatalog(),html=renderReviewHtml(c);
+  const c=buildReviewCatalog({includePhase8:false}),html=renderReviewHtml(c);
   assert.equal((html.match(/class="lesson"/g)||[]).length,2078);
   assert.equal((html.match(/data-evidence="supplement"/g)||[]).length,108);
   for(const label of ["Schlüsselbegriffe","Conceptos clave","Concetti chiave","Основные понятия","核心概念"])assert.ok(html.includes(label));
@@ -583,4 +583,60 @@ test("phase 7 preview localizes language labels and filters option and history/g
   select("applicability","");select("subject","HISTGEO");select("subdiscipline","history");assert.equal(shown(),32);
   select("subdiscipline","geography");assert.equal(shown(),20);
   select("subdiscipline","");select("subject","");select("grade","2-primary");assert.equal(shown(),93);
+});
+
+test("phase 8 supplements 66 empty index groups without changing any of 2078 previous cards or tutor payloads",async()=>{
+  const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
+  const before=buildReviewCatalog({includePhase8:false}),c=buildReviewCatalog();
+  const doc=JSON.parse(fs.readFileSync("data/curriculum-drafts/gap-supplements-v8.json","utf8"));
+  assert.equal(c.lessons.length,2285);
+  assert.deepEqual(c.lessons.filter(l=>!l.lesson_id.startsWith("draft-v8:")),before.lessons);
+  assert.deepEqual(buildPreviewPayloads(c),buildPreviewPayloads(before));
+  assert.equal(Object.keys(doc.modules).length,101);assert.equal(doc.supplementary_topics.length,207);
+  assert.equal(validateCurriculumJsonPayload(doc).valid,false);
+  for(const field of ["lesson_id","reference_id"])assert.equal(new Set(c.lessons.map(l=>l[field])).size,2285);
+  const added=c.lessons.filter(l=>l.lesson_id.startsWith("draft-v8:"));
+  assert.ok(added.every(l=>l.supplementary_evidence.gap_status==="no_index_titles"&&l.evidence_scope&&l.shared_activity_id&&l.classification_note&&l.teaching_language===l.reference_language&&l.source_order_meaning==="local_activity_order_not_official"&&l.suggested_trimester===null&&l.documented_trimester===null&&!l.publication_ready&&!l.verified_for_2026_2027&&!l.content_verified));
+  assert.equal(c.lessons.filter(l=>!l.supplementary_evidence&&!l.historical_plan).length,1958);
+  assert.equal(c.lessons.filter(l=>l.supplementary_evidence).length,315);
+  assert.equal(c.lessons.filter(l=>l.historical_plan).length,12);
+  assert.deepEqual(c.gap_summary,{target_groups:108,previous_groups:6,new_groups:66,unresolved_groups:36,new_modules:101,new_cards:207,official_curriculum_coverage:null});
+  assert.equal(c.gap_audit.filter(g=>g.status==="no_topic_evidence"&&!g.indexed_optional).length,7);
+  assert.ok(added.filter(l=>l.grade_id==="baccalaureate"&&l.subject_code==="EPS").every(l=>l.evidence_scope==="general_competency_support"));
+  assert.equal(added.filter(l=>l.subject_code==="INFO").length,60);
+  assert.equal(added.filter(l=>l.applicability_status==="optional_subject_review").length,24);
+  assert.equal(added.filter(l=>l.applicability_status==="optional_language_review").length,24);
+  assert.ok(added.filter(l=>l.subject_code==="RUSSE").every(l=>l.teaching_language==="ru"&&l.indexed_optional));
+  assert.equal(added.filter(l=>l.grade_id==="baccalaureate"&&l.section_code==="SPORT"&&l.subject_code==="PHYS").length,5);
+  assert.equal(added.filter(l=>l.grade_id==="baccalaureate"&&l.section_code==="SPORT"&&l.subject_code==="INFO").length,0);
+  const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=added[0].lesson_id;
+  assert.equal(validateCurriculumJsonPayload(raw).valid,false);
+  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v8:")));
+});
+
+test("phase 8 preview displays the gap ledger and filters optional subjects separately from optional languages",async()=>{
+  const {runInNewContext}=await import("node:vm");
+  const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog(),html=renderReviewHtml(c);
+  assert.equal((html.match(/class="lesson"/g)||[]).length,2285);
+  assert.equal((html.match(/data-evidence="supplement"/g)||[]).length,315);
+  assert.equal((html.match(/data-applicability="option-subject"/g)||[]).length,24);
+  assert.equal((html.match(/data-applicability="optional"/g)||[]).length,504);
+  assert.equal((html.match(/<tr>/g)||[]).length,109);
+  assert.ok(html.includes("href=\"https://www.mjs.tn/")&&html.includes("href=\"https://media.almouin.com/")&&html.includes("href=\"https://www.ecoles.com.tn/")&&!html.includes("fetch("));
+  const cards=c.lessons.map(l=>({textContent:l.title,dataset:{grade:l.grade_id,branch:l.section_code,subject:l.subject_code,period:String(l.historical_period??"none"),term:String(l.suggested_trimester??"none"),evidence:l.supplementary_evidence?"supplement":l.historical_plan?"historical":"index",applicability:l.rotation_status?"rotation":l.current_geography_applicability?"geo-review":l.applicability_status==="optional_language_review"?"optional":l.applicability_status==="optional_subject_review"?"option-subject":"other",subdiscipline:l.proposed_subdiscipline??(l.subject_code==="HIST"?"history":l.subject_code==="GEO"?"geography":"other")},hidden:false}));
+  const ids=new Map(["search","grade","branch","subject","evidence","period","term","applicability","subdiscipline","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
+  runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>ids.get(id),querySelectorAll:()=>cards}});
+  const select=(id,value)=>{const el=ids.get(id);el.value=value;el.callback();};
+  const shown=()=>cards.filter(c=>!c.hidden).length;
+  select("applicability","option-subject");assert.equal(shown(),24);
+  select("grade","baccalaureate");assert.equal(shown(),12);
+  select("applicability","optional");assert.equal(shown(),222);
+  select("applicability","");select("branch","INFO");assert.equal(shown(),110);
+  select("subject","STI");select("evidence","supplement");assert.equal(shown(),8);
+  select("branch","SPORT");select("subject","PHYS");assert.equal(shown(),5);
+  select("subject","INFO");assert.equal(shown(),0);
+  select("grade","3-secondary");assert.ok(shown()>0);
+  select("grade","1-primary");select("branch","TC");select("subject","TECHNO");assert.equal(shown(),3);
+  select("term","1");assert.equal(shown(),0);
 });

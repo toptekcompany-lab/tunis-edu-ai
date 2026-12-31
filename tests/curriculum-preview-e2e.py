@@ -20,7 +20,7 @@ with sync_playwright() as p:
         page.on("pageerror",lambda error: errors.append(str(error)))
         page.on("request",lambda request: requests.append(request.url))
         page.goto(file.as_uri())
-        assert page.locator(".lesson:visible").count() == 2078
+        assert page.locator(".lesson:visible").count() == 2285
         assert page.locator(".station:visible").count() == 6
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"horizontal overflow at {width}"
         page.locator("#grade").select_option("2-primary")
@@ -41,9 +41,9 @@ with sync_playwright() as p:
         page.locator("#period").select_option("")
         page.locator("#subject").select_option("")
         page.locator("#grade").select_option("baccalaureate")
-        assert page.locator(".lesson:visible").count() == 663
+        assert page.locator(".lesson:visible").count() == 744
         page.locator("#branch").select_option("INFO")
-        assert page.locator(".lesson:visible").count() == 102
+        assert page.locator(".lesson:visible").count() == 110
         page.locator("#subject").select_option("STI")
         page.locator("#evidence").select_option("supplement")
         assert page.locator(".lesson:visible").count() == 8
@@ -55,7 +55,9 @@ with sync_playwright() as p:
         page.locator("#applicability").select_option("geo-review")
         assert page.locator(".lesson:visible").count() == 20
         page.locator("#applicability").select_option("optional")
-        assert page.locator(".lesson:visible").count() == 198
+        assert page.locator(".lesson:visible").count() == 222
+        page.locator("#applicability").select_option("option-subject")
+        assert page.locator(".lesson:visible").count() == 12
         page.locator("#applicability").select_option("")
         page.locator("#subject").select_option("HISTGEO")
         page.locator("#subdiscipline").select_option("history")
@@ -83,5 +85,5 @@ with sync_playwright() as p:
             page.locator("#grade").select_option("2-primary")
             page.screenshot(path=os.environ["SCREENSHOT_PATH"])
         context.close()
-        print(f"{width}×{height}: 2078 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
+        print(f"{width}×{height}: 2285 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
     browser.close()

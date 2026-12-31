@@ -6,6 +6,7 @@ import {
   AlertTriangle,
   ArrowRight,
   BookOpen,
+  BarChart3,
   CheckCircle2,
   Cpu,
   CreditCard,
@@ -28,13 +29,15 @@ import EducationalSettingsTab from "@/components/admin/EducationalSettingsTab";
 import SystemPromptTab from "@/components/admin/SystemPromptTab";
 import SubscriptionsTab from "@/components/admin/SubscriptionsTab";
 import SecurityAuditTab from "@/components/admin/SecurityAuditTab";
+import WeeklyBilanTab from "@/components/admin/WeeklyBilanTab";
 
 type AdminTabId =
   | "ai"
   | "educational"
   | "prompts"
   | "subscriptions"
-  | "security";
+  | "security"
+  | "bilan";
 
 const ADMIN_TABS: Array<{
   id: AdminTabId;
@@ -46,6 +49,7 @@ const ADMIN_TABS: Array<{
   { id: "prompts", label: "تعليمات المعلم الذكي", icon: FileText },
   { id: "subscriptions", label: "الاشتراكات والمفاتيح", icon: CreditCard },
   { id: "security", label: "الأمان وسجل التدقيق", icon: ShieldCheck },
+  { id: "bilan", label: "البيلان الأسبوعي", icon: BarChart3 },
 ];
 
 export default function AdminDashboardPage() {
@@ -445,6 +449,7 @@ export default function AdminDashboardPage() {
         )}
 
         {activeTab === "security" && <SecurityAuditTab overview={overview} />}
+        {activeTab === "bilan" && <WeeklyBilanTab apiCall={apiCall} />}
       </main>
     </div>
   );

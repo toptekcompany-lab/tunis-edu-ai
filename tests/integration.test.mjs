@@ -10,6 +10,7 @@ test("Security: all /api/admin/** routes reject unauthenticated and bad JWT requ
     { path: "/api/admin/test-connection", method: "POST", body: "{}" },
     { path: "/api/admin/educational", method: "POST", body: "{}" },
     { path: "/api/admin/subscriptions", method: "POST", body: "{}" },
+    { path: "/api/admin/bilan", method: "GET" },
   ];
 
   for (const ep of endpoints) {

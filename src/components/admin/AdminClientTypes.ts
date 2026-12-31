@@ -42,6 +42,15 @@ export interface AdminOverviewResponse {
   auditLogs: AdminAuditLogRecord[];
 }
 
+export type WeeklyBilanLog = Omit<UsageLogRecord, "session_hash">;
+
+export interface WeeklyBilanResponse {
+  logs: WeeklyBilanLog[];
+  truncated: boolean;
+  from: string;
+  to: string;
+}
+
 export type AdminApiCaller = <T = unknown>(
   url: string,
   options?: { method?: "GET" | "POST"; body?: unknown }

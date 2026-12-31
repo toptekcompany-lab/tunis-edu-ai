@@ -1,0 +1,51 @@
+"""Optional local offline preview UI check (Python Playwright + Chromium installed).
+
+Usage: python tests/curriculum-preview-e2e.py /tmp/rafiqi-curriculum-review.html
+No network calls; source links are checked structurally but not opened.
+"""
+from pathlib import Path
+import os
+import shutil
+import sys
+from playwright.sync_api import sync_playwright
+
+file = Path(sys.argv[1]).resolve(strict=True)
+with sync_playwright() as p:
+    executable = os.environ.get("CHROMIUM_PATH") or shutil.which("chromium") or shutil.which("google-chrome")
+    browser = p.chromium.launch(executable_path=executable, headless=True, args=["--no-sandbox","--disable-dev-shm-usage"])
+    for width, height in [(390, 844), (1280, 900)]:
+        context = browser.new_context(viewport={"width":width,"height":height},offline=True)
+        page = context.new_page()
+        errors, requests = [], []
+        page.on("pageerror",lambda error: errors.append(str(error)))
+        page.on("request",lambda request: requests.append(request.url))
+        page.goto(file.as_uri())
+        assert page.locator(".lesson:visible").count() == 94
+        assert page.locator(".station:visible").count() == 6
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"horizontal overflow at {width}"
+        page.locator("#grade").select_option("2-primary")
+        assert page.locator(".lesson:visible").count() == 58
+        page.locator("#period").select_option("4")
+        assert page.locator(".lesson:visible").count() == 11
+        page.locator("#term").select_option("none")
+        assert page.locator(".lesson:visible").count() == 11
+        page.locator(".lesson:visible .practice summary").first.click()
+        assert page.locator(".lesson:visible .practice details[open]").count() == 1
+        page.locator("#search").fill("المضلعات")
+        assert page.locator(".lesson:visible").count() == 1
+        page.locator("#search").fill("not-a-real-title-2026")
+        assert page.locator("#empty").is_visible()
+        page.locator("#search").fill("")
+        page.locator("#term").select_option("")
+        page.locator("#period").select_option("")
+        page.locator("#grade").select_option("baccalaureate")
+        assert page.locator(".lesson:visible").count() == 7
+        assert page.locator("#stations").is_hidden()
+        assert not errors, errors
+        assert not any(r.startswith(("http://","https://")) for r in requests),requests
+        if os.environ.get("SCREENSHOT_PATH") and width==390:
+            page.locator("#grade").select_option("2-primary")
+            page.screenshot(path=os.environ["SCREENSHOT_PATH"])
+        context.close()
+        print(f"{width}×{height}: 94 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
+    browser.close()

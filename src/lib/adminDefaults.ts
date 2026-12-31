@@ -1,4 +1,5 @@
 import type { CorrigeCurriculumData } from "@/data/curriculum";
+import { isCurriculumReviewPreview } from "@/lib/curriculumPreviewGuard";
 import { UNIFIED_REFUSAL_MESSAGE } from "@/lib/educationalGuard";
 import type {
   AiSettingsConfig,
@@ -280,6 +281,15 @@ export function validateCurriculumJsonPayload(raw: unknown): {
     return {
       valid: false,
       error: "صيغة JSON غير صالحة: يجب أن يكون الجذر كائناً (Object).",
+      lessonCount: 0,
+      subjectCount: 0,
+    };
+  }
+
+  if (isCurriculumReviewPreview(raw)) {
+    return {
+      valid: false,
+      error: "هذه نسخة معاينة تربوية غير قابلة للاستيراد أو الاعتماد.",
       lessonCount: 0,
       subjectCount: 0,
     };

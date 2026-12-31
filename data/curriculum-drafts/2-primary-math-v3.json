@@ -1,0 +1,2019 @@
+{
+  "schema_version": "rafiqi-historical-guide-math-review-v3",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "official_trimester_verified": false,
+  "grade_id": "2-primary",
+  "class_key": "2eme-primaire",
+  "subject_code": "MATH",
+  "subject_name": "الرياضيات",
+  "teaching_language": "ar",
+  "notice": "58 indexed topics with an original explanation/example/exercise, including five linked existing drafts, and six original consolidation activities. Historical guide (not a 2026-2027 syllabus confirmation) counts 36 systematic lessons, 22 problem-solving lessons and 6 application stations. Periods (1-6) are not trimesters. Do not import or activate.",
+  "sources": {
+    "index": {
+      "url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+      "role": "title_index_only",
+      "author": "Israaelhouch",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "cnp_historical_guide": {
+      "publisher": "المركز الوطني البيداغوجي",
+      "title": "دليل المدرس في الرياضيات للسنتين الأولى والثانية من التعليم الأساسي",
+      "url": "https://cnp.com.tn/arabic/PDF/502205P00.pdf",
+      "guide_pdf_pages": [
+        79,
+        80,
+        81,
+        83,
+        84,
+        85,
+        86,
+        87
+      ],
+      "role": "historical guide; period and topic tables, not current official trimester distribution",
+      "edition_year": null
+    },
+    "ferid_2": {
+      "url": "https://feridaroundtheworld.com/programme/2eme-annee-primaire/mathematiques",
+      "role": "supplementary trimester suggestion only"
+    }
+  },
+  "entries": [
+    {
+      "reference_id": "2eme-primaire:MATH:1",
+      "draft_id": "draft-v2:2eme-primaire:MATH:1",
+      "source_order": 1,
+      "title": "المجموعات ومكوناتها والعلاقة بينها",
+      "teaching_language": "ar",
+      "guide_period": 1,
+      "guide_period_position": 1,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 4,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "existing_draft_id": "draft-v2:2eme-primaire:MATH:1",
+      "suggested_trimester": 1,
+      "suggested_trimester_source_id": "ferid_2"
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:2",
+      "draft_id": "draft-v3:2eme-primaire:MATH:2",
+      "source_order": 2,
+      "title": "المجموعات: متمم مجموعة في أخرى",
+      "teaching_language": "ar",
+      "guide_period": 1,
+      "guide_period_position": 2,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 6,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مجموعة جزئية",
+        "متمم",
+        "عدد العناصر"
+      ],
+      "key_rule": "المتمم في مجموعة هو العناصر التي لا تنتمي إلى المجموعة الجزئية.",
+      "worked_example": "عندنا 6 كرات منها كرتان حمراوان، متمم الحمراء أربع كرات.",
+      "practice": {
+        "question": "في صندوق 9 أقلام منها 3 زرقاء، كم قلماً ليس أزرق؟",
+        "answer": "6 أقلام."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:3",
+      "draft_id": "draft-v3:2eme-primaire:MATH:3",
+      "source_order": 3,
+      "title": "التدرب على حل الوضعية المشكل: تمثيل الوضعية برسم",
+      "teaching_language": "ar",
+      "guide_period": 1,
+      "guide_period_position": 3,
+      "guide_pdf_pages": [
+        80,
+        84
+      ],
+      "student_book_page_in_guide": 8,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "رسم",
+        "معطيات",
+        "تمثيل"
+      ],
+      "key_rule": "نمثل كل مقدار برسم بسيط أو نقاط ثم نقرأ العلاقة بين المقادير.",
+      "worked_example": "رسمت هالة 4 نجوم ثم أضافت 3، فصار الرسم 7 نجوم.",
+      "practice": {
+        "question": "مثل 5 أزهار وأضف زهرتين، كم تصبح؟",
+        "answer": "7 أزهار."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:4",
+      "draft_id": "draft-v3:2eme-primaire:MATH:4",
+      "source_order": 4,
+      "title": "الأعداد من 0 إلى 99: الجمع بالاحتفاظ ومن دونه",
+      "teaching_language": "ar",
+      "guide_period": 1,
+      "guide_period_position": 4,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 9,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "آحاد",
+        "عشرات",
+        "احتفاظ"
+      ],
+      "key_rule": "نجمع الآحاد ثم العشرات؛ إذا بلغ مجموع الآحاد 10 أو أكثر نحول كل عشرة إلى خانة العشرات.",
+      "worked_example": "27 + 16 = 43: 7 + 6 = 13، نكتب 3 ونحتفظ بعشرة؛ 2 + 1 + 1 = 4.",
+      "practice": {
+        "question": "احسب 38 + 24.",
+        "answer": "62."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:5",
+      "draft_id": "draft-v3:2eme-primaire:MATH:5",
+      "source_order": 5,
+      "title": "التدرب على حل الوضعية المشكل: استخراج المعلومات من نص الوضعية",
+      "teaching_language": "ar",
+      "guide_period": 1,
+      "guide_period_position": 5,
+      "guide_pdf_pages": [
+        80,
+        84
+      ],
+      "student_book_page_in_guide": 11,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "قراءة",
+        "معطيات",
+        "مقدار"
+      ],
+      "key_rule": "نقرأ المسألة ونحدد الأعداد وما تمثله ووحدتها قبل الحساب.",
+      "worked_example": "في حقيبة 12 كتاباً و6 كراسات، العدد 12 للكتب و6 للكراسات.",
+      "practice": {
+        "question": "في مكتبة 15 قصة و4 مجلات، ما المعطيان؟",
+        "answer": "15 قصة و4 مجلات."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:6",
+      "draft_id": "draft-v2:2eme-primaire:MATH:6",
+      "source_order": 6,
+      "title": "الأعداد من 0 إلى 99: الطرح دون زيادة ولا تفكيك",
+      "teaching_language": "ar",
+      "guide_period": 1,
+      "guide_period_position": 6,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 12,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "existing_draft_id": "draft-v2:2eme-primaire:MATH:6",
+      "suggested_trimester": 1,
+      "suggested_trimester_source_id": "ferid_2"
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:7",
+      "draft_id": "draft-v3:2eme-primaire:MATH:7",
+      "source_order": 7,
+      "title": "التدرب على حل الوضعية المشكل: تمييز المعطيات وثيقة الصلة بالوضعية",
+      "teaching_language": "ar",
+      "guide_period": 1,
+      "guide_period_position": 7,
+      "guide_pdf_pages": [
+        80,
+        84
+      ],
+      "student_book_page_in_guide": 14,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "معطيات",
+        "صلة",
+        "سؤال"
+      ],
+      "key_rule": "نختار المعلومات التي نحتاجها للإجابة، ونترك المعلومات غير المرتبطة بالسؤال.",
+      "worked_example": "لدى رامي 18 ملصقاً وأخته 7 وأربعة أقلام؛ عدد الملصقات يحتاج 18 و7 فقط.",
+      "practice": {
+        "question": "في سلة 12 تفاحة و8 إجاصات و3 ألعاب، ما المعطيات اللازمة لعدد الفواكه؟",
+        "answer": "12 و8؛ مجموع الفواكه 20."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:8",
+      "draft_id": "draft-v3:2eme-primaire:MATH:8",
+      "source_order": 8,
+      "title": "الخط المستقيم والخط المنحني: الرسم والتوظيف",
+      "teaching_language": "ar",
+      "guide_period": 1,
+      "guide_period_position": 8,
+      "guide_pdf_pages": [
+        80,
+        84
+      ],
+      "student_book_page_in_guide": 15,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مستقيم",
+        "منحنى",
+        "مسطرة"
+      ],
+      "key_rule": "يرسم المستقيم بالمسطرة، أما المنحنى فلا يسير في اتجاه مستقيم واحد.",
+      "worked_example": "حافة المسطرة مستقيمة، وحافة طبق دائري منحنية.",
+      "practice": {
+        "question": "أي الخطين يلائم رسم قوس قزح: مستقيم أم منحنى؟",
+        "answer": "منحنى."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:9",
+      "draft_id": "draft-v3:2eme-primaire:MATH:9",
+      "source_order": 9,
+      "title": "القطع النقدية المتداولة 5، 10، 20، 50: التصرف فيها",
+      "teaching_language": "ar",
+      "guide_period": 1,
+      "guide_period_position": 9,
+      "guide_pdf_pages": [
+        80,
+        84
+      ],
+      "student_book_page_in_guide": 17,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مليم",
+        "مجموع",
+        "قطع نقدية"
+      ],
+      "key_rule": "نجمع قيم القطع بالمليم، وقد نمثل المبلغ نفسه بأكثر من طريقة.",
+      "worked_example": "50 + 20 + 10 = 80 مي.",
+      "practice": {
+        "question": "ما مجموع قطعتين من 20 مي وقطعة 5 مي؟",
+        "answer": "45 مي."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:10",
+      "draft_id": "draft-v3:2eme-primaire:MATH:10",
+      "source_order": 10,
+      "title": "التدرب على حل الوضعية المشكل: تحديد المطلوب",
+      "teaching_language": "ar",
+      "guide_period": 1,
+      "guide_period_position": 10,
+      "guide_pdf_pages": [
+        80,
+        84
+      ],
+      "student_book_page_in_guide": 20,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "سؤال",
+        "مطلوب",
+        "معطيات"
+      ],
+      "key_rule": "نحدد السؤال كاملاً قبل الحساب.",
+      "worked_example": "عند سلمى 14 زهرة، أعطت 4. السؤال: كم زهرة بقيت؟ المطلوب عدد الباقي، 10.",
+      "practice": {
+        "question": "عند سامي 13 كرية وأضاف 5. ما المطلوب في سؤال «كم لديه الآن»؟",
+        "answer": "عدد الكريات بعد الإضافة؛ 18."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:11",
+      "draft_id": "draft-v3:2eme-primaire:MATH:11",
+      "source_order": 11,
+      "title": "الأعداد من 0 إلى 99: مكمل عدد إلى آخر",
+      "teaching_language": "ar",
+      "guide_period": 2,
+      "guide_period_position": 1,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": null,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "The learner-book page cell looks inconsistent in the extracted table; only the period/topic is used.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مكمل",
+        "فرق",
+        "جمع"
+      ],
+      "key_rule": "المكمل هو العدد الذي نضيفه إلى الأول حتى نبلغ الثاني.",
+      "worked_example": "مكمل 37 إلى 50 هو 13 لأن 37 + 13 = 50.",
+      "practice": {
+        "question": "ما مكمل 46 إلى 60؟",
+        "answer": "14."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:12",
+      "draft_id": "draft-v3:2eme-primaire:MATH:12",
+      "source_order": 12,
+      "title": "التدرب على حل الوضعية المشكل: تمثيل الوضعية بمخطط",
+      "teaching_language": "ar",
+      "guide_period": 2,
+      "guide_period_position": 2,
+      "guide_pdf_pages": [
+        81,
+        84
+      ],
+      "student_book_page_in_guide": 24,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مخطط",
+        "جزء",
+        "كل"
+      ],
+      "key_rule": "نرسم مخططاً يمثل الكل وأجزاءه ونضع المجهول في مكانه.",
+      "worked_example": "مخطط صندوق فيه 16 كتاباً، 9 قصص والبقية مجلات: 16 = 9 + 7.",
+      "practice": {
+        "question": "24 تلميذاً، منهم 12 بنتاً. مثل المخطط واحسب عدد الأولاد.",
+        "answer": "الكل 24، جزء 12، الجزء الثاني 12."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:13",
+      "draft_id": "draft-v3:2eme-primaire:MATH:13",
+      "source_order": 13,
+      "title": "الأعداد من 0 إلى 99: الجمع والطرح دون زيادة ولا تفكيك",
+      "teaching_language": "ar",
+      "guide_period": 2,
+      "guide_period_position": 3,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 25,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "جمع",
+        "طرح",
+        "عشرات"
+      ],
+      "key_rule": "في العمليات دون احتفاظ أو تفكيك، نحسب الآحاد والعشرات في خاناتها.",
+      "worked_example": "35 + 24 = 59 ثم 59 − 24 = 35.",
+      "practice": {
+        "question": "احسب 42 + 16 ثم اطرح 16 من النتيجة.",
+        "answer": "58 ثم 42."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:14",
+      "draft_id": "draft-v3:2eme-primaire:MATH:14",
+      "source_order": 14,
+      "title": "الخط المنكسر: التعرف والاستعمال",
+      "teaching_language": "ar",
+      "guide_period": 2,
+      "guide_period_position": 4,
+      "guide_pdf_pages": [
+        80,
+        84
+      ],
+      "student_book_page_in_guide": 27,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "قطع مستقيمة",
+        "خط منكسر",
+        "رؤوس"
+      ],
+      "key_rule": "الخط المنكسر مؤلف من قطع مستقيمة متصلة تتغير اتجاهاتها عند نقاط الاتصال.",
+      "worked_example": "ارسم مساراً من ثلاث قطع تتصل طرفاً بطرف.",
+      "practice": {
+        "question": "هل خط من قطعتين متصلتين تصنعان زاوية خط منكسر؟",
+        "answer": "نعم."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:15",
+      "draft_id": "draft-v3:2eme-primaire:MATH:15",
+      "source_order": 15,
+      "title": "التدرب على حل الوضعية المشكل: طرح أسئلة توافق معطيات الوضعية",
+      "teaching_language": "ar",
+      "guide_period": 2,
+      "guide_period_position": 5,
+      "guide_pdf_pages": [
+        81,
+        84
+      ],
+      "student_book_page_in_guide": 30,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "معطيات",
+        "سؤال",
+        "عمليات"
+      ],
+      "key_rule": "يمكن أن نصوغ سؤالاً له جواب من الأعداد المقدمة دون إضافة معلومة مجهولة.",
+      "worked_example": "معطيات: 21 كتاباً و13 دفتراً. السؤال المناسب: كم عدد الكتب والدفاتر؟",
+      "practice": {
+        "question": "لدى قسم 18 حاسوباً و5 أجهزة لوحية. اطرح سؤالاً يناسب المعطيات.",
+        "answer": "مثلاً: كم عدد الأجهزة كلها؟ الجواب 23."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:16",
+      "draft_id": "draft-v3:2eme-primaire:MATH:16",
+      "source_order": 16,
+      "title": "العدد 100: القراءة والكتابة والتمثيل",
+      "teaching_language": "ar",
+      "guide_period": 2,
+      "guide_period_position": 6,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 31,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مائة",
+        "عشرات",
+        "آحاد"
+      ],
+      "key_rule": "عشر عشرات تكوّن مائة واحدة، وتكتب 100.",
+      "worked_example": "10 مجموعات كل واحدة من 10 مكعبات تمثل 100 مكعب.",
+      "practice": {
+        "question": "كم عشرة في 100؟",
+        "answer": "10 عشرات."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:17",
+      "draft_id": "draft-v3:2eme-primaire:MATH:17",
+      "source_order": 17,
+      "title": "التدرب على حل الوضعية المشكل: إعادة صوغ الوضعية بأسلوب شخصي",
+      "teaching_language": "ar",
+      "guide_period": 2,
+      "guide_period_position": 7,
+      "guide_pdf_pages": [
+        81,
+        84
+      ],
+      "student_book_page_in_guide": 33,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "إعادة الصوغ",
+        "معنى",
+        "مطلوب"
+      ],
+      "key_rule": "نعبر عن المسألة بكلماتنا دون تغيير المعطيات أو السؤال.",
+      "worked_example": "«عنده 20 بطاقة ثم أعطى 8 منها» تعني أننا نبحث عن الفرق إن كان المطلوب الباقي.",
+      "practice": {
+        "question": "أعد صوغ «في السلة 19 خوخة أضيفت 6، كم صار العدد؟» بإيجاز.",
+        "answer": "كان فيها 19 وأصبح فيها 6 أكثر؛ نبحث عن المجموع 25."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:18",
+      "draft_id": "draft-v3:2eme-primaire:MATH:18",
+      "source_order": 18,
+      "title": "العدد 100: التفكيك والتركيب",
+      "teaching_language": "ar",
+      "guide_period": 2,
+      "guide_period_position": 8,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 34,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مائة",
+        "عشرات",
+        "تركيب"
+      ],
+      "key_rule": "100 تساوي 10 عشرات أو 100 آحاد ويمكن تفكيكها إلى مجموعات أصغر.",
+      "worked_example": "100 = 70 + 30.",
+      "practice": {
+        "question": "أكمل 100 = 60 + ...",
+        "answer": "40."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:19",
+      "draft_id": "draft-v3:2eme-primaire:MATH:19",
+      "source_order": 19,
+      "title": "القطعة النقدية 100 مي: التصرف فيها",
+      "teaching_language": "ar",
+      "guide_period": 2,
+      "guide_period_position": 9,
+      "guide_pdf_pages": [
+        80,
+        84
+      ],
+      "student_book_page_in_guide": 36,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "100 مي",
+        "مقارنة",
+        "مبلغ"
+      ],
+      "key_rule": "قطعة 100 مي تساوي مجموع قطع أخرى قيمتها 100 مي.",
+      "worked_example": "قطعتان من 50 مي تعادلان 100 مي.",
+      "practice": {
+        "question": "كم قطعة من 20 مي تكوّن 100 مي؟",
+        "answer": "5 قطع."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:20",
+      "draft_id": "draft-v3:2eme-primaire:MATH:20",
+      "source_order": 20,
+      "title": "التدرب على حل الوضعية المشكل: صوغ وضعية تناسب عملية جمع أو طرح",
+      "teaching_language": "ar",
+      "guide_period": 2,
+      "guide_period_position": 10,
+      "guide_pdf_pages": [
+        81,
+        84
+      ],
+      "student_book_page_in_guide": 38,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مسألة",
+        "عملية",
+        "سؤال"
+      ],
+      "key_rule": "نبني وضعية تناسب عملية معطاة ثم نسأل عن نتيجتها.",
+      "worked_example": "للعملية 40 − 13: في علبة 40 قلماً أخرجنا 13، كم بقي؟ 27.",
+      "practice": {
+        "question": "اصنع مسألة تناسب 34 + 15.",
+        "answer": "مثلاً قرأ طفل 34 صفحة ثم 15 صفحة أخرى، فقرأ 49 صفحة."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:21",
+      "draft_id": "draft-v3:2eme-primaire:MATH:21",
+      "source_order": 21,
+      "title": "الأعداد من 0 إلى 199: القراءة والكتابة والتمثيل",
+      "teaching_language": "ar",
+      "guide_period": 3,
+      "guide_period_position": 1,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 40,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مئات",
+        "عشرات",
+        "آحاد"
+      ],
+      "key_rule": "القيمة تتحدد بحسب منزلة الرقم؛ في 146 مائة وأربع عشرات وستة آحاد.",
+      "worked_example": "132 = 100 + 30 + 2؛ يقرأ مائة واثنان وثلاثون.",
+      "practice": {
+        "question": "مثل العدد 175 بالمئات والعشرات والآحاد.",
+        "answer": "مائة واحدة و7 عشرات و5 آحاد."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:22",
+      "draft_id": "draft-v3:2eme-primaire:MATH:22",
+      "source_order": 22,
+      "title": "التدرب على حل الوضعية المشكل: إنتاج أسئلة توافق معطيات الوضعية",
+      "teaching_language": "ar",
+      "guide_period": 3,
+      "guide_period_position": 2,
+      "guide_pdf_pages": [
+        81,
+        84
+      ],
+      "student_book_page_in_guide": 43,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "معطيات",
+        "سؤال",
+        "جواب"
+      ],
+      "key_rule": "نبتكر سؤالاً قابلاً للحل باستعمال المعلومات المتاحة.",
+      "worked_example": "في الحديقة 72 شجرة لوز و25 شجرة تين. نسأل عن عدد الأشجار أو الفرق بين النوعين.",
+      "practice": {
+        "question": "في صندوق 65 كرة صغيرة و14 كبيرة، اقترح سؤالاً.",
+        "answer": "مثلاً: كم كرة في الصندوق؟ 79."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:23",
+      "draft_id": "draft-v3:2eme-primaire:MATH:23",
+      "source_order": 23,
+      "title": "الأعداد من 0 إلى 199: تفكيك وتركيب",
+      "teaching_language": "ar",
+      "guide_period": 3,
+      "guide_period_position": 3,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 44,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "تفكيك",
+        "مئات",
+        "تركيب"
+      ],
+      "key_rule": "نفكك العدد إلى قيمة مئاته وعشراته وآحاده ثم نركبه بالجمع.",
+      "worked_example": "158 = 100 + 50 + 8.",
+      "practice": {
+        "question": "ركب 100 + 80 + 3.",
+        "answer": "183."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:24",
+      "draft_id": "draft-v3:2eme-primaire:MATH:24",
+      "source_order": 24,
+      "title": "صوغ الإجابات اللفظية المناسبة",
+      "teaching_language": "ar",
+      "guide_period": 3,
+      "guide_period_position": 4,
+      "guide_pdf_pages": [
+        81,
+        84
+      ],
+      "student_book_page_in_guide": 46,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "جواب لفظي",
+        "وحدة",
+        "سؤال"
+      ],
+      "key_rule": "بعد الحساب نكتب جملة تجيب عن السؤال وتذكر الوحدة المناسبة.",
+      "worked_example": "20 + 7 = 27، إذا كان السؤال عن الكتب فالجواب: يوجد 27 كتاباً.",
+      "practice": {
+        "question": "مع ليلى 40 مي وأضافت 15 مي. حرر الجواب.",
+        "answer": "صار مع ليلى 55 مي."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:25",
+      "draft_id": "draft-v2:2eme-primaire:MATH:25",
+      "source_order": 25,
+      "title": "الأعداد من 0 إلى 199: المقارنة والترتيب",
+      "teaching_language": "ar",
+      "guide_period": 3,
+      "guide_period_position": 5,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 47,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "existing_draft_id": "draft-v2:2eme-primaire:MATH:25",
+      "suggested_trimester": 2,
+      "suggested_trimester_source_id": "ferid_2"
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:26",
+      "draft_id": "draft-v3:2eme-primaire:MATH:26",
+      "source_order": 26,
+      "title": "الخط المنكسر: الرسم والتوظيف",
+      "teaching_language": "ar",
+      "guide_period": 3,
+      "guide_period_position": 6,
+      "guide_pdf_pages": [
+        80,
+        84
+      ],
+      "student_book_page_in_guide": 50,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مسطرة",
+        "نقاط",
+        "خط منكسر"
+      ],
+      "key_rule": "نصل النقاط بالمسطرة حسب الترتيب المطلوب؛ لا نخلط بين الخط المفتوح والمغلق.",
+      "worked_example": "صل أ ثم ب ثم ج دون العودة إلى أ فتحصل على منكسر مفتوح.",
+      "practice": {
+        "question": "متى تصبح السلسلة المنكسرة مغلقة؟",
+        "answer": "عندما تصل النهاية بالبداية."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:27",
+      "draft_id": "draft-v3:2eme-primaire:MATH:27",
+      "source_order": 27,
+      "title": "التدرب على حل الوضعية المشكل: تحديد العلاقة بين خاصيات المفاهيم",
+      "teaching_language": "ar",
+      "guide_period": 3,
+      "guide_period_position": 7,
+      "guide_pdf_pages": [
+        81,
+        84
+      ],
+      "student_book_page_in_guide": 52,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "جزء",
+        "كل",
+        "فرق"
+      ],
+      "key_rule": "نربط نوع السؤال بالعلاقة بين المقادير؛ الكل = مجموع الأجزاء.",
+      "worked_example": "في علبة 120 قطعة، منها 50 زرقاء، البقية = 120 − 50 = 70.",
+      "practice": {
+        "question": "كل الفواكه 96، التفاح 23. كم باقي الفواكه؟",
+        "answer": "73."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:28",
+      "draft_id": "draft-v3:2eme-primaire:MATH:28",
+      "source_order": 28,
+      "title": "القطع النقدية المتداولة: التصرف في القطع النقدية 5، 10، 20، 50، 100",
+      "teaching_language": "ar",
+      "guide_period": 3,
+      "guide_period_position": 8,
+      "guide_pdf_pages": [
+        80,
+        84
+      ],
+      "student_book_page_in_guide": 54,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "قطع نقدية",
+        "مليم",
+        "تركيب"
+      ],
+      "key_rule": "نجمع قيم القطع التي نستعملها ونقارنها بالمبلغ المطلوب.",
+      "worked_example": "100 + 50 + 20 + 5 = 175 مي.",
+      "practice": {
+        "question": "كوّن 165 مي باستعمال 100 و50 و10 و5.",
+        "answer": "100 + 50 + 10 + 5 = 165 مي."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:29",
+      "draft_id": "draft-v3:2eme-primaire:MATH:29",
+      "source_order": 29,
+      "title": "الأعداد من 0 إلى 199: الجمع بالاحتفاظ",
+      "teaching_language": "ar",
+      "guide_period": 3,
+      "guide_period_position": 9,
+      "guide_pdf_pages": [
+        79,
+        84
+      ],
+      "student_book_page_in_guide": 58,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "احتفاظ",
+        "جمع",
+        "منازل"
+      ],
+      "key_rule": "نبدأ بالآحاد وننقل كل مجموعة من عشرة إلى المنزلة التالية عند الحاجة.",
+      "worked_example": "87 + 46 = 133.",
+      "practice": {
+        "question": "احسب 126 + 57.",
+        "answer": "183."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:30",
+      "draft_id": "draft-v3:2eme-primaire:MATH:30",
+      "source_order": 30,
+      "title": "التدرب على حل الوضعية المشكل: تحديد المطلوب",
+      "teaching_language": "ar",
+      "guide_period": 3,
+      "guide_period_position": 10,
+      "guide_pdf_pages": [
+        81,
+        84
+      ],
+      "student_book_page_in_guide": 60,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مطلوب",
+        "مقارنة",
+        "فرق"
+      ],
+      "key_rule": "إذا سألنا «بكم يزيد» أو «بكم ينقص» نبحث عن الفرق.",
+      "worked_example": "لدى سارة 132 ملصقاً ولدى نور 110، الفرق 22.",
+      "practice": {
+        "question": "لدى فريق 156 نقطة وفريق آخر 121. بكم يتفوق الأول؟",
+        "answer": "35 نقطة."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:31",
+      "draft_id": "draft-v3:2eme-primaire:MATH:31",
+      "source_order": 31,
+      "title": "الأعداد من 0 إلى 199: الجمع بالاحتفاظ ومن دونه",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 1,
+      "guide_pdf_pages": [
+        79,
+        86
+      ],
+      "student_book_page_in_guide": 62,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "جمع",
+        "احتفاظ",
+        "مئات"
+      ],
+      "key_rule": "نجمع كل منزلة مع نظيرتها، ونحتفظ عند بلوغ العشرة.",
+      "worked_example": "74 + 59 = 133، و102 + 36 = 138 دون احتفاظ.",
+      "practice": {
+        "question": "احسب 118 + 63.",
+        "answer": "181."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:32",
+      "draft_id": "draft-v3:2eme-primaire:MATH:32",
+      "source_order": 32,
+      "title": "التدرب على حل الوضعية المشكل: إنتاج وضعية يتطلب حلها توظيف الجمع أو الطرح",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 2,
+      "guide_pdf_pages": [
+        81,
+        86
+      ],
+      "student_book_page_in_guide": 65,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "وضعية",
+        "جمع",
+        "سؤال"
+      ],
+      "key_rule": "لصياغة مسألة جمع، نحدد مقدارين يتحدان في كل واحد.",
+      "worked_example": "جمع الأطفال 82 ورقة ثم 15 ورقة أخرى، فالمجموع 97.",
+      "practice": {
+        "question": "اصنع مسألة جمع نتيجتها 148 باستعمال 120 و28.",
+        "answer": "مثلاً جمع قسم 120 غطاءً ثم 28، فصار لديه 148."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:33",
+      "draft_id": "draft-v3:2eme-primaire:MATH:33",
+      "source_order": 33,
+      "title": "الأعداد من 0 إلى 199: الطرح دون زيادة ولا تفكيك",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 3,
+      "guide_pdf_pages": [
+        79,
+        86
+      ],
+      "student_book_page_in_guide": 66,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "طرح",
+        "مئات",
+        "دون تفكيك"
+      ],
+      "key_rule": "نطرح الآحاد من الآحاد والعشرات من العشرات والمئات من المئات عندما لا نحتاج إلى تفكيك.",
+      "worked_example": "186 − 43 = 143.",
+      "practice": {
+        "question": "احسب 197 − 52.",
+        "answer": "145."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:34",
+      "draft_id": "draft-v3:2eme-primaire:MATH:34",
+      "source_order": 34,
+      "title": "المضلعات: تعرف المضلعات",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 4,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 68,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مضلع",
+        "أضلاع",
+        "رؤوس"
+      ],
+      "key_rule": "المضلع خط منكسر مغلق تتكون حدوده من قطع مستقيمة.",
+      "worked_example": "المثلث مضلع له ثلاثة أضلاع، والدائرة ليست مضلعاً.",
+      "practice": {
+        "question": "هل المستطيل مضلع؟ لماذا؟",
+        "answer": "نعم؛ حدوده أربع قطع مستقيمة متصلة ومغلقة."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:35",
+      "draft_id": "draft-v3:2eme-primaire:MATH:35",
+      "source_order": 35,
+      "title": "التدرب على حل الوضعية المشكل: إنتاج وضعية يتطلب حلها توظيف الجمع أو الطرح",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 5,
+      "guide_pdf_pages": [
+        81,
+        86
+      ],
+      "student_book_page_in_guide": 70,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "وضعية",
+        "طرح",
+        "فرق"
+      ],
+      "key_rule": "لصياغة مسألة طرح نختار مقداراً أولياً وجزءاً أزيل أو مقداراً للمقارنة.",
+      "worked_example": "كان لدى ناد 165 بطاقة وزع 23، المطلوب الباقي 142.",
+      "practice": {
+        "question": "اكتب مسألة تناسب 185 − 41.",
+        "answer": "مثلاً مخزن فيه 185 كراسة خرجت 41، فبقيت 144."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:36",
+      "draft_id": "draft-v3:2eme-primaire:MATH:36",
+      "source_order": 36,
+      "title": "الأعداد من 0 إلى 199: الجمع والطرح دون زيادة ولا تفكيك",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 6,
+      "guide_pdf_pages": [
+        79,
+        86
+      ],
+      "student_book_page_in_guide": 71,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "جمع",
+        "طرح",
+        "علاقة عكسية"
+      ],
+      "key_rule": "يمكن التحقق من طرح دون تفكيك بالجمع المناسب.",
+      "worked_example": "147 + 32 = 179 ثم 179 − 32 = 147.",
+      "practice": {
+        "question": "احسب 195 − 24 وتحقق بالجمع.",
+        "answer": "171؛ 171 + 24 = 195."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:37",
+      "draft_id": "draft-v3:2eme-primaire:MATH:37",
+      "source_order": 37,
+      "title": "الأعداد من 0 إلى 499: القراءة والكتابة والتمثيل",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 7,
+      "guide_pdf_pages": [
+        79,
+        86
+      ],
+      "student_book_page_in_guide": 73,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مئات",
+        "عشرات",
+        "آحاد"
+      ],
+      "key_rule": "نقرأ ونكتب العدد باستخدام المئات والعشرات والآحاد بما فيها الصفر.",
+      "worked_example": "406 = 4 مئات و0 عشرات و6 آحاد.",
+      "practice": {
+        "question": "ما العدد الذي يمثله 3 مئات و2 عشرات و9 آحاد؟",
+        "answer": "329."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:38",
+      "draft_id": "draft-v3:2eme-primaire:MATH:38",
+      "source_order": 38,
+      "title": "التدرب على حل الوضعية المشكل: إنتاج وضعية يتطلب حلها توظيف الجمع أو الطرح أو المكمل",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 8,
+      "guide_pdf_pages": [
+        81,
+        86
+      ],
+      "student_book_page_in_guide": 75,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مكمل",
+        "وضعية",
+        "جمع"
+      ],
+      "key_rule": "في مسألة المكمل نعرف المبلغ الحالي والهدف فنبحث عما ينقص.",
+      "worked_example": "يحتاج القسم 300 ورقة ويملك 230، ينقصه 70.",
+      "practice": {
+        "question": "صغ مسألة مكمل العدد 160 إلى 250.",
+        "answer": "مثلاً مطلوب 250 غلافاً ولدينا 160؛ ينقص 90."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:39",
+      "draft_id": "draft-v3:2eme-primaire:MATH:39",
+      "source_order": 39,
+      "title": "الأعداد من 0 إلى 499: التفكيك والتركيب",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 9,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 76,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "تفكيك",
+        "تركيب",
+        "قيمة الرقم"
+      ],
+      "key_rule": "نفكك العدد إلى المئات والعشرات والآحاد؛ الصفر يدل على غياب مقدار في منزلته.",
+      "worked_example": "307 = 300 + 0 + 7.",
+      "practice": {
+        "question": "فكك 482.",
+        "answer": "400 + 80 + 2."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:40",
+      "draft_id": "draft-v3:2eme-primaire:MATH:40",
+      "source_order": 40,
+      "title": "القطع النقدية المتداولة: التصرف في القطعة النقدية 200",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 10,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 78,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "200 مي",
+        "مليم",
+        "تكافؤ نقدي"
+      ],
+      "key_rule": "يمكن تبديل قطعة 200 مي بعدة قطع مجموع قيمها 200 مي.",
+      "worked_example": "100 + 50 + 50 = 200 مي.",
+      "practice": {
+        "question": "كم قطعة 50 مي تعوض 200 مي؟",
+        "answer": "4 قطع."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:41",
+      "draft_id": "draft-v3:2eme-primaire:MATH:41",
+      "source_order": 41,
+      "title": "التدرب على حل الوضعية المشكل: إنتاج وضعية يتطلب حلها توظيف الجمع أو الطرح أو المكمل",
+      "teaching_language": "ar",
+      "guide_period": 4,
+      "guide_period_position": 11,
+      "guide_pdf_pages": [
+        81,
+        86
+      ],
+      "student_book_page_in_guide": 80,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "The problem-solving table splits a repeated title across two rows; retained as a separate activity with its sequence, not a duplicate to delete.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "وضعية",
+        "عملية",
+        "مطلوب"
+      ],
+      "key_rule": "نختار بين جمع وطرح ومكمل حسب العلاقات في السؤال، لا بحسب كلمة منفردة.",
+      "worked_example": "لدى هند 250 مي وتريد مبلغ 400 مي؛ تحتاج 150 مي.",
+      "practice": {
+        "question": "صغ مسألة طرح تستعمل 385 و120.",
+        "answer": "مثلاً كان عند متجر 385 ملصقاً وباع 120؛ بقي 265."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:42",
+      "draft_id": "draft-v2:2eme-primaire:MATH:42",
+      "source_order": 42,
+      "title": "الأعداد من 0 إلى 499: المقارنة والترتيب",
+      "teaching_language": "ar",
+      "guide_period": 5,
+      "guide_period_position": 1,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 82,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "existing_draft_id": "draft-v2:2eme-primaire:MATH:42",
+      "suggested_trimester": 3,
+      "suggested_trimester_source_id": "ferid_2"
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:43",
+      "draft_id": "draft-v2:2eme-primaire:MATH:43",
+      "source_order": 43,
+      "title": "الأعداد من 0 إلى 499: الجمع بالاحتفاظ ومن دونه",
+      "teaching_language": "ar",
+      "guide_period": 5,
+      "guide_period_position": 2,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 85,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "existing_draft_id": "draft-v2:2eme-primaire:MATH:43",
+      "suggested_trimester": 3,
+      "suggested_trimester_source_id": "ferid_2",
+      "pedagogical_extension": "وإذا بلغ مجموع العشرات مع الاحتفاظ عشرة عشرات، ننقل مائة إلى خانة المئات. مثال: 168 + 75 = 243."
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:44",
+      "draft_id": "draft-v3:2eme-primaire:MATH:44",
+      "source_order": 44,
+      "title": "التدرب على حل الوضعية المشكل: تحرير حل مسألة",
+      "teaching_language": "ar",
+      "guide_period": 5,
+      "guide_period_position": 3,
+      "guide_pdf_pages": [
+        81,
+        86
+      ],
+      "student_book_page_in_guide": null,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "The problem-solving table has a broken row; p86 identifies the repeated solution-writing activity in period 5. No exact learner-book page asserted.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "تحرير",
+        "حساب",
+        "جواب"
+      ],
+      "key_rule": "نقدم حلاً مرتباً: المعطيات اللازمة، العملية ثم الجواب بوحدته.",
+      "worked_example": "توجد 235 شجرة، أضيفت 64: 235 + 64 = 299؛ صار عدد الأشجار 299.",
+      "practice": {
+        "question": "في مخزن 342 علبة خرجت 120؛ حرر حلاً.",
+        "answer": "342 − 120 = 222؛ بقيت 222 علبة."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:45",
+      "draft_id": "draft-v3:2eme-primaire:MATH:45",
+      "source_order": 45,
+      "title": "الأعداد من 0 إلى 499: الطرح دون زيادة ولا تفكيك",
+      "teaching_language": "ar",
+      "guide_period": 5,
+      "guide_period_position": 4,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 88,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "طرح",
+        "دون تفكيك",
+        "منازل"
+      ],
+      "key_rule": "نطرح في كل منزلة عندما يكون رقم المطروح منه أكبر من أو يساوي الرقم المقابل.",
+      "worked_example": "487 − 163 = 324.",
+      "practice": {
+        "question": "احسب 469 − 127.",
+        "answer": "342."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:46",
+      "draft_id": "draft-v3:2eme-primaire:MATH:46",
+      "source_order": 46,
+      "title": "القطع النقدية المتداولة 5، 10، 20، 50، 100، 200: التصرف فيها",
+      "teaching_language": "ar",
+      "guide_period": 5,
+      "guide_period_position": 5,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 89,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مليم",
+        "قطع",
+        "مجموع"
+      ],
+      "key_rule": "نوحد المقادير بالمليم قبل جمع القطع المختلفة.",
+      "worked_example": "200 + 100 + 50 + 20 = 370 مي.",
+      "practice": {
+        "question": "ما مجموع 200 و100 و50 و10 و5 مي؟",
+        "answer": "365 مي."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:47",
+      "draft_id": "draft-v3:2eme-primaire:MATH:47",
+      "source_order": 47,
+      "title": "التدرب على حل الوضعية المشكل: تحرير حل مسألة",
+      "teaching_language": "ar",
+      "guide_period": 5,
+      "guide_period_position": 6,
+      "guide_pdf_pages": [
+        81,
+        86
+      ],
+      "student_book_page_in_guide": null,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "The problem-solving table has a broken row; p86 identifies the repeated solution-writing activity in period 5. No exact learner-book page asserted.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "تحرير",
+        "مكمل",
+        "جواب"
+      ],
+      "key_rule": "نكتب العملية التي تعبر عن المكمل ثم نوضح معناها في جملة.",
+      "worked_example": "مع رائد 220 مي ويحتاج 450 مي: 450 − 220 = 230؛ ينقصه 230 مي.",
+      "practice": {
+        "question": "يحتاج طفل 480 ملصقاً لجمعته، معه 350؛ حرر حلاً.",
+        "answer": "480 − 350 = 130؛ ينقصه 130 ملصقاً."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:48",
+      "draft_id": "draft-v3:2eme-primaire:MATH:48",
+      "source_order": 48,
+      "title": "الأعداد من 0 إلى 499: الجمع والطرح دون زيادة",
+      "teaching_language": "ar",
+      "guide_period": 5,
+      "guide_period_position": 7,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 94,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "جمع",
+        "طرح",
+        "دون زيادة"
+      ],
+      "key_rule": "نستعمل العلاقة العكسية بين الجمع والطرح للتحقق من النتائج دون تفكيك في الطرح.",
+      "worked_example": "216 + 132 = 348 ثم 348 − 132 = 216.",
+      "practice": {
+        "question": "احسب 379 − 146 ثم تحقق.",
+        "answer": "233؛ 233 + 146 = 379."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:49",
+      "draft_id": "draft-v3:2eme-primaire:MATH:49",
+      "source_order": 49,
+      "title": "المضلعات: الرسم",
+      "teaching_language": "ar",
+      "guide_period": 5,
+      "guide_period_position": 8,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 96,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "The thematic inventory says quadrilaterals, whereas the period map uses polygons; original index title retained. The exercise focuses on a quadrilateral; scope remains subject to review.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مضلع",
+        "مسطرة",
+        "رسم"
+      ],
+      "key_rule": "نرسم مضلعاً بوصل نقاط مرتبة بقطع مستقيمة وإغلاق المسار.",
+      "worked_example": "ضع أربع نقاط في شكل مستطيل ثم صلها بالمسطرة وارجع إلى الأولى.",
+      "practice": {
+        "question": "ارسم أربع نقاط تشكل مستطيلاً ثم صلها بالمسطرة لإغلاق المسار. كم ضلعاً وكم رأساً؟",
+        "answer": "4 أضلاع و4 رؤوس."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:50",
+      "draft_id": "draft-v3:2eme-primaire:MATH:50",
+      "source_order": 50,
+      "title": "التدرب على حل الوضعية المشكل: تحرير حل مسألة",
+      "teaching_language": "ar",
+      "guide_period": 5,
+      "guide_period_position": 9,
+      "guide_pdf_pages": [
+        81,
+        86
+      ],
+      "student_book_page_in_guide": 98,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "تحرير",
+        "مقارنة",
+        "فرق"
+      ],
+      "key_rule": "عند المقارنة نحسب الفرق ونذكر في الجواب المقدار الأكبر.",
+      "worked_example": "قرأ طفل 184 صفحة وآخر 152؛ الفرق 32 صفحة لصالح الأول.",
+      "practice": {
+        "question": "جمع فريق 475 نقطة وآخر 232؛ حرر حلاً للسؤال «بكم يزيد الأول؟».",
+        "answer": "475 − 232 = 243؛ يزيد الفريق الأول بـ243 نقطة."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:51",
+      "draft_id": "draft-v3:2eme-primaire:MATH:51",
+      "source_order": 51,
+      "title": "الأعداد من 0 إلى 999: القراءة والكتابة والتمثيل",
+      "teaching_language": "ar",
+      "guide_period": 6,
+      "guide_period_position": 1,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 100,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مئات",
+        "عشرات",
+        "آحاد"
+      ],
+      "key_rule": "كل رقم من العدد ذي ثلاثة أرقام يمثل مقدار منزلة، ومنزلته الأعلى المئات.",
+      "worked_example": "907 = 900 + 0 + 7؛ تسعمائة وسبعة.",
+      "practice": {
+        "question": "مثل 682 بالمئات والعشرات والآحاد.",
+        "answer": "6 مئات و8 عشرات وآحادان."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:52",
+      "draft_id": "draft-v3:2eme-primaire:MATH:52",
+      "source_order": 52,
+      "title": "الأعداد من 0 إلى 999: التفكيك والتركيب والمقارنة والترتيب",
+      "teaching_language": "ar",
+      "guide_period": 6,
+      "guide_period_position": 2,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 103,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "The thematic inventory abbreviates the title; the period map on p86 also lists comparison and ordering.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "تفكيك",
+        "مقارنة",
+        "ترتيب"
+      ],
+      "key_rule": "نقارن المئات ثم العشرات ثم الآحاد؛ ويمكن تفكيك كل عدد للتأكد.",
+      "worked_example": "764 = 700 + 60 + 4، وهو أكبر من 746.",
+      "practice": {
+        "question": "رتب 903 و930 و309 تصاعدياً.",
+        "answer": "309، 903، 930."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:53",
+      "draft_id": "draft-v3:2eme-primaire:MATH:53",
+      "source_order": 53,
+      "title": "التدرب على حل الوضعية المشكل: تحرير حل مسألة",
+      "teaching_language": "ar",
+      "guide_period": 6,
+      "guide_period_position": 3,
+      "guide_pdf_pages": [
+        81,
+        86
+      ],
+      "student_book_page_in_guide": 105,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "تحرير",
+        "جمع",
+        "وحدة"
+      ],
+      "key_rule": "نكتب عملية واحدة واضحة ونبين ماذا تمثل النتيجة.",
+      "worked_example": "في المكتبة 542 قصة أضيفت 126 قصة: 542 + 126 = 668، فصار عددها 668.",
+      "practice": {
+        "question": "في معرض 634 زائراً صباحاً و235 مساءً. حرر الجواب.",
+        "answer": "634 + 235 = 869؛ مجموع الزوار 869 زائراً."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:54",
+      "draft_id": "draft-v3:2eme-primaire:MATH:54",
+      "source_order": 54,
+      "title": "الأعداد من 0 إلى 999: الجمع والطرح دون زيادة ولا تفكيك",
+      "teaching_language": "ar",
+      "guide_period": 6,
+      "guide_period_position": 4,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 107,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "جمع",
+        "طرح",
+        "منازل"
+      ],
+      "key_rule": "تتم العمليات دون احتفاظ أو تفكيك بجمع أو طرح الأرقام المتقابلة في كل منزلة.",
+      "worked_example": "615 + 243 = 858، ثم 858 − 243 = 615.",
+      "practice": {
+        "question": "احسب 978 − 234.",
+        "answer": "744."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:55",
+      "draft_id": "draft-v3:2eme-primaire:MATH:55",
+      "source_order": 55,
+      "title": "التدرب على حل الوضعية المشكل: تحرير حل مسألة",
+      "teaching_language": "ar",
+      "guide_period": 6,
+      "guide_period_position": 5,
+      "guide_pdf_pages": [
+        81,
+        86
+      ],
+      "student_book_page_in_guide": 109,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "تحرير",
+        "طرح",
+        "تحقق"
+      ],
+      "key_rule": "بعد حل المسألة نتحقق من النتيجة بعملية عكسية إن أمكن.",
+      "worked_example": "في المستودع 875 صندوقاً، خرج 241: بقي 634؛ 634 + 241 = 875.",
+      "practice": {
+        "question": "في مكتبة 968 كتاباً نقلنا 324. حرر الحل وتحقق.",
+        "answer": "968 − 324 = 644؛ بقي 644 كتاباً، والتحقق 644 + 324 = 968."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:56",
+      "draft_id": "draft-v3:2eme-primaire:MATH:56",
+      "source_order": 56,
+      "title": "القطعة النقدية نصف دينار: التصرف فيها",
+      "teaching_language": "ar",
+      "guide_period": 6,
+      "guide_period_position": 6,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 110,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "نصف دينار",
+        "مليم",
+        "مبلغ"
+      ],
+      "key_rule": "الدينار يساوي 1000 مي، فنصف الدينار يساوي 500 مي.",
+      "worked_example": "200 + 200 + 100 = 500 مي.",
+      "practice": {
+        "question": "نصف دينار وقطعة 200 مي، كم المجموع؟",
+        "answer": "700 مي."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:57",
+      "draft_id": "draft-v3:2eme-primaire:MATH:57",
+      "source_order": 57,
+      "title": "المضلعات: توظيفها",
+      "teaching_language": "ar",
+      "guide_period": 6,
+      "guide_period_position": 7,
+      "guide_pdf_pages": [
+        80,
+        86
+      ],
+      "student_book_page_in_guide": 113,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "مضلع",
+        "رأس",
+        "ضلع"
+      ],
+      "key_rule": "نستعمل الأشكال المضلعة لبناء رسومات من أجزاء ونحصي أضلاع كل شكل.",
+      "worked_example": "يمكن رسم باب مستطيل ونافذة مربعة؛ لكل منهما أربعة أضلاع.",
+      "practice": {
+        "question": "رسمت لافتة مثلثة وأخرى رباعية؛ كم ضلعاً في الشكلين معاً؟",
+        "answer": "7 أضلاع."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    },
+    {
+      "reference_id": "2eme-primaire:MATH:58",
+      "draft_id": "draft-v3:2eme-primaire:MATH:58",
+      "source_order": 58,
+      "title": "التدرب على حل الوضعية المشكل: تقييم التمشي المعتمد والنتائج",
+      "teaching_language": "ar",
+      "guide_period": 6,
+      "guide_period_position": 8,
+      "guide_pdf_pages": [
+        81,
+        86
+      ],
+      "student_book_page_in_guide": 115,
+      "historical_period_evidence": "matched_topic_and_period_in_guide_tables",
+      "evidence_note": "Topic and period checked against the historical CNP guide tables; no current-year or official trimester claim.",
+      "documented_trimester": null,
+      "verified_for_2026_2027": false,
+      "content_verified": false,
+      "publication_ready": false,
+      "core_concepts": [
+        "تحقق",
+        "تقدير",
+        "تمش"
+      ],
+      "key_rule": "نراجع العملية والوحدة ونستعمل طريقة أخرى للتحقق من معقولية الجواب.",
+      "worked_example": "قال تلميذ إن 341 + 125 = 456. نحسب 300 + 100 + 40 + 20 + 1 + 5 = 466؛ نصلح النتيجة.",
+      "practice": {
+        "question": "قال تلميذ 783 − 241 = 532. تحقق وصحح.",
+        "answer": "542؛ 542 + 241 = 783."
+      },
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null
+    }
+  ],
+  "consolidation_stations": [
+    {
+      "review_id": "review-v3:2eme-primaire:MATH:P1",
+      "guide_period": 1,
+      "student_book_page_in_guide": 21,
+      "guide_pdf_pages": [
+        81
+      ],
+      "title": "معاً في السوق",
+      "objective": "مراجعة المجموعة والجمع والطرح وقيم القطع.",
+      "practice": {
+        "question": "لدى ندى 50 مي و20 مي. دفعت 30 مي. كم بقي معها؟",
+        "answer": "40 مي."
+      },
+      "content_verified": false,
+      "publication_ready": false,
+      "documented_trimester": null,
+      "type": "original_consolidation_activity_not_textbook_reproduction"
+    },
+    {
+      "review_id": "review-v3:2eme-primaire:MATH:P2",
+      "guide_period": 2,
+      "student_book_page_in_guide": 39,
+      "guide_pdf_pages": [
+        81
+      ],
+      "title": "نراجع العدد 100",
+      "objective": "الانتقال بين 99 و100، تكوين مبلغ ومكمل.",
+      "practice": {
+        "question": "لدى حسام 65 مي. كم ينقصه لبلوغ 100 مي؟",
+        "answer": "35 مي."
+      },
+      "content_verified": false,
+      "publication_ready": false,
+      "documented_trimester": null,
+      "type": "original_consolidation_activity_not_textbook_reproduction"
+    },
+    {
+      "review_id": "review-v3:2eme-primaire:MATH:P3",
+      "guide_period": 3,
+      "student_book_page_in_guide": 61,
+      "guide_pdf_pages": [
+        81
+      ],
+      "title": "مكتبة القسم",
+      "objective": "الأعداد إلى 199، الجمع بالاحتفاظ والمقارنة.",
+      "practice": {
+        "question": "في مكتبة القسم 87 قصة و46 مجلة. كم مادة قراءة في المكتبة؟",
+        "answer": "133 مادة."
+      },
+      "content_verified": false,
+      "publication_ready": false,
+      "documented_trimester": null,
+      "type": "original_consolidation_activity_not_textbook_reproduction"
+    },
+    {
+      "review_id": "review-v3:2eme-primaire:MATH:P4",
+      "guide_period": 4,
+      "student_book_page_in_guide": 81,
+      "guide_pdf_pages": [
+        81
+      ],
+      "title": "مجموعات وأشكال",
+      "objective": "مئات إلى 499، العمل بالمضلعات والعمليات دون تفكيك.",
+      "practice": {
+        "question": "في علبة 365 بطاقة أخرج منها 142. كم بقي؟",
+        "answer": "223 بطاقة."
+      },
+      "content_verified": false,
+      "publication_ready": false,
+      "documented_trimester": null,
+      "type": "original_consolidation_activity_not_textbook_reproduction"
+    },
+    {
+      "review_id": "review-v3:2eme-primaire:MATH:P5",
+      "guide_period": 5,
+      "student_book_page_in_guide": 99,
+      "guide_pdf_pages": [
+        81
+      ],
+      "title": "نراجع أعدادنا",
+      "objective": "عمليات حتى 499 وتحرير جواب بوحدته.",
+      "practice": {
+        "question": "يملك ناد 237 كراسة وأضاف 145. ما العدد الجملي؟",
+        "answer": "382 كراسة."
+      },
+      "content_verified": false,
+      "publication_ready": false,
+      "documented_trimester": null,
+      "type": "original_consolidation_activity_not_textbook_reproduction"
+    },
+    {
+      "review_id": "review-v3:2eme-primaire:MATH:P6",
+      "guide_period": 6,
+      "student_book_page_in_guide": 117,
+      "guide_pdf_pages": [
+        81
+      ],
+      "title": "نراجع السنة",
+      "objective": "أعداد إلى 999 والمقارنة والتحقق وحساب المبالغ.",
+      "practice": {
+        "question": "مع ريم نصف دينار و200 مي ثم دفعت 150 مي. كم بقي؟",
+        "answer": "550 مي."
+      },
+      "content_verified": false,
+      "publication_ready": false,
+      "documented_trimester": null,
+      "type": "original_consolidation_activity_not_textbook_reproduction"
+    }
+  ]
+}

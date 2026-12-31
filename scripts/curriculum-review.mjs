@@ -1,0 +1,148 @@
+// Local review tool. Never imported into Next.js routes or the public bundle.
+// Run with: node --import ./tests/register-alias.mjs scripts/curriculum-review.mjs /tmp/rafiqi-review.html
+import fs from "node:fs";
+import path from "node:path";
+import { fileURLToPath } from "node:url";
+import { buildGradeFromCorrige, toTutorLessonPayload, getLessonVerificationBadge } from "../src/data/curriculum.ts";
+import { DEFAULT_MANAGED_LEVELS, validateCurriculumJsonPayload } from "../src/lib/adminDefaults.ts";
+
+const root = fileURLToPath(new URL("..", import.meta.url));
+const read = (rel) => JSON.parse(fs.readFileSync(path.join(root,rel),"utf8"));
+const trimNames = ["الثلاثي الأول","الثلاثي الثاني","الثلاثي الثالث"];
+const subjectIds = { MATH:"math", EVEIL:"science", PHYS:"physics", SVT:"svt", ANGL:"english", FRAN:"french", GEST:"management", ARAB:"arabic", BIO:"biology", TECHNO:"technology", PHILO:"philosophy" };
+const grades = new Map(DEFAULT_MANAGED_LEVELS.map(g=>[g.id,g]));
+const assert = (ok, msg) => {if(!ok) throw new Error(msg);};
+
+export function buildReviewCatalog() {
+  const v2=read("data/curriculum-drafts/lesson-drafts-v2.json");
+  const v3=read("data/curriculum-drafts/2-primary-math-v3.json");
+  const refs=new Map();
+  for(const level of grades.values()){
+    const doc=read("data/curriculum-reference/"+level.id+".json");
+    for(const sec of doc.sections) for(const subject of sec.subjects) for(const c of subject.chapters){
+      assert(!refs.has(c.reference_id),"Duplicate reference ID "+c.reference_id);
+      refs.set(c.reference_id,{doc,sec,subject,c});
+    }
+  }
+  const entries=new Map(v3.entries.map(e=>[e.reference_id,e]));
+  assert(entries.size===v3.entries.length,"Duplicate guide entry");
+  const prior = new Map(v2.lessons.map(l=>[l.reference_id,l]));
+  assert(prior.size===v2.lessons.length,"Duplicate draft ID");
+  const all=[];
+  for(const referenceId of new Set([...prior.keys(),...entries.keys()])){
+    const original=prior.get(referenceId), guide=entries.get(referenceId), ref=refs.get(referenceId);
+    const content=original ?? guide;
+    assert(ref && content,"Missing reference/content "+referenceId);
+    assert(!guide?.existing_draft_id || guide.existing_draft_id===original?.draft_id,"Invalid existing draft link "+referenceId);
+    assert(content.title===ref.c.title && (!guide || guide.title===ref.c.title),"Title mismatch "+referenceId);
+    assert(content.teaching_language===ref.subject.language,"Language mismatch "+referenceId);
+    assert(content.publication_ready===false && content.content_verified===false && content.verified_for_2026_2027===false && content.documented_trimester===null,"Unexpected approval "+referenceId);
+    assert(Array.isArray(content.core_concepts) && content.core_concepts.length && content.core_concepts.every(x=>typeof x==="string" && x.trim()),"Empty concepts "+referenceId);
+    assert([content.key_rule,content.worked_example,content.practice?.question,content.practice?.answer].every(x=>typeof x==="string" && x.trim()),"Incomplete lesson "+referenceId);
+    const level=grades.get(ref.doc.grade_id);
+    assert(level && !level.enabled,"Review must not overwrite enabled level "+referenceId);
+    const language=content.teaching_language;
+    const suggested=content.suggested_trimester;
+    const suggestionSource=suggested==null?null:v2.sources[content.suggested_trimester_source_id] ?? v3.sources[content.suggested_trimester_source_id];
+    assert(suggested==null || ([1,2,3].includes(suggested)&&suggestionSource?.role?.includes("supplementary")),"Unclear trimester evidence "+referenceId);
+    all.push({
+      lesson_id:content.draft_id, reference_id:referenceId,
+      grade_id:level.id, level_id:level.levelId, level_name:level.name, level_order:level.order,
+      section_code:ref.sec.section_code, section_name:ref.sec.name_ar, class_key:ref.sec.class_key,
+      subject_code:ref.subject.subject_code, subject_id:subjectIds[ref.subject.subject_code] ?? ("review_"+ref.subject.subject_code.toLowerCase()),
+      subject_name:language==="ar"?ref.subject.name_ar:ref.subject.name_fr || ref.subject.name_ar,
+      title:content.title, teaching_language:language, source_order:ref.c.source_order,
+      core_concepts:content.core_concepts, key_rule:guide?.pedagogical_extension?content.key_rule+" "+guide.pedagogical_extension:content.key_rule,
+      worked_example:content.worked_example, practice:content.practice,
+      historical_period:guide?.guide_period??null, historical_period_position:guide?.guide_period_position??null,
+      historical_source:guide?{...v3.sources.cnp_historical_guide, pages:guide.guide_pdf_pages, student_book_page:guide.student_book_page_in_guide, note:guide.evidence_note}:null,
+      suggested_trimester:suggested??null, suggested_trimester_source:suggestionSource??null,
+      documented_trimester:null, verified_for_2026_2027:false, content_verified:false, publication_ready:false,
+      reference_source:v2.sources.index,
+    });
+  }
+  all.sort((a,b)=>a.level_order-b.level_order||a.class_key.localeCompare(b.class_key)||a.subject_code.localeCompare(b.subject_code)||a.source_order-b.source_order);
+  assert(new Set(all.map(l=>l.lesson_id)).size===all.length,"Duplicate lesson ID");
+  return {publication_ready:false,preview_only:true,lessons:all,consolidation_stations:v3.consolidation_stations};
+}
+
+/** Build a real app-shaped sample only where a separate trimester suggestion exists.
+ * No guesses for other lessons, and no conversion of the 6 periods into 3 trimesters. */
+export function buildPreviewPayloads(catalog) {
+  const results = new Map();
+  for (const l of catalog.lessons) {
+    if (l.suggested_trimester==null) continue;
+    assert(l.documented_trimester===null && l.suggested_trimester_source?.role.includes("supplementary"),"Preview does not certify terms");
+    assert(l.section_code==="TC","Unverified branch-specific runtime grouping");
+    if(!results.has(l.grade_id)) results.set(l.grade_id,{
+      platform:"Rafiqi Smart",level_id:l.level_id,level_name:l.level_name,preview_only:true,
+      documentation:{schema_version:"preview-v3",audit_date:"2026-12-31",target_school_year:"2026-2027",status:"preview_only",publication_ready:false,official_full_coverage_verified:false},
+      trimesters:trimNames.map((name,i)=>({trimester_number:i+1,trimester_name:name,subjects:[]})),
+    });
+    const raw=results.get(l.grade_id),term=raw.trimesters[l.suggested_trimester-1];
+    let sub=term.subjects.find(s=>s.subject_id===l.subject_id);
+    if(!sub){sub={subject_id:l.subject_id,subject_name:l.subject_name,lessons:[]};term.subjects.push(sub);}
+    sub.lessons.push({
+      lesson_id:l.lesson_id,title:l.title,core_concepts:l.core_concepts,key_rule:l.key_rule,trimester:l.suggested_trimester,
+      source_id:l.historical_source?"cnp_historical_guide":"index",source_type:"historical_or_secondary_reference",
+      source_title:l.historical_source?.title??"Tunisian Official Curriculum — Israaelhouch (CC BY 4.0)",
+      source_url:l.historical_source?.url??l.reference_source.url,source_year:null,source_page:l.historical_source?.pages.join(", ")??null,
+      curriculum_status:"reference_topic_supported",documented_trimester:null,trimester_status:"proposed",
+      verified_for_2026_2027:false,content_verified:false,teaching_language:l.teaching_language,
+      verification_note:"معاينة محلية فقط. الثلاثي اقتراح من مصدر مساند، وليس قراراً رسمياً.",
+    });
+  }
+  return [...results].map(([grade_id,raw])=>{
+    const level=grades.get(grade_id);
+    assert(!validateCurriculumJsonPayload(raw).valid,"Preview import guard failed");
+    const grade=buildGradeFromCorrige({id:grade_id,levelId:level.levelId,shortLabel:level.shortLabel,badge:"معاينة محلية",description:"غير منشور",gradient:"from-emerald-500 to-teal-600",rawOverride:raw});
+    const tutorLessons=grade.subjects.flatMap(s=>s.trimesters.flatMap(t=>t.lessons.map(l=>({
+      lesson_id:l.lesson_id, payload:toTutorLessonPayload(l), badge:getLessonVerificationBadge(l).label
+    }))));
+    return {grade_id,raw,grade,tutorLessons};
+  });
+}
+
+const e=(s)=>String(s??"").replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
+const dir=(l)=>l.teaching_language==="ar"?"rtl":"ltr";
+const safeSource=(url)=>typeof url==="string"&&/^https:\/\/(?:www\.)?(?:cnp\.com\.tn|github\.com|feridaroundtheworld\.com)(?:\/|$)/.test(url);
+function link(url,label){return safeSource(url)?`<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`:e(label);}
+
+export function renderReviewHtml(catalog) {
+  const previews=buildPreviewPayloads(catalog), tutorById=new Map(previews.flatMap(p=>p.tutorLessons.map(t=>[t.lesson_id,t])));
+  const levels=[...new Map(catalog.lessons.map(l=>[l.grade_id,l.level_name]))];
+  const options=levels.map(([id,name])=>`<option value="${e(id)}">${e(name)}</option>`).join("");
+  const cards=catalog.lessons.map(l=>{
+    const guide=l.historical_source, tutor=tutorById.get(l.lesson_id);
+    return `<article class="lesson" data-grade="${e(l.grade_id)}" data-period="${e(l.historical_period??"none")}" data-term="${e(l.suggested_trimester??"none")}">
+      <div class="meta">${e(l.level_name)} · ${e(l.section_name)} · <bdi>${e(l.subject_name)}</bdi></div>
+      <h2 lang="${e(l.teaching_language)}" dir="${dir(l)}">${e(l.title)}</h2>
+      <div class="chips">${l.historical_period?`<span>فترة الدليل التاريخي: ${l.historical_period}</span>`:""}<span>${l.suggested_trimester?`ثلاثي مقترح: ${l.suggested_trimester}`:"الثلاثي غير مثبت"}</span> <span>مسودة غير منشورة</span></div>
+      <div lang="${e(l.teaching_language)}" dir="${dir(l)}"><p><strong>${l.teaching_language==="ar"?"المفاهيم الأساسية":l.teaching_language==="fr"?"Notions clés":"Key concepts"}:</strong> ${e(l.core_concepts.join(" · "))}</p>
+      <p>${e(l.key_rule)}</p><div class="example"><strong>${l.teaching_language==="ar"?"مثال":l.teaching_language==="fr"?"Exemple":"Example"}</strong><p>${e(l.worked_example)}</p></div>
+      <div class="practice"><strong>${l.teaching_language==="ar"?"تمرّن":l.teaching_language==="fr"?"Exercice":"Practice"}</strong><p>${e(l.practice.question)}</p>
+      <details><summary>${l.teaching_language==="ar"?"إظهار الإصلاح":l.teaching_language==="fr"?"Afficher la correction":"Show answer"}</summary><p>${e(l.practice.answer)}</p></details></div></div>
+      <details class="sources"><summary>المراجع وحالة التحقق</summary><p>${link(l.reference_source.url,"فهرس Israaelhouch (CC BY 4.0)")}</p>
+      ${guide?`<p>${link(guide.url+"#page="+guide.pages[0],"دليل المدرس – المركز الوطني البيداغوجي")}، صفحات الدليل: ${e(guide.pages.join("، "))}. ${guide.student_book_page?`صفحة كتاب المتعلم المشار إليها: ${guide.student_book_page}.`:"صفحة كتاب المتعلم غير مثبتة."}</p><p dir="ltr" lang="en">${e(guide.note)}</p>`:""}
+      ${l.suggested_trimester_source?`<p>${link(l.suggested_trimester_source.url,"مصدر مساند للثلاثي المقترح")} (غير رسمي).</p>`:""}
+      ${tutor?`<p>اختُبرت صيغة بيانات المساعد محلياً، دون استدعاء أي API. ${e(tutor.badge)}.</p>`:""}<p><code dir="ltr">${e(l.reference_id)}</code></p></details>
+    </article>`;
+  }).join("");
+  const stations=catalog.consolidation_stations.map(s=>`<article class="station"><h3>الفترة ${s.guide_period}: ${e(s.title)}</h3><p>${e(s.objective)}</p><p>${e(s.practice.question)}</p><details><summary>إظهار الإصلاح</summary><p>${e(s.practice.answer)}</p></details></article>`).join("");
+  return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>رفيقي سمارت — مراجعة المناهج</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff5f4;color:#18322e;font:16px/1.65 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:20px}header{background:#123c36;color:white;border-radius:18px;padding:22px;margin-bottom:16px}h1{font-size:25px;margin:0 0 6px}header p{margin:6px 0;color:#d7e9e4}.notice{background:#fff3d2;color:#694900;padding:11px 13px;border-radius:10px;line-height:1.5}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;background:white;padding:12px;border-radius:14px;margin:14px 0;position:sticky;top:0;z-index:1;border:1px solid #d4e4df}label{font-size:13px;display:block}input,select{width:100%;font:inherit;color:#173b35;padding:9px;border:1px solid #bdd4cd;border-radius:8px;background:white}article{background:#fff;border:1px solid #d2e3dd;padding:17px;border-radius:14px;margin:12px 0}.meta{color:#55736b;font-size:13px}h2{font-size:20px;margin:6px 0 10px;line-height:1.45}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{border:1px solid #c5dcd4;background:#f2fbf8;color:#27584d;padding:2px 8px;font-size:12px;border-radius:12px}.example,.practice{border-radius:10px;padding:12px;background:#eef8f4;margin:10px 0}.practice{background:#f7f4ed}.example p,.practice p{margin:4px 0 0}summary{cursor:pointer;color:#17684e;font-weight:650}details p{margin:8px 0}a{color:#16684e}code{overflow-wrap:anywhere}.sources{font-size:13px}#count{color:#40605a}#empty{padding:14px;background:white;border-radius:8px}[hidden]{display:none!important}@media(max-width:700px){main{padding:12px}.filters{grid-template-columns:1fr 1fr;position:static}.filters label:first-child{grid-column:1/-1}header{padding:18px}h1{font-size:22px}h2{font-size:18px}}
+</style></head><body><main><header><h1>رفيقي سمارت | مراجعة المناهج</h1><p>${catalog.lessons.length} مسودة درس عبر 8 مستويات · ${catalog.consolidation_stations.length} أنشطة مراجعة للثانية ابتدائي</p><div class="notice">هذه نسخة محلية للمراجعة فقط. الفترات الست خاصة بالدليل التاريخي؛ لا تعني الثلاثيات. جميع الدروس غير مفعّلة وغير معتمدة رسمياً لعام 2026-2027.</div></header>
+<section class="filters" aria-label="البحث والتصفية"><label>بحث في العناوين أو الدروس<input id="search" type="search" placeholder="مثال: الأعداد"></label><label>المستوى<select id="grade"><option value="">جميع المستويات</option>${options}</select></label><label>فترة الدليل<select id="period"><option value="">كل الفترات</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}">الفترة ${n}</option>`).join("")}<option value="none">غير محددة</option></select></label><label>الثلاثي المقترح<select id="term"><option value="">الجميع</option>${[1,2,3].map(n=>`<option value="${n}">الثلاثي ${n}</option>`).join("")}<option value="none">غير مثبت</option></select></label></section>
+<p id="count" aria-live="polite">${catalog.lessons.length} درساً</p><p id="empty" hidden>لا توجد دروس تطابق البحث.</p><section id="lessons">${cards}</section><section id="stations"><h2>أنشطة توظيف ومراجعة — رياضيات الثانية ابتدائي</h2><p>ستة أنشطة أصلية إضافية، وليست دروساً مكررة.</p>${stations}</section>
+<script>const search=document.getElementById('search'),grade=document.getElementById('grade'),period=document.getElementById('period'),term=document.getElementById('term'),cards=[...document.querySelectorAll('.lesson')];const norm=s=>s.normalize('NFKC').toLocaleLowerCase().trim();function update(){let count=0;const q=norm(search.value);for(const c of cards){const ok=(!q||norm(c.textContent).includes(q))&&(!grade.value||c.dataset.grade===grade.value)&&(!period.value||c.dataset.period===period.value)&&(!term.value||c.dataset.term===term.value);c.hidden=!ok;if(ok)count++;}document.getElementById('count').textContent=count+' درساً';document.getElementById('empty').hidden=count!==0;document.getElementById('stations').hidden=!!q||(!!grade.value&&grade.value!=='2-primary')||!!period.value||!!term.value;}for(const el of [search,grade,period,term])el.addEventListener('input',update);</script>
+</main></body></html>`;
+}
+
+if(process.argv[1]&&path.resolve(process.argv[1])===fileURLToPath(import.meta.url)){
+  const output=path.resolve(process.argv[2] || "/tmp/rafiqi-curriculum-review.html");
+  if(!output.endsWith(".html") || output.startsWith(root+path.sep)) throw new Error("Write review HTML only outside the repository (never under public/data/src).");
+  const catalog=buildReviewCatalog(), previews=buildPreviewPayloads(catalog);
+  fs.writeFileSync(output,renderReviewHtml(catalog),"utf8");
+  console.log(JSON.stringify({output,lessons:catalog.lessons.length,consolidation_stations:catalog.consolidation_stations.length,previewGradeCount:previews.length,tutorPayloads:previews.reduce((n,p)=>n+p.tutorLessons.length,0),publication_ready:false}));
+}

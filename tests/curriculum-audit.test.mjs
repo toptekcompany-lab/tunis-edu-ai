@@ -222,3 +222,111 @@ test("phase 2 classification mapping preserves the 12 original second-secondary 
     assert.equal(m.status,"proposal_only_keep_runtime_id_and_url");
   }
 });
+
+test("phase 3 expands all 58 second-primary math references without overwriting five original drafts", async () => {
+  const {buildReviewCatalog}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog();
+  assert.equal(c.lessons.length,94);
+  assert.equal(new Set(c.lessons.map(l=>l.lesson_id)).size,94);
+  assert.equal(new Set(c.lessons.map(l=>l.reference_id)).size,94);
+  assert.equal(new Set(c.lessons.map(l=>l.grade_id)).size,8);
+  const second=c.lessons.filter(l=>l.grade_id==="2-primary");
+  assert.equal(second.length,58);
+  assert.equal(second.filter(l=>l.lesson_id.startsWith("draft-v3:")).length,53);
+  assert.equal(second.filter(l=>l.lesson_id.startsWith("draft-v2:")).length,5);
+  assert.deepEqual([1,2,3,4,5,6].map(p=>second.filter(l=>l.historical_period===p).length),[10,10,10,11,9,8]);
+  assert.equal(c.consolidation_stations.length,6);
+  assert.deepEqual(c.consolidation_stations.map(s=>s.guide_period),[1,2,3,4,5,6]);
+  assert.ok(second.every(l=>l.historical_source.url.includes("cnp.com.tn")&&l.historical_source.pages.length>0));
+  assert.ok(c.lessons.every(l=>l.documented_trimester===null && !l.verified_for_2026_2027 && !l.content_verified && !l.publication_ready));
+  assert.equal(second.filter(l=>l.suggested_trimester!==null).length,5);
+  assert.equal(c.lessons.filter(l=>l.suggested_trimester!==null).length,12);
+  assert.ok(second.find(l=>l.reference_id.endsWith(":43")).key_rule.includes("مائة"));
+  const ref=JSON.parse(fs.readFileSync("data/curriculum-reference/2-primary.json"));
+  const math=ref.sections[0].subjects.find(s=>s.subject_code==="MATH");
+  assert.deepEqual(second.map(l=>l.reference_id),math.chapters.map(c=>c.reference_id));
+});
+
+test("phase 3 tests the actual runtime grade builder and tutor payload only for sourced trimester suggestions",async()=>{
+  const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
+  const catalog=buildReviewCatalog(), results=buildPreviewPayloads(catalog);
+  assert.deepEqual(results.map(r=>r.grade_id),["1-primary","2-primary","3-primary"]);
+  const expected=catalog.lessons.filter(l=>l.suggested_trimester!==null);
+  const actual=results.flatMap(r=>r.tutorLessons);
+  assert.equal(actual.length,12);
+  for(const t of actual){
+    const l=expected.find(l=>l.lesson_id===t.lesson_id);
+    assert.ok(l);
+    assert.equal(t.payload.lesson_id,l.lesson_id);
+    assert.equal(t.payload.title,l.title);
+    assert.equal(t.payload.language_of_instruction,l.teaching_language);
+    assert.equal(t.payload.key_rule,l.key_rule);
+    assert.deepEqual(t.payload.core_concepts,l.core_concepts);
+    assert.equal(t.payload.trimester,["الثلاثي الأول","الثلاثي الثاني","الثلاثي الثالث"][l.suggested_trimester-1]);
+    assert.notEqual(t.badge,"موثّق 2026-2027");
+  }
+  assert.ok(results.every(r=>!validateCurriculumJsonPayload(r.raw).valid));
+});
+
+test("phase 3 preview marker and reserved IDs cannot be imported or activated via runtime overrides",async()=>{
+  const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
+  const {isCurriculumReviewPreview}=await import("../src/lib/curriculumPreviewGuard.ts");
+  const preview=buildPreviewPayloads(buildReviewCatalog())[1].raw;
+  assert.ok(isCurriculumReviewPreview(preview));
+  assert.match(validateCurriculumJsonPayload(preview).error,/معاينة/);
+  const withoutMarker=structuredClone(preview); delete withoutMarker.preview_only; delete withoutMarker.documentation;
+  assert.ok(isCurriculumReviewPreview(withoutMarker));
+  assert.equal(validateCurriculumJsonPayload(withoutMarker).valid,false);
+  const legacy=sample();
+  assert.equal(isCurriculumReviewPreview(legacy),false);
+  assert.equal(validateCurriculumJsonPayload(legacy).valid,true);
+  const marked=structuredClone(legacy); marked.documentation={...marked.documentation,status:"preview_only"};
+  assert.equal(validateCurriculumJsonPayload(marked).valid,false);
+  const config={educational:{levels:DEFAULT_MANAGED_LEVELS.map(l=>l.id==="2-primary"?{...l,enabled:true}:l),branches:DEFAULT_MANAGED_BRANCHES,hidden_subjects:{}},active_curricula:[{level_id:preview.level_id,payload:preview}]};
+  const result=applyPublicConfigToGrades(config);
+  assert.ok(!result.flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v")));
+  assert.equal(withActiveCurriculumAvailability(config).educational.levels.find(l=>l.id==="2-primary").hasCurriculumData,false);
+  // A preview for an existing level must similarly not replace its 128 lessons.
+  const tampered={...preview,level_id:"6eme_primaire"};
+  const original=applyPublicConfigToGrades({active_curricula:[{level_id:"6eme_primaire",payload:tampered}]});
+  assert.equal(allLessons(original.find(g=>g.id==="6-primary")).length,128);
+});
+
+test("phase 3 offline renderer includes all lessons, exercises and evidence and escapes arbitrary lesson text",async()=>{
+  const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog();
+  const html=renderReviewHtml(c);
+  assert.equal((html.match(/class="lesson"/g)||[]).length,94);
+  assert.equal((html.match(/class="station"/g)||[]).length,6);
+  assert.ok(html.includes("الثلاثي غير مثبت"));
+  assert.ok(html.includes("فترة الدليل التاريخي"));
+  assert.ok(html.includes("إظهار الإصلاح"));
+  assert.ok(!html.includes("api/chat")&&!html.includes("fetch("));
+  const tampered=structuredClone(c);
+  tampered.lessons.find(l=>l.suggested_trimester===null).title='<img src=x onerror="alert(1)">';
+  const escaped=renderReviewHtml(tampered);
+  assert.ok(!escaped.includes('<img src=x'));
+  assert.ok(escaped.includes('&lt;img src=x onerror='));
+});
+
+test("phase 3 executes the browser filter script against local DOM doubles",async()=>{
+  const {runInNewContext}=await import("node:vm");
+  const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
+  const catalog=buildReviewCatalog();
+  const html=renderReviewHtml(catalog);
+  const script=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+  const cards=catalog.lessons.map(l=>({
+    textContent:l.title+" "+l.key_rule+" "+l.worked_example+" "+l.practice.question,
+    dataset:{grade:l.grade_id,period:String(l.historical_period??"none"),term:String(l.suggested_trimester??"none")},hidden:false
+  }));
+  const ids=new Map(["search","grade","period","term","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
+  runInNewContext(script,{document:{getElementById:id=>ids.get(id),querySelectorAll:()=>cards}});
+  const select=(id,value)=>{const el=ids.get(id);el.value=value;el.callback();};
+  const shown=()=>cards.filter(c=>!c.hidden).length;
+  select("grade","2-primary");assert.equal(shown(),58);
+  select("period","4");assert.equal(shown(),11);
+  select("search","المضلعات");assert.equal(shown(),1);
+  select("search","not-a-real-title-2026");assert.equal(shown(),0);assert.equal(ids.get("empty").hidden,false);
+  select("search","");select("period","");select("grade","baccalaureate");
+  assert.equal(shown(),7); assert.equal(ids.get("stations").hidden,true);
+});

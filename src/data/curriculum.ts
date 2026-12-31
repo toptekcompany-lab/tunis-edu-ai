@@ -1,3 +1,4 @@
+import { isCurriculumReviewPreview } from "@/lib/curriculumPreviewGuard";
 import grade6CorrigeRaw from "../../data/6eme_primaire_corrige.json";
 import grade8CorrigeRaw from "../../data/8eme_base_corrige.json";
 import grade1SecCorrigeRaw from "../../data/1ere_secondaire_corrige.json";
@@ -983,7 +984,7 @@ export function applyPublicConfigToGrades(
 
   const activeByLevel = new Map<string, CorrigeCurriculumData>();
   for (const item of publicConfig.active_curricula ?? []) {
-    if (item?.level_id && item?.payload) {
+    if (item?.level_id && item?.payload && !isCurriculumReviewPreview(item.payload)) {
       activeByLevel.set(item.level_id, item.payload);
     }
   }

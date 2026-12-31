@@ -1,15 +1,32 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { GRADES, RAW_CORRIGE_CURRICULA, applyPublicConfigToGrades, getLessonVerificationBadge } from "../src/data/curriculum.ts";
+import { GRADES, RAW_CORRIGE_CURRICULA, applyPublicConfigToGrades, getLessonVerificationBadge, toTutorLessonPayload } from "../src/data/curriculum.ts";
 import { DEFAULT_MANAGED_LEVELS, DEFAULT_MANAGED_BRANCHES, validateCurriculumJsonPayload, withActiveCurriculumAvailability } from "../src/lib/adminDefaults.ts";
 
 const allLessons = (grade) => grade.subjects.flatMap((s) => s.trimesters.flatMap((t) => t.lessons));
 const sample = () => structuredClone(RAW_CORRIGE_CURRICULA["6-primary"]);
 const missing = ["1-primary", "2-primary", "3-primary", "5-primary", "7-basic", "9-basic", "3-secondary", "baccalaureate"];
+const assertPreviewOverrideIgnored = (config, gradeId) => {
+  const expected = allLessons(GRADES.find((grade) => grade.id === gradeId));
+  const actual = allLessons(applyPublicConfigToGrades(config).find((grade) => grade.id === gradeId));
+  assert.deepEqual(actual, expected);
+};
 
-test("preserve baseline lesson counts, unique IDs, languages, trimester assignment and validation", () => {
-  assert.deepEqual(GRADES.map((g) => allLessons(g).length), [128, 184, 149, 120]);
+test("all thirteen school years are available, draft lessons keep unassigned terms, and IDs remain unique", () => {
+  assert.deepEqual(GRADES.map((g) => g.id), ["1-primary","2-primary","3-primary","4-primary","5-primary","6-primary","7-basic","8-basic","9-basic","1-secondary","2-secondary","3-secondary","baccalaureate"]);
+  const expectedDraftCounts = {"1-primary":79,"2-primary":104,"3-primary":82,"5-primary":137,"7-basic":101,"9-basic":117,"3-secondary":994,baccalaureate:869};
+  assert.equal(Object.values(expectedDraftCounts).reduce((sum,count)=>sum+count,0),2483);
+  for (const [gradeId,count] of Object.entries(expectedDraftCounts)) {
+    const lessons = allLessons(GRADES.find((g) => g.id === gradeId));
+    assert.equal(lessons.length,count);
+    assert.ok(lessons.every((lesson) => lesson.trimesterId === "unassigned" && lesson.trimester === "غير مثبت"));
+    assert.ok(lessons.every((lesson) => lesson.worked_example && lesson.practice?.question && lesson.practice?.answer));
+    const payload=toTutorLessonPayload(lessons[0]);
+    assert.equal(payload.example,lessons[0].worked_example);
+    assert.deepEqual(payload.practice,lessons[0].practice);
+  }
+  assert.deepEqual(GRADES.filter((g) => expectedDraftCounts[g.id]).map((g) => g.id), Object.keys(expectedDraftCounts));
   const ids = GRADES.flatMap((g) => allLessons(g).map((l) => l.lesson_id));
   assert.equal(new Set(ids).size, ids.length);
   for (const raw of Object.values(RAW_CORRIGE_CURRICULA)) {
@@ -51,30 +68,31 @@ test("reject duplicate trimesters, duplicate subjects, misplaced and empty lesso
   assert.deepEqual([validateCurriculumJsonPayload(raw).valid, validateCurriculumJsonPayload(raw).lessonCount], [true, 0]);
 });
 
-test("active curriculum availability flags reflect valid data, without enabling levels or mutating config", () => {
+test("active curriculum availability flags keep enabled status and avoid mutating config", () => {
   const payload = { ...sample(), level_id: "4eme_primaire", level_name: "الرابعة ابتدائي" };
   const config = { subscription: {}, educational: { levels: DEFAULT_MANAGED_LEVELS, branches: DEFAULT_MANAGED_BRANCHES, hidden_subjects: {} }, active_curricula: [{ level_id: payload.level_id, version_label: "test", payload }] };
   const fixed = withActiveCurriculumAvailability(config);
   const initial = config.educational.levels.find((l) => l.id === "4-primary");
   const result = fixed.educational.levels.find((l) => l.id === "4-primary");
-  assert.equal(initial.hasCurriculumData, false);
+  assert.equal(initial.hasCurriculumData, true);
   assert.equal(result.hasCurriculumData, true);
   assert.equal(result.enabled, initial.enabled);
   const empty = { ...payload, trimesters: payload.trimesters.map((t) => ({ ...t, subjects: [] })) };
   const rejected = withActiveCurriculumAvailability({ ...config, active_curricula: [{ level_id: payload.level_id, payload: empty }] });
-  assert.equal(rejected.educational.levels.find((l) => l.id === "4-primary").hasCurriculumData, false);
+  assert.equal(rejected.educational.levels.find((l) => l.id === "4-primary").hasCurriculumData, true);
 });
 
-test("eight draft inventories remain non-importable, sourced, inactive; all 7 branches represented", () => {
+test("eight draft inventories remain guarded from DB import but are active in the built-in student catalog", () => {
   const ids = new Set(); let topics = 0;
   const grades = applyPublicConfigToGrades({ educational: { levels: DEFAULT_MANAGED_LEVELS } });
   for (const slug of missing) {
     const draft = JSON.parse(fs.readFileSync(`data/curriculum-drafts/${slug}.json`, "utf8"));
     const managed = DEFAULT_MANAGED_LEVELS.find((l) => l.id === slug);
     assert.equal(draft.level_id, managed.levelId);
-    assert.equal(managed.enabled, false);
-    assert.equal(managed.hasCurriculumData, false);
-    assert.equal(grades.some((g) => g.id === slug), false);
+    assert.equal(managed.enabled, true);
+    assert.equal(managed.hasCurriculumData, true);
+    assert.equal(grades.some((g) => g.id === slug), true);
+    assert.ok(allLessons(grades.find((g) => g.id === slug)).length > 0);
     assert.equal(draft.publication_ready, false);
     assert.equal(draft.official_full_coverage_verified, false);
     assert.equal(validateCurriculumJsonPayload(draft).valid, false);
@@ -181,7 +199,8 @@ test("phase 2 self-contained original lesson drafts retain reference titles, uns
     gradeIds.add(l.grade_id);
     if (!branches.has(l.grade_id)) branches.set(l.grade_id, new Set());
     branches.get(l.grade_id).add(l.section_code);
-    assert.equal(GRADES.some(g => g.id === l.grade_id), false);
+    assert.equal(GRADES.some(g => g.id === l.grade_id), true);
+    assert.ok(allLessons(GRADES.find(g => g.id === l.grade_id)).some(lesson => lesson.lesson_id === l.draft_id));
   }
   assert.deepEqual([...gradeIds].sort(), [...missing].sort());
   assert.deepEqual([draftIds.size, suggestions.length], [41,12]);
@@ -268,7 +287,7 @@ test("phase 3 tests the actual runtime grade builder and tutor payload only for 
   assert.ok(results.every(r=>!validateCurriculumJsonPayload(r.raw).valid));
 });
 
-test("phase 3 preview marker and reserved IDs cannot be imported or activated via runtime overrides",async()=>{
+test("phase 3 preview marker blocks DB overrides while built-in student drafts stay available",async()=>{
   const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
   const {isCurriculumReviewPreview}=await import("../src/lib/curriculumPreviewGuard.ts");
   const preview=buildPreviewPayloads(buildReviewCatalog({includePhase4:false}))[1].raw;
@@ -284,8 +303,9 @@ test("phase 3 preview marker and reserved IDs cannot be imported or activated vi
   assert.equal(validateCurriculumJsonPayload(marked).valid,false);
   const config={educational:{levels:DEFAULT_MANAGED_LEVELS.map(l=>l.id==="2-primary"?{...l,enabled:true}:l),branches:DEFAULT_MANAGED_BRANCHES,hidden_subjects:{}},active_curricula:[{level_id:preview.level_id,payload:preview}]};
   const result=applyPublicConfigToGrades(config);
-  assert.ok(!result.flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v")));
-  assert.equal(withActiveCurriculumAvailability(config).educational.levels.find(l=>l.id==="2-primary").hasCurriculumData,false);
+  assert.equal(allLessons(result.find(g=>g.id==="2-primary")).length,104);
+  assert.ok(result.find(g=>g.id==="2-primary").subjects.flatMap(s=>s.trimesters.flatMap(t=>t.lessons)).some(l=>l.lesson_id==="draft-v5:2eme-primaire:ARAB:1"));
+  assert.equal(withActiveCurriculumAvailability(config).educational.levels.find(l=>l.id==="2-primary").hasCurriculumData,true);
   // A preview for an existing level must similarly not replace its 128 lessons.
   const tampered={...preview,level_id:"6eme_primaire"};
   const original=applyPublicConfigToGrades({active_curricula:[{level_id:"6eme_primaire",payload:tampered}]});
@@ -366,7 +386,7 @@ test("phase 4 reserved IDs are rejected even without preview marker",async()=>{
   assert.ok(isCurriculumReviewPreview(raw));
   assert.equal(validateCurriculumJsonPayload(raw).valid,false);
   const config={active_curricula:[{level_id:raw.level_id,payload:raw}]};
-  assert.ok(!applyPublicConfigToGrades(config).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v4:")));
+  assertPreviewOverrideIgnored(config,"6-primary");
 });
 
 test("phase 4 offline subject filter distinguishes historical evidence and independent reading exercises",async()=>{
@@ -435,7 +455,7 @@ test("phase 5 independent evidence and classification flags remain separate from
   assert.equal(info.length,9);assert.ok(info.every(l=>l.teaching_language==="ar"&&l.classification_note));
   const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=extra[0].lesson_id;
   assert.equal(validateCurriculumJsonPayload(raw).valid,false);
-  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v5:")));
+  assertPreviewOverrideIgnored({active_curricula:[{level_id:raw.level_id,payload:raw}]},"6-primary");
 });
 
 test("phase 5 filters 571 offline cards by subject, grade, source evidence and no network requests",async()=>{
@@ -500,7 +520,7 @@ test("phase 6 keeps evidence of empty specialized subjects separate and flags Fr
   assert.ok(corrected.length>13&&corrected.every(l=>l.reference_language==="ar"&&l.teaching_language==="fr"&&l.classification_note&&(l.additional_sources.length||l.supplementary_evidence)));
   const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=extras[0].lesson_id;
   assert.equal(validateCurriculumJsonPayload(raw).valid,false);
-  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v6:")));
+  assertPreviewOverrideIgnored({active_curricula:[{level_id:raw.level_id,payload:raw}]},"6-primary");
 });
 
 test("phase 6 preview filters all 14 paths by branch, grade, subject and independent evidence",async()=>{
@@ -547,7 +567,7 @@ test("phase 7 covers every remaining indexed title for third secondary and all s
   assert.ok(added.every(l=>l.shared_activity_id&&!l.publication_ready&&!l.content_verified&&!l.verified_for_2026_2027&&l.suggested_trimester===null&&l.documented_trimester===null&&l.teaching_language===l.reference_language));
   const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=added[0].lesson_id;
   assert.equal(validateCurriculumJsonPayload(raw).valid,false);
-  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v7:")));
+  assertPreviewOverrideIgnored({active_curricula:[{level_id:raw.level_id,payload:raw}]},"6-primary");
 });
 test("phase 7 preserves optional language status, exact original titles and unresolved Bac geography rotation",async()=>{
   const {buildReviewCatalog}=await import("../scripts/curriculum-review.mjs");
@@ -611,7 +631,7 @@ test("phase 8 supplements 66 empty index groups without changing any of 2078 pre
   assert.equal(added.filter(l=>l.grade_id==="baccalaureate"&&l.section_code==="SPORT"&&l.subject_code==="INFO").length,0);
   const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=added[0].lesson_id;
   assert.equal(validateCurriculumJsonPayload(raw).valid,false);
-  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v8:")));
+  assertPreviewOverrideIgnored({active_curricula:[{level_id:raw.level_id,payload:raw}]},"6-primary");
 });
 
 test("phase 8 preview displays the gap ledger and filters optional subjects separately from optional languages",async()=>{
@@ -670,7 +690,7 @@ test("phase 9 preserves phase 8 and distinguishes topic support, assessment meth
   assert.equal(validateCurriculumJsonPayload(doc).valid,false);
   const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=added[0].lesson_id;
   assert.equal(validateCurriculumJsonPayload(raw).valid,false);
-  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v9:")));
+  assertPreviewOverrideIgnored({active_curricula:[{level_id:raw.level_id,payload:raw}]},"6-primary");
 });
 test("phase 9 offline review includes separate evidence and classification ledgers and Portuguese labels",async()=>{
   const {runInNewContext}=await import("node:vm");
@@ -718,7 +738,7 @@ test("phase 10 adds historical term overlay without modifying old lessons or run
   assert.equal(validateCurriculumJsonPayload(doc).valid,false);
   const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=added[0].lesson_id;
   assert.equal(validateCurriculumJsonPayload(raw).valid,false);
-  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v10:")));
+  assertPreviewOverrideIgnored({active_curricula:[{level_id:raw.level_id,payload:raw}]},"6-primary");
 });
 test("phase 10 offline filters isolate historical periods and Turkish option candidates",async()=>{
   const {runInNewContext}=await import("node:vm");
@@ -769,7 +789,7 @@ test("phase 11 science overlay preserves every prior card and runtime payload",a
   assert.equal(validateCurriculumJsonPayload(doc).valid,false);
   const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=added[0].lesson_id;
   assert.equal(validateCurriculumJsonPayload(raw).valid,false);
-  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v11:")));
+  assertPreviewOverrideIgnored({active_curricula:[{level_id:raw.level_id,payload:raw}]},"6-primary");
 });
 test("phase 11 offline science filters distinguish historical and secondary candidates",async()=>{
   const {runInNewContext}=await import("node:vm");

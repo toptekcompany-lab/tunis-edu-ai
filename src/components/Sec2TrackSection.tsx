@@ -162,57 +162,27 @@ export default function Sec2TrackSection({
           </span>
         </div>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2 lg:grid-cols-5">
-          {meta.tracks.map((track) => {
-            const isSelected = activeTrack.track_id === track.track_id;
-            const totalTrackSubs =
-              track.common_subject_ids.length + track.specialized_subject_ids.length;
-            const firstSubId =
-              track.specialized_subject_ids[0] ?? track.common_subject_ids[0] ?? "";
-            return (
-              <button
-                key={track.track_id}
-                type="button"
-                aria-pressed={isSelected}
-                onClick={() => onSelectTrack(track.track_id, firstSubId)}
-                className={`flex flex-col justify-between rounded-2xl border p-3.5 text-right transition-all ${
-                  isSelected
-                    ? "border-emerald-600 bg-emerald-600 text-white shadow-sm ring-2 ring-emerald-500/20"
-                    : "border-slate-200 bg-slate-50/70 text-slate-800 hover:border-emerald-300 hover:bg-white"
-                }`}
-              >
-                <div>
-                  <p className="text-xs font-extrabold sm:text-sm">{track.name_ar}</p>
-                  <p
-                    dir="ltr"
-                    className={`mt-0.5 text-left text-[11px] font-semibold ${
-                      isSelected ? "text-emerald-100" : "text-slate-500"
-                    }`}
-                  >
-                    {track.name_fr}
-                  </p>
-                </div>
-                <div className="mt-2.5 flex items-center justify-between text-[10px] font-bold">
-                  <span
-                    className={`rounded-lg px-2 py-0.5 ${
-                      isSelected
-                        ? "bg-white/20 text-white"
-                        : "bg-white text-slate-600 border border-slate-200"
-                    }`}
-                  >
-                    {totalTrackSubs} مواد
-                  </span>
-                  {!track.has_dedicated_table && (
-                    <span
-                      className={isSelected ? "text-amber-200" : "text-amber-700"}
-                    >
-                      مشترك
-                    </span>
-                  )}
-                </div>
-              </button>
-            );
-          })}
+        <div className="flex flex-wrap items-center gap-2">
+          <label htmlFor="sec2-track-selector" className="sr-only">اختر مسلك السنة الثانية ثانوي</label>
+          <select
+            id="sec2-track-selector"
+            value={activeTrack.track_id}
+            onChange={(event) => {
+              const nextTrack = meta.tracks.find((track) => track.track_id === event.target.value);
+              if (!nextTrack) return;
+              onSelectTrack(
+                nextTrack.track_id,
+                nextTrack.specialized_subject_ids[0] ?? nextTrack.common_subject_ids[0] ?? ""
+              );
+            }}
+            className="min-w-64 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-sm font-extrabold text-slate-900 outline-none transition focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20"
+          >
+            {meta.tracks.map((track) => {
+              const totalTrackSubs = track.common_subject_ids.length + track.specialized_subject_ids.length;
+              return <option key={track.track_id} value={track.track_id}>{track.name_ar} — {totalTrackSubs} مواد</option>;
+            })}
+          </select>
+          <span className="text-xs font-semibold text-slate-500" dir="ltr">{activeTrack.name_fr}</span>
         </div>
       </div>
 

@@ -20,7 +20,7 @@ with sync_playwright() as p:
         page.on("pageerror",lambda error: errors.append(str(error)))
         page.on("request",lambda request: requests.append(request.url))
         page.goto(file.as_uri())
-        assert page.locator(".lesson:visible").count() == 2422
+        assert page.locator(".lesson:visible").count() == 2470
         assert page.locator(".station:visible").count() == 6
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"horizontal overflow at {width}"
         page.locator("#grade").select_option("2-primary")
@@ -41,9 +41,9 @@ with sync_playwright() as p:
         page.locator("#period").select_option("")
         page.locator("#subject").select_option("")
         page.locator("#grade").select_option("baccalaureate")
-        assert page.locator(".lesson:visible").count() == 817
+        assert page.locator(".lesson:visible").count() == 865
         page.locator("#branch").select_option("INFO")
-        assert page.locator(".lesson:visible").count() == 120
+        assert page.locator(".lesson:visible").count() == 128
         page.locator("#subject").select_option("STI")
         page.locator("#evidence").select_option("supplement")
         assert page.locator(".lesson:visible").count() == 8
@@ -55,7 +55,7 @@ with sync_playwright() as p:
         page.locator("#applicability").select_option("geo-review")
         assert page.locator(".lesson:visible").count() == 20
         page.locator("#applicability").select_option("optional")
-        assert page.locator(".lesson:visible").count() == 252
+        assert page.locator(".lesson:visible").count() == 300
         page.locator("#applicability").select_option("option-subject")
         assert page.locator(".lesson:visible").count() == 52
         page.locator("#applicability").select_option("")
@@ -84,11 +84,23 @@ with sync_playwright() as p:
         assert page.locator(".lesson:visible").count() == 92
         page.locator("#grade").select_option("9-basic")
         assert page.locator(".lesson:visible").count() == 108
+        page.locator("#grade").select_option("")
+        page.locator("#evidence").select_option("")
+        page.locator("#historicalTerm").select_option("mapped")
+        assert page.locator(".lesson:visible").count() == 193
+        page.locator("#historicalTerm").select_option("multi")
+        assert page.locator(".lesson:visible").count() == 13
+        page.locator("#historicalTerm").select_option("scope_mismatch_review")
+        assert page.locator(".lesson:visible").count() == 1
+        page.locator("#historicalTerm").select_option("")
+        page.locator("#support").select_option("phase10")
+        assert page.locator(".lesson:visible").count() == 48
+        page.locator("#support").select_option("")
         assert not errors, errors
         assert not any(r.startswith(("http://","https://")) for r in requests),requests
         if os.environ.get("SCREENSHOT_PATH") and width==390:
             page.locator("#grade").select_option("2-primary")
             page.screenshot(path=os.environ["SCREENSHOT_PATH"])
         context.close()
-        print(f"{width}×{height}: 2422 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
+        print(f"{width}×{height}: 2470 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
     browser.close()

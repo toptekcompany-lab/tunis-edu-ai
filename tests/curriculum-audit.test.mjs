@@ -643,7 +643,7 @@ test("phase 8 preview displays the gap ledger and filters optional subjects sepa
 
 test("phase 9 preserves phase 8 and distinguishes topic support, assessment methodology and unverified gaps",async()=>{
   const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
-  const before=buildReviewCatalog({includePhase9:false}),c=buildReviewCatalog();
+  const before=buildReviewCatalog({includePhase9:false}),c=buildReviewCatalog({includePhase10:false});
   const doc=JSON.parse(fs.readFileSync("data/curriculum-drafts/gap-supplements-v9.json","utf8"));
   const added=c.lessons.filter(l=>l.lesson_id.startsWith("draft-v9:"));
   assert.equal(c.lessons.length,2422);assert.equal(added.length,137);
@@ -675,7 +675,7 @@ test("phase 9 preserves phase 8 and distinguishes topic support, assessment meth
 test("phase 9 offline review includes separate evidence and classification ledgers and Portuguese labels",async()=>{
   const {runInNewContext}=await import("node:vm");
   const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
-  const c=buildReviewCatalog(),html=renderReviewHtml(c);
+  const c=buildReviewCatalog({includePhase10:false}),html=renderReviewHtml(c);
   assert.equal((html.match(/class="lesson"/g)||[]).length,2422);
   assert.equal((html.match(/data-support="assessment_method_only"/g)||[]).length,61);
   assert.equal((html.match(/data-support="topic_focused_partial_support"/g)||[]).length,76);
@@ -693,4 +693,53 @@ test("phase 9 offline review includes separate evidence and classification ledge
   select("applicability","option-subject");assert.equal(shown(),10);
   select("term","1");assert.equal(shown(),0);
   select("term","");select("applicability","");select("branch","");select("grade","");select("support","prior");assert.equal(shown(),2285);
+});
+
+test("phase 10 adds historical term overlay without modifying old lessons or runtime previews",async()=>{
+  const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
+  const before=buildReviewCatalog({includePhase10:false}),c=buildReviewCatalog(),added=c.lessons.filter(l=>l.lesson_id.startsWith("draft-v10:"));
+  assert.equal(c.lessons.length,2470);assert.equal(added.length,48);
+  assert.deepEqual(c.lessons.filter(l=>!l.lesson_id.startsWith("draft-v10:")),before.lessons);
+  assert.deepEqual(buildPreviewPayloads(c),buildPreviewPayloads(before));
+  for(const k of ["gap_audit","gap_summary","phase9_gap_audit","phase9_summary","classification_audit"])assert.deepEqual(c[k],before[k]);
+  assert.deepEqual(c.phase10_summary,{reviewed:194,mapped:193,historical_single:180,historical_multi:13,scope_mismatch:1,secondary_conflicts:2,term_groups:14,optional_groups:12,bac_supported:6,third_pending:6,new_cards:48,new_modules:8,current_term_verified:0,official_curriculum_coverage:null});
+  assert.equal(new Set(c.lessons.map(l=>l.lesson_id)).size,2470);
+  assert.equal(new Set(c.lessons.map(l=>l.reference_id)).size,2470);
+  assert.equal(c.lessons.filter(l=>l.supplementary_evidence).length,500);
+  assert.equal(c.lessons.filter(l=>l.suggested_trimester!==null).length,12);
+  assert.ok(c.lessons.every(l=>l.documented_trimester===null&&!l.publication_ready&&!l.verified_for_2026_2027));
+  assert.ok(added.every(l=>l.subject_code==="TURC"&&l.grade_id==="baccalaureate"&&l.section_code!=="SPORT"&&l.teaching_language==="tr"&&l.reference_language==="tr"&&l.indexed_optional===null&&l.applicability_status==="optional_language_review"&&l.supplementary_evidence.gap_status==="subject_absent_from_index"&&l.suggested_trimester===null));
+  assert.equal(new Set(added.map(l=>l.section_code)).size,6);
+  assert.equal(c.phase10_optional_audit.filter(g=>g.grade_id==="3-secondary"&&g.new_cards===0).length,6);
+  const mismatch=c.phase10_term_audit.filter(t=>t.status==="scope_mismatch_review");
+  assert.equal(mismatch.length,1);assert.equal(mismatch[0].title,"Divisibilité dans ℤ");assert.deepEqual(mismatch[0].historical_terms,[]);
+  assert.deepEqual(c.phase10_term_audit.filter(t=>t.secondary_term_conflict).map(t=>t.title),["Nombres complexes","Suites réelles"]);
+  const doc=JSON.parse(fs.readFileSync("data/curriculum-drafts/term-and-option-review-v10.json","utf8"));
+  assert.equal(validateCurriculumJsonPayload(doc).valid,false);
+  const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=added[0].lesson_id;
+  assert.equal(validateCurriculumJsonPayload(raw).valid,false);
+  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v10:")));
+});
+test("phase 10 offline filters isolate historical periods and Turkish option candidates",async()=>{
+  const {runInNewContext}=await import("node:vm");
+  const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog(),html=renderReviewHtml(c),terms=new Map(c.phase10_term_audit.map(t=>[t.reference_id,t]));
+  assert.equal((html.match(/class="lesson"/g)||[]).length,2470);
+  assert.equal((html.match(/data-support="phase10"/g)||[]).length,48);
+  assert.ok(html.includes("Temel kavramlar")&&html.includes("Yanıtı göster")&&html.includes("توزيع رياضيات تاريخي فقط")&&html.includes("https://fr.scribd.com/")&&html.includes("https://www.orientini.com/view_pdf.php")&&!html.includes("fetch("));
+  const cards=c.lessons.map(l=>({textContent:l.title,dataset:{grade:l.grade_id,branch:l.section_code,subject:l.subject_code,period:String(l.historical_period??"none"),term:String(l.suggested_trimester??"none"),evidence:l.supplementary_evidence?"supplement":l.historical_plan?"historical":"index",applicability:l.rotation_status?"rotation":l.current_geography_applicability?"geo-review":l.applicability_status==="optional_language_review"?"optional":l.applicability_status==="optional_subject_review"?"option-subject":"other",subdiscipline:l.proposed_subdiscipline??(l.subject_code==="HIST"?"history":l.subject_code==="GEO"?"geography":"other"),support:l.lesson_id.startsWith("draft-v10:")?"phase10":l.phase9_support_kind??"prior",historicalTerm:terms.get(l.reference_id)?.historical_terms.join(",")??"",historicalStatus:terms.get(l.reference_id)?.status??"unmapped"},hidden:false}));
+  const ids=new Map(["search","grade","branch","subject","evidence","period","term","applicability","subdiscipline","support","historicalTerm","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
+  runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>ids.get(id),querySelectorAll:()=>cards}});
+  const select=(id,value)=>{const el=ids.get(id);el.value=value;el.callback();};
+  const shown=()=>cards.filter(c=>!c.hidden).length;
+  select("historicalTerm","mapped");assert.equal(shown(),193);
+  select("term","1");assert.equal(shown(),0);select("term","");
+  select("historicalTerm","multi");assert.equal(shown(),13);
+  for(const n of [1,2,3]){select("historicalTerm",String(n));assert.equal(shown(),c.phase10_term_audit.filter(t=>t.historical_terms.includes(n)).length);}
+  select("historicalTerm","scope_mismatch_review");assert.equal(shown(),1);
+  select("historicalTerm","");select("support","phase10");assert.equal(shown(),48);
+  select("grade","3-secondary");assert.equal(shown(),0);
+  select("grade","baccalaureate");select("branch","INFO");assert.equal(shown(),8);
+  select("branch","SPORT");assert.equal(shown(),0);
+  select("branch","");select("grade","");select("support","prior");assert.equal(shown(),2285);
 });

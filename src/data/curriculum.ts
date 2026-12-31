@@ -19,7 +19,16 @@ export type TextDirection = "rtl" | "ltr";
 /**
  * البنية الخام للدرس داخل ملفات *_corrige.json في مجلد data/
  */
+export interface StudentTrimesterReference {
+  trimesters: Array<1 | 2 | 3>;
+  sources: Array<{ id: string; url: string; label: string; year: number | null; type: string }>;
+  review_date: string;
+  note?: string;
+}
+
 export interface CorrigeLessonNode {
+  trimester_reference?: StudentTrimesterReference;
+  order?: number;
   lesson_id: string;
   title: string;
   core_concepts: string[];
@@ -74,6 +83,7 @@ export interface CurriculumDocumentation {
 }
 
 export interface CorrigeCurriculumData {
+  subject_order?: string[];
   platform: string;
   level_id: LevelId;
   level_name: string;
@@ -85,6 +95,7 @@ export interface CorrigeCurriculumData {
  * النموذج الموحّد للدرس المستعمل في الواجهات مع الحفاظ على جميع حقول التوثيق
  */
 export interface Lesson {
+  trimester_reference?: StudentTrimesterReference;
   lesson_id: string;
   id: string;
   platform: string;
@@ -200,6 +211,16 @@ export const TRIMESTERS: {
   { id: "t2", number: 2, name: "الثلاثي الثاني" },
   { id: "t3", number: 3, name: "الثلاثي الثالث" },
 ];
+
+export function matchesLessonTrimester(lesson: Pick<Lesson, "trimesterId" | "trimester" | "trimester_reference">, filter: string): boolean {
+  if (filter === "الكل" || lesson.trimesterId === filter || lesson.trimester === filter) return true;
+  const number = TRIMESTERS.find(term => term.id === filter || term.name === filter)?.number;
+  return number !== undefined && number !== 0 && Boolean(lesson.trimester_reference?.trimesters.includes(number));
+}
+
+export function getLessonTrimesterLabel(lesson: Pick<Lesson, "trimester" | "trimester_reference">): string {
+  return lesson.trimester_reference?.trimesters.map(n => TRIMESTERS.find(t => t.number === n)?.name).join(" / ") ?? lesson.trimester;
+}
 
 export const RAW_CORRIGE_CURRICULA: Record<GradeId, CorrigeCurriculumData> = {
   "6-primary": grade6CorrigeRaw as unknown as CorrigeCurriculumData,
@@ -649,6 +670,8 @@ export function buildGradeFromCorrige(config: {
           previous_trimester: l.previous_trimester,
           previous_title: l.previous_title,
           alternative_source_id: l.alternative_source_id,
+          trimester_reference: l.trimester_reference,
+          order: l.order,
         });
       }
     }
@@ -681,6 +704,10 @@ export function buildGradeFromCorrige(config: {
     });
   }
 
+  if (raw.subject_order) {
+    const ranks = new Map(raw.subject_order.map((id, index) => [id, index]));
+    subjects.sort((a, b) => (ranks.get(a.id) ?? 9999) - (ranks.get(b.id) ?? 9999));
+  }
   return {
     id: config.id,
     levelId: raw.level_id || config.levelId || config.id,
@@ -976,6 +1003,12 @@ export function getLessonVerificationBadge(lesson: {
     return {
       label: "تعارض ثلاثي • قيد المراجعة",
       className: "border-rose-200 bg-rose-50 text-rose-800",
+    };
+  }
+  if (lesson.trimester_status === "source_supported_proposed") {
+    return {
+      label: "توزيع مرجعي • غير معتمد رسمياً",
+      className: "border-sky-200 bg-sky-50 text-sky-800",
     };
   }
   if (lesson.curriculum_status === "reference_topic_supported") {

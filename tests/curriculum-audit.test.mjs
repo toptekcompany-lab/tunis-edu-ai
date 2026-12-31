@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import fs from "node:fs";
 import test from "node:test";
-import { GRADES, RAW_CORRIGE_CURRICULA, applyPublicConfigToGrades, getLessonVerificationBadge, toTutorLessonPayload } from "../src/data/curriculum.ts";
+import { GRADES, RAW_CORRIGE_CURRICULA, applyPublicConfigToGrades, getLessonVerificationBadge, matchesLessonTrimester, toTutorLessonPayload } from "../src/data/curriculum.ts";
 import { DEFAULT_MANAGED_LEVELS, DEFAULT_MANAGED_BRANCHES, validateCurriculumJsonPayload, withActiveCurriculumAvailability } from "../src/lib/adminDefaults.ts";
 
 const allLessons = (grade) => grade.subjects.flatMap((s) => s.trimesters.flatMap((t) => t.lessons));
@@ -13,19 +13,36 @@ const assertPreviewOverrideIgnored = (config, gradeId) => {
   assert.deepEqual(actual, expected);
 };
 
-test("all thirteen school years are available, draft lessons keep unassigned terms, and IDs remain unique", () => {
+test("all thirteen school years are available, draft lessons have evidence-only terms, and IDs remain unique", () => {
   assert.deepEqual(GRADES.map((g) => g.id), ["1-primary","2-primary","3-primary","4-primary","5-primary","6-primary","7-basic","8-basic","9-basic","1-secondary","2-secondary","3-secondary","baccalaureate"]);
   const expectedDraftCounts = {"1-primary":79,"2-primary":104,"3-primary":82,"5-primary":137,"7-basic":101,"9-basic":117,"3-secondary":994,baccalaureate:869};
   assert.equal(Object.values(expectedDraftCounts).reduce((sum,count)=>sum+count,0),2483);
+  const review = JSON.parse(fs.readFileSync("data/curriculum-drafts/student-trimester-review-v1.json", "utf8"));
+  let assigned = 0;
   for (const [gradeId,count] of Object.entries(expectedDraftCounts)) {
     const lessons = allLessons(GRADES.find((g) => g.id === gradeId));
     assert.equal(lessons.length,count);
-    assert.ok(lessons.every((lesson) => lesson.trimesterId === "unassigned" && lesson.trimester === "غير مثبت"));
+    for (const lesson of lessons) {
+      const record = review.assignments[lesson.lesson_id];
+      assert.equal(lesson.verified_for_2026_2027, false);
+      assert.equal(lesson.content_verified, false);
+      if (record) {
+        assigned++;
+        assert.equal(lesson.trimesterNumber, record.trimesters[0]);
+        assert.deepEqual(lesson.trimester_reference.trimesters, record.trimesters);
+        assert.equal(lesson.trimester_status, "source_supported_proposed");
+        for (const term of [1,2,3]) assert.equal(matchesLessonTrimester(lesson, `t${term}`), record.trimesters.includes(term));
+      } else {
+        assert.equal(lesson.trimesterId, "unassigned");
+        assert.equal(lesson.trimester, "غير مثبت");
+      }
+    }
     assert.ok(lessons.every((lesson) => lesson.worked_example && lesson.practice?.question && lesson.practice?.answer));
     const payload=toTutorLessonPayload(lessons[0]);
     assert.equal(payload.example,lessons[0].worked_example);
     assert.deepEqual(payload.practice,lessons[0].practice);
   }
+  assert.equal(assigned, Object.keys(review.assignments).length);
   assert.deepEqual(GRADES.filter((g) => expectedDraftCounts[g.id]).map((g) => g.id), Object.keys(expectedDraftCounts));
   const ids = GRADES.flatMap((g) => allLessons(g).map((l) => l.lesson_id));
   assert.equal(new Set(ids).size, ids.length);

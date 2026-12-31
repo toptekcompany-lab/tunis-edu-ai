@@ -20,6 +20,7 @@ import Sec2TrackSection from "@/components/Sec2TrackSection";
 import {
   applyPublicConfigToGrades,
   getLessonVerificationBadge,
+  matchesLessonTrimester,
   TRIMESTERS,
   TrimesterId,
 } from "@/data/curriculum";
@@ -79,10 +80,10 @@ export default function GradeSubjectsPage() {
 
   const activeTrimesterContent = useMemo(() => {
     const found = activeSubject?.trimesters.find((t) => t.id === selectedTrimester);
-    if (!found) return undefined;
+    if (!found || !activeSubject) return undefined;
     return {
       ...found,
-      lessons: [...found.lessons].sort((a, b) => (a.order ?? 999) - (b.order ?? 999)),
+      lessons: activeSubject.trimesters.flatMap(t => t.lessons).filter(l => matchesLessonTrimester(l, selectedTrimester)).sort((a, b) => (a.order ?? 999) - (b.order ?? 999)),
     };
   }, [activeSubject, selectedTrimester]);
 
@@ -416,6 +417,12 @@ export default function GradeSubjectsPage() {
                         <p className="font-semibold text-slate-600">
                           المصدر: {lesson.source_title}
                         </p>
+                        {lesson.trimester_reference?.sources.map((ref) => (
+                          <a key={ref.id} href={ref.url} target="_blank" rel="noreferrer"
+                            className="block font-bold text-teal-700 hover:underline">
+                            مرجع توزيع الثلاثي: {ref.label}
+                          </a>
+                        ))}
                         {lesson.verification_note && (
                           <p>{lesson.verification_note}</p>
                         )}

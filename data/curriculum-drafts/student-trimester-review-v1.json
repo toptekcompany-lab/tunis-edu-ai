@@ -1,0 +1,4597 @@
+{
+  "schema_version": "student-trimester-review-v1",
+  "review_date": "2026-12-31",
+  "target_school_year": "2026-2027",
+  "official_current_year_verified": false,
+  "policy": "Evidence-supported placement; not official certification. Use earliest listed trimester as primary; retain all evidenced trimesters and do not duplicate lesson IDs. Unmatched lessons stay unassigned.",
+  "sources": {
+    "math24": {
+      "url": "https://www.scribd.com/document/819533566/Re-partition-2024-2025",
+      "label": "توزيعات الرياضيات – نسخة منسوبة إلى وزارة التربية (سبتمبر 2024؛ منشورة على Scribd)",
+      "year": 2024,
+      "type": "archived_ministry_mirror"
+    },
+    "math7old": {
+      "url": "https://www.fichier-pdf.fr/2015/11/23/rep-7-base-g/rep-7-base-g.pdf#page=1",
+      "label": "توزيعية رياضيات السابعة – نسخة وزارية مؤرشفة",
+      "year": 2015,
+      "type": "archived_ministry_mirror"
+    },
+    "math9old": {
+      "url": "https://www.fichier-pdf.fr/2015/11/23/rep-9-base-g/rep-9-base-g.pdf#page=1",
+      "label": "توزيعية رياضيات التاسعة – نسخة وزارية مؤرشفة",
+      "year": 2015,
+      "type": "archived_ministry_mirror"
+    },
+    "m51": {
+      "url": "https://crm.atome.tn/slides/lrydyt-sn-5-thlthy-1-80",
+      "label": "Académie Atome — رياضيات الخامسة، الثلاثي الأول",
+      "year": 2026,
+      "type": "supporting_platform"
+    },
+    "m52": {
+      "url": "https://crm.atome.tn/slides/lrydyt-sn-5-thlthy-2-79",
+      "label": "Académie Atome — رياضيات الخامسة، الثلاثي الثاني",
+      "year": 2026,
+      "type": "supporting_platform"
+    },
+    "m53": {
+      "url": "https://crm.atome.tn/slides/lrydyt-sn-5-thlthy-3-78",
+      "label": "Académie Atome — رياضيات الخامسة، الثلاثي الثالث",
+      "year": 2026,
+      "type": "supporting_platform"
+    },
+    "m31": {
+      "url": "https://crm.atome.tn/slides/lrydyt-sn-3-thlthy-1-150",
+      "label": "Académie Atome — رياضيات الثالثة، الثلاثي الأول",
+      "year": 2026,
+      "type": "supporting_platform"
+    },
+    "m32": {
+      "url": "https://crm.atome.tn/slides/lrydyt-sn-3-thlthy-2-146",
+      "label": "Académie Atome — رياضيات الثالثة، الثلاثي الثاني",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "m33": {
+      "url": "https://crm.atome.tn/slides/lrydyt-sn-3-thlthy-3-145",
+      "label": "Académie Atome — رياضيات الثالثة، الثلاثي الثالث",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "f31": {
+      "url": "https://crm.atome.tn/slides/lfrnsy-sn-3-thlthy-1-147",
+      "label": "Académie Atome — فرنسية الثالثة، الثلاثي الأول",
+      "year": 2026,
+      "type": "supporting_platform"
+    },
+    "f32": {
+      "url": "https://crm.atome.tn/slides/lfrnsy-sn-3-thlthy-2-144",
+      "label": "Académie Atome — فرنسية الثالثة، الثلاثي الثاني",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "f33": {
+      "url": "https://crm.atome.tn/slides/lfrnsy-sn-3-thlthy-3-143",
+      "label": "Académie Atome — فرنسية الثالثة، الثلاثي الثالث",
+      "year": 2026,
+      "type": "supporting_platform"
+    },
+    "f51": {
+      "url": "https://crm.atome.tn/slides/lfrnsy-sn-5-thlthy-1-74",
+      "label": "Académie Atome — فرنسية الخامسة، الثلاثي الأول",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "f52": {
+      "url": "https://crm.atome.tn/slides/lfrnsy-sn-5-thlthy-2-73",
+      "label": "Académie Atome — فرنسية الخامسة، الثلاثي الثاني",
+      "year": 2025,
+      "type": "supporting_platform"
+    },
+    "f53": {
+      "url": "https://crm.atome.tn/slides/lfrnsy-sn-5-thlthy-3-72",
+      "label": "Académie Atome — فرنسية الخامسة، الثلاثي الثالث",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "a51": {
+      "url": "https://crm.atome.tn/slides/l-rby-sn-5-thlthy-1-77",
+      "label": "Académie Atome — عربية الخامسة، الثلاثي الأول",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "a52": {
+      "url": "https://crm.atome.tn/slides/l-rby-sn-5-thlthy-2-76",
+      "label": "Académie Atome — عربية الخامسة، الثلاثي الثاني",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "a73": {
+      "url": "https://crm.atome.tn/slides/l-rby-sn-7-lthlthy-lthlth-135",
+      "label": "Académie Atome — عربية السابعة، الثلاثي الثالث",
+      "year": 2026,
+      "type": "supporting_platform"
+    },
+    "a71": {
+      "url": "https://crm.atome.tn/slides/l-rby-sn-7-lthlthy-lwwl-137",
+      "label": "Académie Atome — عربية السابعة، الثلاثي الأول",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "a72": {
+      "url": "https://crm.atome.tn/slides/l-rby-sn-7-lthlthy-lthny-136",
+      "label": "Académie Atome — عربية السابعة، الثلاثي الثاني",
+      "year": 2026,
+      "type": "supporting_platform"
+    },
+    "s31": {
+      "url": "https://crm.atome.tn/slides/lyqz-l-lmy-sn-3-thlthy-1-148",
+      "label": "Académie Atome — إيقاظ علمي الثالثة، الثلاثي الأول",
+      "year": 2026,
+      "type": "supporting_platform"
+    },
+    "s32": {
+      "url": "https://crm.atome.tn/slides/lyqz-l-lmy-sn-3-thlthy-2-140",
+      "label": "Académie Atome — إيقاظ علمي الثالثة، الثلاثي الثاني",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "s33": {
+      "url": "https://crm.atome.tn/slides/lyqz-l-lmy-sn-3-thlthy-3-139",
+      "label": "Académie Atome — إيقاظ علمي الثالثة، الثلاثي الثالث",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "s51": {
+      "url": "https://crm.atome.tn/slides/lyqz-l-lmy-sn-5-thlthy-1-83",
+      "label": "Académie Atome — إيقاظ علمي الخامسة، الثلاثي الأول",
+      "year": 2026,
+      "type": "supporting_platform"
+    },
+    "s52": {
+      "url": "https://crm.atome.tn/slides/lyqz-l-lmy-sn-5-thlthy-2-82",
+      "label": "Académie Atome — إيقاظ علمي الخامسة، الثلاثي الثاني",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "s53": {
+      "url": "https://crm.atome.tn/slides/lyqz-l-lmy-sn-5-thlthy-3-81",
+      "label": "Académie Atome — إيقاظ علمي الخامسة، الثلاثي الثالث",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "m1f": {
+      "url": "https://feridaroundtheworld.com/programme/1ere-annee-primaire/mathematiques",
+      "label": "فريد — رياضيات الأولى، توزيع المحاور",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "m2f": {
+      "url": "https://feridaroundtheworld.com/programme/2eme-annee-primaire/mathematiques",
+      "label": "فريد — رياضيات الثانية، توزيع المحاور",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "s1f": {
+      "url": "https://feridaroundtheworld.com/programme/1ere-annee-primaire/eveil-scientifique",
+      "label": "فريد — إيقاظ علمي الأولى، توزيع المحاور",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "s2f": {
+      "url": "https://feridaroundtheworld.com/programme/2eme-annee-primaire/eveil-scientifique",
+      "label": "فريد — إيقاظ علمي الثانية، توزيع المحاور",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "q1": {
+      "url": "https://9raya.tn/%D9%85%D8%AD%D8%A7%D9%88%D8%B1-%D9%85%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D8%A3%D9%88%D9%84%D9%89-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D9%8A-%D8%A7%D9%84%D8%AB%D8%A7%D9%84/",
+      "label": "قراية — محاور مواد السنة الأولى الثلاثي الثالث",
+      "year": 2019,
+      "type": "supporting_platform"
+    },
+    "q2": {
+      "url": "https://9raya.tn/%D9%85%D8%AD%D8%A7%D9%88%D8%B1-%D9%85%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%86%D9%8A%D8%A9-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D9%8A-%D8%A7%D9%84%D8%AB%D8%A7/",
+      "label": "قراية — محاور مواد السنة الثانية الثلاثي الثالث",
+      "year": 2020,
+      "type": "supporting_platform"
+    },
+    "q3": {
+      "url": "https://9raya.tn/%D9%85%D8%AD%D8%A7%D9%88%D8%B1-%D9%85%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D8%B3%D9%86%D8%A9-%D8%A7%D9%84%D8%AB%D8%A7%D9%84%D8%AB%D8%A9-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D9%8A-%D8%A7%D9%84%D8%AB%D8%A7/",
+      "label": "قراية — محاور مواد السنة الثالثة الثلاثي الثالث",
+      "year": 2019,
+      "type": "supporting_platform"
+    },
+    "q5": {
+      "url": "https://9raya.tn/%D9%85%D8%AD%D8%A7%D9%88%D8%B1-%D9%85%D9%88%D8%A7%D8%AF-%D8%A7%D9%84%D8%B3%D8%A9-%D8%A7%D9%84%D8%AE%D8%A7%D9%85%D8%B3%D8%A9-%D8%A7%D9%84%D8%AB%D9%84%D8%A7%D8%AB%D9%8A-%D8%A7%D9%84%D8%AB%D8%A7%D9%84/",
+      "label": "قراية — محاور مواد السة الخامسة الثلاثي الثالث",
+      "year": 2020,
+      "type": "supporting_platform"
+    },
+    "mathsport18": {
+      "url": "https://www.scribd.com/document/819533566/Re-partition-2024-2025",
+      "label": "توزيعية رياضيات الثالثة ثانوي رياضة – الصفحة المؤرخة سبتمبر 2018 في نفس التجميع",
+      "year": 2018,
+      "type": "archived_ministry_mirror"
+    }
+  },
+  "assignments": {
+    "draft-v4:1ere-primaire:ARAB:6": {
+      "level_id": "1-primary",
+      "subject_id": "arabic",
+      "title": "أنيسي في فصل الربيع",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1"
+      ]
+    },
+    "draft-v4:1ere-primaire:ARAB:7": {
+      "level_id": "1-primary",
+      "subject_id": "arabic",
+      "title": "أنيسي في عالم الحيوانات",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1"
+      ]
+    },
+    "draft-v4:1ere-primaire:ARAB:8": {
+      "level_id": "1-primary",
+      "subject_id": "arabic",
+      "title": "أنيسي في عالم القصص",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:15": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 9: الأعداد 2، 4، 5",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m1f"
+      ],
+      "note": "مطابقة محور الأعداد من 0 إلى 9 والقطع النقدية؛ مرجع دعم"
+    },
+    "draft-v4:1ere-primaire:MATH:16": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "العددان 1، 3",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m1f"
+      ],
+      "note": "مطابقة محور الأعداد من 0 إلى 9 والقطع النقدية؛ مرجع دعم"
+    },
+    "draft-v4:1ere-primaire:MATH:17": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "القطع النقدية: 1 مي، 2 مي، 5 مي",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m1f"
+      ],
+      "note": "مطابقة محور الأعداد من 0 إلى 9 والقطع النقدية؛ مرجع دعم"
+    },
+    "draft-v4:1ere-primaire:MATH:18": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "العددان 6، 8",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m1f"
+      ],
+      "note": "مطابقة محور الأعداد من 0 إلى 9 والقطع النقدية؛ مرجع دعم"
+    },
+    "draft-v4:1ere-primaire:MATH:19": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "العددان 7، 9",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m1f"
+      ],
+      "note": "مطابقة محور الأعداد من 0 إلى 9 والقطع النقدية؛ مرجع دعم"
+    },
+    "draft-v4:1ere-primaire:MATH:20": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الصفر \"0\"",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m1f"
+      ],
+      "note": "مطابقة محور الأعداد من 0 إلى 9 والقطع النقدية؛ مرجع دعم"
+    },
+    "draft-v2:1ere-primaire:MATH:22": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "علامات المقارنة بين الأعداد من 0 إلى 9 (>، <، =)",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m1f"
+      ],
+      "note": "مطابقة محور الأعداد من 0 إلى 9 والقطع النقدية؛ مرجع دعم"
+    },
+    "draft-v4:1ere-primaire:MATH:28": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 10 إلى 99: العدد 10",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:29": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 10 إلى 19: قراءة وكتابة وتمثيلا",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:30": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "جدول بيتاغور للجمع: بناء جداول جزئية للجمع (1)",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:31": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "بناء جداول جزئية للجمع (2)",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:32": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "جدول بيتاغور للجمع",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:33": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "خاصيات الجمع: الخاصية التبديلية",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:34": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الخاصية التجميعية",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:35": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 19: قراءة وكتابة وتمثيلا",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:36": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 19: مقارنة وترتيبا",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:37": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 19: تفكيكا وتركيبا",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:38": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "العقود: قراءة وكتابة",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:39": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "العقود: تفكيكا وتركيبا",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:40": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "القطع النقدية المتداولة: 10 مي، 20 مي، 50 مي",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:41": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "العقود: مقارنة وترتيبا",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v2:1ere-primaire:MATH:42": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 10 إلى 99: قراءة وكتابة وتمثيلا",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:43": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "آلية الجمع دون احتفاظ: الوضع العمودي",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:44": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 10 إلى 99: مقارنة وترتيبا / تفكيكا وتركيبا",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "m1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:EVEIL:historical:1": {
+      "level_id": "1-primary",
+      "subject_id": "science",
+      "title": "الحواس الخمس ووظائفها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "s1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:EVEIL:historical:5": {
+      "level_id": "1-primary",
+      "subject_id": "science",
+      "title": "نظافة اليدين والأسنان والغذاء الصحي",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "s1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:EVEIL:historical:7": {
+      "level_id": "1-primary",
+      "subject_id": "science",
+      "title": "تعاقب الليل والنهار",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "s1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:EVEIL:historical:9": {
+      "level_id": "1-primary",
+      "subject_id": "science",
+      "title": "طرق تنقل الحيوانات",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "s1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:EVEIL:historical:10": {
+      "level_id": "1-primary",
+      "subject_id": "science",
+      "title": "تنفس الحيوانات في الهواء والماء",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "s1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:EVEIL:historical:12": {
+      "level_id": "1-primary",
+      "subject_id": "science",
+      "title": "الدفع والجذب",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1",
+        "s1f"
+      ]
+    },
+    "draft-v4:1ere-primaire:EVEIL:historical:11": {
+      "level_id": "1-primary",
+      "subject_id": "science",
+      "title": "مقارنة ثقل الأجسام",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q1"
+      ]
+    },
+    "draft-v5:2eme-primaire:ARAB:1": {
+      "level_id": "2-primary",
+      "subject_id": "arabic",
+      "title": "العيش معا والمواطنة",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ],
+      "note": "مطابقة المحور لا تثبت ترتيب النصوص؛ بطاقات العنوان المتكرر تبقى مستقلة"
+    },
+    "draft-v5:2eme-primaire:ARAB:2": {
+      "level_id": "2-primary",
+      "subject_id": "arabic",
+      "title": "المحيط والاستهلاك / المبادرة وبناء المشاريع",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ],
+      "note": "مطابقة المحور لا تثبت ترتيب النصوص؛ بطاقات العنوان المتكرر تبقى مستقلة"
+    },
+    "draft-v5:2eme-primaire:ARAB:5": {
+      "level_id": "2-primary",
+      "subject_id": "arabic",
+      "title": "المحيط والاستهلاك",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ],
+      "note": "مطابقة المحور لا تثبت ترتيب النصوص؛ بطاقات العنوان المتكرر تبقى مستقلة"
+    },
+    "draft-v5:2eme-primaire:ARAB:6": {
+      "level_id": "2-primary",
+      "subject_id": "arabic",
+      "title": "المبادرة وبناء المشاريع",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ],
+      "note": "مطابقة المحور لا تثبت ترتيب النصوص؛ بطاقات العنوان المتكرر تبقى مستقلة"
+    },
+    "draft-v5:2eme-primaire:ARAB:7": {
+      "level_id": "2-primary",
+      "subject_id": "arabic",
+      "title": "العيش معا والمواطنة",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ],
+      "note": "مطابقة المحور لا تثبت ترتيب النصوص؛ بطاقات العنوان المتكرر تبقى مستقلة"
+    },
+    "draft-v2:2eme-primaire:MATH:1": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "المجموعات ومكوناتها والعلاقة بينها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:4": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 99: الجمع بالاحتفاظ ومن دونه",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v2:2eme-primaire:MATH:6": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 99: الطرح دون زيادة ولا تفكيك",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:10": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: تحديد المطلوب",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:21": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 199: القراءة والكتابة والتمثيل",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:23": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 199: تفكيك وتركيب",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v2:2eme-primaire:MATH:25": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 199: المقارنة والترتيب",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:28": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "القطع النقدية المتداولة: التصرف في القطع النقدية 5، 10، 20، 50، 100",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:37": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 499: القراءة والكتابة والتمثيل",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:39": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 499: التفكيك والتركيب",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:40": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "القطع النقدية المتداولة: التصرف في القطعة النقدية 200",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v2:2eme-primaire:MATH:42": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 499: المقارنة والترتيب",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v2:2eme-primaire:MATH:43": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 499: الجمع بالاحتفاظ ومن دونه",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m2f"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:51": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 999: القراءة والكتابة والتمثيل",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:52": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 999: التفكيك والتركيب والمقارنة والترتيب",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:54": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 999: الجمع والطرح دون زيادة ولا تفكيك",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:56": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "القطعة النقدية نصف دينار: التصرف فيها",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:57": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "المضلعات: توظيفها",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ]
+    },
+    "draft-v5:2eme-primaire:EVEIL:supplement-v5:1": {
+      "level_id": "2-primary",
+      "subject_id": "science",
+      "title": "حيوانات برية وأليفة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "s2f"
+      ]
+    },
+    "draft-v5:2eme-primaire:EVEIL:supplement-v5:5": {
+      "level_id": "2-primary",
+      "subject_id": "science",
+      "title": "الوجبات اليومية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "s2f"
+      ]
+    },
+    "draft-v5:2eme-primaire:EVEIL:supplement-v5:10": {
+      "level_id": "2-primary",
+      "subject_id": "science",
+      "title": "مقارنة السرعة",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "s2f"
+      ]
+    },
+    "draft-v5:2eme-primaire:EVEIL:supplement-v5:8": {
+      "level_id": "2-primary",
+      "subject_id": "science",
+      "title": "تنفس الإنسان",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "s2f"
+      ]
+    },
+    "draft-v5:2eme-primaire:EVEIL:supplement-v5:9": {
+      "level_id": "2-primary",
+      "subject_id": "science",
+      "title": "ما يعيق التنفس",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "s2f"
+      ]
+    },
+    "draft-v5:2eme-primaire:EVEIL:supplement-v5:11": {
+      "level_id": "2-primary",
+      "subject_id": "science",
+      "title": "صلابة وليونة المواد",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "s2f"
+      ]
+    },
+    "draft-v5:2eme-primaire:EVEIL:supplement-v5:12": {
+      "level_id": "2-primary",
+      "subject_id": "science",
+      "title": "أمثلة على القوى",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q2"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:1": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أكون الأعداد ذات 4 أرقام وأكتبها وأقرؤها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m31"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:2": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أتعرف الشبكة ومكوناتها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m31"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:3": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أطرح بالزيادة (1)",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m31"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:4": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أكون الآلاف الكاملة وأكتبها وأقرؤها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m31"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:5": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أتعرف المسالك على الشبكة وأرسمها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m31"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:6": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أقارن الآلاف الكاملة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m31"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:7": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أطرح بالزيادة (2)",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m31"
+      ]
+    },
+    "draft-v2:3eme-primaire:MATH:9": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أتعرف العلاقة بين المتر والديسمتر والصنتمتر",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m31"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:10": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أكون الأعداد ذات 4 أرقام (بعض أرقامها صفر) وأكتبها وأقرؤها",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m32"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:11": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أفكك الأعداد ذات 4 أرقام وأركبها",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m32"
+      ]
+    },
+    "draft-v2:3eme-primaire:MATH:12": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أقارن الأعداد ذات 4 أرقام وأرتبها",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m32"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:13": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أتصرف في القطع النقدية والورقة المالية من فئة 5 د (1)",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m32"
+      ]
+    },
+    "draft-v2:3eme-primaire:MATH:14": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "خاصيات الضرب في حساب جداء عددين",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m32"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:16": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أتصرف في القطع النقدية والورقة المالية (2)",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m33"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:17": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "خاصيات الضرب في حساب جداء عددين (3)",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m33"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:18": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أتصرف في العلاقة العشرية بين وحدات القيس (الأطوال، السعات)",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m33"
+      ]
+    },
+    "draft-v2:3eme-primaire:MATH:19": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "خاصيات كل من المستطيل والمربع",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m33"
+      ]
+    },
+    "draft-v2:3eme-primaire:MATH:20": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "اليوم والشهر والسنة",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m33"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:21": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "قيس محيط مضلع",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m33"
+      ]
+    },
+    "draft-v4:3eme-primaire:MATH:15": {
+      "level_id": "3-primary",
+      "subject_id": "math",
+      "title": "أتصرف في الأعداد ذات 4 أرقام",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q3"
+      ]
+    },
+    "draft-v5:3eme-primaire:FRAN:supplement-v5:1": {
+      "level_id": "3-primary",
+      "subject_id": "french",
+      "title": "Ma famille, mon amour !",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "f31"
+      ]
+    },
+    "draft-v5:3eme-primaire:FRAN:supplement-v5:2": {
+      "level_id": "3-primary",
+      "subject_id": "french",
+      "title": "Mon école",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "f31"
+      ]
+    },
+    "draft-v5:3eme-primaire:FRAN:supplement-v5:3": {
+      "level_id": "3-primary",
+      "subject_id": "french",
+      "title": "Mon corps",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "f31"
+      ]
+    },
+    "draft-v5:3eme-primaire:FRAN:supplement-v5:4": {
+      "level_id": "3-primary",
+      "subject_id": "french",
+      "title": "Dans mon assiette !",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "f32"
+      ]
+    },
+    "draft-v5:3eme-primaire:FRAN:supplement-v5:5": {
+      "level_id": "3-primary",
+      "subject_id": "french",
+      "title": "Mes amis, les animaux !",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "f32"
+      ]
+    },
+    "draft-v5:3eme-primaire:FRAN:supplement-v5:6": {
+      "level_id": "3-primary",
+      "subject_id": "french",
+      "title": "Mon ami, le livre !",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "f33"
+      ]
+    },
+    "draft-v5:3eme-primaire:FRAN:supplement-v5:7": {
+      "level_id": "3-primary",
+      "subject_id": "french",
+      "title": "Mes jeux préférés !",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "f33"
+      ]
+    },
+    "draft-v5:3eme-primaire:FRAN:supplement-v5:8": {
+      "level_id": "3-primary",
+      "subject_id": "french",
+      "title": "Quelle fête !",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "f33"
+      ]
+    },
+    "draft-v2:3eme-primaire:EVEIL:1": {
+      "level_id": "3-primary",
+      "subject_id": "science",
+      "title": "التنقل",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "s31"
+      ]
+    },
+    "draft-v4:3eme-primaire:EVEIL:3": {
+      "level_id": "3-primary",
+      "subject_id": "science",
+      "title": "التكاثر والنمو",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "s31"
+      ]
+    },
+    "draft-v4:3eme-primaire:EVEIL:7": {
+      "level_id": "3-primary",
+      "subject_id": "science",
+      "title": "الزمن",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "s31"
+      ]
+    },
+    "draft-v4:3eme-primaire:EVEIL:2": {
+      "level_id": "3-primary",
+      "subject_id": "science",
+      "title": "التغذية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "s32"
+      ]
+    },
+    "draft-v4:3eme-primaire:EVEIL:8": {
+      "level_id": "3-primary",
+      "subject_id": "science",
+      "title": "المادة",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "s33",
+        "q3"
+      ]
+    },
+    "draft-v4:3eme-primaire:EVEIL:6": {
+      "level_id": "3-primary",
+      "subject_id": "science",
+      "title": "حماية المحيط",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "s33",
+        "q3"
+      ]
+    },
+    "draft-v2:5eme-primaire:MATH:1": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أكوّن الأعداد ذات 7 أرقام فأكثر وأكتبها وأقرؤها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:2": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أحدّد إحداثيات عقدة على الشبكة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:3": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أفكّك الأعداد ذات 7 أرقام فأكثر وأركّبها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:4": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أقارن الأعداد ذات 7 أرقام فأكثر وأرتّبها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:5": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أرسم صورة شكل على الشبكة باستعمال التناظر المحوري",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:6": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أوظّف الجمع والطرح والضرب على الأعداد الصحيحة الطبيعية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:7": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أوظّف القسمة على الأعداد الصحيحة الطبيعية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:8": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أنجز عملية القسمة على عدد ذي رقمين",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:9": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أتصرّف في وحدات قيس الكتل: القنطار والطن",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:10": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أتعرّف الدائرة والقرص الدائري",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:11": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أرسم الموسّط العمودي لقطعة مستقيم",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:12": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أنجز عملية قسمة على عدد ذي 3 أرقام فأكثر",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:13": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أوظّف الدائرة في البناءات الهندسية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "m51"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:14": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أرسم المستقيمات المتعامدة والمستقيمات المتوازية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v2:5eme-primaire:MATH:15": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أتعرّف سلسلتين من الأعداد الصحيحة الطبيعية المتناسبة طردا",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:16": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أكوّن الأعداد الكسرية وأكتبها وأقرؤها",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:17": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أتصرّف في وحدات قيس المساحة: المتر المربّع وأجزاؤه",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:18": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أتصرّف في وحدات قيس المساحة: المتر المربّع ومضاعفاته",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:19": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أرسم الزوايا وأقيسها",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:20": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أتصرّف في وحدات القيس الفلاحية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:21": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أكوّن الأعداد العشرية وأكتبها وأقرؤها",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:22": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أفكّك الأعداد العشرية وأركّبها",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v2:5eme-primaire:MATH:23": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أقارن الأعداد العشرية وأرتّبها",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:25": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أجمع الأعداد العشرية وأطرحها",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "m52"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:26": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أتصرّف في وحدات قيس الزمن: الساعة - الدقيقة - الثانية",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:27": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أجمع وأطرح الأعداد التي تقيس الزمن",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:28": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أنجز عملية ضرب عدد عشري في آخر صحيح",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:29": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أنجز عملية ضرب عدد عشري في آخر عشري",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:31": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أقسم عددا عشريا على عدد صحيح طبيعي",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:32": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أرسم كلا من المستطيل والمربع استنادا إلى القطرين ومحاور التناظر",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:33": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أقسم عددا صحيحا طبيعيا على عدد آخر صحيح طبيعي يكون الخارج عددا عشريا",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:34": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أنجز عملية قسمة قاسمها عدد عشري",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:35": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أتعرّف المثلثات وأرسمها",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:36": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أتعرّف ارتفاعات المثلث وأرسمها",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v4:5eme-primaire:MATH:37": {
+      "level_id": "5-primary",
+      "subject_id": "math",
+      "title": "أنجز عملية الضرب على الأعداد التي تقيس الزمن",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "m53"
+      ]
+    },
+    "draft-v2:5eme-primaire:FRAN:1": {
+      "level_id": "5-primary",
+      "subject_id": "french",
+      "title": "Rendons notre environnement plus agréable",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "f51"
+      ]
+    },
+    "draft-v5:5eme-primaire:FRAN:2": {
+      "level_id": "5-primary",
+      "subject_id": "french",
+      "title": "Apprenons à vivre ensemble",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "f51"
+      ]
+    },
+    "draft-v5:5eme-primaire:FRAN:3": {
+      "level_id": "5-primary",
+      "subject_id": "french",
+      "title": "Aidons et respectons les autres",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "f51"
+      ]
+    },
+    "draft-v5:5eme-primaire:FRAN:4": {
+      "level_id": "5-primary",
+      "subject_id": "french",
+      "title": "Découvrons les secrets d'une bonne santé",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "f52"
+      ]
+    },
+    "draft-v5:5eme-primaire:FRAN:5": {
+      "level_id": "5-primary",
+      "subject_id": "french",
+      "title": "Organisons notre vie entre le travail et les loisirs",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "f52"
+      ]
+    },
+    "draft-v5:5eme-primaire:FRAN:6": {
+      "level_id": "5-primary",
+      "subject_id": "french",
+      "title": "Découvrons d'autres pays",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "f52"
+      ]
+    },
+    "draft-v5:5eme-primaire:FRAN:7": {
+      "level_id": "5-primary",
+      "subject_id": "french",
+      "title": "Réalisons des projets",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "f53"
+      ]
+    },
+    "draft-v5:5eme-primaire:FRAN:8": {
+      "level_id": "5-primary",
+      "subject_id": "french",
+      "title": "Utilisons l'ordinateur",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "f53"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:9": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "الاسم النكرة والاسم المعرّف بـ«ال» والاسم العلم",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "a51"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:10": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "الاسم المعرفة: أسماء الإشارة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "a51"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:11": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "المركب العطفي",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "a51"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:12": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "الفعل المهموز في الماضي والمضارع المرفوع",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "a51"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:15": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "الفعل المثال في الماضي والمضارع",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "a52"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:16": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "المتممات: الحال",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "a52"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:17": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "اسم المفعول",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "a52"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:18": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "المبتدأ: مفردة - مركبا",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "a52"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:19": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "الخبر: مفردة - مركبا نعتيا - مركبا إضافيا - مركبا بالجر",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "a52"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:20": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "الأجوف في الماضي",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "a52"
+      ],
+      "note": "Atome يضع هذه الصيغ المحددة في الثلاثي الثاني؛ قراية تذكر محور الأجوف العام في الثالث. التصنيف مبدئي."
+    },
+    "draft-v4:5eme-primaire:ARAB:21": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "الأجوف في المضارع المرفوع والمضارع المنصوب",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "a52"
+      ],
+      "note": "Atome يضع هذه الصيغ المحددة في الثلاثي الثاني؛ قراية تذكر محور الأجوف العام في الثالث. التصنيف مبدئي."
+    },
+    "draft-v4:5eme-primaire:ARAB:5": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "أحدّد خصائص النص الوصفي",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ],
+      "note": "مطابقة المحور العام؛ لا يثبت اكتمال التفاصيل"
+    },
+    "draft-v4:5eme-primaire:ARAB:6": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "أتبيّن العلاقة بين الوصف والسرد",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ],
+      "note": "مطابقة المحور العام؛ لا يثبت اكتمال التفاصيل"
+    },
+    "draft-v4:5eme-primaire:ARAB:7": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "أتبيّن خصائص النص التفسيري",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ],
+      "note": "مطابقة المحور العام؛ لا يثبت اكتمال التفاصيل"
+    },
+    "draft-v4:5eme-primaire:ARAB:8": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "أتبيّن خصائص النص التوجيهي",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ],
+      "note": "مطابقة المحور العام؛ لا يثبت اكتمال التفاصيل"
+    },
+    "draft-v4:5eme-primaire:ARAB:22": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "النواسخ الفعلية (كان - أصبح - مازال - صار - ليس)",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ],
+      "note": "مطابقة المحور العام؛ لا يثبت اكتمال التفاصيل"
+    },
+    "draft-v4:5eme-primaire:ARAB:23": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "النواسخ الفعلية والحرفية",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ],
+      "note": "مطابقة المحور العام؛ لا يثبت اكتمال التفاصيل"
+    },
+    "draft-v4:5eme-primaire:ARAB:24": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "اسم الناسخ",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ],
+      "note": "مطابقة المحور العام؛ لا يثبت اكتمال التفاصيل"
+    },
+    "draft-v4:5eme-primaire:ARAB:25": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "خبر الناسخ",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ],
+      "note": "مطابقة المحور العام؛ لا يثبت اكتمال التفاصيل"
+    },
+    "draft-v4:5eme-primaire:ARAB:37": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "الإرشاد والتوجيه (1)",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ],
+      "note": "مطابقة المحور العام؛ لا يثبت اكتمال التفاصيل"
+    },
+    "draft-v4:5eme-primaire:ARAB:38": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "الإرشاد والتوجيه (2)",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ],
+      "note": "مطابقة المحور العام؛ لا يثبت اكتمال التفاصيل"
+    },
+    "draft-v5:5eme-primaire:ISLAM:supplement-v5:5": {
+      "level_id": "5-primary",
+      "subject_id": "islamic",
+      "title": "الزكاة والتضامن",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ]
+    },
+    "draft-v5:5eme-primaire:ISLAM:supplement-v5:6": {
+      "level_id": "5-primary",
+      "subject_id": "islamic",
+      "title": "التواضع والإيثار",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ]
+    },
+    "draft-v5:5eme-primaire:ISLAM:supplement-v5:8": {
+      "level_id": "5-primary",
+      "subject_id": "islamic",
+      "title": "الهدى القرآني: سورة المطففين",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "q5"
+      ]
+    },
+    "draft-v2:5eme-primaire:EVEIL:1": {
+      "level_id": "5-primary",
+      "subject_id": "science",
+      "title": "الضوء",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "s51"
+      ]
+    },
+    "draft-v4:5eme-primaire:EVEIL:3": {
+      "level_id": "5-primary",
+      "subject_id": "science",
+      "title": "الكهرباء",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "s52"
+      ]
+    },
+    "draft-v5:7eme-base:ARAB:7": {
+      "level_id": "7-basic",
+      "subject_id": "arabic",
+      "title": "الجملة البسيطة وخصائصها التركيبية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "a71"
+      ]
+    },
+    "draft-v5:7eme-base:ARAB:8": {
+      "level_id": "7-basic",
+      "subject_id": "arabic",
+      "title": "الأشكال الأساسية للجملة الفعلية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "a71"
+      ]
+    },
+    "draft-v5:7eme-base:ARAB:11": {
+      "level_id": "7-basic",
+      "subject_id": "arabic",
+      "title": "الجذر",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "a71"
+      ]
+    },
+    "draft-v5:7eme-base:ARAB:9": {
+      "level_id": "7-basic",
+      "subject_id": "arabic",
+      "title": "الأشكال الأساسية للجملة الاسمية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "a72"
+      ]
+    },
+    "draft-v5:7eme-base:ARAB:10": {
+      "level_id": "7-basic",
+      "subject_id": "arabic",
+      "title": "إغناء الجملة البسيطة بالمتممات",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "a73"
+      ],
+      "note": "مطابقة موضوع اشتقاق الأسماء والمتممات، لا تفصيل جميع الأنواع"
+    },
+    "draft-v5:7eme-base:ARAB:12": {
+      "level_id": "7-basic",
+      "subject_id": "arabic",
+      "title": "اشتقاق الأسماء من الجذر",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "a73"
+      ],
+      "note": "مطابقة موضوع اشتقاق الأسماء والمتممات، لا تفصيل جميع الأنواع"
+    },
+    "draft-v5:7eme-base:MATH:1": {
+      "level_id": "7-basic",
+      "subject_id": "math",
+      "title": "الأعداد الصحيحة الطبيعية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24",
+        "math7old"
+      ]
+    },
+    "draft-v5:7eme-base:MATH:5": {
+      "level_id": "7-basic",
+      "subject_id": "math",
+      "title": "التعامد والتوازي",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24",
+        "math7old"
+      ]
+    },
+    "draft-v5:7eme-base:MATH:6": {
+      "level_id": "7-basic",
+      "subject_id": "math",
+      "title": "الزوايا",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24",
+        "math7old"
+      ]
+    },
+    "draft-v5:7eme-base:MATH:2": {
+      "level_id": "7-basic",
+      "subject_id": "math",
+      "title": "الأعداد العشرية - الأعداد الكسرية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24",
+        "math7old"
+      ]
+    },
+    "draft-v5:7eme-base:MATH:7": {
+      "level_id": "7-basic",
+      "subject_id": "math",
+      "title": "التناظر المحوري",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24",
+        "math7old"
+      ]
+    },
+    "draft-v5:7eme-base:MATH:8": {
+      "level_id": "7-basic",
+      "subject_id": "math",
+      "title": "المثلثات",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24",
+        "math7old"
+      ]
+    },
+    "draft-v5:7eme-base:MATH:3": {
+      "level_id": "7-basic",
+      "subject_id": "math",
+      "title": "أنشطة في الجبر",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24",
+        "math7old"
+      ]
+    },
+    "draft-v5:7eme-base:MATH:4": {
+      "level_id": "7-basic",
+      "subject_id": "math",
+      "title": "الإحصاء والاحتمالات",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24",
+        "math7old"
+      ]
+    },
+    "draft-v5:7eme-base:MATH:9": {
+      "level_id": "7-basic",
+      "subject_id": "math",
+      "title": "رباعيات الأضلاع",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24",
+        "math7old"
+      ]
+    },
+    "draft-v5:7eme-base:MATH:10": {
+      "level_id": "7-basic",
+      "subject_id": "math",
+      "title": "الموشور القائم - الأسطوانة الدائرية القائمة",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24",
+        "math7old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:1": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "التعداد والحساب",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:2": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "مجموعة الأعداد الحقيقية ℝ",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:3": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "العمليات في مجموعة الأعداد الحقيقية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:9": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "التعيين في المستوي",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:10": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "مبرهنة طالس وتطبيقاتها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:4": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "القوى في مجموعة الأعداد الحقيقية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:5": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "الترتيب والمقاربة",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:6": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "الجذاءات المعتبرة والعبارات الجبرية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:11": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "العلاقات القياسية في المثلث القائم",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:12": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "أنشطة حول الرباعيات",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:7": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "المعادلات والمتراجحات من الدرجة الأولى",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:8": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "الإحصاء والاحتمالات",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v5:9eme-base:MATH:13": {
+      "level_id": "9-basic",
+      "subject_id": "math",
+      "title": "التعامد في الفضاء",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24",
+        "math9old"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:1": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Statistiques",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:2": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Suites réelles",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:7": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Généralités sur les fonctions",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:8": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Limite finie en un point & continuité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:9": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Extension de la notion de limite & branches infinies",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:3": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Dénombrement",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:4": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Probabilités",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:10": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Dérivation",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:6": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Système d'équations linéaires",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:12": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Fonctions trigonométriques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:MATH:5": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Initiation aux graphes",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v6:3eme-economie-gestion:MATH:11": {
+      "level_id": "3-secondary",
+      "subject_id": "math__eco",
+      "title": "Exemples d'études de fonctions",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v2:3eme-informatique:MATH:1": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Les suites réelles",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:2": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Généralités sur les fonctions numériques à variable réelle",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:3": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Limites, continuité, branches infinies",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:8": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Trigonométrie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:9": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Produit scalaire dans le plan",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:10": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Systèmes d'équations linéaires",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:4": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Dérivabilité d'une fonction",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:5": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Fonctions dérivées - Applications",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:6": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Etude de fonctions 1 : Exemples de fonctions polynômes",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:11": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "La logique mathématique",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:12": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Arithmétique",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:7": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Etude de fonctions 2 : Exemples de fonctions rationnelles, irrationnelles et trigonométriques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:13": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Systèmes de numération",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:14": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Dénombrement",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-informatique:MATH:15": {
+      "level_id": "3-secondary",
+      "subject_id": "math__info",
+      "title": "Probabilité",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-lettres:MATH:1": {
+      "level_id": "3-secondary",
+      "subject_id": "math__let",
+      "title": "Problèmes du second degré",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-lettres:MATH:2": {
+      "level_id": "3-secondary",
+      "subject_id": "math__let",
+      "title": "Dérivation et applications",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-lettres:MATH:4": {
+      "level_id": "3-secondary",
+      "subject_id": "math__let",
+      "title": "Exemples de fonctions homographiques",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-lettres:MATH:5": {
+      "level_id": "3-secondary",
+      "subject_id": "math__let",
+      "title": "Suites réelles",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-lettres:MATH:6": {
+      "level_id": "3-secondary",
+      "subject_id": "math__let",
+      "title": "Statistiques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-lettres:MATH:7": {
+      "level_id": "3-secondary",
+      "subject_id": "math__let",
+      "title": "Probabilités",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-lettres:MATH:3": {
+      "level_id": "3-secondary",
+      "subject_id": "math__let",
+      "title": "Exemples de fonctions polynômes",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v6:3eme-mathematiques:MATH:1": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Généralités sur les fonctions",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:2": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Continuité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:3": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Limites et continuité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:4": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Limites et comportements asymptotiques",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v2:3eme-mathematiques:MATH:5": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Nombre dérivé",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:13": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Produit scalaire dans le plan",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:14": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Angles orientés",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:15": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Trigonométrie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:16": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Rotations",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:6": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Fonction dérivée",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:7": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Exemples d'étude de fonctions",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:9": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Suites réelles",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:10": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Limites de suites réelles",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:17": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Nombres complexes",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:18": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Dénombrement",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:8": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Fonctions trigonométriques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:11": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Statistiques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:12": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Probabilités",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:20": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Nombres premiers",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:21": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Vecteurs de l'espace",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:22": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Produit scalaire et produit vectoriel dans l'espace",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-mathematiques:MATH:23": {
+      "level_id": "3-secondary",
+      "subject_id": "math__math",
+      "title": "Equations de droites et de plans. Equation d'une sphère",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:1": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Généralités sur les fonctions",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:2": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Continuité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:3": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Limites et continuité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:4": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Limites et comportements asymptotiques",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:11": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Produit scalaire dans le plan",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:12": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Angles orientés",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:13": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Trigonométrie",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:14": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Nombres complexes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:5": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Nombre dérivé",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:6": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Fonction dérivée",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:7": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Exemples d'étude de fonctions",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:15": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Vecteurs de l'espace",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:16": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Produit scalaire dans l'espace",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:17": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Equations de droites et de plans",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:8": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Fonctions trigonométriques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:9": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Suites réelles",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:10": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Limites de suites réelles",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:18": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Dénombrement",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:19": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Statistiques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sciences-experimentales:MATH:20": {
+      "level_id": "3-secondary",
+      "subject_id": "math__scexp",
+      "title": "Probabilités",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-sport:MATH:1": {
+      "level_id": "3-secondary",
+      "subject_id": "math__sport",
+      "title": "Généralités sur les fonctions",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mathsport18"
+      ]
+    },
+    "draft-v6:3eme-sport:MATH:2": {
+      "level_id": "3-secondary",
+      "subject_id": "math__sport",
+      "title": "Continuité et limites",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mathsport18"
+      ]
+    },
+    "draft-v6:3eme-sport:MATH:3": {
+      "level_id": "3-secondary",
+      "subject_id": "math__sport",
+      "title": "Limites et comportement asymptotique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "mathsport18"
+      ]
+    },
+    "draft-v6:3eme-sport:MATH:4": {
+      "level_id": "3-secondary",
+      "subject_id": "math__sport",
+      "title": "Dérivation et applications",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mathsport18"
+      ]
+    },
+    "draft-v6:3eme-sport:MATH:5": {
+      "level_id": "3-secondary",
+      "subject_id": "math__sport",
+      "title": "Exemples d'étude de fonctions",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mathsport18"
+      ]
+    },
+    "draft-v6:3eme-sport:MATH:6": {
+      "level_id": "3-secondary",
+      "subject_id": "math__sport",
+      "title": "Suites réelles",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "mathsport18"
+      ]
+    },
+    "draft-v6:3eme-sport:MATH:7": {
+      "level_id": "3-secondary",
+      "subject_id": "math__sport",
+      "title": "Dénombrement",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "mathsport18"
+      ]
+    },
+    "draft-v6:3eme-sport:MATH:8": {
+      "level_id": "3-secondary",
+      "subject_id": "math__sport",
+      "title": "Probabilités",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "mathsport18"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:1": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Généralités sur les fonctions",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:2": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Notion de limite",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:3": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Continuité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:4": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Dérivabilité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:11": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Angles orientés",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:12": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Formules trigonométriques",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:13": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Equations et inéquations trigonométriques",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:14": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Produit scalaire dans le plan",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:5": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Etude de fonctions",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:6": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Fonctions circulaires",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:15": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Nombres complexes",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:16": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Vecteurs de l'espace, repère cartésien de l'espace",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:17": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Droites et plans de l'espace",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:7": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Suites réelles",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:8": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Dénombrement",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:9": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Probabilités",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:10": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Statistiques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:18": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Produit scalaire dans un repère orthonormé de l'espace",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:3eme-techniques:MATH:19": {
+      "level_id": "3-secondary",
+      "subject_id": "math__tech",
+      "title": "Produit vectoriel. Produit mixte",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:MATH:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__eco",
+      "title": "Limites et continuité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:MATH:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__eco",
+      "title": "Dérivation - Primitives",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:MATH:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__eco",
+      "title": "Etude de fonctions",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v2:bac-economie-gestion:MATH:7": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__eco",
+      "title": "Matrices et systèmes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:MATH:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__eco",
+      "title": "Fonction logarithme népérien - Fonctions exponentielles",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:MATH:9": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__eco",
+      "title": "Probabilités",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:MATH:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__eco",
+      "title": "Suites réelles",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:MATH:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__eco",
+      "title": "Intégrale d'une fonction continue",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v6:bac-economie-gestion:MATH:8": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__eco",
+      "title": "Statistiques",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v6:bac-economie-gestion:MATH:10": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__eco",
+      "title": "Les graphes",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v2:bac-informatique:MATH:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Suites réelles",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Limites de fonctions",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Continuité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Dérivation – Primitives",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:9": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Arithmétique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:10": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Nombres complexes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Etude de fonctions",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Logarithme népérien",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:11": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Systèmes d'équations linéaires",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:12": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Séries statistiques à deux caractères",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:8": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Calcul intégral",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:13": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Probabilités",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-informatique:MATH:7": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__info",
+      "title": "Fonctions exponentielles",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v6:bac-lettres:MATH:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__let",
+      "title": "Dérivées et applications",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-lettres:MATH:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__let",
+      "title": "Exemples de fonctions polynômes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-lettres:MATH:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__let",
+      "title": "Exemples de fonctions homographiques",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-lettres:MATH:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__let",
+      "title": "Fonction logarithme népérien",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-lettres:MATH:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__let",
+      "title": "Fonction exponentielle",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-lettres:MATH:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__let",
+      "title": "Suites réelles",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-lettres:MATH:7": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__let",
+      "title": "Statistiques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-lettres:MATH:8": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__let",
+      "title": "Probabilités",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Continuité et limites",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Suites réelles",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Dérivabilité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Fonctions réciproques",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v2:bac-mathematiques:MATH:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Primitives",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:10": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Nombres complexes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:11": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Isométries du plan",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:12": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Déplacements – Antidéplacements",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Intégrales",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:7": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Fonction logarithme népérien",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:13": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Similitudes",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:14": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Coniques",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:15": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Géométrie dans l'espace",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:16": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Divisibilité dans ℤ",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:9": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Equations différentielles",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:17": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Identité de Bezout",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:18": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Probabilités",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:19": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Statistiques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-mathematiques:MATH:8": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__math",
+      "title": "Fonction exponentielle",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Continuité et limites",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Suites réelles",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Dérivabilité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Fonctions réciproques",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:11": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Nombres complexes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:12": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Equations à coefficients complexes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:13": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Produit scalaire – Produit vectoriel dans l'espace",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Etudes de fonctions",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Primitives",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:7": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Intégrales",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:8": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Fonction logarithme népérien",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:14": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Equations de droites, de plans et de sphères",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:15": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Probabilités sur un ensemble fini",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:10": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Equations différentielles",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:16": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Variables aléatoires",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:17": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Statistiques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:MATH:9": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__scexp",
+      "title": "Fonction exponentielle",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v6:bac-sport:MATH:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__sport",
+      "title": "Exemples de fonctions polynômes et fonctions homographiques",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sport:MATH:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__sport",
+      "title": "Solution(s) d'une équation du type f(x) = k",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sport:MATH:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__sport",
+      "title": "Fonctions logarithme népérien",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sport:MATH:7": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__sport",
+      "title": "Probabilités",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-sport:MATH:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__sport",
+      "title": "Calcul d'aires planes",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v6:bac-sport:MATH:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__sport",
+      "title": "Fonction exponentielle de base e",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v6:bac-sport:MATH:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__sport",
+      "title": "Suites réelles",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v6:bac-techniques:MATH:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Limite et continuité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Dérivabilité",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Fonction continue et strictement monotone sur un intervalle",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:4": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Etude de fonctions",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:10": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Nombres complexes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:11": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Equations à coefficients complexes",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:12": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Droites et plans dans l'espace",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:5": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Fonctions primitives",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:6": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Fonctions logarithmes",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:7": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Fonctions exponentielles",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:13": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Produit scalaire, produit vectoriel et produit mixte dans l'espace",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:14": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Probabilité sur un ensemble fini",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:9": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Suites réelles",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:15": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Variables aléatoires réelles",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:16": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Statistiques",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "math24"
+      ]
+    },
+    "draft-v6:bac-techniques:MATH:8": {
+      "level_id": "baccalaureate",
+      "subject_id": "math__tech",
+      "title": "Calcul intégral",
+      "trimesters": [
+        2,
+        3
+      ],
+      "sources": [
+        "math24"
+      ],
+      "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    }
+  }
+}

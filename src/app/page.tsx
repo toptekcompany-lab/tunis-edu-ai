@@ -25,6 +25,8 @@ import LessonTutorWidget, {
 import {
   applyPublicConfigToGrades,
   getLessonVerificationBadge,
+  getLessonTrimesterLabel,
+  matchesLessonTrimester,
   GRADES,
   GradeId,
   Lesson,
@@ -161,7 +163,7 @@ export default function HomePage() {
   const filteredLessons = useMemo(() => {
     if (selectedTrimester === "الكل") return subjectAllLessons;
     return subjectAllLessons.filter(
-      (l) => l.trimester === selectedTrimester || l.trimesterId === selectedTrimester
+      (l) => matchesLessonTrimester(l, selectedTrimester)
     );
   }, [subjectAllLessons, selectedTrimester]);
 
@@ -553,7 +555,7 @@ export default function HomePage() {
                             {lesson.order ?? idx + 1}
                           </span>
                           <span className="rounded-lg border border-slate-200/80 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600">
-                            {lesson.trimester}
+                            {getLessonTrimesterLabel(lesson)}
                           </span>
                           {lesson.domain && (
                             <span
@@ -655,7 +657,7 @@ export default function HomePage() {
                     {selectedLesson.subject}
                   </span>
                   <span className="text-xs font-bold text-slate-500">
-                    {selectedLesson.trimester} • {activeGrade.name}
+                    {getLessonTrimesterLabel(selectedLesson)} • {activeGrade.name}
                   </span>
                 </div>
 
@@ -806,6 +808,12 @@ export default function HomePage() {
                     <span className="font-bold">المصدر:</span>{" "}
                     {selectedLesson.source_title} ({selectedLesson.source_id})
                   </p>
+                  {selectedLesson.trimester_reference?.sources.map((ref) => (
+                    <a key={ref.id} href={ref.url} target="_blank" rel="noreferrer"
+                      className="block font-bold text-teal-700 hover:underline">
+                      مرجع توزيع الثلاثي: {ref.label}
+                    </a>
+                  ))}
                   {selectedLesson.verification_note && (
                     <p className="leading-relaxed text-slate-500">
                       {selectedLesson.verification_note}

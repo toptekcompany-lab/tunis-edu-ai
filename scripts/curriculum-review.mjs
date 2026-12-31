@@ -9,14 +9,16 @@ import { DEFAULT_MANAGED_LEVELS, validateCurriculumJsonPayload } from "../src/li
 const root = fileURLToPath(new URL("..", import.meta.url));
 const read = (rel) => JSON.parse(fs.readFileSync(path.join(root,rel),"utf8"));
 const trimNames = ["الثلاثي الأول","الثلاثي الثاني","الثلاثي الثالث"];
-const subjectIds = { MATH:"math", EVEIL:"science", PHYS:"physics", SVT:"svt", ANGL:"english", FRAN:"french", GEST:"management", ARAB:"arabic", BIO:"biology", TECHNO:"technology", PHILO:"philosophy" };
+const subjectIds = { INFO:"informatics", ISLAM:"islamic", CIVIQ:"civic", HIST:"history", GEO:"geography", MATH:"math", EVEIL:"science", PHYS:"physics", SVT:"svt", ANGL:"english", FRAN:"french", GEST:"management", ARAB:"arabic", BIO:"biology", TECHNO:"technology", PHILO:"philosophy" };
 const grades = new Map(DEFAULT_MANAGED_LEVELS.map(g=>[g.id,g]));
 const assert = (ok, msg) => {if(!ok) throw new Error(msg);};
 
-export function buildReviewCatalog({includePhase4=true}={}) {
+export function buildReviewCatalog({includePhase4=true,includePhase5=includePhase4}={}) {
   const v2=read("data/curriculum-drafts/lesson-drafts-v2.json");
   const v3=read("data/curriculum-drafts/2-primary-math-v3.json");
   const v4=includePhase4?read("data/curriculum-drafts/primary-expansion-v4.json"):null;
+  const v5=includePhase5?read("data/curriculum-drafts/expansion-v5.json"):null;
+  assert(!includePhase5||includePhase4,"Phase 5 requires phase 4");
   const refs=new Map();
   for(const level of grades.values()){
     const doc=read("data/curriculum-reference/"+level.id+".json");
@@ -32,9 +34,21 @@ export function buildReviewCatalog({includePhase4=true}={}) {
     assert(subject.chapter_count===0 && l.reference_id.startsWith(l.class_key+":"+l.subject_code+":historical:") && !refs.has(l.reference_id),"Historical topic must not masquerade as index entry");
     refs.set(l.reference_id,{doc,sec,subject,c:{title:l.title,source_order:l.source_order,source_theme:null}});
   }
+  // Source-backed supplementary activities are not fabricated licensed-index entries.
+  for (const l of v5?.supplementary_topics??[]) {
+    const doc=read("data/curriculum-reference/"+l.grade_id+".json");
+    const sec=doc.sections.find(s=>s.class_key===l.class_key);
+    const indexedSubject=sec.subjects.find(s=>s.subject_code===l.subject_code);
+    const actualGap=!indexedSubject?"subject_absent_from_index":indexedSubject.chapter_count===0?"no_index_titles":"topic_not_in_partial_index";
+    assert(actualGap===l.index_gap_status && l.reference_id.startsWith(l.class_key+":"+l.subject_code+":supplement-v5:") && !refs.has(l.reference_id),"Invalid independent supplementary topic");
+    assert(!indexedSubject?.chapters.some(c=>c.title===l.title),"Supplement duplicates indexed title");
+    assert(l.source_ids.length>0 && l.source_ids.every(id=>v5.sources[id]?.url.startsWith("https://")) && l.source_ids[0]!=="index","Supplement requires its own evidence");
+    const subject=indexedSubject??{subject_code:l.subject_code,name_ar:l.subject_name_ar,name_fr:l.subject_name_fr,language:l.teaching_language};
+    refs.set(l.reference_id,{doc,sec,subject,c:{title:l.title,source_order:l.source_order,source_theme:null}});
+  }
   const entries=new Map(v3.entries.map(e=>[e.reference_id,e]));
   assert(entries.size===v3.entries.length,"Duplicate guide entry");
-  const originals=[...v2.lessons,...(v4?.lessons??[]),...(v4?.historical_topics??[])];
+  const originals=[...v2.lessons,...(v4?.lessons??[]),...(v4?.historical_topics??[]),...(v5?.lessons??[]),...(v5?.supplementary_topics??[])];
   const prior = new Map(originals.map(l=>[l.reference_id,l]));
   assert(prior.size===originals.length,"Duplicate draft ID");
   const all=[];
@@ -51,6 +65,8 @@ export function buildReviewCatalog({includePhase4=true}={}) {
     const level=grades.get(ref.doc.grade_id);
     assert(level && !level.enabled,"Review must not overwrite enabled level "+referenceId);
     const language=content.teaching_language;
+    const supplementaryTopic=content.source_origin==="independent_reference_supplement";
+    assert(!supplementaryTopic || content.suggested_trimester===null,"Supplement cannot establish current trimester");
     const historicalTopic=content.source_origin==="historical_mirror_new_topic";
     assert(!historicalTopic || content.suggested_trimester===null, "Historical evidence cannot set current trimester");
     assert(!historicalTopic || (content.historical_pages.length>0 && (content.historical_trimester_conflict?content.historical_trimester===null:[1,2,3].includes(content.historical_trimester))),"Invalid historical evidence");
@@ -70,13 +86,16 @@ export function buildReviewCatalog({includePhase4=true}={}) {
       core_concepts:content.core_concepts, key_rule:guide?.pedagogical_extension?content.key_rule+" "+guide.pedagogical_extension:content.key_rule,
       worked_example:content.worked_example, practice:content.practice,
       activity_type:content.activity_type??"original_topic_draft",
+      supplementary_evidence:supplementaryTopic?{...v5.sources[content.source_ids[0]],gap_status:content.index_gap_status}:null,
+      additional_sources:content.draft_id?.startsWith("draft-v5:")?content.source_ids.filter(id=>id!=="index"&&(!supplementaryTopic||id!==content.source_ids[0])).map(id=>v5.sources[id]):[],
+      classification_note:content.classification_note??null,
       reference_theme:sourceTheme??null, reference_period:periodMatch?Number(periodMatch[1]):null,
       historical_plan:historicalTopic?{...v4.sources.historical_plan,pages:content.historical_pages,trimester:content.historical_trimester,conflict:content.historical_trimester_conflict,note:content.historical_evidence_note}:null,
       historical_period:guide?.guide_period??null, historical_period_position:guide?.guide_period_position??null,
       historical_source:guide?{...v3.sources.cnp_historical_guide, pages:guide.guide_pdf_pages, student_book_page:guide.student_book_page_in_guide, note:guide.evidence_note}:null,
       suggested_trimester:suggested??null, suggested_trimester_source:suggestionSource??null,
       documented_trimester:null, verified_for_2026_2027:false, content_verified:false, publication_ready:false,
-      reference_source:historicalTopic?v4.sources.historical_plan:v2.sources.index,
+      reference_source:historicalTopic?v4.sources.historical_plan:supplementaryTopic?v5.sources[content.source_ids[0]]:v2.sources.index,
     });
   }
   all.sort((a,b)=>a.level_order-b.level_order||a.class_key.localeCompare(b.class_key)||a.subject_code.localeCompare(b.subject_code)||a.source_order-b.source_order);
@@ -123,7 +142,7 @@ export function buildPreviewPayloads(catalog) {
 
 const e=(s)=>String(s??"").replace(/[&<>"']/g, ch=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"})[ch]);
 const dir=(l)=>l.teaching_language==="ar"?"rtl":"ltr";
-const safeSource=(url)=>typeof url==="string"&&/^https:\/\/(?:www\.)?(?:cnp\.com\.tn|github\.com|feridaroundtheworld\.com|classi\.tn)(?:\/|$)/.test(url);
+const safeSource=(url)=>typeof url==="string"&&/^https:\/\/(?:www\.)?(?:cnp\.com\.tn|github\.com|feridaroundtheworld\.com|classi\.tn|clicksschool\.com|lapresse\.tn|who\.int)(?:\/|$)/.test(url);
 function link(url,label){return safeSource(url)?`<a href="${e(url)}" target="_blank" rel="noopener noreferrer">${e(label)}</a>`:e(label);}
 
 export function renderReviewHtml(catalog) {
@@ -134,16 +153,19 @@ export function renderReviewHtml(catalog) {
   const subjectOptions=subjects.map(([id,name])=>`<option value="${e(id)}">${e(name)}</option>`).join("");
   const cards=catalog.lessons.map(l=>{
     const guide=l.historical_source, tutor=tutorById.get(l.lesson_id);
-    return `<article class="lesson" data-grade="${e(l.grade_id)}" data-subject="${e(l.subject_code)}" data-period="${e(l.historical_period??"none")}" data-term="${e(l.suggested_trimester??"none")}">
+    return `<article class="lesson" data-grade="${e(l.grade_id)}" data-subject="${e(l.subject_code)}" data-evidence="${l.supplementary_evidence?"supplement":l.historical_plan?"historical":"index"}" data-period="${e(l.historical_period??"none")}" data-term="${e(l.suggested_trimester??"none")}">
       <div class="meta">${e(l.level_name)} · ${e(l.section_name)} · <bdi>${e(l.subject_name)}</bdi></div>
       <h2 lang="${e(l.teaching_language)}" dir="${dir(l)}">${e(l.title)}</h2>
-      <div class="chips">${l.reference_period&&!l.historical_period?`<span>فترة في الفهرس: ${l.reference_period}</span>`:""}${l.historical_plan?`<span>${l.historical_plan.conflict?"توزيع تاريخي متعارض":"ثلاثي تاريخي فقط: "+l.historical_plan.trimester}</span>`:""}${l.historical_period?`<span>فترة الدليل التاريخي: ${l.historical_period}</span>`:""}<span>${l.suggested_trimester?`ثلاثي مقترح: ${l.suggested_trimester}`:"الثلاثي غير مثبت"}</span> <span>مسودة غير منشورة</span></div>
+      <div class="chips">${l.reference_theme&&!l.reference_period?`<span>المحور: ${e(l.reference_theme)}</span>`:""}${l.supplementary_evidence?'<span>محور مستقل عن الفهرس</span>':""}${l.reference_period&&!l.historical_period?`<span>فترة في الفهرس: ${l.reference_period}</span>`:""}${l.historical_plan?`<span>${l.historical_plan.conflict?"توزيع تاريخي متعارض":"ثلاثي تاريخي فقط: "+l.historical_plan.trimester}</span>`:""}${l.historical_period?`<span>فترة الدليل التاريخي: ${l.historical_period}</span>`:""}<span>${l.suggested_trimester?`ثلاثي مقترح: ${l.suggested_trimester}`:"الثلاثي غير مثبت"}</span> <span>مسودة غير منشورة</span></div>
       ${l.activity_type==="independent_reading_activity_not_textbook_text"?'<p class="notice">نشاط قراءة أو لغة أصلي مستقل؛ لا يمثّل محتوى النص المدرسي.</p>':""}
+      ${l.classification_note?`<p class="notice">${e(l.classification_note)}</p>`:""}
       <div lang="${e(l.teaching_language)}" dir="${dir(l)}"><p><strong>${l.teaching_language==="ar"?"المفاهيم الأساسية":l.teaching_language==="fr"?"Notions clés":"Key concepts"}:</strong> ${e(l.core_concepts.join(" · "))}</p>
       <p>${e(l.key_rule)}</p><div class="example"><strong>${l.teaching_language==="ar"?"مثال":l.teaching_language==="fr"?"Exemple":"Example"}</strong><p>${e(l.worked_example)}</p></div>
       <div class="practice"><strong>${l.teaching_language==="ar"?"تمرّن":l.teaching_language==="fr"?"Exercice":"Practice"}</strong><p>${e(l.practice.question)}</p>
       <details><summary>${l.teaching_language==="ar"?"إظهار الإصلاح":l.teaching_language==="fr"?"Afficher la correction":"Show answer"}</summary><p>${e(l.practice.answer)}</p></details></div></div>
-      <details class="sources"><summary>المراجع وحالة التحقق</summary><p>${link(l.reference_source.url,l.historical_plan?"توزيع تاريخي مخفف – نسخة Classi.tn":"فهرس Israaelhouch (CC BY 4.0)")}</p>
+      <details class="sources"><summary>المراجع وحالة التحقق</summary><p>${link(l.reference_source.url,l.historical_plan?"توزيع تاريخي مخفف – نسخة Classi.tn":l.supplementary_evidence?l.supplementary_evidence.title:"فهرس Israaelhouch (CC BY 4.0)")}</p>
+      ${l.supplementary_evidence?`<p>${e(l.supplementary_evidence.note)}${l.supplementary_evidence.pages?" الصفحات: "+e(l.supplementary_evidence.pages.join("، ")):""}</p>`:""}
+      ${l.additional_sources.map(source=>`<p>${link(source.url,source.title)} — ${e(source.note)}</p>`).join("")}
       ${l.historical_plan?`<p>الصفحات: ${e(l.historical_plan.pages.join("، "))}. ${e(l.historical_plan.note)}</p>`:""}
       ${guide?`<p>${link(guide.url+"#page="+guide.pages[0],"دليل المدرس – المركز الوطني البيداغوجي")}، صفحات الدليل: ${e(guide.pages.join("، "))}. ${guide.student_book_page?`صفحة كتاب المتعلم المشار إليها: ${guide.student_book_page}.`:"صفحة كتاب المتعلم غير مثبتة."}</p><p dir="ltr" lang="en">${e(guide.note)}</p>`:""}
       ${l.suggested_trimester_source?`<p>${link(l.suggested_trimester_source.url,"مصدر مساند للثلاثي المقترح")} (غير رسمي).</p>`:""}
@@ -153,11 +175,11 @@ export function renderReviewHtml(catalog) {
   const stations=catalog.consolidation_stations.map(s=>`<article class="station"><h3>الفترة ${s.guide_period}: ${e(s.title)}</h3><p>${e(s.objective)}</p><p>${e(s.practice.question)}</p><details><summary>إظهار الإصلاح</summary><p>${e(s.practice.answer)}</p></details></article>`).join("");
   return `<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>رفيقي سمارت — مراجعة المناهج</title>
 <style>
-*{box-sizing:border-box}body{margin:0;background:#eff5f4;color:#18322e;font:16px/1.65 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:20px}header{background:#123c36;color:white;border-radius:18px;padding:22px;margin-bottom:16px}h1{font-size:25px;margin:0 0 6px}header p{margin:6px 0;color:#d7e9e4}.notice{background:#fff3d2;color:#694900;padding:11px 13px;border-radius:10px;line-height:1.5}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr;gap:10px;background:white;padding:12px;border-radius:14px;margin:14px 0;position:sticky;top:0;z-index:1;border:1px solid #d4e4df}label{font-size:13px;display:block}input,select{width:100%;font:inherit;color:#173b35;padding:9px;border:1px solid #bdd4cd;border-radius:8px;background:white}article{background:#fff;border:1px solid #d2e3dd;padding:17px;border-radius:14px;margin:12px 0}.meta{color:#55736b;font-size:13px}h2{font-size:20px;margin:6px 0 10px;line-height:1.45}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{border:1px solid #c5dcd4;background:#f2fbf8;color:#27584d;padding:2px 8px;font-size:12px;border-radius:12px}.example,.practice{border-radius:10px;padding:12px;background:#eef8f4;margin:10px 0}.practice{background:#f7f4ed}.example p,.practice p{margin:4px 0 0}summary{cursor:pointer;color:#17684e;font-weight:650}details p{margin:8px 0}a{color:#16684e}code{overflow-wrap:anywhere}.sources{font-size:13px}#count{color:#40605a}#empty{padding:14px;background:white;border-radius:8px}[hidden]{display:none!important}@media(max-width:700px){main{padding:12px}.filters{grid-template-columns:1fr 1fr;position:static}.filters label:first-child{grid-column:1/-1}header{padding:18px}h1{font-size:22px}h2{font-size:18px}}
-</style></head><body><main><header><h1>رفيقي سمارت | مراجعة المناهج</h1><p>${catalog.lessons.length} مسودة درس عبر ${levels.length} مستويات · ${catalog.consolidation_stations.length} أنشطة مراجعة للثانية ابتدائي</p><div class="notice">هذه نسخة محلية للمراجعة فقط. فترات الدليل والفهرس ليست ثلاثيات. التوزيع التاريخي للإيقاظ العلمي يعود إلى سياق التخفيف أثناء الجائحة. جميع الدروس غير مفعّلة وغير معتمدة رسمياً لعام 2026-2027.</div></header>
-<section class="filters" aria-label="البحث والتصفية"><label>بحث في العناوين أو الدروس<input id="search" type="search" placeholder="مثال: الأعداد"></label><label>المستوى<select id="grade"><option value="">جميع المستويات</option>${options}</select></label><label>المادة<select id="subject"><option value="">جميع المواد</option>${subjectOptions}</select></label><label>فترة الدليل<select id="period"><option value="">كل الفترات</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}">الفترة ${n}</option>`).join("")}<option value="none">غير محددة</option></select></label><label>الثلاثي المقترح<select id="term"><option value="">الجميع</option>${[1,2,3].map(n=>`<option value="${n}">الثلاثي ${n}</option>`).join("")}<option value="none">غير مثبت</option></select></label></section>
+*{box-sizing:border-box}body{margin:0;background:#eff5f4;color:#18322e;font:16px/1.65 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:20px}header{background:#123c36;color:white;border-radius:18px;padding:22px;margin-bottom:16px}h1{font-size:25px;margin:0 0 6px}header p{margin:6px 0;color:#d7e9e4}.notice{background:#fff3d2;color:#694900;padding:11px 13px;border-radius:10px;line-height:1.5}.filters{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1fr 1fr;gap:10px;background:white;padding:12px;border-radius:14px;margin:14px 0;position:sticky;top:0;z-index:1;border:1px solid #d4e4df}label{font-size:13px;display:block}input,select{width:100%;font:inherit;color:#173b35;padding:9px;border:1px solid #bdd4cd;border-radius:8px;background:white}article{background:#fff;border:1px solid #d2e3dd;padding:17px;border-radius:14px;margin:12px 0}.meta{color:#55736b;font-size:13px}h2{font-size:20px;margin:6px 0 10px;line-height:1.45}.chips{display:flex;gap:6px;flex-wrap:wrap}.chips span{border:1px solid #c5dcd4;background:#f2fbf8;color:#27584d;padding:2px 8px;font-size:12px;border-radius:12px}.example,.practice{border-radius:10px;padding:12px;background:#eef8f4;margin:10px 0}.practice{background:#f7f4ed}.example p,.practice p{margin:4px 0 0}summary{cursor:pointer;color:#17684e;font-weight:650}details p{margin:8px 0}a{color:#16684e}code{overflow-wrap:anywhere}.sources{font-size:13px}#count{color:#40605a}#empty{padding:14px;background:white;border-radius:8px}[hidden]{display:none!important}@media(max-width:700px){main{padding:12px}.filters{grid-template-columns:1fr 1fr;position:static}.filters label:first-child{grid-column:1/-1}header{padding:18px}h1{font-size:22px}h2{font-size:18px}}
+</style></head><body><main><header><h1>رفيقي سمارت | مراجعة المناهج</h1><p>${catalog.lessons.length} مسودة درس عبر ${levels.length} مستويات · ${catalog.consolidation_stations.length} أنشطة مراجعة للثانية ابتدائي</p><div class="notice">هذه نسخة محلية للمراجعة فقط. فترات الدليل والفهرس ليست ثلاثيات. المحاور التاريخية والمراجع الرسمية القديمة أو المساندة لا تثبت توزيع السنة الحالية. جميع الدروس غير مفعّلة وغير معتمدة رسمياً لعام 2026-2027.</div></header>
+<section class="filters" aria-label="البحث والتصفية"><label>بحث في العناوين أو الدروس<input id="search" type="search" placeholder="مثال: الأعداد"></label><label>المستوى<select id="grade"><option value="">جميع المستويات</option>${options}</select></label><label>المادة<select id="subject"><option value="">جميع المواد</option>${subjectOptions}</select></label><label>فترة الدليل<select id="period"><option value="">كل الفترات</option>${[1,2,3,4,5,6].map(n=>`<option value="${n}">الفترة ${n}</option>`).join("")}<option value="none">غير محددة</option></select></label><label>الثلاثي المقترح<select id="term"><option value="">الجميع</option>${[1,2,3].map(n=>`<option value="${n}">الثلاثي ${n}</option>`).join("")}<option value="none">غير مثبت</option></select></label><label>نوع المرجع<select id="evidence"><option value="">جميع المراجع</option><option value="index">عناوين الفهرس</option><option value="historical">ملحق تاريخي سابق</option><option value="supplement">محاور مستقلة جديدة</option></select></label></section>
 <p id="count" aria-live="polite">${catalog.lessons.length} درساً</p><p id="empty" hidden>لا توجد دروس تطابق البحث.</p><section id="lessons">${cards}</section><section id="stations"><h2>أنشطة توظيف ومراجعة — رياضيات الثانية ابتدائي</h2><p>ستة أنشطة أصلية إضافية، وليست دروساً مكررة.</p>${stations}</section>
-<script>const search=document.getElementById('search'),grade=document.getElementById('grade'),subject=document.getElementById('subject'),period=document.getElementById('period'),term=document.getElementById('term'),cards=[...document.querySelectorAll('.lesson')];const norm=s=>s.normalize('NFKC').toLocaleLowerCase().trim();function update(){let count=0;const q=norm(search.value);for(const c of cards){const ok=(!q||norm(c.textContent).includes(q))&&(!grade.value||c.dataset.grade===grade.value)&&(!subject.value||c.dataset.subject===subject.value)&&(!period.value||c.dataset.period===period.value)&&(!term.value||c.dataset.term===term.value);c.hidden=!ok;if(ok)count++;}document.getElementById('count').textContent=count+' درساً';document.getElementById('empty').hidden=count!==0;document.getElementById('stations').hidden=!!q||(!!grade.value&&grade.value!=='2-primary')||!!period.value||!!term.value||(!!subject.value&&subject.value!=='MATH');}for(const el of [search,grade,subject,period,term])el.addEventListener('input',update);</script>
+<script>const search=document.getElementById('search'),grade=document.getElementById('grade'),subject=document.getElementById('subject'),evidence=document.getElementById('evidence'),period=document.getElementById('period'),term=document.getElementById('term'),cards=[...document.querySelectorAll('.lesson')];const norm=s=>s.normalize('NFKC').toLocaleLowerCase().trim();function update(){let count=0;const q=norm(search.value);for(const c of cards){const ok=(!q||norm(c.textContent).includes(q))&&(!grade.value||c.dataset.grade===grade.value)&&(!subject.value||c.dataset.subject===subject.value)&&(!evidence.value||c.dataset.evidence===evidence.value)&&(!period.value||c.dataset.period===period.value)&&(!term.value||c.dataset.term===term.value);c.hidden=!ok;if(ok)count++;}document.getElementById('count').textContent=count+' درساً';document.getElementById('empty').hidden=count!==0;document.getElementById('stations').hidden=!!q||(!!grade.value&&grade.value!=='2-primary')||!!period.value||!!term.value||!!evidence.value||(!!subject.value&&subject.value!=='MATH');}for(const el of [search,grade,subject,evidence,period,term])el.addEventListener('input',update);</script>
 </main></body></html>`;
 }
 

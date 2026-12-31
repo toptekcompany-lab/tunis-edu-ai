@@ -20,10 +20,11 @@ with sync_playwright() as p:
         page.on("pageerror",lambda error: errors.append(str(error)))
         page.on("request",lambda request: requests.append(request.url))
         page.goto(file.as_uri())
-        assert page.locator(".lesson:visible").count() == 279
+        assert page.locator(".lesson:visible").count() == 571
         assert page.locator(".station:visible").count() == 6
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"horizontal overflow at {width}"
         page.locator("#grade").select_option("2-primary")
+        page.locator("#subject").select_option("MATH")
         assert page.locator(".lesson:visible").count() == 58
         page.locator("#period").select_option("4")
         assert page.locator(".lesson:visible").count() == 11
@@ -38,6 +39,7 @@ with sync_playwright() as p:
         page.locator("#search").fill("")
         page.locator("#term").select_option("")
         page.locator("#period").select_option("")
+        page.locator("#subject").select_option("")
         page.locator("#grade").select_option("baccalaureate")
         assert page.locator(".lesson:visible").count() == 7
         assert page.locator("#stations").is_hidden()
@@ -45,11 +47,21 @@ with sync_playwright() as p:
         page.locator("#subject").select_option("EVEIL")
         assert page.locator(".lesson:visible").count() == 12
         page.locator("#subject").select_option("")
+        page.locator("#grade").select_option("5-primary")
+        page.locator("#subject").select_option("ANGL")
+        page.locator("#evidence").select_option("supplement")
+        assert page.locator(".lesson:visible").count() == 6
+        page.locator("#grade").select_option("7-basic")
+        page.locator("#subject").select_option("")
+        page.locator("#evidence").select_option("index")
+        assert page.locator(".lesson:visible").count() == 92
+        page.locator("#grade").select_option("9-basic")
+        assert page.locator(".lesson:visible").count() == 108
         assert not errors, errors
         assert not any(r.startswith(("http://","https://")) for r in requests),requests
         if os.environ.get("SCREENSHOT_PATH") and width==390:
             page.locator("#grade").select_option("2-primary")
             page.screenshot(path=os.environ["SCREENSHOT_PATH"])
         context.close()
-        print(f"{width}×{height}: 279 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
+        print(f"{width}×{height}: 571 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
     browser.close()

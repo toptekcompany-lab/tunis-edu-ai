@@ -319,7 +319,7 @@ test("phase 3 executes the browser filter script against local DOM doubles",asyn
     textContent:l.title+" "+l.key_rule+" "+l.worked_example+" "+l.practice.question,
     dataset:{grade:l.grade_id,subject:l.subject_code,period:String(l.historical_period??"none"),term:String(l.suggested_trimester??"none")},hidden:false
   }));
-  const ids=new Map(["search","grade","subject","period","term","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
+  const ids=new Map(["search","grade","subject","evidence","period","term","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
   runInNewContext(script,{document:{getElementById:id=>ids.get(id),querySelectorAll:()=>cards}});
   const select=(id,value)=>{const el=ids.get(id);el.value=value;el.callback();};
   const shown=()=>cards.filter(c=>!c.hidden).length;
@@ -333,7 +333,7 @@ test("phase 3 executes the browser filter script against local DOM doubles",asyn
 
 test("phase 4 adds 173 indexed drafts and 12 distinct historical topics while preserving the complete phase 3 catalog",async()=>{
   const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
-  const c=buildReviewCatalog(), old=buildReviewCatalog({includePhase4:false});
+  const c=buildReviewCatalog({includePhase5:false}), old=buildReviewCatalog({includePhase4:false});
   const doc=JSON.parse(fs.readFileSync("data/curriculum-drafts/primary-expansion-v4.json"));
   assert.equal(doc.lessons.length,173);
   assert.equal(doc.historical_topics.length,12);
@@ -372,13 +372,13 @@ test("phase 4 reserved IDs are rejected even without preview marker",async()=>{
 test("phase 4 offline subject filter distinguishes historical evidence and independent reading exercises",async()=>{
   const {runInNewContext}=await import("node:vm");
   const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
-  const catalog=buildReviewCatalog(), html=renderReviewHtml(catalog);
+  const catalog=buildReviewCatalog({includePhase5:false}), html=renderReviewHtml(catalog);
   assert.equal((html.match(/class="lesson"/g)||[]).length,279);
   assert.equal((html.match(/نشاط قراءة أو لغة أصلي مستقل/g)||[]).length,36);
   assert.equal((html.match(/توزيع تاريخي متعارض/g)||[]).length,2);
   assert.equal((html.match(/توزيع تاريخي مخفف – نسخة Classi.tn/g)||[]).length,12);
   const cards=catalog.lessons.map(l=>({textContent:l.title,dataset:{grade:l.grade_id,subject:l.subject_code,period:String(l.historical_period??"none"),term:String(l.suggested_trimester??"none")},hidden:false}));
-  const ids=new Map(["search","grade","subject","period","term","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
+  const ids=new Map(["search","grade","subject","evidence","period","term","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
   runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>ids.get(id),querySelectorAll:()=>cards}});
   const select=(id,value)=>{const el=ids.get(id);el.value=value;el.callback();};
   const shown=()=>cards.filter(c=>!c.hidden).length;
@@ -389,4 +389,73 @@ test("phase 4 offline subject filter distinguishes historical evidence and indep
   select("subject","MATH");assert.equal(shown(),37);
   select("grade","2-primary");assert.equal(shown(),58);
   select("subject","EVEIL");assert.equal(ids.get("stations").hidden,true);
+});
+
+test("phase 5 completes all licensed index titles for six targeted levels without modifying previous drafts",async()=>{
+  const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog(), old=buildReviewCatalog({includePhase5:false});
+  const doc=JSON.parse(fs.readFileSync("data/curriculum-drafts/expansion-v5.json"));
+  assert.equal(doc.lessons.length,230);
+  assert.equal(doc.supplementary_topics.length,62);
+  assert.equal(validateCurriculumJsonPayload(doc).valid,false);
+  assert.equal(c.lessons.length,571);
+  assert.deepEqual(c.lessons.filter(l=>!l.lesson_id.startsWith("draft-v5:")),old.lessons);
+  for(const f of ["lesson_id","reference_id"]) assert.equal(new Set(c.lessons.map(l=>l[f])).size,571);
+  const coverage={"1-primary":52,"2-primary":66,"3-primary":55,"5-primary":110,"7-basic":92,"9-basic":108};
+  for(const [g,total] of Object.entries(coverage)){
+    const ref=JSON.parse(fs.readFileSync("data/curriculum-reference/"+g+".json"));
+    let count=0;
+    for(const subject of ref.sections[0].subjects){
+      const entries=c.lessons.filter(l=>l.grade_id===g&&l.subject_code===subject.subject_code&&!l.historical_plan&&!l.supplementary_evidence);
+      assert.deepEqual(entries.map(l=>l.reference_id),subject.chapters.map(l=>l.reference_id));
+      assert.deepEqual(entries.map(l=>l.title),subject.chapters.map(l=>l.title));
+      count+=entries.length;
+    }
+    assert.equal(count,total);
+  }
+  assert.ok(c.lessons.every(l=>l.documented_trimester===null&&!l.publication_ready&&!l.content_verified&&!l.verified_for_2026_2027));
+  assert.ok(c.lessons.filter(l=>l.lesson_id.startsWith("draft-v5:")).every(l=>l.suggested_trimester===null));
+  assert.deepEqual(buildPreviewPayloads(c),buildPreviewPayloads(old));
+});
+
+test("phase 5 independent evidence and classification flags remain separate from title-index evidence",async()=>{
+  const {buildReviewCatalog}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog();
+  const extra=c.lessons.filter(l=>l.supplementary_evidence);
+  assert.equal(extra.length,62);
+  assert.equal(extra.filter(l=>l.supplementary_evidence.gap_status==="subject_absent_from_index").length,6);
+  assert.equal(extra.filter(l=>l.supplementary_evidence.gap_status==="topic_not_in_partial_index").length,1);
+  assert.equal(extra.filter(l=>l.supplementary_evidence.gap_status==="no_index_titles").length,55);
+  assert.ok(extra.every(l=>l.reference_id.includes(":supplement-v5:")&&l.reference_source.role!=="title_index_only"));
+  const fr3=extra.filter(l=>l.grade_id==="3-primary"&&l.subject_code==="FRAN");
+  assert.equal(fr3.length,8);
+  assert.ok(fr3.every(l=>l.reference_source.url.includes("cnp.com.tn")&&l.teaching_language==="fr"));
+  assert.ok(extra.filter(l=>l.grade_id==="5-primary"&&l.subject_code==="ANGL").every(l=>l.reference_source.url.includes("clicksschool.com")&&l.additional_sources.some(s=>s.url.includes("cnp.com.tn"))&&l.teaching_language==="en"));
+  const info=c.lessons.filter(l=>l.subject_code==="INFO"&&l.lesson_id.startsWith("draft-v5:"));
+  assert.equal(info.length,9);assert.ok(info.every(l=>l.teaching_language==="ar"&&l.classification_note));
+  const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=extra[0].lesson_id;
+  assert.equal(validateCurriculumJsonPayload(raw).valid,false);
+  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v5:")));
+});
+
+test("phase 5 filters 571 offline cards by subject, grade, source evidence and no network requests",async()=>{
+  const {runInNewContext}=await import("node:vm");
+  const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog(), html=renderReviewHtml(c);
+  assert.equal((html.match(/class="lesson"/g)||[]).length,571);
+  assert.equal((html.match(/class="station"/g)||[]).length,6);
+  assert.equal((html.match(/data-evidence="supplement"/g)||[]).length,62);
+  assert.ok(html.includes("Curriculum de français")&&html.includes("clicksschool.com")&&!html.includes("fetch("));
+  const cards=c.lessons.map(l=>({textContent:l.title,dataset:{grade:l.grade_id,subject:l.subject_code,period:String(l.historical_period??"none"),term:String(l.suggested_trimester??"none"),evidence:l.supplementary_evidence?"supplement":l.historical_plan?"historical":"index"},hidden:false}));
+  const ids=new Map(["search","grade","subject","evidence","period","term","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
+  runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>ids.get(id),querySelectorAll:()=>cards}});
+  const select=(id,value)=>{const el=ids.get(id);el.value=value;el.callback();};
+  const shown=()=>cards.filter(c=>!c.hidden).length;
+  select("evidence","supplement");assert.equal(shown(),62);
+  select("grade","5-primary");select("subject","ANGL");assert.equal(shown(),6);
+  select("evidence","index");assert.equal(shown(),0);
+  select("subject","");select("grade","7-basic");assert.equal(shown(),92);
+  select("grade","9-basic");assert.equal(shown(),108);
+  select("grade","2-primary");select("subject","MATH");assert.equal(shown(),58);
+  select("period","4");assert.equal(shown(),11);
 });

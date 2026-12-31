@@ -1,0 +1,127 @@
+{
+  "schema_version": "classification-review-v2",
+  "publication_ready": false,
+  "note": "The existing domain identifies the proposed subject; trimester, title, ID and order are preserved as-is, not verified. No route or stored progress changes until a backward-compatible mapping is approved.",
+  "mapping": [
+    {
+      "lesson_id": "2s_islamic_civic_t1_01",
+      "title": "مقاصد الشريعة الإسلامية، العقيدة والعمل، السنن الإلهية",
+      "current_subject_id": "2s_islamic_civic",
+      "current_domain": "الإسلامية",
+      "proposed_subject_id": "2s_islamic_thinking",
+      "existing_trimester": "t1",
+      "existing_order": 1,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_islamic_civic_t1_02",
+      "title": "الدولة والقانون، المواطنة الفاعلة، الدستور والمؤسسات",
+      "current_subject_id": "2s_islamic_civic",
+      "current_domain": "المدنية",
+      "proposed_subject_id": "2s_civic_education",
+      "existing_trimester": "t1",
+      "existing_order": 2,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_islamic_civic_t2_01",
+      "title": "المعاملات المالية والاجتماعية في الإسلام، قيم التضامن والتكافل",
+      "current_subject_id": "2s_islamic_civic",
+      "current_domain": "الإسلامية",
+      "proposed_subject_id": "2s_islamic_thinking",
+      "existing_trimester": "t2",
+      "existing_order": 1,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_islamic_civic_t2_02",
+      "title": "حقوق الإنسان والحريات العامة، المساواة وتكافؤ الفرص",
+      "current_subject_id": "2s_islamic_civic",
+      "current_domain": "المدنية",
+      "proposed_subject_id": "2s_civic_education",
+      "existing_trimester": "t2",
+      "existing_order": 2,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_islamic_civic_t3_01",
+      "title": "الإسلام والبيئة، الوسطية والاعتدال، الحوار مع الآخر",
+      "current_subject_id": "2s_islamic_civic",
+      "current_domain": "الإسلامية",
+      "proposed_subject_id": "2s_islamic_thinking",
+      "existing_trimester": "t3",
+      "existing_order": 1,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_islamic_civic_t3_02",
+      "title": "السلم الاجتماعي، حل النزاعات سلمياً، المجتمع المدني",
+      "current_subject_id": "2s_islamic_civic",
+      "current_domain": "المدنية",
+      "proposed_subject_id": "2s_civic_education",
+      "existing_trimester": "t3",
+      "existing_order": 2,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_ti_mp_t1_01",
+      "title": "Calcul dans ℝ, équations, fonctions de référence, calcul vectoriel",
+      "current_subject_id": "2s_ti_math_physics",
+      "current_domain": "Maths",
+      "proposed_subject_id": "2s_ti_math",
+      "existing_trimester": "t1",
+      "existing_order": 1,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_ti_mp_t1_02",
+      "title": "Courant continu, lois des circuits électriques, structure de la matière",
+      "current_subject_id": "2s_ti_math_physics",
+      "current_domain": "Physique",
+      "proposed_subject_id": "2s_ti_physics",
+      "existing_trimester": "t1",
+      "existing_order": 2,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_ti_mp_t2_01",
+      "title": "Géométrie analytique, trigonométrie, suites numériques",
+      "current_subject_id": "2s_ti_math_physics",
+      "current_domain": "Maths",
+      "proposed_subject_id": "2s_ti_math",
+      "existing_trimester": "t2",
+      "existing_order": 1,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_ti_mp_t2_02",
+      "title": "Énergie mécanique, signaux périodiques et logique électronique",
+      "current_subject_id": "2s_ti_math_physics",
+      "current_domain": "Physique",
+      "proposed_subject_id": "2s_ti_physics",
+      "existing_trimester": "t2",
+      "existing_order": 2,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_ti_mp_t3_01",
+      "title": "Dérivation, statistiques, probabilités et géométrie dans l'espace",
+      "current_subject_id": "2s_ti_math_physics",
+      "current_domain": "Maths",
+      "proposed_subject_id": "2s_ti_math",
+      "existing_trimester": "t3",
+      "existing_order": 1,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    },
+    {
+      "lesson_id": "2s_ti_mp_t3_02",
+      "title": "Optique géométrique et notions de chimie générale",
+      "current_subject_id": "2s_ti_math_physics",
+      "current_domain": "Physique",
+      "proposed_subject_id": "2s_ti_physics",
+      "existing_trimester": "t3",
+      "existing_order": 2,
+      "status": "proposal_only_keep_runtime_id_and_url"
+    }
+  ]
+}

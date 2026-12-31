@@ -1,0 +1,894 @@
+{
+  "schema_version": "reference-index-v2",
+  "level_code": "8B",
+  "grade_id": "8-basic",
+  "level_name_ar": "السنة الثامنة أساسي",
+  "level_name_fr": "8ème année de base",
+  "status": "secondary_index_needs_original_book_review",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "verified_for_2026_2027": false,
+  "documented_trimester": null,
+  "attribution": {
+    "author": "Israaelhouch / israa-elhouch",
+    "title": "Tunisian Official Curriculum (extracted index, 2026-10-09)",
+    "repository_url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+    "dataset_url": "https://huggingface.co/datasets/israa-elhouch/tunisian-official-curriculum",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Reorganized CSV metadata and original-title fields by platform grade/branch, adding reference IDs and review flags. No copied textbook lesson explanations or translations.",
+    "pinned_git_blob_sha1": {
+      "curriculum_chapters.csv": "e0a81297f2a3ec6e2434414a5726ce2d1c3c1806",
+      "curriculum_subjects.csv": "e26d0521965111536316e951cdb447af0705c491",
+      "curriculum.json": "c47e97d01e4e0951679c71c97260238a42bc9e06"
+    }
+  },
+  "sections": [
+    {
+      "class_key": "8eme-base",
+      "section_code": "TC",
+      "name_ar": "جذع مشترك",
+      "name_fr": "Tronc commun",
+      "upstream_section_sources": [
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 101806 — نزهة القراءة_نصوص — https://www.cnp.com.tn/arabic/PDF/101806P00.pdf",
+        "CNP 101808 — نحو عربي — https://www.cnp.com.tn/arabic/PDF/101808P01.pdf",
+        "CNP 102805 — الرياضيات — https://www.cnp.com.tn/arabic/PDF/102805P00.pdf",
+        "CNP 103802 — العلوم الفيزيائية — https://www.cnp.com.tn/arabic/PDF/103802P00.pdf",
+        "CNP 105804 — علوم الحياة والأرض — https://www.cnp.com.tn/arabic/PDF/105804P01.pdf",
+        "CNP 111807 — التربية الاسلامية — https://www.cnp.com.tn/arabic/PDF/111807P00.pdf",
+        "CNP 111809 — المواد الاجتماعية — https://www.cnp.com.tn/arabic/PDF/111809P01.pdf",
+        "CNP 121804 — فرنسية — https://www.cnp.com.tn/arabic/PDF/121804P00.pdf",
+        "CNP 128803 — Technologie - Manuel d'activités — https://www.cnp.com.tn/arabic/PDF/128803P01.pdf",
+        "CNP 133701 — الإعلامية — https://www.cnp.com.tn/arabic/PDF/133701P00.pdf",
+        "CNP 141806 — أنقليزية — https://www.cnp.com.tn/arabic/PDF/141806P01.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 25,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:ARAB:1",
+              "source_order": 1,
+              "title": "المدينة والريف",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:ARAB:2",
+              "source_order": 2,
+              "title": "الجملة المركبة وخصائصها التركيبية (1): حدود الجملة المركبة: الإسناد والاستقلال",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:3",
+              "source_order": 3,
+              "title": "الجملة المركبة وخصائصها التركيبية (2): النواة الإسنادية الأساسية والنواة الإسنادية الفرعية",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:4",
+              "source_order": 4,
+              "title": "الوظائف الأساسية في الجملة الفعلية المركبة (1): الفاعل مركبا موصوليا",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:5",
+              "source_order": 5,
+              "title": "الوظائف الأساسية في الجملة الفعلية المركبة (2): المفعول به مركبا موصوليا",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:6",
+              "source_order": 6,
+              "title": "الوظائف الأساسية في الجملة الفعلية المركبة (3)",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:7",
+              "source_order": 7,
+              "title": "الوظائف الأساسية في الجملة الفعلية المركبة (4): أفعال القلوب والتحويل: أثرها في الجملة معنويا وتركيبيا",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:8",
+              "source_order": 8,
+              "title": "الوظائف الأساسية في الجملة الاسمية المركبة (1): المبتدأ أو اسم الناسخ مركبا موصوليا",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:9",
+              "source_order": 9,
+              "title": "الوظائف الأساسية في الجملة الاسمية المركبة (2): الخبر أو خبر الناسخ مركبا إسناديا",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:10",
+              "source_order": 10,
+              "title": "الوظائف الأساسية في الجملة الاسمية المركبة (3): أفعال المقاربة وأفعال الشروع: أثرها في الجملة معنويا وتركيبيا",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:11",
+              "source_order": 11,
+              "title": "المتممات المشتملة على مركبات إسنادية فرعية (1): المفعول فيه مشتملا على مركب إسنادي فرعي",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:12",
+              "source_order": 12,
+              "title": "المتممات المشتملة على مركبات إسنادية فرعية (2): المفعول المطلق مشتملا على مركب إسنادي فرعي",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:13",
+              "source_order": 13,
+              "title": "المتممات المشتملة على مركبات إسنادية فرعية (3): المفعول لأجله مشتملا على مركب إسنادي فرعي",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:14",
+              "source_order": 14,
+              "title": "المتممات المشتملة على مركبات إسنادية فرعية (4): الحال مشتملة على مركب إسنادي فرعي",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:15",
+              "source_order": 15,
+              "title": "تصريف الفعل المزيد (1): عناصر الزيادة",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:16",
+              "source_order": 16,
+              "title": "تصريف الفعل المزيد (2): مسندا إلى المعلوم والمجهول",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:17",
+              "source_order": 17,
+              "title": "اشتقاق الأسماء من المزيد (1): اسم الفاعل واسم المفعول من المزيد",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:18",
+              "source_order": 18,
+              "title": "اشتقاق الأسماء من المزيد (2): المصدر وأوزانه",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:19",
+              "source_order": 19,
+              "title": "اشتقاق الأسماء الدالة على الحدث أو على أحد متعلقاته (1): المصدر الميمي واسم الزمان واسم المكان",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:20",
+              "source_order": 20,
+              "title": "اشتقاق الأسماء الدالة على الحدث أو على أحد متعلقاته (2)",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:21",
+              "source_order": 21,
+              "title": "اشتقاق الأسماء الدالة على الحدث أو على أحد متعلقاته (3)",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:22",
+              "source_order": 22,
+              "title": "اشتقاق الأسماء الدالة على الحدث أو على أحد متعلقاته (4)",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:23",
+              "source_order": 23,
+              "title": "اشتقاق الأسماء الدالة على الحدث أو على أحد متعلقاته (5)",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:24",
+              "source_order": 24,
+              "title": "الاسم من حيث الجنس والعدد (1)",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "8eme-base:ARAB:25",
+              "source_order": 25,
+              "title": "الاسم من حيث الجنس والعدد (2): جمع التكسير",
+              "source_theme": "علم الصرف"
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 1,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:FRAN:1",
+              "source_order": 1,
+              "title": "Les années collège",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 25,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:ANGL:1",
+              "source_order": 1,
+              "title": "Meet the Browns",
+              "source_theme": "Module 1"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:2",
+              "source_order": 2,
+              "title": "A letter from an English friend",
+              "source_theme": "Module 1"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:3",
+              "source_order": 3,
+              "title": "Can she go to London ?",
+              "source_theme": "Module 1"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:4",
+              "source_order": 4,
+              "title": "Preparing for the trip",
+              "source_theme": "Module 1"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:5",
+              "source_order": 5,
+              "title": "London wonders",
+              "source_theme": "Module 1"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:6",
+              "source_order": 6,
+              "title": "English secondary schools (1)",
+              "source_theme": "Module 2"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:7",
+              "source_order": 7,
+              "title": "English secondary schools (2)",
+              "source_theme": "Module 2"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:8",
+              "source_order": 8,
+              "title": "English secondary schools (3)",
+              "source_theme": "Module 2"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:9",
+              "source_order": 9,
+              "title": "Do you like school ?",
+              "source_theme": "Module 2"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:10",
+              "source_order": 10,
+              "title": "Parents and education",
+              "source_theme": "Module 2"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:11",
+              "source_order": 11,
+              "title": "Entertainment",
+              "source_theme": "Module 3"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:12",
+              "source_order": 12,
+              "title": "The party is on",
+              "source_theme": "Module 3"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:13",
+              "source_order": 13,
+              "title": "Having dinner with the Smiths",
+              "source_theme": "Module 3"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:14",
+              "source_order": 14,
+              "title": "Sporting activities",
+              "source_theme": "Module 3"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:15",
+              "source_order": 15,
+              "title": "What do you do in your spare time ?",
+              "source_theme": "Module 3"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:16",
+              "source_order": 16,
+              "title": "Planning Easter holidays",
+              "source_theme": "Module 4"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:17",
+              "source_order": 17,
+              "title": "Transport",
+              "source_theme": "Module 4"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:18",
+              "source_order": 18,
+              "title": "Accommodation",
+              "source_theme": "Module 4"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:19",
+              "source_order": 19,
+              "title": "Getting ready for the trip",
+              "source_theme": "Module 4"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:20",
+              "source_order": 20,
+              "title": "Shopping in Edinburgh",
+              "source_theme": "Module 4"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:21",
+              "source_order": 21,
+              "title": "Relationships",
+              "source_theme": "Module 5"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:22",
+              "source_order": 22,
+              "title": "Friends",
+              "source_theme": "Module 5"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:23",
+              "source_order": 23,
+              "title": "Family relationships",
+              "source_theme": "Module 5"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:24",
+              "source_order": 24,
+              "title": "Save our planet",
+              "source_theme": "Module 5"
+            },
+            {
+              "reference_id": "8eme-base:ANGL:25",
+              "source_order": 25,
+              "title": "Pets",
+              "source_theme": "Module 5"
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 16,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:MATH:1",
+              "source_order": 1,
+              "title": "أنشطة في الحساب - قابلية القسمة على 8",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:2",
+              "source_order": 2,
+              "title": "مجموعة الأعداد الصحيحة النسبية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:3",
+              "source_order": 3,
+              "title": "الجمع والطرح والضرب في مجموعة الأعداد الصحيحة النسبية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:4",
+              "source_order": 4,
+              "title": "الأعداد الكسرية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:5",
+              "source_order": 5,
+              "title": "الجمع والطرح في مجموعة الأعداد الكسرية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:6",
+              "source_order": 6,
+              "title": "الضرب والقسمة في مجموعة الأعداد الكسرية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:7",
+              "source_order": 7,
+              "title": "القوى في مجموعة الأعداد الكسرية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:8",
+              "source_order": 8,
+              "title": "معادلات من الدرجة الأولى ذات مجهول واحد",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:9",
+              "source_order": 9,
+              "title": "التناسب",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:10",
+              "source_order": 10,
+              "title": "أنشطة حول الإحصاء والاحتمالات",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:11",
+              "source_order": 11,
+              "title": "التناظر المركزي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:12",
+              "source_order": 12,
+              "title": "الزوايا الحاصلة عن تقاطع مستقيم مع مستقيمين متوازيين",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:13",
+              "source_order": 13,
+              "title": "المثلثات المتقايسة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:14",
+              "source_order": 14,
+              "title": "رباعيات الأضلاع",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:15",
+              "source_order": 15,
+              "title": "الهرم والمخروط والكرة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:MATH:16",
+              "source_order": 16,
+              "title": "التوازي في الفضاء",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PHYS",
+          "name_ar": "العلوم الفيزيائية",
+          "name_fr": "Sciences physiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 9,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:PHYS:1",
+              "source_order": 1,
+              "title": "تراص المادة",
+              "source_theme": "المادة في الطبيعة"
+            },
+            {
+              "reference_id": "8eme-base:PHYS:2",
+              "source_order": 2,
+              "title": "المحاليل المائية",
+              "source_theme": "المادة في الطبيعة"
+            },
+            {
+              "reference_id": "8eme-base:PHYS:3",
+              "source_order": 3,
+              "title": "بنية المادة",
+              "source_theme": "المادة في الطبيعة"
+            },
+            {
+              "reference_id": "8eme-base:PHYS:4",
+              "source_order": 4,
+              "title": "الضغط الهوائي",
+              "source_theme": "المادة في الطبيعة"
+            },
+            {
+              "reference_id": "8eme-base:PHYS:5",
+              "source_order": 5,
+              "title": "دور الهواء في الاحتراق",
+              "source_theme": "المادة في الطبيعة"
+            },
+            {
+              "reference_id": "8eme-base:PHYS:6",
+              "source_order": 6,
+              "title": "التوتر الكهربائي",
+              "source_theme": "الكهرمغناطيس"
+            },
+            {
+              "reference_id": "8eme-base:PHYS:7",
+              "source_order": 7,
+              "title": "توزيع التوتر الكهربائي",
+              "source_theme": "الكهرمغناطيس"
+            },
+            {
+              "reference_id": "8eme-base:PHYS:8",
+              "source_order": 8,
+              "title": "مفهوم الرؤية",
+              "source_theme": "الضوء"
+            },
+            {
+              "reference_id": "8eme-base:PHYS:9",
+              "source_order": 9,
+              "title": "الانتشار المستقيمي للضوء",
+              "source_theme": "الضوء"
+            }
+          ]
+        },
+        {
+          "subject_code": "SVT",
+          "name_ar": "علوم الحياة والأرض",
+          "name_fr": "Sciences de la vie et de la terre",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 9,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:SVT:1",
+              "source_order": 1,
+              "title": "التغذية المعدنية عند النبات الأخضر",
+              "source_theme": "تحسين الإنتاج النباتي"
+            },
+            {
+              "reference_id": "8eme-base:SVT:2",
+              "source_order": 2,
+              "title": "التغذية الكربونية عند النبات الأخضر",
+              "source_theme": "تحسين الإنتاج النباتي"
+            },
+            {
+              "reference_id": "8eme-base:SVT:3",
+              "source_order": 3,
+              "title": "التكاثر والنمو عند النبات الأخضر",
+              "source_theme": "تحسين الإنتاج النباتي"
+            },
+            {
+              "reference_id": "8eme-base:SVT:4",
+              "source_order": 4,
+              "title": "الفلاحة البيولوجية",
+              "source_theme": "تحسين الإنتاج النباتي"
+            },
+            {
+              "reference_id": "8eme-base:SVT:5",
+              "source_order": 5,
+              "title": "التغذية عند الحيوان",
+              "source_theme": "تحسين الإنتاج الحيواني"
+            },
+            {
+              "reference_id": "8eme-base:SVT:6",
+              "source_order": 6,
+              "title": "التكاثر عند الحيوان",
+              "source_theme": "تحسين الإنتاج الحيواني"
+            },
+            {
+              "reference_id": "8eme-base:SVT:7",
+              "source_order": 7,
+              "title": "النمو عند الحيوان",
+              "source_theme": "تحسين الإنتاج الحيواني"
+            },
+            {
+              "reference_id": "8eme-base:SVT:8",
+              "source_order": 8,
+              "title": "العلاقات الغذائية بين الكائنات الحية",
+              "source_theme": "العلاقات الغذائية والتوازن البيئي"
+            },
+            {
+              "reference_id": "8eme-base:SVT:9",
+              "source_order": 9,
+              "title": "التوازن البيئي",
+              "source_theme": "العلاقات الغذائية والتوازن البيئي"
+            }
+          ]
+        },
+        {
+          "subject_code": "TECHNO",
+          "name_ar": "التكنولوجيا",
+          "name_fr": "Technologie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:TECHNO:1",
+              "source_order": 1,
+              "title": "التعبير الوظيفي",
+              "source_theme": "المحور 1"
+            },
+            {
+              "reference_id": "8eme-base:TECHNO:2",
+              "source_order": 2,
+              "title": "كراس الشروط الوظيفي",
+              "source_theme": "المحور 1"
+            },
+            {
+              "reference_id": "8eme-base:TECHNO:3",
+              "source_order": 3,
+              "title": "التعبير البياني",
+              "source_theme": "المحور 2"
+            },
+            {
+              "reference_id": "8eme-base:TECHNO:4",
+              "source_order": 4,
+              "title": "الدارات الإلكترونية والكهربائية",
+              "source_theme": "المحور 2"
+            },
+            {
+              "reference_id": "8eme-base:TECHNO:5",
+              "source_order": 5,
+              "title": "المواد المستعملة",
+              "source_theme": "المحور 2"
+            },
+            {
+              "reference_id": "8eme-base:TECHNO:6",
+              "source_order": 6,
+              "title": "الطاقات المتجددة",
+              "source_theme": "الطاقة المستعملة"
+            },
+            {
+              "reference_id": "8eme-base:TECHNO:7",
+              "source_order": 7,
+              "title": "برمجة لوحة تحكم",
+              "source_theme": "المحور 4"
+            },
+            {
+              "reference_id": "8eme-base:TECHNO:8",
+              "source_order": 8,
+              "title": "إنجاز عمليات تقنية",
+              "source_theme": "المحور 4"
+            }
+          ]
+        },
+        {
+          "subject_code": "INFO",
+          "name_ar": "الإعلامية",
+          "name_fr": "Informatique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:INFO:1",
+              "source_order": 1,
+              "title": "Rappels et présentation des supports de stockage",
+              "source_theme": "Ordinateur et système d’exploitation"
+            },
+            {
+              "reference_id": "8eme-base:INFO:2",
+              "source_order": 2,
+              "title": "Traitement du son",
+              "source_theme": "Exploitation de logiciels"
+            },
+            {
+              "reference_id": "8eme-base:INFO:3",
+              "source_order": 3,
+              "title": "Eléments de présentation",
+              "source_theme": "Exploitation de logiciels"
+            },
+            {
+              "reference_id": "8eme-base:INFO:4",
+              "source_order": 4,
+              "title": "Messagerie électronique",
+              "source_theme": "Internet"
+            },
+            {
+              "reference_id": "8eme-base:INFO:5",
+              "source_order": 5,
+              "title": "Autour du texte, de l’image et du son",
+              "source_theme": "Projet"
+            }
+          ]
+        },
+        {
+          "subject_code": "ISLAM",
+          "name_ar": "التربية الإسلامية",
+          "name_fr": "Éducation islamique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 3,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:ISLAM:1",
+              "source_order": 1,
+              "title": "«قل آمنت بالله ثم استقم»",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:ISLAM:2",
+              "source_order": 2,
+              "title": "«وأحسن كما أحسن الله إليك»",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:ISLAM:3",
+              "source_order": 3,
+              "title": "«ولا تبغ الفساد في الأرض»",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "CIVIQ",
+          "name_ar": "التربية المدنية",
+          "name_fr": "Éducation civique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 3,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:CIVIQ:1",
+              "source_order": 1,
+              "title": "الطفل مشاركا في الحياة العامة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:CIVIQ:2",
+              "source_order": 2,
+              "title": "المشاركة بالانخراط في التنظيمات",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:CIVIQ:3",
+              "source_order": 3,
+              "title": "المشاركة من خلال الانتخابات",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "HIST",
+          "name_ar": "التاريخ",
+          "name_fr": "Histoire",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 3,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:HIST:1",
+              "source_order": 1,
+              "title": "العالم الإسلامي من القرن 6 ه (12 م) إلى القرن 10 ه (16 م)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:HIST:2",
+              "source_order": 2,
+              "title": "أوروبا الغربية من عصر النهضة إلى الثورة الصناعية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:HIST:3",
+              "source_order": 3,
+              "title": "البلاد التونسية من الحكم العثماني إلى انتصاب الحماية الفرنسية",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "GEO",
+          "name_ar": "الجغرافيا",
+          "name_fr": "Géographie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "8eme-base:GEO:1",
+              "source_order": 1,
+              "title": "خريطة التفاوت في التقدم في العالم",
+              "source_theme": null
+            },
+            {
+              "reference_id": "8eme-base:GEO:2",
+              "source_order": 2,
+              "title": "الولايات المتحدة الأمريكية قوة عظمى",
+              "source_theme": "نماذج من العالم المتقدم"
+            },
+            {
+              "reference_id": "8eme-base:GEO:3",
+              "source_order": 3,
+              "title": "الاتحاد الأوروبي: تكتل اقتصادي قوي",
+              "source_theme": "نماذج من العالم المتقدم"
+            },
+            {
+              "reference_id": "8eme-base:GEO:4",
+              "source_order": 4,
+              "title": "الصين قوة صاعدة",
+              "source_theme": "نماذج من العالم النامي"
+            },
+            {
+              "reference_id": "8eme-base:GEO:5",
+              "source_order": 5,
+              "title": "السنغال: صعوبات التنمية وحصيلتها",
+              "source_theme": "نماذج من العالم النامي"
+            }
+          ]
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "THEATRE",
+          "name_ar": "التربية المسرحية",
+          "name_fr": "Éducation théâtrale",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

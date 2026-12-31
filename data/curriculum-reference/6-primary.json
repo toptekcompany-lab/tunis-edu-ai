@@ -1,0 +1,805 @@
+{
+  "schema_version": "reference-index-v2",
+  "level_code": "6P",
+  "grade_id": "6-primary",
+  "level_name_ar": "السنة السادسة ابتدائي",
+  "level_name_fr": "6ème année primaire",
+  "status": "secondary_index_needs_original_book_review",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "verified_for_2026_2027": false,
+  "documented_trimester": null,
+  "attribution": {
+    "author": "Israaelhouch / israa-elhouch",
+    "title": "Tunisian Official Curriculum (extracted index, 2026-10-09)",
+    "repository_url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+    "dataset_url": "https://huggingface.co/datasets/israa-elhouch/tunisian-official-curriculum",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Reorganized CSV metadata and original-title fields by platform grade/branch, adding reference IDs and review flags. No copied textbook lesson explanations or translations.",
+    "pinned_git_blob_sha1": {
+      "curriculum_chapters.csv": "e0a81297f2a3ec6e2434414a5726ce2d1c3c1806",
+      "curriculum_subjects.csv": "e26d0521965111536316e951cdb447af0705c491",
+      "curriculum.json": "c47e97d01e4e0951679c71c97260238a42bc9e06"
+    }
+  },
+  "sections": [
+    {
+      "class_key": "6eme-primaire",
+      "section_code": "TC",
+      "name_ar": "جذع مشترك",
+      "name_fr": "Tronc commun",
+      "upstream_section_sources": [
+        "Décret gouvernemental n° 2021-143 du 1er mars 2021 modifiant le décret n° 2019-1085 (JORT n° 22, 2021) — https://9anoun.tn/fr/kb/jorts/jort-2021-022-ae9df/decret-gouvernemental-ndeg-2021-143-du-1er-mars-2021-modifiant-le-decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et--5cae85b018dea9894163eae4e6c6a61b",
+        "CNP 101611 — عالم القراءة _نصوص — https://www.cnp.com.tn/arabic/PDF/101611P00.pdf",
+        "CNP 101612 — عالم الكتابة _تمارين — https://www.cnp.com.tn/arabic/PDF/101612P00.pdf",
+        "CNP 102609 — الرياضيات — https://www.cnp.com.tn/arabic/PDF/102609P00.pdf",
+        "CNP 103604 — الإيقاظ العلمي — https://www.cnp.com.tn/arabic/PDF/103604P00.pdf",
+        "CNP 111612 — التاريخ والجغرافيا — https://www.cnp.com.tn/arabic/PDF/111612P00.pdf",
+        "CNP 121614 — فرنسية_ قراءة — https://www.cnp.com.tn/arabic/PDF/121614P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 52,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "6eme-primaire:ARAB:1",
+              "source_order": 1,
+              "title": "الاسم المعرّف بالإضافة",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:2",
+              "source_order": 2,
+              "title": "ضمائر الجر",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:3",
+              "source_order": 3,
+              "title": "صيغة المضارع المنصوب من المضاعف مجرّدا ومزيدا",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:4",
+              "source_order": 4,
+              "title": "صيغة المضارع المجزوم وصيغة الأمر من المضاعف مجرّدا ومزيدا",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:5",
+              "source_order": 5,
+              "title": "صيغة الماضي من الفعل الناقص مجرّدا ومزيدا",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:6",
+              "source_order": 6,
+              "title": "صيغة المضارع المرفوع من الفعل الناقص مجرّدا ومزيدا",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:7",
+              "source_order": 7,
+              "title": "صيغة المضارع المنصوب من الفعل الناقص مجرّدا ومزيدا",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:8",
+              "source_order": 8,
+              "title": "صيغة المضارع المجزوم من الفعل الناقص مجرّدا ومزيدا",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:9",
+              "source_order": 9,
+              "title": "صيغة الأمر من الفعل الناقص مجرّدا ومزيدا",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:10",
+              "source_order": 10,
+              "title": "الأسماء المقصورة النكرة",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:11",
+              "source_order": 11,
+              "title": "تقديم الخبر على المبتدأ",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:12",
+              "source_order": 12,
+              "title": "المصدر من الفعل الثلاثي المزيد",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:13",
+              "source_order": 13,
+              "title": "المفعول المطلق",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:14",
+              "source_order": 14,
+              "title": "الهمزة المتطرّفة",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:15",
+              "source_order": 15,
+              "title": "اسم الفاعل من المضاعف المجرّد",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:16",
+              "source_order": 16,
+              "title": "اسم المفعول من المضاعف المجرّد",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:17",
+              "source_order": 17,
+              "title": "اسم الفاعل من الناقص",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:18",
+              "source_order": 18,
+              "title": "اسم المفعول من الناقص",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:19",
+              "source_order": 19,
+              "title": "الهمزة المتوسّطة على الألف / الواو / الياء / السّطر",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:20",
+              "source_order": 20,
+              "title": "إعراب الاسم المثنّى",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:21",
+              "source_order": 21,
+              "title": "إعراب جمع المذكر السالم",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:22",
+              "source_order": 22,
+              "title": "إعراب الجمع المؤنث السالم",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:23",
+              "source_order": 23,
+              "title": "إعراب الأسماء الخمسة",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:24",
+              "source_order": 24,
+              "title": "الواو والياء في الجمع المذكر السالم المضاف",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:25",
+              "source_order": 25,
+              "title": "التاء المفتوحة في الجمع المؤنث السالم",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:26",
+              "source_order": 26,
+              "title": "المركب التمييزي",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:27",
+              "source_order": 27,
+              "title": "اسم الفاعل من الفعل المزيد",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:28",
+              "source_order": 28,
+              "title": "اسم المفعول من الفعل المزيد",
+              "source_theme": "استعمال قواعد اللغة"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:29",
+              "source_order": 29,
+              "title": "بنية النص السردي",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:30",
+              "source_order": 30,
+              "title": "وضع البداية",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:31",
+              "source_order": 31,
+              "title": "سياق التحوّل",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:32",
+              "source_order": 32,
+              "title": "وضع النهاية",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:33",
+              "source_order": 33,
+              "title": "السرد الخطي",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:34",
+              "source_order": 34,
+              "title": "السرد غير الخطي",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:35",
+              "source_order": 35,
+              "title": "الشخصيات في السرد",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:36",
+              "source_order": 36,
+              "title": "الزمان والمكان في السرد",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:37",
+              "source_order": 37,
+              "title": "وصف الشخص",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:38",
+              "source_order": 38,
+              "title": "وصف أشياء وحيوانات",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:39",
+              "source_order": 39,
+              "title": "وصف مشهد يغلب عليه السكون",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:40",
+              "source_order": 40,
+              "title": "وصف مشهد تغلب عليه الحركة",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:41",
+              "source_order": 41,
+              "title": "من الخطاب المنقول إلى الخطاب المباشر",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:42",
+              "source_order": 42,
+              "title": "أفعال القول",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:43",
+              "source_order": 43,
+              "title": "من الخطاب المباشر إلى الخطاب المنقول",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:44",
+              "source_order": 44,
+              "title": "المقطع الحواري المتعدد الأطراف",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:45",
+              "source_order": 45,
+              "title": "المقطع التفسيري: كيف ...؟",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:46",
+              "source_order": 46,
+              "title": "المقطع التفسيري: ماذا أعرف عن ...؟",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:47",
+              "source_order": 47,
+              "title": "المقطع التفسيري: لماذا ...؟",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:48",
+              "source_order": 48,
+              "title": "المقطع التفسيري: الأسباب والنتائج",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:49",
+              "source_order": 49,
+              "title": "المقطع التوجيهي (1): الأمر والنهي",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:50",
+              "source_order": 50,
+              "title": "المقطع التوجيهي (2): استعمال المصادر",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:51",
+              "source_order": 51,
+              "title": "النص السردي مغنى بالوصف والحوار",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            },
+            {
+              "reference_id": "6eme-primaire:ARAB:52",
+              "source_order": 52,
+              "title": "النص السردي مغنى بالحوار والتفسير",
+              "source_theme": "القسم الثاني (عنوان غير مقروء)"
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "6eme-primaire:FRAN:1",
+              "source_order": 1,
+              "title": "Travailler pour s’épanouir",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:FRAN:2",
+              "source_order": 2,
+              "title": "Communiquer avec les autres",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:FRAN:3",
+              "source_order": 3,
+              "title": "Accepter les autres",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:FRAN:4",
+              "source_order": 4,
+              "title": "S’entraider pour mieux réussir",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:FRAN:5",
+              "source_order": 5,
+              "title": "Sauver la nature",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:FRAN:6",
+              "source_order": 6,
+              "title": "Être en forme et mieux se porter",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:FRAN:7",
+              "source_order": 7,
+              "title": "Profiter de son temps libre",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:FRAN:8",
+              "source_order": 8,
+              "title": "Découvrir d’autres modes de vie",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 16,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "6eme-primaire:MATH:1",
+              "source_order": 1,
+              "title": "أبني زوايا أقيستها بالدّرجة 15 - 30 - 60 - 90 - 120",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:2",
+              "source_order": 2,
+              "title": "أتعرّف شبه المنحرف وأرسمه",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:3",
+              "source_order": 3,
+              "title": "أتعرّف مضاعفات مشتركة لعددين صحيحين طبيعيين فأكثر",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:4",
+              "source_order": 4,
+              "title": "أوظّف التناسب في السّلّم",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:5",
+              "source_order": 5,
+              "title": "أتعرّف متوازيات الأضلاع وخاصّياتها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:6",
+              "source_order": 6,
+              "title": "أرسم متوازيات الأضلاع وأبنيها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:7",
+              "source_order": 7,
+              "title": "أفكّك الأعداد الكسريّة وأركّبها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:8",
+              "source_order": 8,
+              "title": "أحسب قيس محيط دائرة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:9",
+              "source_order": 9,
+              "title": "أكتب عددا كسريّا بطرق مختلفة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:10",
+              "source_order": 10,
+              "title": "أقارن الأعداد الكسريّة وأرتّبها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:11",
+              "source_order": 11,
+              "title": "أتعرّف الأعداد الكسريّة العشريّة وأكتبها بطرق مختلفة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:12",
+              "source_order": 12,
+              "title": "أحسب مساحة متوازي أضلاع (متوازي الأضلاع، المستطيل، المعيّن، المربّع)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:13",
+              "source_order": 13,
+              "title": "أتصرّف في الأعداد الكسريّة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:14",
+              "source_order": 14,
+              "title": "أجمع الأعداد الكسريّة وأطرحها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:15",
+              "source_order": 15,
+              "title": "أحسب قيس مساحة القرص الدّائري",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:MATH:16",
+              "source_order": 16,
+              "title": "أوظّف التناسب في حساب معدّل السّرعة",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "EVEIL",
+          "name_ar": "الإيقاظ العلمي",
+          "name_fr": "Éveil scientifique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 3,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "6eme-primaire:EVEIL:1",
+              "source_order": 1,
+              "title": "العين والضوء",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:EVEIL:2",
+              "source_order": 2,
+              "title": "الهواء والتنفس",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:EVEIL:3",
+              "source_order": 3,
+              "title": "الطاقة",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "TECHNO",
+          "name_ar": "التكنولوجيا",
+          "name_fr": "Technologie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ISLAM",
+          "name_ar": "التربية الإسلامية",
+          "name_fr": "Éducation islamique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "HIST",
+          "name_ar": "التاريخ",
+          "name_fr": "Histoire",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 15,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "6eme-primaire:HIST:1",
+              "source_order": 1,
+              "title": "الصراع العثماني الإسباني على البلاد التونسية وانتصاب الأتراك بتونس",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:2",
+              "source_order": 2,
+              "title": "الدولة المرادية وإنجازاتها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:3",
+              "source_order": 3,
+              "title": "الهجرة الأندلسية ونتائجها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:4",
+              "source_order": 4,
+              "title": "قيام الدولة الحسينية وأهمّ إنجازاتها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:5",
+              "source_order": 5,
+              "title": "مظاهر الأزمة في البلاد التونسية في القرن التاسع عشر",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:6",
+              "source_order": 6,
+              "title": "إصلاحات أحمد باي العسكرية والاجتماعية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:7",
+              "source_order": 7,
+              "title": "الإصلاحات السياسية: عهد الأمان ودستور 1861",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:8",
+              "source_order": 8,
+              "title": "خير الدين باشا وأفكاره الإصلاحية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:9",
+              "source_order": 9,
+              "title": "احتلال تونس وانتصاب الحماية الفرنسية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:10",
+              "source_order": 10,
+              "title": "الهيمنة الاستعمارية الفرنسية على البلاد التونسية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:11",
+              "source_order": 11,
+              "title": "حركة الشباب التونسي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:12",
+              "source_order": 12,
+              "title": "الحزب الحر الدستوري التونسي: البرنامج والنشاط",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:13",
+              "source_order": 13,
+              "title": "الحزب الحر الدستوري الجديد وتجذّر النضال الوطني",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:14",
+              "source_order": 14,
+              "title": "تكتّل القوى الوطنية ضد الاستعمار الفرنسي والحصول على الاستقلال",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:HIST:15",
+              "source_order": 15,
+              "title": "تونس من 1956 إلى 1987",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "GEO",
+          "name_ar": "الجغرافيا",
+          "name_fr": "Géographie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "6eme-primaire:GEO:1",
+              "source_order": 1,
+              "title": "مجال المغرب العربي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:GEO:2",
+              "source_order": 2,
+              "title": "خريطة توزع السكان بالمغرب العربي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:GEO:3",
+              "source_order": 3,
+              "title": "المجال الفلاحي بالمغرب العربي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:GEO:4",
+              "source_order": 4,
+              "title": "المجال الصناعي بالمغرب العربي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:GEO:5",
+              "source_order": 5,
+              "title": "شبكات النقل والمواصلات والمبادلات التجارية بالمغرب العربي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:GEO:6",
+              "source_order": 6,
+              "title": "البلاد التونسية: السكان",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:GEO:7",
+              "source_order": 7,
+              "title": "الفلاحة والصيد البحري في البلاد التونسية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:GEO:8",
+              "source_order": 8,
+              "title": "الصناعة بالبلاد التونسية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:GEO:9",
+              "source_order": 9,
+              "title": "السياحة بالبلاد التونسية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "6eme-primaire:GEO:10",
+              "source_order": 10,
+              "title": "التجارة الخارجية التونسية",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "CIVIQ",
+          "name_ar": "التربية المدنية",
+          "name_fr": "Éducation civique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

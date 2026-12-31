@@ -1,0 +1,670 @@
+{
+  "schema_version": "reference-index-v2",
+  "level_code": "4P",
+  "grade_id": "4-primary",
+  "level_name_ar": "السنة الرابعة ابتدائي",
+  "level_name_fr": "4ème année primaire",
+  "status": "secondary_index_needs_original_book_review",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "verified_for_2026_2027": false,
+  "documented_trimester": null,
+  "attribution": {
+    "author": "Israaelhouch / israa-elhouch",
+    "title": "Tunisian Official Curriculum (extracted index, 2026-10-09)",
+    "repository_url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+    "dataset_url": "https://huggingface.co/datasets/israa-elhouch/tunisian-official-curriculum",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Reorganized CSV metadata and original-title fields by platform grade/branch, adding reference IDs and review flags. No copied textbook lesson explanations or translations.",
+    "pinned_git_blob_sha1": {
+      "curriculum_chapters.csv": "e0a81297f2a3ec6e2434414a5726ce2d1c3c1806",
+      "curriculum_subjects.csv": "e26d0521965111536316e951cdb447af0705c491",
+      "curriculum.json": "c47e97d01e4e0951679c71c97260238a42bc9e06"
+    }
+  },
+  "sections": [
+    {
+      "class_key": "4eme-primaire",
+      "section_code": "TC",
+      "name_ar": "جذع مشترك",
+      "name_fr": "Tronc commun",
+      "upstream_section_sources": [
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 101410 — دروب الحوار_عربية — https://www.cnp.com.tn/arabic/PDF/101410P00.pdf",
+        "CNP 101411 — أدوات التواصل_عربية — https://www.cnp.com.tn/arabic/PDF/101411P00.pdf",
+        "CNP 102407 — رياضيات — https://www.cnp.com.tn/arabic/PDF/102407P00.pdf",
+        "CNP 103404 — الإيقاظ العلمي — https://www.cnp.com.tn/arabic/PDF/103404P00.pdf",
+        "CNP 121410 — فرنسية_قراءة — https://www.cnp.com.tn/arabic/PDF/121410P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 45,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "4eme-primaire:ARAB:1",
+              "source_order": 1,
+              "title": "نشأة صداقة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:2",
+              "source_order": 2,
+              "title": "النحلة العاملة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:3",
+              "source_order": 3,
+              "title": "مفاجأة الأب",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:4",
+              "source_order": 4,
+              "title": "وحانت الساعة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:5",
+              "source_order": 5,
+              "title": "في الاتحاد قوة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:6",
+              "source_order": 6,
+              "title": "وحلّت ساعة الخلاص",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:7",
+              "source_order": 7,
+              "title": "عبث الطفولة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:8",
+              "source_order": 8,
+              "title": "على الشاطئ",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:9",
+              "source_order": 9,
+              "title": "يوم انتهى قبل أوانه",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:10",
+              "source_order": 10,
+              "title": "مهارة العنكبوت (1)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:11",
+              "source_order": 11,
+              "title": "مهارة العنكبوت (2)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:12",
+              "source_order": 12,
+              "title": "مهارة العنكبوت (3)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:13",
+              "source_order": 13,
+              "title": "المزمار السحري (1)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:14",
+              "source_order": 14,
+              "title": "المزمار السحري (2)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:15",
+              "source_order": 15,
+              "title": "المارد وسكان القرية (1)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:16",
+              "source_order": 16,
+              "title": "المارد وسكان القرية (2)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:17",
+              "source_order": 17,
+              "title": "حيرة أم",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:18",
+              "source_order": 18,
+              "title": "أنشودة الميلاد",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:19",
+              "source_order": 19,
+              "title": "في أعماق البحر (1)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:20",
+              "source_order": 20,
+              "title": "في أعماق البحر (2)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:21",
+              "source_order": 21,
+              "title": "ونجحت التجربة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:22",
+              "source_order": 22,
+              "title": "الأسد والثيران",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:23",
+              "source_order": 23,
+              "title": "النسر والعصافير",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:24",
+              "source_order": 24,
+              "title": "ليلى والذئب (1)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:25",
+              "source_order": 25,
+              "title": "ليلى والذئب (2)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:26",
+              "source_order": 26,
+              "title": "أمي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:27",
+              "source_order": 27,
+              "title": "الزيارة المفاجئة (1)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:28",
+              "source_order": 28,
+              "title": "الزيارة المفاجئة (2)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:29",
+              "source_order": 29,
+              "title": "الزيارة المفاجئة (3)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:30",
+              "source_order": 30,
+              "title": "رحلة بحرية (1)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:31",
+              "source_order": 31,
+              "title": "رحلة بحرية (2)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:32",
+              "source_order": 32,
+              "title": "الكلب والحمامة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:33",
+              "source_order": 33,
+              "title": "خدمة سريعة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:34",
+              "source_order": 34,
+              "title": "وهكذا تم إنقاذي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:35",
+              "source_order": 35,
+              "title": "سميحة ومديحة والسحاب (1)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:36",
+              "source_order": 36,
+              "title": "سميحة ومديحة والسحاب (2)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:37",
+              "source_order": 37,
+              "title": "الأرض الجميلة (1)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:38",
+              "source_order": 38,
+              "title": "الأرض الجميلة (2)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:39",
+              "source_order": 39,
+              "title": "فرحة اللقاء",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:40",
+              "source_order": 40,
+              "title": "الجملة الفعلية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:41",
+              "source_order": 41,
+              "title": "الجملة الاسمية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:42",
+              "source_order": 42,
+              "title": "النواسخ",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:43",
+              "source_order": 43,
+              "title": "الفعل",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:44",
+              "source_order": 44,
+              "title": "المتممات",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:ARAB:45",
+              "source_order": 45,
+              "title": "الإنتاج الكتابي (الدروس 1-24، ص 95-142)",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "4eme-primaire:FRAN:1",
+              "source_order": 1,
+              "title": "Vive l'école !",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:FRAN:2",
+              "source_order": 2,
+              "title": "Bienvenue chez les Duval",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:FRAN:3",
+              "source_order": 3,
+              "title": "Sois mon ami !",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:FRAN:4",
+              "source_order": 4,
+              "title": "Tends-moi la main !",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:FRAN:5",
+              "source_order": 5,
+              "title": "Un cœur qui bat",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:FRAN:6",
+              "source_order": 6,
+              "title": "Bon appétit !",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:FRAN:7",
+              "source_order": 7,
+              "title": "Amusons-nous",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:FRAN:8",
+              "source_order": 8,
+              "title": "Quoi de neuf à la télé",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:FRAN:9",
+              "source_order": 9,
+              "title": "« Conte-nous une histoire, dis ! »",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:FRAN:10",
+              "source_order": 10,
+              "title": "« Conte-nous une histoire, dis ! »",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 24,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "4eme-primaire:MATH:1",
+              "source_order": 1,
+              "title": "أكون الأعداد ذات 5 أرقام وأفككها وأركبها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:2",
+              "source_order": 2,
+              "title": "أتعرف المسالك المختصرة وموقع عقدة على الشبكة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:3",
+              "source_order": 3,
+              "title": "أتصرف في القطع النقدية والأوراق المالية (5 د و10 د)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:4",
+              "source_order": 4,
+              "title": "أقارن الأعداد ذات 5 أرقام وأرتبها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:5",
+              "source_order": 5,
+              "title": "أتصرف في الأعداد ذات 5 أرقام (بعض أرقامها صفر)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:6",
+              "source_order": 6,
+              "title": "أتصرف في القطع النقدية والأوراق المالية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:7",
+              "source_order": 7,
+              "title": "أتعرف المستقيم ونصف المستقيم وقطعة المستقيم",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:8",
+              "source_order": 8,
+              "title": "أوظف الجمع والضرب والطرح على الأعداد ذات 5 أرقام",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:9",
+              "source_order": 9,
+              "title": "أتصرف في وحدات قيس الأطوال (المتر وأجزاؤه)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:10",
+              "source_order": 10,
+              "title": "أرسم المستقيمات المتعامدة والمستقيمات المتوازية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:11",
+              "source_order": 11,
+              "title": "أنجز عملية الضرب في عقد أو مائة كاملة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:12",
+              "source_order": 12,
+              "title": "أوظف التعامد والتوازي في تصنيف المضلعات ورسمها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:13",
+              "source_order": 13,
+              "title": "أتصرف في وحدات قيس الأطوال (المتر ومضاعفاته)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:14",
+              "source_order": 14,
+              "title": "أنجز عملية الضرب في عدد ذي رقمين",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:15",
+              "source_order": 15,
+              "title": "أرسم المستطيل والمربع باعتماد خاصيات الأضلاع والزوايا",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:16",
+              "source_order": 16,
+              "title": "أكون الأعداد ذات 6 أرقام وأفككها وأركبها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:17",
+              "source_order": 17,
+              "title": "أتصرف في وحدات قيس الكتل (الكيلوغرام والغرام)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:18",
+              "source_order": 18,
+              "title": "أقارن الأعداد ذات 6 أرقام وأرتبها",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:19",
+              "source_order": 19,
+              "title": "أحسب قيس محيط شكل مكون من مستطيلات ومربعات",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:20",
+              "source_order": 20,
+              "title": "أوظف الجمع والطرح والضرب على الأعداد ذات 6 أرقام",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:21",
+              "source_order": 21,
+              "title": "أتصرف في الأعداد ذات 6 أرقام (بعض أرقامها صفر)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:22",
+              "source_order": 22,
+              "title": "أتعرف القسمة الإقليدية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:23",
+              "source_order": 23,
+              "title": "أنجز عملية قسمة قاسمها عدد ذو رقم واحد",
+              "source_theme": null
+            },
+            {
+              "reference_id": "4eme-primaire:MATH:24",
+              "source_order": 24,
+              "title": "أحدد الزمن بالساعة والدقيقة",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "EVEIL",
+          "name_ar": "الإيقاظ العلمي",
+          "name_fr": "Éveil scientifique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "4eme-primaire:EVEIL:1",
+              "source_order": 1,
+              "title": "الحواس والوقاية من الأمراض",
+              "source_theme": "علم الأحياء"
+            },
+            {
+              "reference_id": "4eme-primaire:EVEIL:2",
+              "source_order": 2,
+              "title": "التنقل",
+              "source_theme": "علم الأحياء"
+            },
+            {
+              "reference_id": "4eme-primaire:EVEIL:3",
+              "source_order": 3,
+              "title": "التغذية",
+              "source_theme": "علم الأحياء"
+            },
+            {
+              "reference_id": "4eme-primaire:EVEIL:4",
+              "source_order": 4,
+              "title": "التكاثر والنمو",
+              "source_theme": "علم الأحياء"
+            },
+            {
+              "reference_id": "4eme-primaire:EVEIL:5",
+              "source_order": 5,
+              "title": "التنفس",
+              "source_theme": "علم الأحياء"
+            },
+            {
+              "reference_id": "4eme-primaire:EVEIL:6",
+              "source_order": 6,
+              "title": "الزمن",
+              "source_theme": "فيزياء"
+            },
+            {
+              "reference_id": "4eme-primaire:EVEIL:7",
+              "source_order": 7,
+              "title": "المادة",
+              "source_theme": "فيزياء"
+            },
+            {
+              "reference_id": "4eme-primaire:EVEIL:8",
+              "source_order": 8,
+              "title": "الطاقة",
+              "source_theme": "فيزياء"
+            }
+          ]
+        },
+        {
+          "subject_code": "TECHNO",
+          "name_ar": "التكنولوجيا",
+          "name_fr": "Technologie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ISLAM",
+          "name_ar": "التربية الإسلامية",
+          "name_fr": "Éducation islamique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

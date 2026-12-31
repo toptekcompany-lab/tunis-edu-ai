@@ -1,0 +1,1935 @@
+{
+  "schema_version": "reference-index-v2",
+  "level_code": "1S",
+  "grade_id": "1-secondary",
+  "level_name_ar": "السنة الأولى ثانوي",
+  "level_name_fr": "1ère année secondaire",
+  "status": "secondary_index_needs_original_book_review",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "verified_for_2026_2027": false,
+  "documented_trimester": null,
+  "attribution": {
+    "author": "Israaelhouch / israa-elhouch",
+    "title": "Tunisian Official Curriculum (extracted index, 2026-10-09)",
+    "repository_url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+    "dataset_url": "https://huggingface.co/datasets/israa-elhouch/tunisian-official-curriculum",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Reorganized CSV metadata and original-title fields by platform grade/branch, adding reference IDs and review flags. No copied textbook lesson explanations or translations.",
+    "pinned_git_blob_sha1": {
+      "curriculum_chapters.csv": "e0a81297f2a3ec6e2434414a5726ce2d1c3c1806",
+      "curriculum_subjects.csv": "e26d0521965111536316e951cdb447af0705c491",
+      "curriculum.json": "c47e97d01e4e0951679c71c97260238a42bc9e06"
+    }
+  },
+  "sections": [
+    {
+      "class_key": "1ere-sport",
+      "section_code": "SPORT",
+      "name_ar": "رياضة",
+      "name_fr": "Sport",
+      "upstream_section_sources": [
+        "Décret gouvernemental n° 2021-143 du 1er mars 2021 modifiant le décret n° 2019-1085 (JORT n° 22, 2021) — https://9anoun.tn/fr/kb/jorts/jort-2021-022-ae9df/decret-gouvernemental-ndeg-2021-143-du-1er-mars-2021-modifiant-le-decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et--5cae85b018dea9894163eae4e6c6a61b",
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 201103 — آفاق أدبية_نصوص — https://www.cnp.com.tn/arabic/PDF/201103P01.pdf",
+        "CNP 201104 — العربية — https://www.cnp.com.tn/arabic/PDF/201104P00.pdf",
+        "CNP 206103 — الجغرافيا — https://www.cnp.com.tn/arabic/PDF/206103P00.pdf",
+        "CNP 207103 — التاريخ — https://www.cnp.com.tn/arabic/PDF/207103P00.pdf",
+        "CNP 211105 — التفكير الاسلامي — https://www.cnp.com.tn/arabic/PDF/211105P00.pdf",
+        "CNP 211107 — التربية المدنية — https://www.cnp.com.tn/arabic/PDF/211107P00.pdf",
+        "CNP 221104 — فرنسية — https://www.cnp.com.tn/arabic/PDF/221104P00.pdf",
+        "CNP 222105 — رياضيات — https://www.cnp.com.tn/arabic/PDF/222105P00.pdf",
+        "CNP 223103 — فيزياء — https://www.cnp.com.tn/arabic/PDF/223103P00.pdf",
+        "CNP 224101 — كيمياء — https://www.cnp.com.tn/arabic/PDF/224101P00.pdf",
+        "CNP 225105 — العلوم البيولوجية — https://www.cnp.com.tn/arabic/PDF/225105P00.pdf",
+        "CNP 241104 — أنقليزية — https://www.cnp.com.tn/arabic/PDF/241104P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-sport:ARAB:1",
+              "source_order": 1,
+              "title": "الشعر الوطني",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ARAB:2",
+              "source_order": 2,
+              "title": "الأقصوصة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ARAB:3",
+              "source_order": 3,
+              "title": "المسائل الحضارية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ARAB:4",
+              "source_order": 4,
+              "title": "الوحدة الأولى",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ARAB:5",
+              "source_order": 5,
+              "title": "بين الهزل والجد",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ARAB:6",
+              "source_order": 6,
+              "title": "الأقصوصة",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-sport:FRAN:1",
+              "source_order": 1,
+              "title": "Rencontres",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:FRAN:2",
+              "source_order": 2,
+              "title": "Scènes de la vie en France",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:FRAN:3",
+              "source_order": 3,
+              "title": "Jeunesse sans frontières",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:FRAN:4",
+              "source_order": 4,
+              "title": "La société de consommation",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:FRAN:5",
+              "source_order": 5,
+              "title": "Sauvons la planète Terre",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:FRAN:6",
+              "source_order": 6,
+              "title": "Passions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:FRAN:7",
+              "source_order": 7,
+              "title": "Progrès et bonheur",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 34,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-sport:ANGL:1",
+              "source_order": 1,
+              "title": "Getting to know each other",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:2",
+              "source_order": 2,
+              "title": "We’ve made it to the top",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:3",
+              "source_order": 3,
+              "title": "Queen of soul",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:4",
+              "source_order": 4,
+              "title": "Everything to pay for",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:5",
+              "source_order": 5,
+              "title": "It’s all in the preparation",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:6",
+              "source_order": 6,
+              "title": "I still get pocket money",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:7",
+              "source_order": 7,
+              "title": "Are we all intelligent?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:8",
+              "source_order": 8,
+              "title": "Who was the man?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:9",
+              "source_order": 9,
+              "title": "Education",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:10",
+              "source_order": 10,
+              "title": "What’s your friendship style?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:11",
+              "source_order": 11,
+              "title": "Love boat",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:12",
+              "source_order": 12,
+              "title": "A diary",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:13",
+              "source_order": 13,
+              "title": "Are neighbours necessary?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:14",
+              "source_order": 14,
+              "title": "John Grisham",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:15",
+              "source_order": 15,
+              "title": "How to review your lessons",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:16",
+              "source_order": 16,
+              "title": "Tips to keep your blood healthy",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:17",
+              "source_order": 17,
+              "title": "Will you surf on the Internet?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:18",
+              "source_order": 18,
+              "title": "A friend I could never forget",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:19",
+              "source_order": 19,
+              "title": "House and home",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:20",
+              "source_order": 20,
+              "title": "Languages",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:21",
+              "source_order": 21,
+              "title": "Family matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:22",
+              "source_order": 22,
+              "title": "Health matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:23",
+              "source_order": 23,
+              "title": "Job hunting",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:24",
+              "source_order": 24,
+              "title": "Human rights",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:25",
+              "source_order": 25,
+              "title": "Me and R’Kid",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:26",
+              "source_order": 26,
+              "title": "Would you like to be an au pair?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:27",
+              "source_order": 27,
+              "title": "About teachers",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:28",
+              "source_order": 28,
+              "title": "A narrow escape",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:29",
+              "source_order": 29,
+              "title": "Can an animal save someone’s life?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:30",
+              "source_order": 30,
+              "title": "Holidays and tourism",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:31",
+              "source_order": 31,
+              "title": "Talking about music",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:32",
+              "source_order": 32,
+              "title": "The Environment does matter",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:33",
+              "source_order": 33,
+              "title": "Social problems",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ANGL:34",
+              "source_order": 34,
+              "title": "Education matters",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-sport:MATH:1",
+              "source_order": 1,
+              "title": "Calcul dans IR",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:MATH:2",
+              "source_order": 2,
+              "title": "Proportionnalité - Pourcentages",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:MATH:3",
+              "source_order": 3,
+              "title": "Problèmes du premier degré",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:MATH:4",
+              "source_order": 4,
+              "title": "Théorème de Thalès et sa réciproque",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:MATH:5",
+              "source_order": 5,
+              "title": "Rapports trigonométriques d'un angle aigu. Relations métriques dans un triangle rectangle",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:MATH:6",
+              "source_order": 6,
+              "title": "Les vecteurs",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PHYS",
+          "name_ar": "العلوم الفيزيائية",
+          "name_fr": "Sciences physiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 26,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-sport:PHYS:1",
+              "source_order": 1,
+              "title": "Le phénomène d’électrisation",
+              "source_theme": "Physique > L’Electricité"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:2",
+              "source_order": 2,
+              "title": "Le circuit électrique",
+              "source_theme": "Physique > L’Electricité"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:3",
+              "source_order": 3,
+              "title": "L’intensité du courant électrique",
+              "source_theme": "Physique > L’Electricité"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:4",
+              "source_order": 4,
+              "title": "La tension électrique",
+              "source_theme": "Physique > L’Electricité"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:5",
+              "source_order": 5,
+              "title": "Le dipôle résistor",
+              "source_theme": "Physique > L’Electricité"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:6",
+              "source_order": 6,
+              "title": "Les états physiques de la matière",
+              "source_theme": "Physique > La Matière"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:7",
+              "source_order": 7,
+              "title": "Quelques propriétés de la matière",
+              "source_theme": "Physique > La Matière"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:8",
+              "source_order": 8,
+              "title": "La masse",
+              "source_theme": "Physique > La Matière"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:9",
+              "source_order": 9,
+              "title": "Les changements d’état physique d’un corps pur",
+              "source_theme": "Physique > La Matière"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:10",
+              "source_order": 10,
+              "title": "Le mouvement",
+              "source_theme": "Physique > La Mécanique"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:11",
+              "source_order": 11,
+              "title": "Les actions mécaniques",
+              "source_theme": "Physique > La Mécanique"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:12",
+              "source_order": 12,
+              "title": "Forces et équilibre",
+              "source_theme": "Physique > La Mécanique"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:13",
+              "source_order": 13,
+              "title": "Forces et pression",
+              "source_theme": "Physique > La Mécanique"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:14",
+              "source_order": 14,
+              "title": "Energie et contrôle",
+              "source_theme": "Physique > L’Energie"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:15",
+              "source_order": 15,
+              "title": "La Terre et l’univers",
+              "source_theme": "Physique > L’Astronomie"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:16",
+              "source_order": 16,
+              "title": "La lumière et sa propagation",
+              "source_theme": "Physique > L’Optique"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:17",
+              "source_order": 17,
+              "title": "Spectre de lumière et vision",
+              "source_theme": "Physique > L’Optique"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:18",
+              "source_order": 18,
+              "title": "Constitution de la matière",
+              "source_theme": "Chimie > La Matière"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:19",
+              "source_order": 19,
+              "title": "Structure de la matière (à l’échelle microscopique)",
+              "source_theme": "Chimie > La Matière"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:20",
+              "source_order": 20,
+              "title": "Structure de la matière (à l’échelle macroscopique)",
+              "source_theme": "Chimie > La Matière"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:21",
+              "source_order": 21,
+              "title": "La dissolution",
+              "source_theme": "Chimie > Les Solutions"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:22",
+              "source_order": 22,
+              "title": "Concentration d’une solution - Solubilité",
+              "source_theme": "Chimie > Les Solutions"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:23",
+              "source_order": 23,
+              "title": "Notion de réaction chimique",
+              "source_theme": "Chimie > Réaction chimique"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:24",
+              "source_order": 24,
+              "title": "Etude qualitative d’une réaction chimique",
+              "source_theme": "Chimie > Réaction chimique"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:25",
+              "source_order": 25,
+              "title": "Etude quantitative d’une réaction chimique",
+              "source_theme": "Chimie > Réaction chimique"
+            },
+            {
+              "reference_id": "1ere-sport:PHYS:26",
+              "source_order": 26,
+              "title": "Les hydrocarbures",
+              "source_theme": "Chimie > Chimie organique"
+            }
+          ]
+        },
+        {
+          "subject_code": "BIO",
+          "name_ar": "علوم البيولوجيا",
+          "name_fr": "Sciences biologiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-sport:BIO:1",
+              "source_order": 1,
+              "title": "Vue d’ensemble sur les appareils et leurs fonctions",
+              "source_theme": "Plan d’organisation du corps humain"
+            },
+            {
+              "reference_id": "1ere-sport:BIO:2",
+              "source_order": 2,
+              "title": "La cellule : unité de structure des êtres vivants",
+              "source_theme": "Plan d’organisation du corps humain"
+            },
+            {
+              "reference_id": "1ere-sport:BIO:3",
+              "source_order": 3,
+              "title": "Les différents mouvements corporels",
+              "source_theme": "La motricité"
+            },
+            {
+              "reference_id": "1ere-sport:BIO:4",
+              "source_order": 4,
+              "title": "L’appareil squelettique",
+              "source_theme": "La motricité"
+            },
+            {
+              "reference_id": "1ere-sport:BIO:5",
+              "source_order": 5,
+              "title": "Hygiène de la posture et des mouvements",
+              "source_theme": "La motricité"
+            },
+            {
+              "reference_id": "1ere-sport:BIO:6",
+              "source_order": 6,
+              "title": "Le muscle strié squelettique",
+              "source_theme": "La motricité"
+            },
+            {
+              "reference_id": "1ere-sport:BIO:7",
+              "source_order": 7,
+              "title": "La diversité du monde microbien",
+              "source_theme": "Microbes et santé"
+            },
+            {
+              "reference_id": "1ere-sport:BIO:8",
+              "source_order": 8,
+              "title": "La contamination par les microbes",
+              "source_theme": "Microbes et santé"
+            },
+            {
+              "reference_id": "1ere-sport:BIO:9",
+              "source_order": 9,
+              "title": "Les défenses de l’organisme",
+              "source_theme": "Microbes et santé"
+            },
+            {
+              "reference_id": "1ere-sport:BIO:10",
+              "source_order": 10,
+              "title": "Les applications médicales pour aider l’organisme",
+              "source_theme": "Microbes et santé"
+            }
+          ]
+        },
+        {
+          "subject_code": "INFO",
+          "name_ar": "الإعلامية",
+          "name_fr": "Informatique",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "HIST",
+          "name_ar": "التاريخ",
+          "name_fr": "Histoire",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-sport:HIST:1",
+              "source_order": 1,
+              "title": "قرطاج البونية وإشعاعها في المتوسط",
+              "source_theme": "قرطاج قطب حضاري في المتوسط: من القرن الخامس ق.م. إلى القرن الخامس الميلادي"
+            },
+            {
+              "reference_id": "1ere-sport:HIST:2",
+              "source_order": 2,
+              "title": "قرطاج وإسهاماتها في الحضارة الرومانية",
+              "source_theme": "قرطاج قطب حضاري في المتوسط: من القرن الخامس ق.م. إلى القرن الخامس الميلادي"
+            },
+            {
+              "reference_id": "1ere-sport:HIST:3",
+              "source_order": 3,
+              "title": "القيروان ودورها في نشر الحضارة العربية الإسلامية",
+              "source_theme": "القيروان وتونس مركزا إشعاع الحضارة العربية الإسلامية في الغرب الإسلامي من 670 م إلى نهاية القرن الرابع عشر ميلادي"
+            },
+            {
+              "reference_id": "1ere-sport:HIST:4",
+              "source_order": 4,
+              "title": "تونس في العهد الحفصي مركز إشعاع ثقافي",
+              "source_theme": "القيروان وتونس مركزا إشعاع الحضارة العربية الإسلامية في الغرب الإسلامي من 670 م إلى نهاية القرن الرابع عشر ميلادي"
+            },
+            {
+              "reference_id": "1ere-sport:HIST:5",
+              "source_order": 5,
+              "title": "إضاءات حول تاريخ تونس في العصر الحديث",
+              "source_theme": "البلاد التونسية من الإصلاح إلى التحديث من القرن التاسع عشر إلى 1987"
+            },
+            {
+              "reference_id": "1ere-sport:HIST:6",
+              "source_order": 6,
+              "title": "الفكر الإصلاحي",
+              "source_theme": "البلاد التونسية من الإصلاح إلى التحديث من القرن التاسع عشر إلى 1987"
+            },
+            {
+              "reference_id": "1ere-sport:HIST:7",
+              "source_order": 7,
+              "title": "التجربة التونسية في مقاومة الاستعمار",
+              "source_theme": "البلاد التونسية من الإصلاح إلى التحديث من القرن التاسع عشر إلى 1987"
+            },
+            {
+              "reference_id": "1ere-sport:HIST:8",
+              "source_order": 8,
+              "title": "تعصير الدولة وتحديث المجتمع",
+              "source_theme": "البلاد التونسية من الإصلاح إلى التحديث من القرن التاسع عشر إلى 1987"
+            }
+          ]
+        },
+        {
+          "subject_code": "GEO",
+          "name_ar": "الجغرافيا",
+          "name_fr": "Géographie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 13,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-sport:GEO:1",
+              "source_order": 1,
+              "title": "التوزع الجغرافي للسكان",
+              "source_theme": "الإنسان يعمر الأرض"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:2",
+              "source_order": 2,
+              "title": "الحركة الديمغرافية للسكان",
+              "source_theme": "الإنسان يعمر الأرض"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:3",
+              "source_order": 3,
+              "title": "الحركية المجالية للسكان",
+              "source_theme": "الإنسان يعمر الأرض"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:4",
+              "source_order": 4,
+              "title": "الانفجار الحضري",
+              "source_theme": "الإنسان يعمر الأرض"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:5",
+              "source_order": 5,
+              "title": "تركيبة المدينة : دراسة حالة : القاهرة",
+              "source_theme": "الإنسان يعمر الأرض"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:6",
+              "source_order": 6,
+              "title": "الموارد المائية",
+              "source_theme": "الإنسان يستثمر الموارد الطبيعية"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:7",
+              "source_order": 7,
+              "title": "الموارد النفطية",
+              "source_theme": "الإنسان يستثمر الموارد الطبيعية"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:8",
+              "source_order": 8,
+              "title": "الإنسان والوسط الطبيعي",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:9",
+              "source_order": 9,
+              "title": "من المخاطر إلى الكوارث : الزلازل والبراكين",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:10",
+              "source_order": 10,
+              "title": "من المخاطر إلى الكوارث : الفيضانات",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:11",
+              "source_order": 11,
+              "title": "تدهور الأوساط الطبيعية : مثال التصحر",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:12",
+              "source_order": 12,
+              "title": "تدهور الأوساط الطبيعية : مثال تدهور الغابة المتوسطية",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            },
+            {
+              "reference_id": "1ere-sport:GEO:13",
+              "source_order": 13,
+              "title": "تدهور الأوساط الطبيعية : تعرية السواحل",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            }
+          ]
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "SPORTSPEC",
+          "name_ar": "الاختصاص الرياضي",
+          "name_fr": "Spécialité sportive",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ISLAM",
+          "name_ar": "التربية الإسلامية",
+          "name_fr": "Éducation islamique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-sport:ISLAM:1",
+              "source_order": 1,
+              "title": "الوحدة الأولى",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ISLAM:2",
+              "source_order": 2,
+              "title": "الوحدة الثانية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ISLAM:3",
+              "source_order": 3,
+              "title": "أحاور الآخرين بالتي هي أحسن",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ISLAM:4",
+              "source_order": 4,
+              "title": "الوحدة الرابعة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ISLAM:5",
+              "source_order": 5,
+              "title": "الوحدة الخامسة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ISLAM:6",
+              "source_order": 6,
+              "title": "أتواصل مع الكون والطبيعة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-sport:ISLAM:7",
+              "source_order": 7,
+              "title": "بالعمل نرقى",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "CIVIQ",
+          "name_ar": "التربية المدنية",
+          "name_fr": "Éducation civique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 4,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-sport:CIVIQ:1",
+              "source_order": 1,
+              "title": "المواطن في محيطه الاجتماعي والسياسي",
+              "source_theme": "المواطن في محيطه الاجتماعي والسياسي ودوره في تنظيم الحكم"
+            },
+            {
+              "reference_id": "1ere-sport:CIVIQ:2",
+              "source_order": 2,
+              "title": "المواطن وتنظيم الحكم",
+              "source_theme": "المواطن في محيطه الاجتماعي والسياسي ودوره في تنظيم الحكم"
+            },
+            {
+              "reference_id": "1ere-sport:CIVIQ:3",
+              "source_order": 3,
+              "title": "المواطن والممارسة التعددية",
+              "source_theme": "المواطن والممارسة التعددية السياسية والثقافية"
+            },
+            {
+              "reference_id": "1ere-sport:CIVIQ:4",
+              "source_order": 4,
+              "title": "الممارسة الثقافية ودورها في تنمية الوعي الاجتماعي",
+              "source_theme": "المواطن والممارسة التعددية السياسية والثقافية"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class_key": "1ere-secondaire",
+      "section_code": "TC",
+      "name_ar": "جذع مشترك",
+      "name_fr": "Tronc commun",
+      "upstream_section_sources": [
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 201103 — آفاق أدبية_نصوص — https://www.cnp.com.tn/arabic/PDF/201103P01.pdf",
+        "CNP 201104 — العربية — https://www.cnp.com.tn/arabic/PDF/201104P00.pdf",
+        "CNP 206103 — الجغرافيا — https://www.cnp.com.tn/arabic/PDF/206103P00.pdf",
+        "CNP 207103 — التاريخ — https://www.cnp.com.tn/arabic/PDF/207103P00.pdf",
+        "CNP 211105 — التفكير الاسلامي — https://www.cnp.com.tn/arabic/PDF/211105P00.pdf",
+        "CNP 211107 — التربية المدنية — https://www.cnp.com.tn/arabic/PDF/211107P00.pdf",
+        "CNP 221104 — فرنسية — https://www.cnp.com.tn/arabic/PDF/221104P00.pdf",
+        "CNP 222104 — رياضيات — https://www.cnp.com.tn/arabic/PDF/222104P01.pdf",
+        "CNP 223103 — فيزياء — https://www.cnp.com.tn/arabic/PDF/223103P00.pdf",
+        "CNP 224101 — كيمياء — https://www.cnp.com.tn/arabic/PDF/224101P00.pdf",
+        "CNP 225104 — علوم الحياة والأرض — https://www.cnp.com.tn/arabic/PDF/225104P00.pdf",
+        "CNP 228103 — Technologie - Manuel d'activités — https://www.cnp.com.tn/arabic/PDF/228103P01.pdf",
+        "CNP 241104 — أنقليزية — https://www.cnp.com.tn/arabic/PDF/241104P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:ARAB:1",
+              "source_order": 1,
+              "title": "الشعر الوطني",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ARAB:2",
+              "source_order": 2,
+              "title": "الأقصوصة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ARAB:3",
+              "source_order": 3,
+              "title": "المسائل الحضارية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ARAB:4",
+              "source_order": 4,
+              "title": "الوحدة الأولى",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ARAB:5",
+              "source_order": 5,
+              "title": "بين الهزل والجد",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ARAB:6",
+              "source_order": 6,
+              "title": "الأقصوصة",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:FRAN:1",
+              "source_order": 1,
+              "title": "Rencontres",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:FRAN:2",
+              "source_order": 2,
+              "title": "Scènes de la vie en France",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:FRAN:3",
+              "source_order": 3,
+              "title": "Jeunesse sans frontières",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:FRAN:4",
+              "source_order": 4,
+              "title": "La société de consommation",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:FRAN:5",
+              "source_order": 5,
+              "title": "Sauvons la planète Terre",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:FRAN:6",
+              "source_order": 6,
+              "title": "Passions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:FRAN:7",
+              "source_order": 7,
+              "title": "Progrès et bonheur",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 34,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:ANGL:1",
+              "source_order": 1,
+              "title": "Getting to know each other",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:2",
+              "source_order": 2,
+              "title": "We’ve made it to the top",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:3",
+              "source_order": 3,
+              "title": "Queen of soul",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:4",
+              "source_order": 4,
+              "title": "Everything to pay for",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:5",
+              "source_order": 5,
+              "title": "It’s all in the preparation",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:6",
+              "source_order": 6,
+              "title": "I still get pocket money",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:7",
+              "source_order": 7,
+              "title": "Are we all intelligent?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:8",
+              "source_order": 8,
+              "title": "Who was the man?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:9",
+              "source_order": 9,
+              "title": "Education",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:10",
+              "source_order": 10,
+              "title": "What’s your friendship style?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:11",
+              "source_order": 11,
+              "title": "Love boat",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:12",
+              "source_order": 12,
+              "title": "A diary",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:13",
+              "source_order": 13,
+              "title": "Are neighbours necessary?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:14",
+              "source_order": 14,
+              "title": "John Grisham",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:15",
+              "source_order": 15,
+              "title": "How to review your lessons",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:16",
+              "source_order": 16,
+              "title": "Tips to keep your blood healthy",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:17",
+              "source_order": 17,
+              "title": "Will you surf on the Internet?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:18",
+              "source_order": 18,
+              "title": "A friend I could never forget",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:19",
+              "source_order": 19,
+              "title": "House and home",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:20",
+              "source_order": 20,
+              "title": "Languages",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:21",
+              "source_order": 21,
+              "title": "Family matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:22",
+              "source_order": 22,
+              "title": "Health matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:23",
+              "source_order": 23,
+              "title": "Job hunting",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:24",
+              "source_order": 24,
+              "title": "Human rights",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:25",
+              "source_order": 25,
+              "title": "Me and R’Kid",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:26",
+              "source_order": 26,
+              "title": "Would you like to be an au pair?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:27",
+              "source_order": 27,
+              "title": "About teachers",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:28",
+              "source_order": 28,
+              "title": "A narrow escape",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:29",
+              "source_order": 29,
+              "title": "Can an animal save someone’s life?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:30",
+              "source_order": 30,
+              "title": "Holidays and tourism",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:31",
+              "source_order": 31,
+              "title": "Talking about music",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:32",
+              "source_order": 32,
+              "title": "The Environment does matter",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:33",
+              "source_order": 33,
+              "title": "Social problems",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ANGL:34",
+              "source_order": 34,
+              "title": "Education matters",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 16,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:MATH:1",
+              "source_order": 1,
+              "title": "Angles",
+              "source_theme": "Travaux géométriques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:2",
+              "source_order": 2,
+              "title": "Théorème de Thalès et sa réciproque",
+              "source_theme": "Travaux géométriques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:3",
+              "source_order": 3,
+              "title": "Rapports trigonométriques d'un angle aigu. Relations métriques dans un triangle rectangle",
+              "source_theme": "Travaux géométriques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:4",
+              "source_order": 4,
+              "title": "Vecteurs et translations",
+              "source_theme": "Travaux géométriques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:5",
+              "source_order": 5,
+              "title": "Somme de deux vecteurs - Vecteurs colinéaires",
+              "source_theme": "Travaux géométriques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:6",
+              "source_order": 6,
+              "title": "Activités dans un repère",
+              "source_theme": "Travaux géométriques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:7",
+              "source_order": 7,
+              "title": "Quart de tour",
+              "source_theme": "Travaux géométriques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:8",
+              "source_order": 8,
+              "title": "Sections planes d'un solide",
+              "source_theme": "Travaux géométriques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:9",
+              "source_order": 9,
+              "title": "Activités numériques I",
+              "source_theme": "Travaux numériques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:10",
+              "source_order": 10,
+              "title": "Activités numériques II",
+              "source_theme": "Travaux numériques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:11",
+              "source_order": 11,
+              "title": "Activités algébriques",
+              "source_theme": "Travaux numériques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:12",
+              "source_order": 12,
+              "title": "Fonctions linéaires",
+              "source_theme": "Travaux numériques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:13",
+              "source_order": 13,
+              "title": "Equations et inéquations du premier degré à une inconnue",
+              "source_theme": "Travaux numériques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:14",
+              "source_order": 14,
+              "title": "Fonctions affines",
+              "source_theme": "Travaux numériques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:15",
+              "source_order": 15,
+              "title": "Systèmes de deux équations à deux inconnues",
+              "source_theme": "Travaux numériques"
+            },
+            {
+              "reference_id": "1ere-secondaire:MATH:16",
+              "source_order": 16,
+              "title": "Exploitation de l'information",
+              "source_theme": "Travaux numériques"
+            }
+          ]
+        },
+        {
+          "subject_code": "PHYS",
+          "name_ar": "العلوم الفيزيائية",
+          "name_fr": "Sciences physiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 26,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:PHYS:1",
+              "source_order": 1,
+              "title": "Le phénomène d’électrisation",
+              "source_theme": "Physique > L’Electricité"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:2",
+              "source_order": 2,
+              "title": "Le circuit électrique",
+              "source_theme": "Physique > L’Electricité"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:3",
+              "source_order": 3,
+              "title": "L’intensité du courant électrique",
+              "source_theme": "Physique > L’Electricité"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:4",
+              "source_order": 4,
+              "title": "La tension électrique",
+              "source_theme": "Physique > L’Electricité"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:5",
+              "source_order": 5,
+              "title": "Le dipôle résistor",
+              "source_theme": "Physique > L’Electricité"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:6",
+              "source_order": 6,
+              "title": "Les états physiques de la matière",
+              "source_theme": "Physique > La Matière"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:7",
+              "source_order": 7,
+              "title": "Quelques propriétés de la matière",
+              "source_theme": "Physique > La Matière"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:8",
+              "source_order": 8,
+              "title": "La masse",
+              "source_theme": "Physique > La Matière"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:9",
+              "source_order": 9,
+              "title": "Les changements d’état physique d’un corps pur",
+              "source_theme": "Physique > La Matière"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:10",
+              "source_order": 10,
+              "title": "Le mouvement",
+              "source_theme": "Physique > La Mécanique"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:11",
+              "source_order": 11,
+              "title": "Les actions mécaniques",
+              "source_theme": "Physique > La Mécanique"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:12",
+              "source_order": 12,
+              "title": "Forces et équilibre",
+              "source_theme": "Physique > La Mécanique"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:13",
+              "source_order": 13,
+              "title": "Forces et pression",
+              "source_theme": "Physique > La Mécanique"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:14",
+              "source_order": 14,
+              "title": "Energie et contrôle",
+              "source_theme": "Physique > L’Energie"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:15",
+              "source_order": 15,
+              "title": "La Terre et l’univers",
+              "source_theme": "Physique > L’Astronomie"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:16",
+              "source_order": 16,
+              "title": "La lumière et sa propagation",
+              "source_theme": "Physique > L’Optique"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:17",
+              "source_order": 17,
+              "title": "Spectre de lumière et vision",
+              "source_theme": "Physique > L’Optique"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:18",
+              "source_order": 18,
+              "title": "Constitution de la matière",
+              "source_theme": "Chimie > La Matière"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:19",
+              "source_order": 19,
+              "title": "Structure de la matière (à l’échelle microscopique)",
+              "source_theme": "Chimie > La Matière"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:20",
+              "source_order": 20,
+              "title": "Structure de la matière (à l’échelle macroscopique)",
+              "source_theme": "Chimie > La Matière"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:21",
+              "source_order": 21,
+              "title": "La dissolution",
+              "source_theme": "Chimie > Les Solutions"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:22",
+              "source_order": 22,
+              "title": "Concentration d’une solution - Solubilité",
+              "source_theme": "Chimie > Les Solutions"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:23",
+              "source_order": 23,
+              "title": "Notion de réaction chimique",
+              "source_theme": "Chimie > Réaction chimique"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:24",
+              "source_order": 24,
+              "title": "Etude qualitative d’une réaction chimique",
+              "source_theme": "Chimie > Réaction chimique"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:25",
+              "source_order": 25,
+              "title": "Etude quantitative d’une réaction chimique",
+              "source_theme": "Chimie > Réaction chimique"
+            },
+            {
+              "reference_id": "1ere-secondaire:PHYS:26",
+              "source_order": 26,
+              "title": "Les hydrocarbures",
+              "source_theme": "Chimie > Chimie organique"
+            }
+          ]
+        },
+        {
+          "subject_code": "SVT",
+          "name_ar": "علوم الحياة والأرض",
+          "name_fr": "Sciences de la vie et de la terre",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:SVT:1",
+              "source_order": 1,
+              "title": "La nutrition minérale des plantes vertes",
+              "source_theme": "Amélioration de la production végétale"
+            },
+            {
+              "reference_id": "1ere-secondaire:SVT:2",
+              "source_order": 2,
+              "title": "La nutrition carbonée des plantes vertes",
+              "source_theme": "Amélioration de la production végétale"
+            },
+            {
+              "reference_id": "1ere-secondaire:SVT:3",
+              "source_order": 3,
+              "title": "La multiplication végétative",
+              "source_theme": "Amélioration de la production végétale"
+            },
+            {
+              "reference_id": "1ere-secondaire:SVT:4",
+              "source_order": 4,
+              "title": "La diversité du monde microbien",
+              "source_theme": "Microbes et santé"
+            },
+            {
+              "reference_id": "1ere-secondaire:SVT:5",
+              "source_order": 5,
+              "title": "Les agents pathogènes et les maladies infectieuses",
+              "source_theme": "Microbes et santé"
+            },
+            {
+              "reference_id": "1ere-secondaire:SVT:6",
+              "source_order": 6,
+              "title": "La défense de l’organisme",
+              "source_theme": "Microbes et santé"
+            },
+            {
+              "reference_id": "1ere-secondaire:SVT:7",
+              "source_order": 7,
+              "title": "Etude d’un site géologique local",
+              "source_theme": "Découverte et gestion de notre environnement géologique"
+            },
+            {
+              "reference_id": "1ere-secondaire:SVT:8",
+              "source_order": 8,
+              "title": "Exploitation et gestion d’une roche à intérêt économique : le phosphate",
+              "source_theme": "Découverte et gestion de notre environnement géologique"
+            }
+          ]
+        },
+        {
+          "subject_code": "INFO",
+          "name_ar": "الإعلامية",
+          "name_fr": "Informatique",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "TECHNO",
+          "name_ar": "التكنولوجيا",
+          "name_fr": "Technologie",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 13,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:TECHNO:1",
+              "source_order": 1,
+              "title": "Analyse fonctionnelle d’un système technique",
+              "source_theme": "Analyse fonctionnelle"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:2",
+              "source_order": 2,
+              "title": "Lecture d’un dessin d’ensemble",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:3",
+              "source_order": 3,
+              "title": "Graphe de montage et graphe de démontage",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:4",
+              "source_order": 4,
+              "title": "Dessin de définition",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:5",
+              "source_order": 5,
+              "title": "Dessin assisté par ordinateur (DAO)",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:6",
+              "source_order": 6,
+              "title": "Liaisons mécaniques",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:7",
+              "source_order": 7,
+              "title": "Systèmes combinatoires",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:8",
+              "source_order": 8,
+              "title": "Transmission de puissance",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:9",
+              "source_order": 9,
+              "title": "Matériaux utilisés",
+              "source_theme": "Les matériaux utilisés"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:10",
+              "source_order": 10,
+              "title": "Énergies renouvelables",
+              "source_theme": "Les énergies mises en œuvre"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:11",
+              "source_order": 11,
+              "title": "Convertisseurs statiques d’énergie électrique",
+              "source_theme": "Les énergies mises en œuvre"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:12",
+              "source_order": 12,
+              "title": "Projet 1 : Robot suiveur de ligne et éviteur d’obstacles",
+              "source_theme": "Réalisation et production"
+            },
+            {
+              "reference_id": "1ere-secondaire:TECHNO:13",
+              "source_order": 13,
+              "title": "Projet 2 : Lampe connectée",
+              "source_theme": "Réalisation et production"
+            }
+          ]
+        },
+        {
+          "subject_code": "HIST",
+          "name_ar": "التاريخ",
+          "name_fr": "Histoire",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:HIST:1",
+              "source_order": 1,
+              "title": "قرطاج البونية وإشعاعها في المتوسط",
+              "source_theme": "قرطاج قطب حضاري في المتوسط: من القرن الخامس ق.م. إلى القرن الخامس الميلادي"
+            },
+            {
+              "reference_id": "1ere-secondaire:HIST:2",
+              "source_order": 2,
+              "title": "قرطاج وإسهاماتها في الحضارة الرومانية",
+              "source_theme": "قرطاج قطب حضاري في المتوسط: من القرن الخامس ق.م. إلى القرن الخامس الميلادي"
+            },
+            {
+              "reference_id": "1ere-secondaire:HIST:3",
+              "source_order": 3,
+              "title": "القيروان ودورها في نشر الحضارة العربية الإسلامية",
+              "source_theme": "القيروان وتونس مركزا إشعاع الحضارة العربية الإسلامية في الغرب الإسلامي من 670 م إلى نهاية القرن الرابع عشر ميلادي"
+            },
+            {
+              "reference_id": "1ere-secondaire:HIST:4",
+              "source_order": 4,
+              "title": "تونس في العهد الحفصي مركز إشعاع ثقافي",
+              "source_theme": "القيروان وتونس مركزا إشعاع الحضارة العربية الإسلامية في الغرب الإسلامي من 670 م إلى نهاية القرن الرابع عشر ميلادي"
+            },
+            {
+              "reference_id": "1ere-secondaire:HIST:5",
+              "source_order": 5,
+              "title": "إضاءات حول تاريخ تونس في العصر الحديث",
+              "source_theme": "البلاد التونسية من الإصلاح إلى التحديث من القرن التاسع عشر إلى 1987"
+            },
+            {
+              "reference_id": "1ere-secondaire:HIST:6",
+              "source_order": 6,
+              "title": "الفكر الإصلاحي",
+              "source_theme": "البلاد التونسية من الإصلاح إلى التحديث من القرن التاسع عشر إلى 1987"
+            },
+            {
+              "reference_id": "1ere-secondaire:HIST:7",
+              "source_order": 7,
+              "title": "التجربة التونسية في مقاومة الاستعمار",
+              "source_theme": "البلاد التونسية من الإصلاح إلى التحديث من القرن التاسع عشر إلى 1987"
+            },
+            {
+              "reference_id": "1ere-secondaire:HIST:8",
+              "source_order": 8,
+              "title": "تعصير الدولة وتحديث المجتمع",
+              "source_theme": "البلاد التونسية من الإصلاح إلى التحديث من القرن التاسع عشر إلى 1987"
+            }
+          ]
+        },
+        {
+          "subject_code": "GEO",
+          "name_ar": "الجغرافيا",
+          "name_fr": "Géographie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 13,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:GEO:1",
+              "source_order": 1,
+              "title": "التوزع الجغرافي للسكان",
+              "source_theme": "الإنسان يعمر الأرض"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:2",
+              "source_order": 2,
+              "title": "الحركة الديمغرافية للسكان",
+              "source_theme": "الإنسان يعمر الأرض"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:3",
+              "source_order": 3,
+              "title": "الحركية المجالية للسكان",
+              "source_theme": "الإنسان يعمر الأرض"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:4",
+              "source_order": 4,
+              "title": "الانفجار الحضري",
+              "source_theme": "الإنسان يعمر الأرض"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:5",
+              "source_order": 5,
+              "title": "تركيبة المدينة : دراسة حالة : القاهرة",
+              "source_theme": "الإنسان يعمر الأرض"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:6",
+              "source_order": 6,
+              "title": "الموارد المائية",
+              "source_theme": "الإنسان يستثمر الموارد الطبيعية"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:7",
+              "source_order": 7,
+              "title": "الموارد النفطية",
+              "source_theme": "الإنسان يستثمر الموارد الطبيعية"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:8",
+              "source_order": 8,
+              "title": "الإنسان والوسط الطبيعي",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:9",
+              "source_order": 9,
+              "title": "من المخاطر إلى الكوارث : الزلازل والبراكين",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:10",
+              "source_order": 10,
+              "title": "من المخاطر إلى الكوارث : الفيضانات",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:11",
+              "source_order": 11,
+              "title": "تدهور الأوساط الطبيعية : مثال التصحر",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:12",
+              "source_order": 12,
+              "title": "تدهور الأوساط الطبيعية : مثال تدهور الغابة المتوسطية",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            },
+            {
+              "reference_id": "1ere-secondaire:GEO:13",
+              "source_order": 13,
+              "title": "تدهور الأوساط الطبيعية : تعرية السواحل",
+              "source_theme": "الإنسان والأوساط الطبيعية"
+            }
+          ]
+        },
+        {
+          "subject_code": "ISLAM",
+          "name_ar": "التربية الإسلامية",
+          "name_fr": "Éducation islamique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:ISLAM:1",
+              "source_order": 1,
+              "title": "الوحدة الأولى",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ISLAM:2",
+              "source_order": 2,
+              "title": "الوحدة الثانية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ISLAM:3",
+              "source_order": 3,
+              "title": "أحاور الآخرين بالتي هي أحسن",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ISLAM:4",
+              "source_order": 4,
+              "title": "الوحدة الرابعة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ISLAM:5",
+              "source_order": 5,
+              "title": "الوحدة الخامسة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ISLAM:6",
+              "source_order": 6,
+              "title": "أتواصل مع الكون والطبيعة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-secondaire:ISLAM:7",
+              "source_order": 7,
+              "title": "بالعمل نرقى",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "CIVIQ",
+          "name_ar": "التربية المدنية",
+          "name_fr": "Éducation civique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 4,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-secondaire:CIVIQ:1",
+              "source_order": 1,
+              "title": "المواطن في محيطه الاجتماعي والسياسي",
+              "source_theme": "المواطن في محيطه الاجتماعي والسياسي ودوره في تنظيم الحكم"
+            },
+            {
+              "reference_id": "1ere-secondaire:CIVIQ:2",
+              "source_order": 2,
+              "title": "المواطن وتنظيم الحكم",
+              "source_theme": "المواطن في محيطه الاجتماعي والسياسي ودوره في تنظيم الحكم"
+            },
+            {
+              "reference_id": "1ere-secondaire:CIVIQ:3",
+              "source_order": 3,
+              "title": "المواطن والممارسة التعددية",
+              "source_theme": "المواطن والممارسة التعددية السياسية والثقافية"
+            },
+            {
+              "reference_id": "1ere-secondaire:CIVIQ:4",
+              "source_order": 4,
+              "title": "الممارسة الثقافية ودورها في تنمية الوعي الاجتماعي",
+              "source_theme": "المواطن والممارسة التعددية السياسية والثقافية"
+            }
+          ]
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

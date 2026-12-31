@@ -1,0 +1,774 @@
+{
+  "schema_version": "reference-index-v2",
+  "level_code": "7B",
+  "grade_id": "7-basic",
+  "level_name_ar": "السنة السابعة أساسي",
+  "level_name_fr": "7ème année de base",
+  "status": "secondary_index_needs_original_book_review",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "verified_for_2026_2027": false,
+  "documented_trimester": null,
+  "attribution": {
+    "author": "Israaelhouch / israa-elhouch",
+    "title": "Tunisian Official Curriculum (extracted index, 2026-10-09)",
+    "repository_url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+    "dataset_url": "https://huggingface.co/datasets/israa-elhouch/tunisian-official-curriculum",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Reorganized CSV metadata and original-title fields by platform grade/branch, adding reference IDs and review flags. No copied textbook lesson explanations or translations.",
+    "pinned_git_blob_sha1": {
+      "curriculum_chapters.csv": "e0a81297f2a3ec6e2434414a5726ce2d1c3c1806",
+      "curriculum_subjects.csv": "e26d0521965111536316e951cdb447af0705c491",
+      "curriculum.json": "c47e97d01e4e0951679c71c97260238a42bc9e06"
+    }
+  },
+  "sections": [
+    {
+      "class_key": "7eme-base",
+      "section_code": "TC",
+      "name_ar": "جذع مشترك",
+      "name_fr": "Tronc commun",
+      "upstream_section_sources": [
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 101708 — الأنيس - نصوص — https://www.cnp.com.tn/arabic/PDF/101708P00.pdf",
+        "CNP 101710 — نحو عربي — https://www.cnp.com.tn/arabic/PDF/101710P01.pdf",
+        "CNP 102707 — الرياضيات — https://www.cnp.com.tn/arabic/PDF/102707P00.pdf",
+        "CNP 103702 — العلوم الفيزيائية — https://www.cnp.com.tn/arabic/PDF/103702P00.pdf",
+        "CNP 105704 — علوم الحياة والأرض — https://www.cnp.com.tn/arabic/PDF/105704P00.pdf",
+        "CNP 111706 — التربية الاسلامية — https://www.cnp.com.tn/arabic/PDF/111706P00.pdf",
+        "CNP 111707 — المواد الاجتماعية — https://www.cnp.com.tn/arabic/PDF/111707P00.pdf",
+        "CNP 121707 — فرنسية — https://www.cnp.com.tn/arabic/PDF/121707P00.pdf",
+        "CNP 128703 — Technologie - Manuel d'activités — https://www.cnp.com.tn/arabic/PDF/128703P01.pdf",
+        "CNP 133701 — الإعلامية — https://www.cnp.com.tn/arabic/PDF/133701P00.pdf",
+        "CNP 141705 — أنقليزية — https://www.cnp.com.tn/arabic/PDF/141705P01.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 12,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:ARAB:1",
+              "source_order": 1,
+              "title": "الأسرة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:ARAB:2",
+              "source_order": 2,
+              "title": "المدرسة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:ARAB:3",
+              "source_order": 3,
+              "title": "الحي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:ARAB:4",
+              "source_order": 4,
+              "title": "تونس الجميلة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:ARAB:5",
+              "source_order": 5,
+              "title": "الأطفال في العالم",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:ARAB:6",
+              "source_order": 6,
+              "title": "حكايات وأساطير",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:ARAB:7",
+              "source_order": 7,
+              "title": "الجملة البسيطة وخصائصها التركيبية",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "7eme-base:ARAB:8",
+              "source_order": 8,
+              "title": "الأشكال الأساسية للجملة الفعلية",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "7eme-base:ARAB:9",
+              "source_order": 9,
+              "title": "الأشكال الأساسية للجملة الاسمية",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "7eme-base:ARAB:10",
+              "source_order": 10,
+              "title": "إغناء الجملة البسيطة بالمتممات",
+              "source_theme": "علم الإعراب"
+            },
+            {
+              "reference_id": "7eme-base:ARAB:11",
+              "source_order": 11,
+              "title": "الجذر",
+              "source_theme": "علم الصرف"
+            },
+            {
+              "reference_id": "7eme-base:ARAB:12",
+              "source_order": 12,
+              "title": "اشتقاق الأسماء من الجذر",
+              "source_theme": "علم الصرف"
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:FRAN:1",
+              "source_order": 1,
+              "title": "Module de contrôle et de consolidation des pré requis",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:FRAN:2",
+              "source_order": 2,
+              "title": "En famille",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:FRAN:3",
+              "source_order": 3,
+              "title": "Vivre en ville, vivre à la campagne",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:FRAN:4",
+              "source_order": 4,
+              "title": "Mascotte, le Saint-Bernard des mers",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:FRAN:5",
+              "source_order": 5,
+              "title": "La canne de grand-père",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:FRAN:6",
+              "source_order": 6,
+              "title": "Nos amis les animaux",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:FRAN:7",
+              "source_order": 7,
+              "title": "Les secrets de la nature",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:FRAN:8",
+              "source_order": 8,
+              "title": "Histoires réelles, histoires imaginaires",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 20,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:ANGL:1",
+              "source_order": 1,
+              "title": "Tell me about your family",
+              "source_theme": "Module 1"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:2",
+              "source_order": 2,
+              "title": "Tell me more about your family",
+              "source_theme": "Module 1"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:3",
+              "source_order": 3,
+              "title": "What are your hobbies ?",
+              "source_theme": "Module 1"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:4",
+              "source_order": 4,
+              "title": "How do you spend your day ?",
+              "source_theme": "Module 1"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:5",
+              "source_order": 5,
+              "title": "Aly's friend",
+              "source_theme": "Module 2"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:6",
+              "source_order": 6,
+              "title": "What's happening ?",
+              "source_theme": "Module 2"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:7",
+              "source_order": 7,
+              "title": "Welcome to Tunisia",
+              "source_theme": "Module 2"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:8",
+              "source_order": 8,
+              "title": "Time for lunch",
+              "source_theme": "Module 2"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:9",
+              "source_order": 9,
+              "title": "Aly's house",
+              "source_theme": "Module 3"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:10",
+              "source_order": 10,
+              "title": "Uncle Hedy's farm",
+              "source_theme": "Module 3"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:11",
+              "source_order": 11,
+              "title": "Market day",
+              "source_theme": "Module 3"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:12",
+              "source_order": 12,
+              "title": "Happy birthday",
+              "source_theme": "Module 3"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:13",
+              "source_order": 13,
+              "title": "You must be careful",
+              "source_theme": "Module 4"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:14",
+              "source_order": 14,
+              "title": "What's the matter ?",
+              "source_theme": "Module 4"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:15",
+              "source_order": 15,
+              "title": "Let's keep fit",
+              "source_theme": "Module 4"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:16",
+              "source_order": 16,
+              "title": "What's the weather like ?",
+              "source_theme": "Module 4"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:17",
+              "source_order": 17,
+              "title": "Let's visit Aly's school",
+              "source_theme": "Module 5"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:18",
+              "source_order": 18,
+              "title": "Who is your favourite teacher ?",
+              "source_theme": "Module 5"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:19",
+              "source_order": 19,
+              "title": "Let's help others",
+              "source_theme": "Module 5"
+            },
+            {
+              "reference_id": "7eme-base:ANGL:20",
+              "source_order": 20,
+              "title": "Goodbye Peter",
+              "source_theme": "Module 5"
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:MATH:1",
+              "source_order": 1,
+              "title": "الأعداد الصحيحة الطبيعية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:MATH:2",
+              "source_order": 2,
+              "title": "الأعداد العشرية - الأعداد الكسرية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:MATH:3",
+              "source_order": 3,
+              "title": "أنشطة في الجبر",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:MATH:4",
+              "source_order": 4,
+              "title": "الإحصاء والاحتمالات",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:MATH:5",
+              "source_order": 5,
+              "title": "التعامد والتوازي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:MATH:6",
+              "source_order": 6,
+              "title": "الزوايا",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:MATH:7",
+              "source_order": 7,
+              "title": "التناظر المحوري",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:MATH:8",
+              "source_order": 8,
+              "title": "المثلثات",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:MATH:9",
+              "source_order": 9,
+              "title": "رباعيات الأضلاع",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:MATH:10",
+              "source_order": 10,
+              "title": "الموشور القائم - الأسطوانة الدائرية القائمة",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PHYS",
+          "name_ar": "العلوم الفيزيائية",
+          "name_fr": "Sciences physiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:PHYS:1",
+              "source_order": 1,
+              "title": "المادة في المحيط",
+              "source_theme": "المادة في الطبيعة"
+            },
+            {
+              "reference_id": "7eme-base:PHYS:2",
+              "source_order": 2,
+              "title": "الماء في الطبيعة",
+              "source_theme": "المادة في الطبيعة"
+            },
+            {
+              "reference_id": "7eme-base:PHYS:3",
+              "source_order": 3,
+              "title": "الغلاف الجوي",
+              "source_theme": "المادة في الطبيعة"
+            },
+            {
+              "reference_id": "7eme-base:PHYS:4",
+              "source_order": 4,
+              "title": "الحالات الفيزيائية للمادة: خاصياتها وتحولاتها",
+              "source_theme": "المادة في الطبيعة"
+            },
+            {
+              "reference_id": "7eme-base:PHYS:5",
+              "source_order": 5,
+              "title": "المغانط",
+              "source_theme": "الكهرمغناطيس"
+            },
+            {
+              "reference_id": "7eme-base:PHYS:6",
+              "source_order": 6,
+              "title": "الكهرباء",
+              "source_theme": "الكهرمغناطيس"
+            }
+          ]
+        },
+        {
+          "subject_code": "SVT",
+          "name_ar": "علوم الحياة والأرض",
+          "name_fr": "Sciences de la vie et de la terre",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 14,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:SVT:1",
+              "source_order": 1,
+              "title": "مكونات الوسط",
+              "source_theme": "مفهوم الوسط"
+            },
+            {
+              "reference_id": "7eme-base:SVT:2",
+              "source_order": 2,
+              "title": "العلاقات بين مكونات الوسط",
+              "source_theme": "مفهوم الوسط"
+            },
+            {
+              "reference_id": "7eme-base:SVT:3",
+              "source_order": 3,
+              "title": "تنوع الأوساط البيئية",
+              "source_theme": "مفهوم الوسط"
+            },
+            {
+              "reference_id": "7eme-base:SVT:4",
+              "source_order": 4,
+              "title": "خصائص الصخور الرسوبية",
+              "source_theme": "دراسة بعض مكونات الوسط"
+            },
+            {
+              "reference_id": "7eme-base:SVT:5",
+              "source_order": 5,
+              "title": "فوائد واستعمالات الصخور الرسوبية",
+              "source_theme": "دراسة بعض مكونات الوسط"
+            },
+            {
+              "reference_id": "7eme-base:SVT:6",
+              "source_order": 6,
+              "title": "مكونات التربة وخصائصها وأنواعها",
+              "source_theme": "دراسة بعض مكونات الوسط"
+            },
+            {
+              "reference_id": "7eme-base:SVT:7",
+              "source_order": 7,
+              "title": "التربة وعلاقتها بالكائنات الحية",
+              "source_theme": "دراسة بعض مكونات الوسط"
+            },
+            {
+              "reference_id": "7eme-base:SVT:8",
+              "source_order": 8,
+              "title": "المحافظة على التربة",
+              "source_theme": "دراسة بعض مكونات الوسط"
+            },
+            {
+              "reference_id": "7eme-base:SVT:9",
+              "source_order": 9,
+              "title": "تنوع الفقريات وتصنيفها",
+              "source_theme": "الجزء الثالث"
+            },
+            {
+              "reference_id": "7eme-base:SVT:10",
+              "source_order": 10,
+              "title": "تنوع الحيوانات اللافقرية وتصنيفها",
+              "source_theme": "الجزء الثالث"
+            },
+            {
+              "reference_id": "7eme-base:SVT:11",
+              "source_order": 11,
+              "title": "تنوع النباتات الزهرية وتصنيفها",
+              "source_theme": "الجزء الثالث"
+            },
+            {
+              "reference_id": "7eme-base:SVT:12",
+              "source_order": 12,
+              "title": "تنوع الكائنات الدقيقة",
+              "source_theme": "الجزء الثالث"
+            },
+            {
+              "reference_id": "7eme-base:SVT:13",
+              "source_order": 13,
+              "title": "الوحدة التركيبية للكائنات الحية: الخلية",
+              "source_theme": "الجزء الثالث"
+            },
+            {
+              "reference_id": "7eme-base:SVT:14",
+              "source_order": 14,
+              "title": "دور الإنسان في المحافظة على التنوع البيولوجي",
+              "source_theme": "الجزء الثالث"
+            }
+          ]
+        },
+        {
+          "subject_code": "TECHNO",
+          "name_ar": "التكنولوجيا",
+          "name_fr": "Technologie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:TECHNO:1",
+              "source_order": 1,
+              "title": "المنتج التقني وتطوره عبر الزمن",
+              "source_theme": "المنتج التقني وتطوره عبر الزمن"
+            },
+            {
+              "reference_id": "7eme-base:TECHNO:2",
+              "source_order": 2,
+              "title": "المواد المستعملة",
+              "source_theme": "التحليل البنيوي للمنتج التقني"
+            },
+            {
+              "reference_id": "7eme-base:TECHNO:3",
+              "source_order": 3,
+              "title": "الدارة الكهربائية والالكترونية",
+              "source_theme": "التحليل البنيوي للمنتج التقني"
+            },
+            {
+              "reference_id": "7eme-base:TECHNO:4",
+              "source_order": 4,
+              "title": "التعبير البياني",
+              "source_theme": "التحليل البنيوي للمنتج التقني"
+            },
+            {
+              "reference_id": "7eme-base:TECHNO:5",
+              "source_order": 5,
+              "title": "الطاقة المستعملة",
+              "source_theme": "الطاقة المستعملة"
+            },
+            {
+              "reference_id": "7eme-base:TECHNO:6",
+              "source_order": 6,
+              "title": "برمجة لوحات التحكم",
+              "source_theme": "تصنيع المنتج التقني"
+            },
+            {
+              "reference_id": "7eme-base:TECHNO:7",
+              "source_order": 7,
+              "title": "تصنيع المنتج التقني",
+              "source_theme": "تصنيع المنتج التقني"
+            }
+          ]
+        },
+        {
+          "subject_code": "INFO",
+          "name_ar": "الإعلامية",
+          "name_fr": "Informatique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:INFO:1",
+              "source_order": 1,
+              "title": "Ordinateur et système d’exploitation",
+              "source_theme": "Ordinateur et système d’exploitation"
+            },
+            {
+              "reference_id": "7eme-base:INFO:2",
+              "source_order": 2,
+              "title": "Traitement de textes",
+              "source_theme": "Exploitation de logiciels"
+            },
+            {
+              "reference_id": "7eme-base:INFO:3",
+              "source_order": 3,
+              "title": "Traitement d’images",
+              "source_theme": "Exploitation de logiciels"
+            },
+            {
+              "reference_id": "7eme-base:INFO:4",
+              "source_order": 4,
+              "title": "Web",
+              "source_theme": "Internet"
+            },
+            {
+              "reference_id": "7eme-base:INFO:5",
+              "source_order": 5,
+              "title": "Autour du texte et de l’image",
+              "source_theme": "Projet"
+            }
+          ]
+        },
+        {
+          "subject_code": "ISLAM",
+          "name_ar": "التربية الإسلامية",
+          "name_fr": "Éducation islamique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 3,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:ISLAM:1",
+              "source_order": 1,
+              "title": "«بل الله فاعبد وكن من الشاكرين»",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:ISLAM:2",
+              "source_order": 2,
+              "title": "«وأحسن كما أحسن الله إليك»",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:ISLAM:3",
+              "source_order": 3,
+              "title": "«ولا تبغ الفساد في الأرض»",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "CIVIQ",
+          "name_ar": "التربية المدنية",
+          "name_fr": "Éducation civique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 2,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:CIVIQ:1",
+              "source_order": 1,
+              "title": "العيش في العائلة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:CIVIQ:2",
+              "source_order": 2,
+              "title": "العيش في المجتمع",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "HIST",
+          "name_ar": "التاريخ",
+          "name_fr": "Histoire",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 3,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:HIST:1",
+              "source_order": 1,
+              "title": "الحضارات القديمة في الشرق وفي بلاد الإغريق",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:HIST:2",
+              "source_order": 2,
+              "title": "البلاد التونسية في العهدين البوني والروماني",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:HIST:3",
+              "source_order": 3,
+              "title": "نشأة الحضارة العربية الاسلامية وتطورها إلى القرن الخامس ه (11 م)",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "GEO",
+          "name_ar": "الجغرافيا",
+          "name_fr": "Géographie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 2,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "7eme-base:GEO:1",
+              "source_order": 1,
+              "title": "خرائط من العالم",
+              "source_theme": null
+            },
+            {
+              "reference_id": "7eme-base:GEO:2",
+              "source_order": 2,
+              "title": "مشاهد حضرية ومشاهد ريفية",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "THEATRE",
+          "name_ar": "التربية المسرحية",
+          "name_fr": "Éducation théâtrale",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

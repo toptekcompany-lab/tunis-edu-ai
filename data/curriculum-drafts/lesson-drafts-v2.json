@@ -1,0 +1,1362 @@
+{
+  "schema_version": "original-lesson-drafts-v2",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "notice": "The title comes from the pinned CC BY secondary index; all explanations, examples and exercises are newly written. Suggested trimester, when present, is from a supplementary source and is not official certification. These are short lesson drafts, not the entire programme or import-ready content.",
+  "sources": {
+    "index": {
+      "url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+      "role": "title_index_only",
+      "author": "Israaelhouch",
+      "license": "CC BY 4.0",
+      "license_url": "https://creativecommons.org/licenses/by/4.0/"
+    },
+    "cnp_2math": {
+      "url": "https://cnp.com.tn/arabic/PDF/502205P00.pdf",
+      "role": "original_teachers_guide_for_second_primary_math; period ordering, not trimester certification"
+    },
+    "ferid_1": {
+      "url": "https://feridaroundtheworld.com/programme/1ere-annee-primaire/mathematiques",
+      "role": "supplementary trimester suggestion only"
+    },
+    "ferid_2": {
+      "url": "https://feridaroundtheworld.com/programme/2eme-annee-primaire/mathematiques",
+      "role": "supplementary trimester suggestion only"
+    },
+    "ferid_3": {
+      "url": "https://feridaroundtheworld.com/programme/3eme-annee-primaire/mathematiques",
+      "role": "supplementary trimester suggestion only"
+    }
+  },
+  "lessons": [
+    {
+      "draft_id": "draft-v2:1ere-primaire:MATH:1",
+      "reference_id": "1ere-primaire:MATH:1",
+      "grade_id": "1-primary",
+      "class_key": "1ere-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "تعيين موقع شيء في الفضاء: أمام / وراء",
+      "teaching_language": "ar",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "أمام",
+        "وراء",
+        "موقع نسبي"
+      ],
+      "key_rule": "نحدد موقع الشيء بالنسبة إلى شيء آخر.",
+      "worked_example": "وقف آدم وراء الكرسي: الكرسي أمام آدم.",
+      "practice": {
+        "question": "الكتاب أمام المحفظة. أين المحفظة بالنسبة إلى الكتاب؟",
+        "answer": "وراء الكتاب."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:1ere-primaire:MATH:22",
+      "reference_id": "1ere-primaire:MATH:22",
+      "grade_id": "1-primary",
+      "class_key": "1ere-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "علامات المقارنة بين الأعداد من 0 إلى 9 (>، <، =)",
+      "teaching_language": "ar",
+      "source_order": 22,
+      "documented_trimester": null,
+      "suggested_trimester": 2,
+      "suggested_trimester_source_id": "ferid_1",
+      "source_ids": [
+        "index",
+        "ferid_1"
+      ],
+      "core_concepts": [
+        "أكبر من",
+        "أصغر من",
+        "يساوي"
+      ],
+      "key_rule": "نقارن عدد العناصر. الفتحة الكبيرة للعلامة تكون جهة العدد الأكبر.",
+      "worked_example": "7 أكبر من 4: 7 > 4.",
+      "practice": {
+        "question": "ضع العلامة المناسبة بين 3 و6.",
+        "answer": "3 < 6."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:1ere-primaire:MATH:42",
+      "reference_id": "1ere-primaire:MATH:42",
+      "grade_id": "1-primary",
+      "class_key": "1ere-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "الأعداد من 10 إلى 99: قراءة وكتابة وتمثيلا",
+      "teaching_language": "ar",
+      "source_order": 42,
+      "documented_trimester": null,
+      "suggested_trimester": 3,
+      "suggested_trimester_source_id": "ferid_1",
+      "source_ids": [
+        "index",
+        "ferid_1"
+      ],
+      "core_concepts": [
+        "العشرات",
+        "الآحاد",
+        "تمثيل عدد"
+      ],
+      "key_rule": "كل عشرة تساوي عشرة آحاد؛ نقرأ العدد من رقم العشرات ثم رقم الآحاد بحسب اسمه.",
+      "worked_example": "العدد 34: 3 عشرات و4 آحاد.",
+      "practice": {
+        "question": "ما عدد عشرات وآحاد 58؟",
+        "answer": "5 عشرات و8 آحاد."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:2eme-primaire:MATH:1",
+      "reference_id": "2eme-primaire:MATH:1",
+      "grade_id": "2-primary",
+      "class_key": "2eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "المجموعات ومكوناتها والعلاقة بينها",
+      "teaching_language": "ar",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": 1,
+      "suggested_trimester_source_id": "ferid_2",
+      "source_ids": [
+        "index",
+        "ferid_2",
+        "cnp_2math"
+      ],
+      "core_concepts": [
+        "مجموعة",
+        "عنصر",
+        "انتماء"
+      ],
+      "key_rule": "نحدد عناصر المجموعة بحسب صفة تجمعها.",
+      "worked_example": "في مجموعة الفواكه تفاحة وموزة؛ القلم ليس فاكهة.",
+      "practice": {
+        "question": "هل تنتمي البرتقالة إلى مجموعة الفواكه؟",
+        "answer": "نعم."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:2eme-primaire:MATH:6",
+      "reference_id": "2eme-primaire:MATH:6",
+      "grade_id": "2-primary",
+      "class_key": "2eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "الأعداد من 0 إلى 99: الطرح دون زيادة ولا تفكيك",
+      "teaching_language": "ar",
+      "source_order": 6,
+      "documented_trimester": null,
+      "suggested_trimester": 1,
+      "suggested_trimester_source_id": "ferid_2",
+      "source_ids": [
+        "index",
+        "ferid_2",
+        "cnp_2math"
+      ],
+      "core_concepts": [
+        "طرح",
+        "عشرات",
+        "آحاد"
+      ],
+      "key_rule": "في الطرح دون تفكيك، نطرح الآحاد من الآحاد والعشرات من العشرات.",
+      "worked_example": "68 − 25 = 43 لأن 8 − 5 = 3 و6 − 2 = 4.",
+      "practice": {
+        "question": "احسب 79 − 36.",
+        "answer": "43."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:2eme-primaire:MATH:25",
+      "reference_id": "2eme-primaire:MATH:25",
+      "grade_id": "2-primary",
+      "class_key": "2eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "الأعداد من 0 إلى 199: المقارنة والترتيب",
+      "teaching_language": "ar",
+      "source_order": 25,
+      "documented_trimester": null,
+      "suggested_trimester": 2,
+      "suggested_trimester_source_id": "ferid_2",
+      "source_ids": [
+        "index",
+        "ferid_2",
+        "cnp_2math"
+      ],
+      "core_concepts": [
+        "مئات",
+        "عشرات",
+        "آحاد"
+      ],
+      "key_rule": "نقارن المئات أولاً ثم العشرات ثم الآحاد عند التساوي.",
+      "worked_example": "143 > 137 لأن رقم عشرات 143 أكبر.",
+      "practice": {
+        "question": "رتب 162 و126 و160 تصاعدياً.",
+        "answer": "126، 160، 162."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:2eme-primaire:MATH:42",
+      "reference_id": "2eme-primaire:MATH:42",
+      "grade_id": "2-primary",
+      "class_key": "2eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "الأعداد من 0 إلى 499: المقارنة والترتيب",
+      "teaching_language": "ar",
+      "source_order": 42,
+      "documented_trimester": null,
+      "suggested_trimester": 3,
+      "suggested_trimester_source_id": "ferid_2",
+      "source_ids": [
+        "index",
+        "ferid_2",
+        "cnp_2math"
+      ],
+      "core_concepts": [
+        "مقارنة",
+        "ترتيب",
+        "مئات"
+      ],
+      "key_rule": "نقارن الأرقام من المنزلة الأعلى إلى الأدنى.",
+      "worked_example": "305 أصغر من 351 لأن 0 عشرات أقل من 5 عشرات.",
+      "practice": {
+        "question": "رتب 482 و428 و408 تصاعدياً.",
+        "answer": "408، 428، 482."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:2eme-primaire:MATH:43",
+      "reference_id": "2eme-primaire:MATH:43",
+      "grade_id": "2-primary",
+      "class_key": "2eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "الأعداد من 0 إلى 499: الجمع بالاحتفاظ ومن دونه",
+      "teaching_language": "ar",
+      "source_order": 43,
+      "documented_trimester": null,
+      "suggested_trimester": 3,
+      "suggested_trimester_source_id": "ferid_2",
+      "source_ids": [
+        "index",
+        "ferid_2",
+        "cnp_2math"
+      ],
+      "core_concepts": [
+        "جمع",
+        "احتفاظ",
+        "المنازل"
+      ],
+      "key_rule": "إذا بلغ مجموع الآحاد عشرة أو أكثر نحتفظ بعشرة وننقلها إلى خانة العشرات.",
+      "worked_example": "147 + 125 = 272.",
+      "practice": {
+        "question": "احسب 235 + 146.",
+        "answer": "381."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-primaire:MATH:9",
+      "reference_id": "3eme-primaire:MATH:9",
+      "grade_id": "3-primary",
+      "class_key": "3eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "أتعرف العلاقة بين المتر والديسمتر والصنتمتر",
+      "teaching_language": "ar",
+      "source_order": 9,
+      "documented_trimester": null,
+      "suggested_trimester": 1,
+      "suggested_trimester_source_id": "ferid_3",
+      "source_ids": [
+        "index",
+        "ferid_3"
+      ],
+      "core_concepts": [
+        "متر",
+        "ديسمتر",
+        "صنتمتر"
+      ],
+      "key_rule": "1 م = 10 دسم = 100 صم.",
+      "worked_example": "2 م = 200 صم.",
+      "practice": {
+        "question": "حوّل 3 م إلى صم.",
+        "answer": "300 صم."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-primaire:MATH:12",
+      "reference_id": "3eme-primaire:MATH:12",
+      "grade_id": "3-primary",
+      "class_key": "3eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "أقارن الأعداد ذات 4 أرقام وأرتبها",
+      "teaching_language": "ar",
+      "source_order": 12,
+      "documented_trimester": null,
+      "suggested_trimester": 1,
+      "suggested_trimester_source_id": "ferid_3",
+      "source_ids": [
+        "index",
+        "ferid_3"
+      ],
+      "core_concepts": [
+        "آلاف",
+        "مئات",
+        "ترتيب"
+      ],
+      "key_rule": "نقارن الآلاف ثم المئات ثم العشرات ثم الآحاد.",
+      "worked_example": "3142 أصغر من 3412 لأن رقم المئات 1 أصغر من 4.",
+      "practice": {
+        "question": "رتب 4105 و4015 و4150 تصاعدياً.",
+        "answer": "4015، 4105، 4150."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-primaire:MATH:14",
+      "reference_id": "3eme-primaire:MATH:14",
+      "grade_id": "3-primary",
+      "class_key": "3eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "خاصيات الضرب في حساب جداء عددين",
+      "teaching_language": "ar",
+      "source_order": 14,
+      "documented_trimester": null,
+      "suggested_trimester": 2,
+      "suggested_trimester_source_id": "ferid_3",
+      "source_ids": [
+        "index",
+        "ferid_3"
+      ],
+      "core_concepts": [
+        "ضرب",
+        "تبديل",
+        "توزيع"
+      ],
+      "key_rule": "يمكن تبديل عاملي الضرب دون تغيير الجداء؛ ونستفيد من توزيع الضرب على الجمع.",
+      "worked_example": "6 × 12 = 6 × 10 + 6 × 2 = 72.",
+      "practice": {
+        "question": "احسب 4 × 13 بالتفكيك.",
+        "answer": "40 + 12 = 52."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-primaire:MATH:19",
+      "reference_id": "3eme-primaire:MATH:19",
+      "grade_id": "3-primary",
+      "class_key": "3eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "خاصيات كل من المستطيل والمربع",
+      "teaching_language": "ar",
+      "source_order": 19,
+      "documented_trimester": null,
+      "suggested_trimester": 3,
+      "suggested_trimester_source_id": "ferid_3",
+      "source_ids": [
+        "index",
+        "ferid_3"
+      ],
+      "core_concepts": [
+        "مستطيل",
+        "مربع",
+        "زاوية قائمة"
+      ],
+      "key_rule": "كل مربع مستطيل؛ أضلاع المربع الأربعة متساوية والزوايا الأربع قائمة.",
+      "worked_example": "شكل طوله 6 صم وعرضه 3 صم وزواياه قائمة مستطيل وليس مربعاً.",
+      "practice": {
+        "question": "شكل أضلاعه الأربعة 4 صم وزواياه قائمة. ما هو؟",
+        "answer": "مربع."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-primaire:MATH:20",
+      "reference_id": "3eme-primaire:MATH:20",
+      "grade_id": "3-primary",
+      "class_key": "3eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "اليوم والشهر والسنة",
+      "teaching_language": "ar",
+      "source_order": 20,
+      "documented_trimester": null,
+      "suggested_trimester": 3,
+      "suggested_trimester_source_id": "ferid_3",
+      "source_ids": [
+        "index",
+        "ferid_3"
+      ],
+      "core_concepts": [
+        "يوم",
+        "شهر",
+        "سنة"
+      ],
+      "key_rule": "الأسبوع 7 أيام والسنة 12 شهراً؛ يختلف عدد أيام الشهر.",
+      "worked_example": "3 أسابيع = 21 يوماً.",
+      "practice": {
+        "question": "كم يوماً في أسبوعين؟",
+        "answer": "14 يوماً."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-primaire:EVEIL:1",
+      "reference_id": "3eme-primaire:EVEIL:1",
+      "grade_id": "3-primary",
+      "class_key": "3eme-primaire",
+      "section_code": "TC",
+      "subject_code": "EVEIL",
+      "title": "التنقل",
+      "teaching_language": "ar",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "مشي",
+        "سباحة",
+        "طيران"
+      ],
+      "key_rule": "تختلف وسائل التنقل عند الحيوانات بحسب بنيتها ووسط عيشها.",
+      "worked_example": "تسبح السمكة بمساعدة زعانفها؛ ويمشي القط باستعمال قوائمه.",
+      "practice": {
+        "question": "اذكر وسيلة تنقل العصفور والسمكة.",
+        "answer": "الطيران للعصفور والسباحة للسمكة."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:5eme-primaire:MATH:1",
+      "reference_id": "5eme-primaire:MATH:1",
+      "grade_id": "5-primary",
+      "class_key": "5eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "أكوّن الأعداد ذات 7 أرقام فأكثر وأكتبها وأقرؤها",
+      "teaching_language": "ar",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "مليون",
+        "منزلة",
+        "قيمة رقم"
+      ],
+      "key_rule": "نقسم الأرقام إلى مجموعات من ثلاث منازل للقراءة.",
+      "worked_example": "3 204 015 = ثلاثة ملايين ومئتان وأربعة آلاف وخمسة عشر.",
+      "practice": {
+        "question": "ما قيمة الرقم 5 في العدد 5 320 010؟",
+        "answer": "5 000 000."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:5eme-primaire:MATH:15",
+      "reference_id": "5eme-primaire:MATH:15",
+      "grade_id": "5-primary",
+      "class_key": "5eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "أتعرّف سلسلتين من الأعداد الصحيحة الطبيعية المتناسبة طردا",
+      "teaching_language": "ar",
+      "source_order": 15,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "تناسب طردي",
+        "معامل التناسب",
+        "جدول"
+      ],
+      "key_rule": "في جدول التناسب الطردي نضرب قيم السلسلة الأولى في نفس العدد للحصول على الثانية.",
+      "worked_example": "إذا كان ثمن الكراس 2 د فإن ثمن 3 كراريس 6 د.",
+      "practice": {
+        "question": "ثمن 4 كراريس من النوع نفسه؟",
+        "answer": "8 د."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:5eme-primaire:MATH:23",
+      "reference_id": "5eme-primaire:MATH:23",
+      "grade_id": "5-primary",
+      "class_key": "5eme-primaire",
+      "section_code": "TC",
+      "subject_code": "MATH",
+      "title": "أقارن الأعداد العشرية وأرتّبها",
+      "teaching_language": "ar",
+      "source_order": 23,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "فاصلة",
+        "أجزاء عشرية",
+        "مقارنة"
+      ],
+      "key_rule": "نقارن الجزء الصحيح أولاً ثم الأعشار فالأجزاء من مائة وهكذا.",
+      "worked_example": "3,5 = 3,50 وهو أكبر من 3,47.",
+      "practice": {
+        "question": "رتب 4,09 و4,9 و4,19 تصاعدياً.",
+        "answer": "4,09؛ 4,19؛ 4,9."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:5eme-primaire:EVEIL:1",
+      "reference_id": "5eme-primaire:EVEIL:1",
+      "grade_id": "5-primary",
+      "class_key": "5eme-primaire",
+      "section_code": "TC",
+      "subject_code": "EVEIL",
+      "title": "الضوء",
+      "teaching_language": "ar",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "منبع الضوء",
+        "جسم مضاء",
+        "ظل"
+      ],
+      "key_rule": "المنبع يرسل الضوء، والجسم المعتم يحجب مروره فينشأ ظل وراءه.",
+      "worked_example": "مصباح يضيء كرة معتمة فيظهر ظلها على الحائط.",
+      "practice": {
+        "question": "هل القمر منبع ضوئي ذاتي مثل الشمس؟",
+        "answer": "لا، نراه أساساً لأنه يعكس ضوء الشمس."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:5eme-primaire:FRAN:1",
+      "reference_id": "5eme-primaire:FRAN:1",
+      "grade_id": "5-primary",
+      "class_key": "5eme-primaire",
+      "section_code": "TC",
+      "subject_code": "FRAN",
+      "title": "Rendons notre environnement plus agréable",
+      "teaching_language": "fr",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "vocabulaire de l'environnement",
+        "consigne",
+        "impératif"
+      ],
+      "key_rule": "Pour proposer un geste collectif, on peut utiliser l'impératif à la première personne du pluriel.",
+      "worked_example": "Ramassons les papiers et gardons la cour propre.",
+      "practice": {
+        "question": "Transforme « nous économisons l'eau » en consigne.",
+        "answer": "Économisons l'eau."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:7eme-base:PHYS:2",
+      "reference_id": "7eme-base:PHYS:2",
+      "grade_id": "7-basic",
+      "class_key": "7eme-base",
+      "section_code": "TC",
+      "subject_code": "PHYS",
+      "title": "الماء في الطبيعة",
+      "teaching_language": "ar",
+      "source_order": 2,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "ماء سائل",
+        "جليد",
+        "بخار الماء"
+      ],
+      "key_rule": "الماء يوجد في حالات فيزيائية مختلفة؛ لا تتغير طبيعته الكيميائية عند تغير حالته.",
+      "worked_example": "يتحول الجليد إلى ماء سائل بالانصهار.",
+      "practice": {
+        "question": "ما اسم تحول الماء السائل إلى بخار؟",
+        "answer": "التبخر (وقد يحدث الغليان عند درجة غليانه)."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:7eme-base:PHYS:4",
+      "reference_id": "7eme-base:PHYS:4",
+      "grade_id": "7-basic",
+      "class_key": "7eme-base",
+      "section_code": "TC",
+      "subject_code": "PHYS",
+      "title": "الحالات الفيزيائية للمادة: خاصياتها وتحولاتها",
+      "teaching_language": "ar",
+      "source_order": 4,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "صلب",
+        "سائل",
+        "غاز"
+      ],
+      "key_rule": "للصلب شكل خاص، والسائل يأخذ شكل وعائه وله حجم محدد تقريباً، والغاز يشغل الحيز المتاح.",
+      "worked_example": "الماء في كأس يأخذ شكله، لكن حجمه يبقى تقريباً نفسه عند نقله.",
+      "practice": {
+        "question": "هل للهواء شكل خاص ثابت؟",
+        "answer": "لا، يأخذ شكل الحيز المتاح له."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:7eme-base:SVT:2",
+      "reference_id": "7eme-base:SVT:2",
+      "grade_id": "7-basic",
+      "class_key": "7eme-base",
+      "section_code": "TC",
+      "subject_code": "SVT",
+      "title": "العلاقات بين مكونات الوسط",
+      "teaching_language": "ar",
+      "source_order": 2,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "كائنات حية",
+        "وسط",
+        "علاقات غذائية"
+      ],
+      "key_rule": "تربط الكائنات الحية علاقات بينها وبين العناصر غير الحية في الوسط.",
+      "worked_example": "العشب يحتاج ماءً وضوءاً؛ يتغذى الأرنب على الأعشاب.",
+      "practice": {
+        "question": "في سلسلة عشب ← أرنب، من المنتج؟",
+        "answer": "العشب."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:7eme-base:ANGL:1",
+      "reference_id": "7eme-base:ANGL:1",
+      "grade_id": "7-basic",
+      "class_key": "7eme-base",
+      "section_code": "TC",
+      "subject_code": "ANGL",
+      "title": "Tell me about your family",
+      "teaching_language": "en",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "family members",
+        "possessive adjectives",
+        "simple present"
+      ],
+      "key_rule": "Use my, your, his or her before a noun to show belonging.",
+      "worked_example": "This is my sister. Her name is Lina.",
+      "practice": {
+        "question": "Complete: Sami has a brother. ___ brother is ten.",
+        "answer": "His brother is ten."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:9eme-base:PHYS:1",
+      "reference_id": "9eme-base:PHYS:1",
+      "grade_id": "9-basic",
+      "class_key": "9eme-base",
+      "section_code": "TC",
+      "subject_code": "PHYS",
+      "title": "التيار الكهربائي المتغير",
+      "teaching_language": "ar",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "دورية",
+        "دور",
+        "تواتر"
+      ],
+      "key_rule": "في الإشارة الدورية، التواتر f = 1/T إذا كان الدور T بالثانية.",
+      "worked_example": "T = 0,02 s يعطي f = 50 Hz.",
+      "practice": {
+        "question": "احسب تواتر إشارة دورها 0,1 ثانية.",
+        "answer": "10 Hz."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:9eme-base:PHYS:3",
+      "reference_id": "9eme-base:PHYS:3",
+      "grade_id": "9-basic",
+      "class_key": "9eme-base",
+      "section_code": "TC",
+      "subject_code": "PHYS",
+      "title": "الكهرباء الساكنة",
+      "teaching_language": "ar",
+      "source_order": 3,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "شحنة كهربائية",
+        "تجاذب",
+        "تنافر"
+      ],
+      "key_rule": "الشحنات من نفس النوع تتنافر والشحنات المختلفة تتجاذب.",
+      "worked_example": "جسمان مشحونان بشحنة سالبة يتنافران.",
+      "practice": {
+        "question": "ماذا يحدث بين شحنة موجبة وشحنة سالبة؟",
+        "answer": "تتجاذبان."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:9eme-base:SVT:2",
+      "reference_id": "9eme-base:SVT:2",
+      "grade_id": "9-basic",
+      "class_key": "9eme-base",
+      "section_code": "TC",
+      "subject_code": "SVT",
+      "title": "الأفعال الانعكاسية",
+      "teaching_language": "ar",
+      "source_order": 2,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "منبه",
+        "مستقبل حسي",
+        "استجابة انعكاسية"
+      ],
+      "key_rule": "الفعل الانعكاسي استجابة سريعة غير إرادية لمنبه، عبر مسار عصبي.",
+      "worked_example": "سحب اليد تلقائياً عند ملامسة شيء ساخن مثال على فعل انعكاسي.",
+      "practice": {
+        "question": "هل سحب اليد تلقائياً استجابة إرادية مخططة؟",
+        "answer": "لا، هو فعل انعكاسي."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:9eme-base:FRAN:2",
+      "reference_id": "9eme-base:FRAN:2",
+      "grade_id": "9-basic",
+      "class_key": "9eme-base",
+      "section_code": "TC",
+      "subject_code": "FRAN",
+      "title": "Portraits et comportements",
+      "teaching_language": "fr",
+      "source_order": 2,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "portrait physique",
+        "caractère",
+        "adjectif qualificatif"
+      ],
+      "key_rule": "L'adjectif s'accorde en genre et en nombre avec le nom qu'il qualifie.",
+      "worked_example": "Une élève attentive écoute ses camarades.",
+      "practice": {
+        "question": "Accorde : des filles (curieux).",
+        "answer": "Des filles curieuses."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-economie-gestion:GEST:2",
+      "reference_id": "3eme-economie-gestion:GEST:2",
+      "grade_id": "3-secondary",
+      "class_key": "3eme-economie-gestion",
+      "section_code": "ECO",
+      "subject_code": "GEST",
+      "title": "La fonction approvisionnement",
+      "teaching_language": "ar",
+      "source_order": 2,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "besoin",
+        "stock",
+        "approvisionnement"
+      ],
+      "key_rule": "L'approvisionnement vise à disposer des biens nécessaires au bon moment et à maîtriser leur coût.",
+      "worked_example": "Stock initial 40, consommation 15 : il reste 25 unités avant toute livraison.",
+      "practice": {
+        "question": "Stock 70, sortie 24, entrée 10. Stock final ?",
+        "answer": "56 unités."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-informatique:MATH:1",
+      "reference_id": "3eme-informatique:MATH:1",
+      "grade_id": "3-secondary",
+      "class_key": "3eme-informatique",
+      "section_code": "INFO",
+      "subject_code": "MATH",
+      "title": "Les suites réelles",
+      "teaching_language": "fr",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "suite",
+        "terme",
+        "raison"
+      ],
+      "key_rule": "Pour une suite arithmétique, uₙ = u₀ + nr.",
+      "worked_example": "u₀ = 3, r = 2 : u₄ = 11.",
+      "practice": {
+        "question": "Calcule u₆ pour u₀ = 5 et r = 3.",
+        "answer": "23."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-lettres:ARAB:2",
+      "reference_id": "3eme-lettres:ARAB:2",
+      "grade_id": "3-secondary",
+      "class_key": "3eme-lettres",
+      "section_code": "LET",
+      "subject_code": "ARAB",
+      "title": "المقامة",
+      "teaching_language": "ar",
+      "source_order": 2,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "المقامة",
+        "السرد",
+        "السجع"
+      ],
+      "key_rule": "تقوم المقامة في كثير من نماذجها على حكاية قصيرة وراو وبطل، وتوظف الأساليب البلاغية كالأسجاع.",
+      "worked_example": "«سار يبحث عن الخبر، وعاد يحمل العبر» مثال إنشائي جديد لتقارب الفواصل.",
+      "practice": {
+        "question": "ما الظاهرة الصوتية في الجملة السابقة؟",
+        "answer": "السجع في تقارب نهايتي الخبر والعبر."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-mathematiques:MATH:5",
+      "reference_id": "3eme-mathematiques:MATH:5",
+      "grade_id": "3-secondary",
+      "class_key": "3eme-mathematiques",
+      "section_code": "MATH",
+      "subject_code": "MATH",
+      "title": "Nombre dérivé",
+      "teaching_language": "fr",
+      "source_order": 5,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "taux d'accroissement",
+        "limite",
+        "tangente"
+      ],
+      "key_rule": "Le nombre dérivé de f en a est la limite du taux (f(a+h)−f(a))/h lorsque h tend vers 0, si elle existe.",
+      "worked_example": "Pour f(x)=x², f'(2)=4.",
+      "practice": {
+        "question": "Calcule le nombre dérivé de x² en 3.",
+        "answer": "6."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-sciences-experimentales:SVT:3",
+      "reference_id": "3eme-sciences-experimentales:SVT:3",
+      "grade_id": "3-secondary",
+      "class_key": "3eme-sciences-experimentales",
+      "section_code": "SCEXP",
+      "subject_code": "SVT",
+      "title": "Des aliments aux nutriments : la digestion",
+      "teaching_language": "fr",
+      "source_order": 3,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "digestion",
+        "enzymes",
+        "nutriments"
+      ],
+      "key_rule": "Les transformations mécaniques et chimiques de la digestion convertissent les aliments en substances dont certaines sont absorbables.",
+      "worked_example": "L'amylase participe à la transformation de l'amidon en molécules glucidiques plus petites.",
+      "practice": {
+        "question": "Dans quel organe l'absorption de la plupart des nutriments a-t-elle lieu ?",
+        "answer": "Dans l'intestin grêle."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-sport:BIO:1",
+      "reference_id": "3eme-sport:BIO:1",
+      "grade_id": "3-secondary",
+      "class_key": "3eme-sport",
+      "section_code": "SPORT",
+      "subject_code": "BIO",
+      "title": "Le milieu intérieur et ses caractéristiques",
+      "teaching_language": "fr",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "liquide interstitiel",
+        "plasma",
+        "homéostasie"
+      ],
+      "key_rule": "Le milieu intérieur comprend notamment le liquide interstitiel et le plasma ; ses caractéristiques sont régulées.",
+      "worked_example": "Les cellules échangent des nutriments avec le liquide qui les entoure.",
+      "practice": {
+        "question": "Quel liquide entoure directement la plupart des cellules tissulaires ?",
+        "answer": "Le liquide interstitiel."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:3eme-techniques:TECHNO:4",
+      "reference_id": "3eme-techniques:TECHNO:4",
+      "grade_id": "3-secondary",
+      "class_key": "3eme-techniques",
+      "section_code": "TECH",
+      "subject_code": "TECHNO",
+      "title": "Transmission de puissance",
+      "teaching_language": "fr",
+      "source_order": 4,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "transmission",
+        "rapport de vitesses",
+        "engrenages"
+      ],
+      "key_rule": "Pour deux roues dentées en prise, en valeur absolue n₂/n₁ = Z₁/Z₂, avec Z le nombre de dents.",
+      "worked_example": "Roue motrice 20 dents à 120 tr/min, roue menée 40 dents : 60 tr/min.",
+      "practice": {
+        "question": "Motrice 15 dents à 200 tr/min, menée 30 dents : quelle vitesse ?",
+        "answer": "100 tr/min."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:bac-economie-gestion:MATH:7",
+      "reference_id": "bac-economie-gestion:MATH:7",
+      "grade_id": "baccalaureate",
+      "class_key": "bac-economie-gestion",
+      "section_code": "ECO",
+      "subject_code": "MATH",
+      "title": "Matrices et systèmes",
+      "teaching_language": "fr",
+      "source_order": 7,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "matrice",
+        "système linéaire",
+        "solution"
+      ],
+      "key_rule": "Un système de deux équations linéaires peut s'écrire AX=B, puis se résoudre par élimination ou, si A est inversible, par X=A⁻¹B.",
+      "worked_example": "x+y=7 et x−y=1 donnent x=4, y=3.",
+      "practice": {
+        "question": "Résous x+y=10 et x−y=2.",
+        "answer": "x=6, y=4."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:bac-informatique:MATH:1",
+      "reference_id": "bac-informatique:MATH:1",
+      "grade_id": "baccalaureate",
+      "class_key": "bac-informatique",
+      "section_code": "INFO",
+      "subject_code": "MATH",
+      "title": "Suites réelles",
+      "teaching_language": "fr",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "suite arithmétique",
+        "suite géométrique",
+        "raison"
+      ],
+      "key_rule": "Pour une suite géométrique, uₙ = u₀ qⁿ.",
+      "worked_example": "u₀=2, q=3 : u₃=54.",
+      "practice": {
+        "question": "Calcule u₄ si u₀=1 et q=2.",
+        "answer": "16."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:bac-lettres:PHILO:1",
+      "reference_id": "bac-lettres:PHILO:1",
+      "grade_id": "baccalaureate",
+      "class_key": "bac-lettres",
+      "section_code": "LET",
+      "subject_code": "PHILO",
+      "title": "الإنية والغيرية",
+      "teaching_language": "ar",
+      "source_order": 1,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "الذات",
+        "الغير",
+        "الاعتراف"
+      ],
+      "key_rule": "ندرس علاقة الوعي بالذات بالغير من خلال بناء إشكال وحجج، لا من خلال تعريف واحد جاهز.",
+      "worked_example": "قد يكتشف الإنسان جوانب من ذاته من خلال الحوار مع الآخر، لكن ذلك لا ينفي قدرته على التأمل الفردي.",
+      "practice": {
+        "question": "صغ سؤالاً إشكالياً حول دور الغير في معرفة الذات.",
+        "answer": "هل يمكن للذات أن تعرف نفسها دون وساطة الغير؟"
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:bac-mathematiques:MATH:5",
+      "reference_id": "bac-mathematiques:MATH:5",
+      "grade_id": "baccalaureate",
+      "class_key": "bac-mathematiques",
+      "section_code": "MATH",
+      "subject_code": "MATH",
+      "title": "Primitives",
+      "teaching_language": "fr",
+      "source_order": 5,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "primitive",
+        "dérivée",
+        "constante"
+      ],
+      "key_rule": "F est une primitive de f sur un intervalle si F'=f. Deux primitives sur cet intervalle diffèrent d'une constante.",
+      "worked_example": "Pour f(x)=3x², F(x)=x³+C.",
+      "practice": {
+        "question": "Détermine les primitives de f(x)=2x+1 sur ℝ.",
+        "answer": "F(x)=x²+x+C."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:bac-sciences-experimentales:SVT:4",
+      "reference_id": "bac-sciences-experimentales:SVT:4",
+      "grade_id": "baccalaureate",
+      "class_key": "bac-sciences-experimentales",
+      "section_code": "SCEXP",
+      "subject_code": "SVT",
+      "title": "Le brassage de l'information génétique",
+      "teaching_language": "fr",
+      "source_order": 4,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "méiose",
+        "brassage interchromosomique",
+        "brassage intrachromosomique"
+      ],
+      "key_rule": "La méiose crée différentes associations d'allèles par la répartition des chromosomes homologues et par des échanges entre chromatides homologues.",
+      "worked_example": "Pour deux gènes situés sur des paires de chromosomes différentes, un individu AaBb peut former AB, Ab, aB et ab.",
+      "practice": {
+        "question": "Quel mécanisme permet un échange de segments entre chromatides homologues ?",
+        "answer": "Le crossing-over."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:bac-sport:BIO:7",
+      "reference_id": "bac-sport:BIO:7",
+      "grade_id": "baccalaureate",
+      "class_key": "bac-sport",
+      "section_code": "SPORT",
+      "subject_code": "BIO",
+      "title": "Le réflexe myotatique",
+      "teaching_language": "fr",
+      "source_order": 7,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "étirement musculaire",
+        "fuseau neuromusculaire",
+        "moelle épinière"
+      ],
+      "key_rule": "Le réflexe myotatique est une contraction réflexe du muscle en réponse à son étirement.",
+      "worked_example": "Le réflexe rotulien illustre cette réponse automatique à l'étirement du quadriceps.",
+      "practice": {
+        "question": "Quel récepteur détecte l'étirement du muscle ?",
+        "answer": "Le fuseau neuromusculaire."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    },
+    {
+      "draft_id": "draft-v2:bac-techniques:TECHNO:2",
+      "reference_id": "bac-techniques:TECHNO:2",
+      "grade_id": "baccalaureate",
+      "class_key": "bac-techniques",
+      "section_code": "TECH",
+      "subject_code": "TECHNO",
+      "title": "Logique combinatoire",
+      "teaching_language": "fr",
+      "source_order": 2,
+      "documented_trimester": null,
+      "suggested_trimester": null,
+      "suggested_trimester_source_id": null,
+      "source_ids": [
+        "index"
+      ],
+      "core_concepts": [
+        "variables binaires",
+        "porte ET",
+        "table de vérité"
+      ],
+      "key_rule": "Une porte ET fournit 1 seulement si toutes ses entrées valent 1.",
+      "worked_example": "A=1, B=0 : S=A·B=0.",
+      "practice": {
+        "question": "Donne S pour A=1 et B=1.",
+        "answer": "S=1."
+      },
+      "authoring_status": "original_content_pending_pedagogical_review",
+      "content_verified": false,
+      "verified_for_2026_2027": false,
+      "publication_ready": false
+    }
+  ]
+}

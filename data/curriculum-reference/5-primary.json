@@ -1,0 +1,832 @@
+{
+  "schema_version": "reference-index-v2",
+  "level_code": "5P",
+  "grade_id": "5-primary",
+  "level_name_ar": "السنة الخامسة ابتدائي",
+  "level_name_fr": "5ème année primaire",
+  "status": "secondary_index_needs_original_book_review",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "verified_for_2026_2027": false,
+  "documented_trimester": null,
+  "attribution": {
+    "author": "Israaelhouch / israa-elhouch",
+    "title": "Tunisian Official Curriculum (extracted index, 2026-10-09)",
+    "repository_url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+    "dataset_url": "https://huggingface.co/datasets/israa-elhouch/tunisian-official-curriculum",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Reorganized CSV metadata and original-title fields by platform grade/branch, adding reference IDs and review flags. No copied textbook lesson explanations or translations.",
+    "pinned_git_blob_sha1": {
+      "curriculum_chapters.csv": "e0a81297f2a3ec6e2434414a5726ce2d1c3c1806",
+      "curriculum_subjects.csv": "e26d0521965111536316e951cdb447af0705c491",
+      "curriculum.json": "c47e97d01e4e0951679c71c97260238a42bc9e06"
+    }
+  },
+  "sections": [
+    {
+      "class_key": "5eme-primaire",
+      "section_code": "TC",
+      "name_ar": "جذع مشترك",
+      "name_fr": "Tronc commun",
+      "upstream_section_sources": [
+        "Décret gouvernemental n° 2021-143 du 1er mars 2021 modifiant le décret n° 2019-1085 (JORT n° 22, 2021) — https://9anoun.tn/fr/kb/jorts/jort-2021-022-ae9df/decret-gouvernemental-ndeg-2021-143-du-1er-mars-2021-modifiant-le-decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et--5cae85b018dea9894163eae4e6c6a61b",
+        "CNP 101509 — مسالك القراءة_نصوص — https://www.cnp.com.tn/arabic/PDF/101509P00.pdf",
+        "CNP 101510 — عربية - مسالك الكتابة — https://www.cnp.com.tn/arabic/PDF/101510P00.pdf",
+        "CNP 102511 — رياضيات — https://www.cnp.com.tn/arabic/PDF/102511P00.pdf",
+        "CNP 103504 — الإيقاظ العلمي — https://www.cnp.com.tn/arabic/PDF/103504P00.pdf",
+        "CNP 111512 — المواد الإجتماعية — https://www.cnp.com.tn/arabic/PDF/111512P00.pdf",
+        "CNP 121511 — فرنسية_ قراءة — https://www.cnp.com.tn/arabic/PDF/121511P01.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 38,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "5eme-primaire:ARAB:1",
+              "source_order": 1,
+              "title": "الوحدة 1 (النصوص 1-8)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:2",
+              "source_order": 2,
+              "title": "أعيّن تعاقب الأحداث في النص السردي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:3",
+              "source_order": 3,
+              "title": "أحدّد أركان النص السردي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:4",
+              "source_order": 4,
+              "title": "الوحدة 4 (النصوص 25-32)",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:5",
+              "source_order": 5,
+              "title": "أحدّد خصائص النص الوصفي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:6",
+              "source_order": 6,
+              "title": "أتبيّن العلاقة بين الوصف والسرد",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:7",
+              "source_order": 7,
+              "title": "أتبيّن خصائص النص التفسيري",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:8",
+              "source_order": 8,
+              "title": "أتبيّن خصائص النص التوجيهي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:9",
+              "source_order": 9,
+              "title": "الاسم النكرة والاسم المعرّف بـ«ال» والاسم العلم",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:10",
+              "source_order": 10,
+              "title": "الاسم المعرفة: أسماء الإشارة",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:11",
+              "source_order": 11,
+              "title": "المركب العطفي",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:12",
+              "source_order": 12,
+              "title": "الفعل المهموز في الماضي والمضارع المرفوع",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:13",
+              "source_order": 13,
+              "title": "المتممات: المفعول فيه للزمان",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:14",
+              "source_order": 14,
+              "title": "المفعول فيه للمكان",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:15",
+              "source_order": 15,
+              "title": "الفعل المثال في الماضي والمضارع",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:16",
+              "source_order": 16,
+              "title": "المتممات: الحال",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:17",
+              "source_order": 17,
+              "title": "اسم المفعول",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:18",
+              "source_order": 18,
+              "title": "المبتدأ: مفردة - مركبا",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:19",
+              "source_order": 19,
+              "title": "الخبر: مفردة - مركبا نعتيا - مركبا إضافيا - مركبا بالجر",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:20",
+              "source_order": 20,
+              "title": "الأجوف في الماضي",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:21",
+              "source_order": 21,
+              "title": "الأجوف في المضارع المرفوع والمضارع المنصوب",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:22",
+              "source_order": 22,
+              "title": "النواسخ الفعلية (كان - أصبح - مازال - صار - ليس)",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:23",
+              "source_order": 23,
+              "title": "النواسخ الفعلية والحرفية",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:24",
+              "source_order": 24,
+              "title": "اسم الناسخ",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:25",
+              "source_order": 25,
+              "title": "خبر الناسخ",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:26",
+              "source_order": 26,
+              "title": "القرائن الدالة على الفاعل",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:27",
+              "source_order": 27,
+              "title": "القرائن الدالة على المفعول به",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:28",
+              "source_order": 28,
+              "title": "القرائن الدالة على الحال",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:29",
+              "source_order": 29,
+              "title": "القرائن الدالة على المبتدأ والخبر",
+              "source_theme": "قواعد اللغة"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:30",
+              "source_order": 30,
+              "title": "الشخصيات والأحداث",
+              "source_theme": "الإنتاج الكتابي"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:31",
+              "source_order": 31,
+              "title": "وضع الختام",
+              "source_theme": "الإنتاج الكتابي"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:32",
+              "source_order": 32,
+              "title": "سياق التحول",
+              "source_theme": "الإنتاج الكتابي"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:33",
+              "source_order": 33,
+              "title": "النص السردي المكتمل",
+              "source_theme": "الإنتاج الكتابي"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:34",
+              "source_order": 34,
+              "title": "المكان المفتوح",
+              "source_theme": "الإنتاج الكتابي"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:35",
+              "source_order": 35,
+              "title": "المكان المغلق",
+              "source_theme": "الإنتاج الكتابي"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:36",
+              "source_order": 36,
+              "title": "الرسالة",
+              "source_theme": "الإنتاج الكتابي"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:37",
+              "source_order": 37,
+              "title": "الإرشاد والتوجيه (1)",
+              "source_theme": "الإنتاج الكتابي"
+            },
+            {
+              "reference_id": "5eme-primaire:ARAB:38",
+              "source_order": 38,
+              "title": "الإرشاد والتوجيه (2)",
+              "source_theme": "الإنتاج الكتابي"
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "5eme-primaire:FRAN:1",
+              "source_order": 1,
+              "title": "Rendons notre environnement plus agréable",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:FRAN:2",
+              "source_order": 2,
+              "title": "Apprenons à vivre ensemble",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:FRAN:3",
+              "source_order": 3,
+              "title": "Aidons et respectons les autres",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:FRAN:4",
+              "source_order": 4,
+              "title": "Découvrons les secrets d'une bonne santé",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:FRAN:5",
+              "source_order": 5,
+              "title": "Organisons notre vie entre le travail et les loisirs",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:FRAN:6",
+              "source_order": 6,
+              "title": "Découvrons d'autres pays",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:FRAN:7",
+              "source_order": 7,
+              "title": "Réalisons des projets",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:FRAN:8",
+              "source_order": 8,
+              "title": "Utilisons l'ordinateur",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 37,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "5eme-primaire:MATH:1",
+              "source_order": 1,
+              "title": "أكوّن الأعداد ذات 7 أرقام فأكثر وأكتبها وأقرؤها",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:2",
+              "source_order": 2,
+              "title": "أحدّد إحداثيات عقدة على الشبكة",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:3",
+              "source_order": 3,
+              "title": "أفكّك الأعداد ذات 7 أرقام فأكثر وأركّبها",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:4",
+              "source_order": 4,
+              "title": "أقارن الأعداد ذات 7 أرقام فأكثر وأرتّبها",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:5",
+              "source_order": 5,
+              "title": "أرسم صورة شكل على الشبكة باستعمال التناظر المحوري",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:6",
+              "source_order": 6,
+              "title": "أوظّف الجمع والطرح والضرب على الأعداد الصحيحة الطبيعية",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:7",
+              "source_order": 7,
+              "title": "أوظّف القسمة على الأعداد الصحيحة الطبيعية",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:8",
+              "source_order": 8,
+              "title": "أنجز عملية القسمة على عدد ذي رقمين",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:9",
+              "source_order": 9,
+              "title": "أتصرّف في وحدات قيس الكتل: القنطار والطن",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:10",
+              "source_order": 10,
+              "title": "أتعرّف الدائرة والقرص الدائري",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:11",
+              "source_order": 11,
+              "title": "أرسم الموسّط العمودي لقطعة مستقيم",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:12",
+              "source_order": 12,
+              "title": "أنجز عملية قسمة على عدد ذي 3 أرقام فأكثر",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:13",
+              "source_order": 13,
+              "title": "أوظّف الدائرة في البناءات الهندسية",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:14",
+              "source_order": 14,
+              "title": "أرسم المستقيمات المتعامدة والمستقيمات المتوازية",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:15",
+              "source_order": 15,
+              "title": "أتعرّف سلسلتين من الأعداد الصحيحة الطبيعية المتناسبة طردا",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:16",
+              "source_order": 16,
+              "title": "أكوّن الأعداد الكسرية وأكتبها وأقرؤها",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:17",
+              "source_order": 17,
+              "title": "أتصرّف في وحدات قيس المساحة: المتر المربّع وأجزاؤه",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:18",
+              "source_order": 18,
+              "title": "أتصرّف في وحدات قيس المساحة: المتر المربّع ومضاعفاته",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:19",
+              "source_order": 19,
+              "title": "أرسم الزوايا وأقيسها",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:20",
+              "source_order": 20,
+              "title": "أتصرّف في وحدات القيس الفلاحية",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:21",
+              "source_order": 21,
+              "title": "أكوّن الأعداد العشرية وأكتبها وأقرؤها",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:22",
+              "source_order": 22,
+              "title": "أفكّك الأعداد العشرية وأركّبها",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:23",
+              "source_order": 23,
+              "title": "أقارن الأعداد العشرية وأرتّبها",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:24",
+              "source_order": 24,
+              "title": "أتصرّف في الأعداد العشرية",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:25",
+              "source_order": 25,
+              "title": "أجمع الأعداد العشرية وأطرحها",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:26",
+              "source_order": 26,
+              "title": "أتصرّف في وحدات قيس الزمن: الساعة - الدقيقة - الثانية",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:27",
+              "source_order": 27,
+              "title": "أجمع وأطرح الأعداد التي تقيس الزمن",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:28",
+              "source_order": 28,
+              "title": "أنجز عملية ضرب عدد عشري في آخر صحيح",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:29",
+              "source_order": 29,
+              "title": "أنجز عملية ضرب عدد عشري في آخر عشري",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:30",
+              "source_order": 30,
+              "title": "أنجز عمليات الجمع والطرح والضرب في مجموعة الأعداد العشرية",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:31",
+              "source_order": 31,
+              "title": "أقسم عددا عشريا على عدد صحيح طبيعي",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:32",
+              "source_order": 32,
+              "title": "أرسم كلا من المستطيل والمربع استنادا إلى القطرين ومحاور التناظر",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:33",
+              "source_order": 33,
+              "title": "أقسم عددا صحيحا طبيعيا على عدد آخر صحيح طبيعي يكون الخارج عددا عشريا",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:34",
+              "source_order": 34,
+              "title": "أنجز عملية قسمة قاسمها عدد عشري",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:35",
+              "source_order": 35,
+              "title": "أتعرّف المثلثات وأرسمها",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:36",
+              "source_order": 36,
+              "title": "أتعرّف ارتفاعات المثلث وأرسمها",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "5eme-primaire:MATH:37",
+              "source_order": 37,
+              "title": "أنجز عملية الضرب على الأعداد التي تقيس الزمن",
+              "source_theme": "الفترة 5"
+            }
+          ]
+        },
+        {
+          "subject_code": "EVEIL",
+          "name_ar": "الإيقاظ العلمي",
+          "name_fr": "Éveil scientifique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 4,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "5eme-primaire:EVEIL:1",
+              "source_order": 1,
+              "title": "الضوء",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:EVEIL:2",
+              "source_order": 2,
+              "title": "جسم الإنسان",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:EVEIL:3",
+              "source_order": 3,
+              "title": "الكهرباء",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:EVEIL:4",
+              "source_order": 4,
+              "title": "الوسط البيئي",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "TECHNO",
+          "name_ar": "التكنولوجيا",
+          "name_fr": "Technologie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ISLAM",
+          "name_ar": "التربية الإسلامية",
+          "name_fr": "Éducation islamique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "HIST",
+          "name_ar": "التاريخ",
+          "name_fr": "Histoire",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 4,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "5eme-primaire:HIST:1",
+              "source_order": 1,
+              "title": "التمهيد لدراسة التاريخ",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:HIST:2",
+              "source_order": 2,
+              "title": "البلاد التونسية من عصور ما قبل التاريخ إلى العهد الروماني",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:HIST:3",
+              "source_order": 3,
+              "title": "القيروان مركز إشعاع للحضارة العربية الإسلامية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:HIST:4",
+              "source_order": 4,
+              "title": "المهدية وتونس مركزا إشعاع للحضارة العربية الإسلامية",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "GEO",
+          "name_ar": "الجغرافيا",
+          "name_fr": "Géographie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 4,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "5eme-primaire:GEO:1",
+              "source_order": 1,
+              "title": "المواقع والاتجاهات الجغرافية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:GEO:2",
+              "source_order": 2,
+              "title": "المشاهد الريفية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:GEO:3",
+              "source_order": 3,
+              "title": "المشاهد الحضرية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:GEO:4",
+              "source_order": 4,
+              "title": "علاقة المجال الريفي بالمجال الحضري",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "CIVIQ",
+          "name_ar": "التربية المدنية",
+          "name_fr": "Éducation civique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 15,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "5eme-primaire:CIVIQ:1",
+              "source_order": 1,
+              "title": "توزيع الأدوار وتبادلها داخل العائلة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:2",
+              "source_order": 2,
+              "title": "دور الطفل في العائلة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:3",
+              "source_order": 3,
+              "title": "المدرسة فضاء للحياة المدرسية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:4",
+              "source_order": 4,
+              "title": "علاقة المدرسة بالعائلة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:5",
+              "source_order": 5,
+              "title": "الطفل في محيطه الاجتماعي والثقافي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:6",
+              "source_order": 6,
+              "title": "حقوق المتساكنين وواجباتهم",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:7",
+              "source_order": 7,
+              "title": "حقوق الطفل في العائلة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:8",
+              "source_order": 8,
+              "title": "حقوق الطفل وواجباته في المدرسة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:9",
+              "source_order": 9,
+              "title": "الوقاية من حوادث الطرقات",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:10",
+              "source_order": 10,
+              "title": "في احترام الملك الخاص والملك العمومي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:11",
+              "source_order": 11,
+              "title": "دفع الضرائب والأداءات",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:12",
+              "source_order": 12,
+              "title": "التقسيم الإداري والترابي للبلاد التونسية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:13",
+              "source_order": 13,
+              "title": "المجال الجغرافي للوطن",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:14",
+              "source_order": 14,
+              "title": "الدفاع عن الوطن",
+              "source_theme": null
+            },
+            {
+              "reference_id": "5eme-primaire:CIVIQ:15",
+              "source_order": 15,
+              "title": "رموز الوطن",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

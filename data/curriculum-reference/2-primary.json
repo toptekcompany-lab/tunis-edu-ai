@@ -1,0 +1,529 @@
+{
+  "schema_version": "reference-index-v2",
+  "level_code": "2P",
+  "grade_id": "2-primary",
+  "level_name_ar": "السنة الثانية ابتدائي",
+  "level_name_fr": "2ème année primaire",
+  "status": "secondary_index_needs_original_book_review",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "verified_for_2026_2027": false,
+  "documented_trimester": null,
+  "attribution": {
+    "author": "Israaelhouch / israa-elhouch",
+    "title": "Tunisian Official Curriculum (extracted index, 2026-10-09)",
+    "repository_url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+    "dataset_url": "https://huggingface.co/datasets/israa-elhouch/tunisian-official-curriculum",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Reorganized CSV metadata and original-title fields by platform grade/branch, adding reference IDs and review flags. No copied textbook lesson explanations or translations.",
+    "pinned_git_blob_sha1": {
+      "curriculum_chapters.csv": "e0a81297f2a3ec6e2434414a5726ce2d1c3c1806",
+      "curriculum_subjects.csv": "e26d0521965111536316e951cdb447af0705c491",
+      "curriculum.json": "c47e97d01e4e0951679c71c97260238a42bc9e06"
+    }
+  },
+  "sections": [
+    {
+      "class_key": "2eme-primaire",
+      "section_code": "TC",
+      "name_ar": "جذع مشترك",
+      "name_fr": "Tronc commun",
+      "upstream_section_sources": [
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 101215 — Arabia Kiaa 2B — https://www.cnp.com.tn/arabic/PDF/101215P00.pdf",
+        "CNP 102210 — Riadhiette 2B — https://www.cnp.com.tn/arabic/PDF/102210P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "2eme-primaire:ARAB:1",
+              "source_order": 1,
+              "title": "العيش معا والمواطنة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "2eme-primaire:ARAB:2",
+              "source_order": 2,
+              "title": "المحيط والاستهلاك / المبادرة وبناء المشاريع",
+              "source_theme": null
+            },
+            {
+              "reference_id": "2eme-primaire:ARAB:3",
+              "source_order": 3,
+              "title": "الصحة والرفاه",
+              "source_theme": null
+            },
+            {
+              "reference_id": "2eme-primaire:ARAB:4",
+              "source_order": 4,
+              "title": "وسائل الإعلام والاتصال",
+              "source_theme": null
+            },
+            {
+              "reference_id": "2eme-primaire:ARAB:5",
+              "source_order": 5,
+              "title": "المحيط والاستهلاك",
+              "source_theme": null
+            },
+            {
+              "reference_id": "2eme-primaire:ARAB:6",
+              "source_order": 6,
+              "title": "المبادرة وبناء المشاريع",
+              "source_theme": null
+            },
+            {
+              "reference_id": "2eme-primaire:ARAB:7",
+              "source_order": 7,
+              "title": "العيش معا والمواطنة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "2eme-primaire:ARAB:8",
+              "source_order": 8,
+              "title": "خزانة النصوص",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 58,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "2eme-primaire:MATH:1",
+              "source_order": 1,
+              "title": "المجموعات ومكوناتها والعلاقة بينها",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:2",
+              "source_order": 2,
+              "title": "المجموعات: متمم مجموعة في أخرى",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:3",
+              "source_order": 3,
+              "title": "التدرب على حل الوضعية المشكل: تمثيل الوضعية برسم",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:4",
+              "source_order": 4,
+              "title": "الأعداد من 0 إلى 99: الجمع بالاحتفاظ ومن دونه",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:5",
+              "source_order": 5,
+              "title": "التدرب على حل الوضعية المشكل: استخراج المعلومات من نص الوضعية",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:6",
+              "source_order": 6,
+              "title": "الأعداد من 0 إلى 99: الطرح دون زيادة ولا تفكيك",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:7",
+              "source_order": 7,
+              "title": "التدرب على حل الوضعية المشكل: تمييز المعطيات وثيقة الصلة بالوضعية",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:8",
+              "source_order": 8,
+              "title": "الخط المستقيم والخط المنحني: الرسم والتوظيف",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:9",
+              "source_order": 9,
+              "title": "القطع النقدية المتداولة 5، 10، 20، 50: التصرف فيها",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:10",
+              "source_order": 10,
+              "title": "التدرب على حل الوضعية المشكل: تحديد المطلوب",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:11",
+              "source_order": 11,
+              "title": "الأعداد من 0 إلى 99: مكمل عدد إلى آخر",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:12",
+              "source_order": 12,
+              "title": "التدرب على حل الوضعية المشكل: تمثيل الوضعية بمخطط",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:13",
+              "source_order": 13,
+              "title": "الأعداد من 0 إلى 99: الجمع والطرح دون زيادة ولا تفكيك",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:14",
+              "source_order": 14,
+              "title": "الخط المنكسر: التعرف والاستعمال",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:15",
+              "source_order": 15,
+              "title": "التدرب على حل الوضعية المشكل: طرح أسئلة توافق معطيات الوضعية",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:16",
+              "source_order": 16,
+              "title": "العدد 100: القراءة والكتابة والتمثيل",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:17",
+              "source_order": 17,
+              "title": "التدرب على حل الوضعية المشكل: إعادة صوغ الوضعية بأسلوب شخصي",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:18",
+              "source_order": 18,
+              "title": "العدد 100: التفكيك والتركيب",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:19",
+              "source_order": 19,
+              "title": "القطعة النقدية 100 مي: التصرف فيها",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:20",
+              "source_order": 20,
+              "title": "التدرب على حل الوضعية المشكل: صوغ وضعية تناسب عملية جمع أو طرح",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:21",
+              "source_order": 21,
+              "title": "الأعداد من 0 إلى 199: القراءة والكتابة والتمثيل",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:22",
+              "source_order": 22,
+              "title": "التدرب على حل الوضعية المشكل: إنتاج أسئلة توافق معطيات الوضعية",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:23",
+              "source_order": 23,
+              "title": "الأعداد من 0 إلى 199: تفكيك وتركيب",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:24",
+              "source_order": 24,
+              "title": "صوغ الإجابات اللفظية المناسبة",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:25",
+              "source_order": 25,
+              "title": "الأعداد من 0 إلى 199: المقارنة والترتيب",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:26",
+              "source_order": 26,
+              "title": "الخط المنكسر: الرسم والتوظيف",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:27",
+              "source_order": 27,
+              "title": "التدرب على حل الوضعية المشكل: تحديد العلاقة بين خاصيات المفاهيم",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:28",
+              "source_order": 28,
+              "title": "القطع النقدية المتداولة: التصرف في القطع النقدية 5، 10، 20، 50، 100",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:29",
+              "source_order": 29,
+              "title": "الأعداد من 0 إلى 199: الجمع بالاحتفاظ",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:30",
+              "source_order": 30,
+              "title": "التدرب على حل الوضعية المشكل: تحديد المطلوب",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:31",
+              "source_order": 31,
+              "title": "الأعداد من 0 إلى 199: الجمع بالاحتفاظ ومن دونه",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:32",
+              "source_order": 32,
+              "title": "التدرب على حل الوضعية المشكل: إنتاج وضعية يتطلب حلها توظيف الجمع أو الطرح",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:33",
+              "source_order": 33,
+              "title": "الأعداد من 0 إلى 199: الطرح دون زيادة ولا تفكيك",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:34",
+              "source_order": 34,
+              "title": "المضلعات: تعرف المضلعات",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:35",
+              "source_order": 35,
+              "title": "التدرب على حل الوضعية المشكل: إنتاج وضعية يتطلب حلها توظيف الجمع أو الطرح",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:36",
+              "source_order": 36,
+              "title": "الأعداد من 0 إلى 199: الجمع والطرح دون زيادة ولا تفكيك",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:37",
+              "source_order": 37,
+              "title": "الأعداد من 0 إلى 499: القراءة والكتابة والتمثيل",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:38",
+              "source_order": 38,
+              "title": "التدرب على حل الوضعية المشكل: إنتاج وضعية يتطلب حلها توظيف الجمع أو الطرح أو المكمل",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:39",
+              "source_order": 39,
+              "title": "الأعداد من 0 إلى 499: التفكيك والتركيب",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:40",
+              "source_order": 40,
+              "title": "القطع النقدية المتداولة: التصرف في القطعة النقدية 200",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:41",
+              "source_order": 41,
+              "title": "التدرب على حل الوضعية المشكل: إنتاج وضعية يتطلب حلها توظيف الجمع أو الطرح أو المكمل",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:42",
+              "source_order": 42,
+              "title": "الأعداد من 0 إلى 499: المقارنة والترتيب",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:43",
+              "source_order": 43,
+              "title": "الأعداد من 0 إلى 499: الجمع بالاحتفاظ ومن دونه",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:44",
+              "source_order": 44,
+              "title": "التدرب على حل الوضعية المشكل: تحرير حل مسألة",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:45",
+              "source_order": 45,
+              "title": "الأعداد من 0 إلى 499: الطرح دون زيادة ولا تفكيك",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:46",
+              "source_order": 46,
+              "title": "القطع النقدية المتداولة 5، 10، 20، 50، 100، 200: التصرف فيها",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:47",
+              "source_order": 47,
+              "title": "التدرب على حل الوضعية المشكل: تحرير حل مسألة",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:48",
+              "source_order": 48,
+              "title": "الأعداد من 0 إلى 499: الجمع والطرح دون زيادة",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:49",
+              "source_order": 49,
+              "title": "المضلعات: الرسم",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:50",
+              "source_order": 50,
+              "title": "التدرب على حل الوضعية المشكل: تحرير حل مسألة",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:51",
+              "source_order": 51,
+              "title": "الأعداد من 0 إلى 999: القراءة والكتابة والتمثيل",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:52",
+              "source_order": 52,
+              "title": "الأعداد من 0 إلى 999: التفكيك والتركيب والمقارنة والترتيب",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:53",
+              "source_order": 53,
+              "title": "التدرب على حل الوضعية المشكل: تحرير حل مسألة",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:54",
+              "source_order": 54,
+              "title": "الأعداد من 0 إلى 999: الجمع والطرح دون زيادة ولا تفكيك",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:55",
+              "source_order": 55,
+              "title": "التدرب على حل الوضعية المشكل: تحرير حل مسألة",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:56",
+              "source_order": 56,
+              "title": "القطعة النقدية نصف دينار: التصرف فيها",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:57",
+              "source_order": 57,
+              "title": "المضلعات: توظيفها",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "2eme-primaire:MATH:58",
+              "source_order": 58,
+              "title": "التدرب على حل الوضعية المشكل: تقييم التمشي المعتمد والنتائج",
+              "source_theme": "الفترة 6"
+            }
+          ]
+        },
+        {
+          "subject_code": "EVEIL",
+          "name_ar": "الإيقاظ العلمي",
+          "name_fr": "Éveil scientifique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "TECHNO",
+          "name_ar": "التكنولوجيا",
+          "name_fr": "Technologie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ISLAM",
+          "name_ar": "التربية الإسلامية",
+          "name_fr": "Éducation islamique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

@@ -100,3 +100,125 @@ test("eight draft inventories remain non-importable, sourced, inactive; all 7 br
   }
   assert.equal(topics, 26);
 });
+
+test("phase 2 reference inventory covers 13 grades and 30 branch-levels, but is never importable as a verified curriculum", () => {
+  const directory = "data/curriculum-reference";
+  const files = fs.readdirSync(directory).filter(f => f.endsWith(".json") && f !== "comparison.json");
+  assert.equal(files.length, 13);
+  const all = new Map();
+  let sections = 0, subjectCount = 0, withChapters = 0, withoutChapters = 0;
+  const expected = new Set(DEFAULT_MANAGED_LEVELS.map(l => l.id));
+  for (const file of files) {
+    const doc = JSON.parse(fs.readFileSync(directory + "/" + file));
+    assert.ok(expected.delete(doc.grade_id));
+    assert.equal(doc.publication_ready, false);
+    assert.equal(doc.verified_for_2026_2027, false);
+    assert.equal(doc.official_full_coverage_verified, false);
+    assert.equal(doc.documented_trimester, null);
+    assert.equal(validateCurriculumJsonPayload(doc).valid, false);
+    assert.equal(doc.attribution.license, "CC BY 4.0");
+    assert.ok(doc.attribution.repository_url.includes("Israaelhouch"));
+    if (doc.grade_id === "3-secondary" || doc.grade_id === "baccalaureate") assert.equal(doc.sections.length, 7);
+    for (const section of doc.sections) {
+      sections++;
+      assert.ok(section.upstream_section_sources.length > 0);
+      const codes = new Set();
+      for (const subject of section.subjects) {
+        subjectCount++;
+        assert.ok(!codes.has(subject.subject_code)); codes.add(subject.subject_code);
+        assert.equal(typeof subject.optional, "boolean");
+        assert.ok(subject.language);
+        assert.equal(subject.chapter_count, subject.chapters.length);
+        if (subject.chapters.length) withChapters++; else {
+          withoutChapters++;
+          assert.equal(subject.status, "no_titles_in_source_not_evidence_of_absence");
+        }
+        for (const [i, chapter] of subject.chapters.entries()) {
+          assert.ok(chapter.title.trim());
+          assert.equal(chapter.source_order, i+1);
+          assert.equal(chapter.reference_id, [section.class_key, subject.subject_code, chapter.source_order].join(":"));
+          assert.ok(!all.has(chapter.reference_id));
+          all.set(chapter.reference_id, chapter);
+        }
+      }
+    }
+  }
+  assert.equal(expected.size, 0);
+  assert.deepEqual([sections, subjectCount, withChapters, withoutChapters, all.size], [30,442,289,153,2892]);
+});
+
+test("phase 2 self-contained original lesson drafts retain reference titles, unset official terms, and remain isolated", () => {
+  const docs = fs.readdirSync("data/curriculum-reference").filter(f => f.endsWith(".json") && f !== "comparison.json").map(f => JSON.parse(fs.readFileSync("data/curriculum-reference/"+f)));
+  const refs = new Map(docs.flatMap(doc=>doc.sections.flatMap(section=>section.subjects.flatMap(subject=>subject.chapters.map(ch=>[ch.reference_id,{doc,section,subject,ch}])))));
+  const draft = JSON.parse(fs.readFileSync("data/curriculum-drafts/lesson-drafts-v2.json"));
+  assert.equal(draft.publication_ready, false);
+  assert.equal(validateCurriculumJsonPayload(draft).valid, false);
+  const gradeIds = new Set(), draftIds = new Set(), referenceIds = new Set();
+  const branches = new Map(), suggestions = [];
+  for (const l of draft.lessons) {
+    const ref = refs.get(l.reference_id);
+    assert.ok(ref);
+    assert.equal(ref.doc.grade_id, l.grade_id);
+    assert.equal(ref.section.class_key, l.class_key);
+    assert.equal(ref.subject.subject_code, l.subject_code);
+    assert.equal(ref.subject.language, l.teaching_language);
+    assert.equal(ref.ch.title, l.title);
+    assert.equal(ref.ch.source_order, l.source_order);
+    assert.ok(!draftIds.has(l.draft_id)); draftIds.add(l.draft_id);
+    assert.ok(!referenceIds.has(l.reference_id)); referenceIds.add(l.reference_id);
+    assert.equal(l.publication_ready, false);
+    assert.equal(l.content_verified, false);
+    assert.equal(l.verified_for_2026_2027, false);
+    assert.equal(l.documented_trimester, null);
+    assert.ok(l.core_concepts.length > 0 && l.key_rule.trim() && l.worked_example.trim() && l.practice.question.trim() && l.practice.answer.trim());
+    assert.ok(l.source_ids.every(id => draft.sources[id]?.url.startsWith("https://")));
+    if (l.suggested_trimester !== null) {
+      assert.ok([1,2,3].includes(l.suggested_trimester));
+      assert.ok(draft.sources[l.suggested_trimester_source_id]?.role.includes("supplementary"));
+      assert.ok(l.source_ids.includes(l.suggested_trimester_source_id));
+      suggestions.push(l.draft_id);
+    } else assert.equal(l.suggested_trimester_source_id, null);
+    gradeIds.add(l.grade_id);
+    if (!branches.has(l.grade_id)) branches.set(l.grade_id, new Set());
+    branches.get(l.grade_id).add(l.section_code);
+    assert.equal(GRADES.some(g => g.id === l.grade_id), false);
+  }
+  assert.deepEqual([...gradeIds].sort(), [...missing].sort());
+  assert.deepEqual([draftIds.size, suggestions.length], [41,12]);
+  for (const grade of ["3-secondary","baccalaureate"]) assert.equal(branches.get(grade).size, 7);
+});
+
+test("phase 2 comparison does not equate unmatched titles with missing lessons, and keeps fourth-primary live-only", () => {
+  const audit = JSON.parse(fs.readFileSync("data/curriculum-reference/comparison.json"));
+  assert.equal(audit.levels.length, 13);
+  assert.equal(audit.live_read_only_observation.fourth_primary.active_version, "V3-26");
+  assert.equal(audit.levels.find(l=>l.level_code==="4P").sections[0].comparison_status,"live_payload_not_compared");
+  let exactMatches=0;
+  for (const l of audit.levels) for (const sec of l.sections) {
+    const compared=sec.comparison_status==="static_json_compared";
+    for (const sub of sec.subjects) {
+      assert.ok(sub.exact_title_matches.every(m=>m.platform_lesson_ids.length));
+      assert.equal(sub.reference_titles_not_exactly_matched,compared?sub.reference_title_count-sub.exact_title_matches.length:null);
+      if (!compared) assert.equal(sub.platform_lesson_count,null);
+      exactMatches+=sub.exact_title_matches.length;
+    }
+  }
+  assert.equal(exactMatches,50);
+});
+
+test("phase 2 classification mapping preserves the 12 original second-secondary IDs, terms and order", () => {
+  const d=JSON.parse(fs.readFileSync("data/curriculum-drafts/sec2-classification-review.json"));
+  const raw=JSON.parse(fs.readFileSync("data/منهاج_السنة_الثانية_ثانوي_تونس_منظم_للمنصة.json"));
+  assert.equal(d.publication_ready,false);
+  assert.equal(validateCurriculumJsonPayload(d).valid,false);
+  assert.equal(d.mapping.length,12);
+  assert.equal(new Set(d.mapping.map(l=>l.lesson_id)).size,12);
+  assert.equal(new Set(d.mapping.map(l=>l.proposed_subject_id)).size,4);
+  for (const m of d.mapping) {
+    const current=raw.subjects.find(s=>s.subject_id===m.current_subject_id).trimesters[m.existing_trimester].find(l=>l.lesson_id===m.lesson_id);
+    assert.equal(current.title,m.title);
+    assert.equal(current.domain,m.current_domain);
+    assert.equal(current.order,m.existing_order);
+    assert.equal(m.status,"proposal_only_keep_runtime_id_and_url");
+  }
+});

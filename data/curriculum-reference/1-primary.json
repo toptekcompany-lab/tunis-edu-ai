@@ -1,0 +1,435 @@
+{
+  "schema_version": "reference-index-v2",
+  "level_code": "1P",
+  "grade_id": "1-primary",
+  "level_name_ar": "السنة الأولى ابتدائي",
+  "level_name_fr": "1ère année primaire",
+  "status": "secondary_index_needs_original_book_review",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "verified_for_2026_2027": false,
+  "documented_trimester": null,
+  "attribution": {
+    "author": "Israaelhouch / israa-elhouch",
+    "title": "Tunisian Official Curriculum (extracted index, 2026-10-09)",
+    "repository_url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+    "dataset_url": "https://huggingface.co/datasets/israa-elhouch/tunisian-official-curriculum",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Reorganized CSV metadata and original-title fields by platform grade/branch, adding reference IDs and review flags. No copied textbook lesson explanations or translations.",
+    "pinned_git_blob_sha1": {
+      "curriculum_chapters.csv": "e0a81297f2a3ec6e2434414a5726ce2d1c3c1806",
+      "curriculum_subjects.csv": "e26d0521965111536316e951cdb447af0705c491",
+      "curriculum.json": "c47e97d01e4e0951679c71c97260238a42bc9e06"
+    }
+  },
+  "sections": [
+    {
+      "class_key": "1ere-primaire",
+      "section_code": "TC",
+      "name_ar": "جذع مشترك",
+      "name_fr": "Tronc commun",
+      "upstream_section_sources": [
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 101110 — Arabia Kiaa 1B — https://www.cnp.com.tn/arabic/PDF/101110P00.pdf",
+        "CNP 102105 — Riadhiette 1B — https://www.cnp.com.tn/arabic/PDF/102105P01.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-primaire:ARAB:1",
+              "source_order": 1,
+              "title": "أنيسي في مدرستي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-primaire:ARAB:2",
+              "source_order": 2,
+              "title": "أنيسي في أهلي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-primaire:ARAB:3",
+              "source_order": 3,
+              "title": "أنيسي في صحتي وسلامتي",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-primaire:ARAB:4",
+              "source_order": 4,
+              "title": "أنيسي في فصل الشتاء",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-primaire:ARAB:5",
+              "source_order": 5,
+              "title": "أنيسي في عالم المهن",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-primaire:ARAB:6",
+              "source_order": 6,
+              "title": "أنيسي في فصل الربيع",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-primaire:ARAB:7",
+              "source_order": 7,
+              "title": "أنيسي في عالم الحيوانات",
+              "source_theme": null
+            },
+            {
+              "reference_id": "1ere-primaire:ARAB:8",
+              "source_order": 8,
+              "title": "أنيسي في عالم القصص",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 44,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "1ere-primaire:MATH:1",
+              "source_order": 1,
+              "title": "تعيين موقع شيء في الفضاء: أمام / وراء",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:2",
+              "source_order": 2,
+              "title": "فوق / تحت",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:3",
+              "source_order": 3,
+              "title": "اليمين واليسار",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:4",
+              "source_order": 4,
+              "title": "على يمين / على يسار / بجانب / على يميني / على يساري",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:5",
+              "source_order": 5,
+              "title": "داخل / خارج",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:6",
+              "source_order": 6,
+              "title": "الخط المستقيم والخط المنحني / الخط المغلق والخط المفتوح",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:7",
+              "source_order": 7,
+              "title": "المجموعة: تكوين مجموعة بصفة تلقائية",
+              "source_theme": "الفترة 1"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:8",
+              "source_order": 8,
+              "title": "العنصر ومخطط المجموعة",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:9",
+              "source_order": 9,
+              "title": "الانتماء وعدم الانتماء",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:10",
+              "source_order": 10,
+              "title": "رمز المجموعة",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:11",
+              "source_order": 11,
+              "title": "التجزئة",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:12",
+              "source_order": 12,
+              "title": "المجموعة الفارغة",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:13",
+              "source_order": 13,
+              "title": "مقارنة عناصر مجموعتين عنصرا بعنصر (أكثر، أقل، قدر)",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:14",
+              "source_order": 14,
+              "title": "التقابل بين مجموعتين",
+              "source_theme": "الفترة 2"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:15",
+              "source_order": 15,
+              "title": "الأعداد من 0 إلى 9: الأعداد 2، 4، 5",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:16",
+              "source_order": 16,
+              "title": "العددان 1، 3",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:17",
+              "source_order": 17,
+              "title": "القطع النقدية: 1 مي، 2 مي، 5 مي",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:18",
+              "source_order": 18,
+              "title": "العددان 6، 8",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:19",
+              "source_order": 19,
+              "title": "العددان 7، 9",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:20",
+              "source_order": 20,
+              "title": "الصفر \"0\"",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:21",
+              "source_order": 21,
+              "title": "العدد الرتبي",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:22",
+              "source_order": 22,
+              "title": "علامات المقارنة بين الأعداد من 0 إلى 9 (>، <، =)",
+              "source_theme": "الفترة 3"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:23",
+              "source_order": 23,
+              "title": "التجميع المنتظم (1): المبادلات",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:24",
+              "source_order": 24,
+              "title": "التجميع المنتظم (2)",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:25",
+              "source_order": 25,
+              "title": "التجميع العشري",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:26",
+              "source_order": 26,
+              "title": "اتحاد مجموعتين منفصلتين فأكثر",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:27",
+              "source_order": 27,
+              "title": "مجموع عددين: المجموع أصغر من 10 أو أكثر",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:28",
+              "source_order": 28,
+              "title": "الأعداد من 10 إلى 99: العدد 10",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:29",
+              "source_order": 29,
+              "title": "الأعداد من 10 إلى 19: قراءة وكتابة وتمثيلا",
+              "source_theme": "الفترة 4"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:30",
+              "source_order": 30,
+              "title": "جدول بيتاغور للجمع: بناء جداول جزئية للجمع (1)",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:31",
+              "source_order": 31,
+              "title": "بناء جداول جزئية للجمع (2)",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:32",
+              "source_order": 32,
+              "title": "جدول بيتاغور للجمع",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:33",
+              "source_order": 33,
+              "title": "خاصيات الجمع: الخاصية التبديلية",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:34",
+              "source_order": 34,
+              "title": "الخاصية التجميعية",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:35",
+              "source_order": 35,
+              "title": "الأعداد من 0 إلى 19: قراءة وكتابة وتمثيلا",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:36",
+              "source_order": 36,
+              "title": "الأعداد من 0 إلى 19: مقارنة وترتيبا",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:37",
+              "source_order": 37,
+              "title": "الأعداد من 0 إلى 19: تفكيكا وتركيبا",
+              "source_theme": "الفترة 5"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:38",
+              "source_order": 38,
+              "title": "العقود: قراءة وكتابة",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:39",
+              "source_order": 39,
+              "title": "العقود: تفكيكا وتركيبا",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:40",
+              "source_order": 40,
+              "title": "القطع النقدية المتداولة: 10 مي، 20 مي، 50 مي",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:41",
+              "source_order": 41,
+              "title": "العقود: مقارنة وترتيبا",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:42",
+              "source_order": 42,
+              "title": "الأعداد من 10 إلى 99: قراءة وكتابة وتمثيلا",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:43",
+              "source_order": 43,
+              "title": "آلية الجمع دون احتفاظ: الوضع العمودي",
+              "source_theme": "الفترة 6"
+            },
+            {
+              "reference_id": "1ere-primaire:MATH:44",
+              "source_order": 44,
+              "title": "الأعداد من 10 إلى 99: مقارنة وترتيبا / تفكيكا وتركيبا",
+              "source_theme": "الفترة 6"
+            }
+          ]
+        },
+        {
+          "subject_code": "EVEIL",
+          "name_ar": "الإيقاظ العلمي",
+          "name_fr": "Éveil scientifique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "TECHNO",
+          "name_ar": "التكنولوجيا",
+          "name_fr": "Technologie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ISLAM",
+          "name_ar": "التربية الإسلامية",
+          "name_fr": "Éducation islamique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5267 @@
+{
+  "schema_version": "reference-index-v2",
+  "level_code": "BAC",
+  "grade_id": "baccalaureate",
+  "level_name_ar": "البكالوريا (السنة الرابعة ثانوي)",
+  "level_name_fr": "Baccalauréat (4ème année secondaire)",
+  "status": "secondary_index_needs_original_book_review",
+  "publication_ready": false,
+  "official_full_coverage_verified": false,
+  "verified_for_2026_2027": false,
+  "documented_trimester": null,
+  "attribution": {
+    "author": "Israaelhouch / israa-elhouch",
+    "title": "Tunisian Official Curriculum (extracted index, 2026-10-09)",
+    "repository_url": "https://github.com/Israaelhouch/tunisian-official-curriculum",
+    "dataset_url": "https://huggingface.co/datasets/israa-elhouch/tunisian-official-curriculum",
+    "license": "CC BY 4.0",
+    "license_url": "https://creativecommons.org/licenses/by/4.0/",
+    "adaptation": "Reorganized CSV metadata and original-title fields by platform grade/branch, adding reference IDs and review flags. No copied textbook lesson explanations or translations.",
+    "pinned_git_blob_sha1": {
+      "curriculum_chapters.csv": "e0a81297f2a3ec6e2434414a5726ce2d1c3c1806",
+      "curriculum_subjects.csv": "e26d0521965111536316e951cdb447af0705c491",
+      "curriculum.json": "c47e97d01e4e0951679c71c97260238a42bc9e06"
+    }
+  },
+  "sections": [
+    {
+      "class_key": "bac-economie-gestion",
+      "section_code": "ECO",
+      "name_ar": "اقتصاد وتصرف",
+      "name_fr": "Économie et gestion",
+      "upstream_section_sources": [
+        "Arrêté du ministre de l'éducation du 24 avril 2008 relatif au régime de l'examen du baccalauréat (texte de base; exam durations taken from the official 2020 bac timetable)",
+        "Arrêté du 5 février 2018 (ajout du portugais aux options du baccalauréat)",
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 201403 — نصوص _شعب علمية — https://www.cnp.com.tn/arabic/PDF/201403P00.pdf",
+        "CNP 206422 — المجال العالمي - كتاب الجغرافيا — https://www.cnp.com.tn/arabic/PDF/206422P01.pdf",
+        "CNP 207422 — كتاب التاريخ - شعبة الآداب والاقتصاد والتصرف — https://www.cnp.com.tn/arabic/PDF/207422P00.pdf",
+        "CNP 210402 — فلسفة_الشعب العلمية — https://www.cnp.com.tn/arabic/PDF/210402P00.pdf",
+        "CNP 221402 — فرنسية_شعب علمية — https://www.cnp.com.tn/arabic/PDF/221402P00.pdf",
+        "CNP 222463 — الرياضيات - شعبة الإقتصاد والتصرف — https://www.cnp.com.tn/arabic/PDF/222463P00.pdf",
+        "CNP 229464 — التصرف_شعبة الاقتصاد والتصرف — https://www.cnp.com.tn/arabic/PDF/229464P00.pdf",
+        "CNP 241403 — انقليزية — https://www.cnp.com.tn/arabic/PDF/241403P00.pdf",
+        "CNP 261401 — الألمانية — https://www.cnp.com.tn/arabic/PDF/261401P01.pdf",
+        "CNP 271401 — كتاب اللغة الصينية — https://www.cnp.com.tn/arabic/PDF/271401P00.pdf",
+        "CNP 281403 — الإيطالية — https://www.cnp.com.tn/arabic/PDF/281403P00.pdf",
+        "CNP 291401 — الإسبانية — https://www.cnp.com.tn/arabic/PDF/291401P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 2,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:ARAB:1",
+              "source_order": 1,
+              "title": "جوانب من الحضارة العربية الإسلامية قديما",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ARAB:2",
+              "source_order": 2,
+              "title": "بعض شواغل الإنسان العربي المعاصر",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:FRAN:1",
+              "source_order": 1,
+              "title": "Souvenirs et nostalgie",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:FRAN:2",
+              "source_order": 2,
+              "title": "Histoires d'amour",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:FRAN:3",
+              "source_order": 3,
+              "title": "Liberté, j'écris ton nom...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:FRAN:4",
+              "source_order": 4,
+              "title": "Module de lecture : Le silence de la mer",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:FRAN:5",
+              "source_order": 5,
+              "title": "Guerre et Paix",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:FRAN:6",
+              "source_order": 6,
+              "title": "L'Homme et la Science",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:FRAN:7",
+              "source_order": 7,
+              "title": "Module de lecture : La Cantatrice chauve",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:ANGL:1",
+              "source_order": 1,
+              "title": "First Impressions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ANGL:2",
+              "source_order": 2,
+              "title": "Art Shows and Holidaying",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ANGL:3",
+              "source_order": 3,
+              "title": "Education Matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ANGL:4",
+              "source_order": 4,
+              "title": "Creative Inventive Minds",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ANGL:5",
+              "source_order": 5,
+              "title": "Life Issues",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ECO",
+          "name_ar": "الاقتصاد",
+          "name_fr": "Économie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "GEST",
+          "name_ar": "التصرف",
+          "name_fr": "Gestion",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:GEST:1",
+              "source_order": 1,
+              "title": "Module évaluation-consolidation",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:GEST:2",
+              "source_order": 2,
+              "title": "Gestion de l'approvisionnement",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:GEST:3",
+              "source_order": 3,
+              "title": "Gestion de la production",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:GEST:4",
+              "source_order": 4,
+              "title": "Gestion commerciale",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:GEST:5",
+              "source_order": 5,
+              "title": "Gestion des ressources humaines",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:GEST:6",
+              "source_order": 6,
+              "title": "Gestion financière",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:MATH:1",
+              "source_order": 1,
+              "title": "Limites et continuité",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:MATH:2",
+              "source_order": 2,
+              "title": "Dérivation - Primitives",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:MATH:3",
+              "source_order": 3,
+              "title": "Etude de fonctions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:MATH:4",
+              "source_order": 4,
+              "title": "Fonction logarithme népérien - Fonctions exponentielles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:MATH:5",
+              "source_order": 5,
+              "title": "Intégrale d'une fonction continue",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:MATH:6",
+              "source_order": 6,
+              "title": "Suites réelles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:MATH:7",
+              "source_order": 7,
+              "title": "Matrices et systèmes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:MATH:8",
+              "source_order": 8,
+              "title": "Statistiques",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:MATH:9",
+              "source_order": 9,
+              "title": "Probabilités",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:MATH:10",
+              "source_order": 10,
+              "title": "Les graphes",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "HISTGEO",
+          "name_ar": "التاريخ والجغرافيا",
+          "name_fr": "Histoire-Géographie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 26,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:1",
+              "source_order": 1,
+              "title": "الأقطاب السياحية",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:2",
+              "source_order": 2,
+              "title": "الأقطاب التجارية",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:3",
+              "source_order": 3,
+              "title": "الأقطاب المالية",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:4",
+              "source_order": 4,
+              "title": "أقطاب الإعلام",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:5",
+              "source_order": 5,
+              "title": "التفاوت في التقدم",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:6",
+              "source_order": 6,
+              "title": "تركيبة المجال العالمي",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:7",
+              "source_order": 7,
+              "title": "الولايات المتحدة الأمريكية",
+              "source_theme": "الشمال"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:8",
+              "source_order": 8,
+              "title": "الاتحاد الأوروبي: تكتل اقتصادي",
+              "source_theme": "الشمال"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:9",
+              "source_order": 9,
+              "title": "البرازيل: بلد صناعي جديد",
+              "source_theme": "الجنوب"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:10",
+              "source_order": 10,
+              "title": "البلدان الأقل تقدما بالساحل الإفريقي",
+              "source_theme": "الجنوب"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:11",
+              "source_order": 11,
+              "title": "الحرب العالمية الأولى",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:12",
+              "source_order": 12,
+              "title": "الثورة البلشفية ونشأة الاتحاد السوفياتي إلى 1939",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:13",
+              "source_order": 13,
+              "title": "أزمة الثلاثينات الاقتصادية",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:14",
+              "source_order": 14,
+              "title": "الأنظمة الكليانية في أوروبا",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:15",
+              "source_order": 15,
+              "title": "الحرب العالمية الثانية",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:16",
+              "source_order": 16,
+              "title": "تونس في العشرينات",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:17",
+              "source_order": 17,
+              "title": "تونس في الثلاثينات",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:18",
+              "source_order": 18,
+              "title": "تونس أثناء الحرب العالمية الثانية",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:19",
+              "source_order": 19,
+              "title": "العلاقات الدولية: من الحرب الباردة إلى انهيار الاتحاد السوفياتي",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:20",
+              "source_order": 20,
+              "title": "التحولات الاقتصادية والاجتماعية والثقافية",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:21",
+              "source_order": 21,
+              "title": "استقلال المستعمرات وبروز العالم الثالث",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:22",
+              "source_order": 22,
+              "title": "استقلال ليبيا والمغرب الأقصى والجزائر",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:23",
+              "source_order": 23,
+              "title": "القضية الفلسطينية",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:24",
+              "source_order": 24,
+              "title": "تونس من 1945 إلى 1956: المسيرة نحو الاستقلال",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:25",
+              "source_order": 25,
+              "title": "بناء الدولة الوطنية وتحديث المجتمع",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-economie-gestion:HISTGEO:26",
+              "source_order": 26,
+              "title": "تطور النظام السياسي في تونس والتجارب التنموية (1956-1987)",
+              "source_theme": "العالم المعاصر بعد 1945"
+            }
+          ]
+        },
+        {
+          "subject_code": "INFO",
+          "name_ar": "الإعلامية",
+          "name_fr": "Informatique",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "PHILO",
+          "name_ar": "الفلسفة",
+          "name_fr": "Philosophie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:PHILO:1",
+              "source_order": 1,
+              "title": "الإنية والغيرية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-economie-gestion:PHILO:2",
+              "source_order": 2,
+              "title": "الخصوصية والكونية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-economie-gestion:PHILO:3",
+              "source_order": 3,
+              "title": "العلم بين الحقيقة والنمذجة",
+              "source_theme": "الحقيقة"
+            },
+            {
+              "reference_id": "bac-economie-gestion:PHILO:4",
+              "source_order": 4,
+              "title": "الدولة: السيادة والمواطنة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            },
+            {
+              "reference_id": "bac-economie-gestion:PHILO:5",
+              "source_order": 5,
+              "title": "الأخلاق: الخير والسعادة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            }
+          ]
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ALLEM",
+          "name_ar": "الألمانية",
+          "name_fr": "Allemand",
+          "language": "de",
+          "optional": true,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:ALLEM:1",
+              "source_order": 1,
+              "title": "Feste und fröhliche Ereignisse",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ALLEM:2",
+              "source_order": 2,
+              "title": "Städte und Verkehrsmittel",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ALLEM:3",
+              "source_order": 3,
+              "title": "Aussehen und Charakter",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ALLEM:4",
+              "source_order": 4,
+              "title": "Schule und Beruf",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ALLEM:5",
+              "source_order": 5,
+              "title": "Massenmedien",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ESPA",
+          "name_ar": "الإسبانية",
+          "name_fr": "Espagnol",
+          "language": "es",
+          "optional": true,
+          "chapter_count": 12,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:ESPA:1",
+              "source_order": 1,
+              "title": "¿Qué hora es?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:2",
+              "source_order": 2,
+              "title": "¿Qué haces cada día?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:3",
+              "source_order": 3,
+              "title": "¡Por fin el sábado!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:4",
+              "source_order": 4,
+              "title": "¿Qué plan tienes?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:5",
+              "source_order": 5,
+              "title": "¿Cómo quedamos?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:6",
+              "source_order": 6,
+              "title": "¿Vienes conmigo?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:7",
+              "source_order": 7,
+              "title": "¿Qué has hecho este fin de semana?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:8",
+              "source_order": 8,
+              "title": "¿Dónde fuiste la semana pasada?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:9",
+              "source_order": 9,
+              "title": "¡Qué gente tan interesante!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:10",
+              "source_order": 10,
+              "title": "Cuando yo era niña...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:11",
+              "source_order": 11,
+              "title": "¡Cómo cambian las cosas!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ESPA:12",
+              "source_order": 12,
+              "title": "¿Qué te pasa?",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ITAL",
+          "name_ar": "الإيطالية",
+          "name_fr": "Italien",
+          "language": "it",
+          "optional": true,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:ITAL:1",
+              "source_order": 1,
+              "title": "Città o campagna",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ITAL:2",
+              "source_order": 2,
+              "title": "Moda e Made in Italy",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ITAL:3",
+              "source_order": 3,
+              "title": "Sport e benessere",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ITAL:4",
+              "source_order": 4,
+              "title": "Cibo e alimentazione",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ITAL:5",
+              "source_order": 5,
+              "title": "Mass-media e telecomunicazioni",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:ITAL:6",
+              "source_order": 6,
+              "title": "Le feste italiane",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "RUSSE",
+          "name_ar": "الروسية",
+          "name_fr": "Russe",
+          "language": "ru",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "CHIN",
+          "name_ar": "الصينية",
+          "name_fr": "Chinois",
+          "language": "zh",
+          "optional": true,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-economie-gestion:CHIN:1",
+              "source_order": 1,
+              "title": "你买了什么东西",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:CHIN:2",
+              "source_order": 2,
+              "title": "你们去长城了没有",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:CHIN:3",
+              "source_order": 3,
+              "title": "他不去旅行了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:CHIN:4",
+              "source_order": 4,
+              "title": "我上网上两个小时",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:CHIN:5",
+              "source_order": 5,
+              "title": "你吃过烤鸭吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:CHIN:6",
+              "source_order": 6,
+              "title": "我正在打电话",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:CHIN:7",
+              "source_order": 7,
+              "title": "学校里边有医院吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:CHIN:8",
+              "source_order": 8,
+              "title": "你们先进来吧",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:CHIN:9",
+              "source_order": 9,
+              "title": "你说对了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-economie-gestion:CHIN:10",
+              "source_order": 10,
+              "title": "再见",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PORT",
+          "name_ar": "البرتغالية",
+          "name_fr": "Portugais",
+          "language": "pt",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    },
+    {
+      "class_key": "bac-informatique",
+      "section_code": "INFO",
+      "name_ar": "علوم الإعلامية",
+      "name_fr": "Sciences de l'informatique",
+      "upstream_section_sources": [
+        "Arrêté du ministre de l'éducation du 17 janvier 2022 modifiant et complétant l'arrêté du 24 avril 2008 relatif au régime de l'examen du baccalauréat (JORT n° 9, 2022) — https://9anoun.tn/kb/jorts/jort-2022-009-ceff8/arrete-du-ministre-de-leducation-du-17-janvier-2022-modifiant-et-completant-l-arrete-du-24-avril-2008-relatif-au-regime-de-l-examen-du-baccalaureat-72-ee3e3557bfdadd3d3df78b0bbd2ac9f5",
+        "Arrêté du 5 février 2018 (ajout du portugais aux options du baccalauréat)",
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 201403 — نصوص _شعب علمية — https://www.cnp.com.tn/arabic/PDF/201403P00.pdf",
+        "CNP 210402 — فلسفة_الشعب العلمية — https://www.cnp.com.tn/arabic/PDF/210402P00.pdf",
+        "CNP 221402 — فرنسية_شعب علمية — https://www.cnp.com.tn/arabic/PDF/221402P00.pdf",
+        "CNP 222472 — الرياضيات -شعبة علوم الإعلامية — https://www.cnp.com.tn/arabic/PDF/222472P00.pdf",
+        "CNP 223471 — فيزياء_شعبة علوم الإعلامية — https://www.cnp.com.tn/arabic/PDF/223471P00.pdf",
+        "CNP 224471 — كيمياء_شعبة علوم الإعلامية — https://www.cnp.com.tn/arabic/PDF/224471P00.pdf",
+        "CNP 241403 — انقليزية — https://www.cnp.com.tn/arabic/PDF/241403P00.pdf",
+        "CNP 261401 — الألمانية — https://www.cnp.com.tn/arabic/PDF/261401P01.pdf",
+        "CNP 271401 — كتاب اللغة الصينية — https://www.cnp.com.tn/arabic/PDF/271401P00.pdf",
+        "CNP 281403 — الإيطالية — https://www.cnp.com.tn/arabic/PDF/281403P00.pdf",
+        "CNP 291401 — الإسبانية — https://www.cnp.com.tn/arabic/PDF/291401P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 2,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-informatique:ARAB:1",
+              "source_order": 1,
+              "title": "جوانب من الحضارة العربية الإسلامية قديما",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ARAB:2",
+              "source_order": 2,
+              "title": "بعض شواغل الإنسان العربي المعاصر",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-informatique:FRAN:1",
+              "source_order": 1,
+              "title": "Souvenirs et nostalgie",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:FRAN:2",
+              "source_order": 2,
+              "title": "Histoires d'amour",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:FRAN:3",
+              "source_order": 3,
+              "title": "Liberté, j'écris ton nom...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:FRAN:4",
+              "source_order": 4,
+              "title": "Module de lecture : Le silence de la mer",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:FRAN:5",
+              "source_order": 5,
+              "title": "Guerre et Paix",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:FRAN:6",
+              "source_order": 6,
+              "title": "L'Homme et la Science",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:FRAN:7",
+              "source_order": 7,
+              "title": "Module de lecture : La Cantatrice chauve",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-informatique:ANGL:1",
+              "source_order": 1,
+              "title": "First Impressions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ANGL:2",
+              "source_order": 2,
+              "title": "Art Shows and Holidaying",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ANGL:3",
+              "source_order": 3,
+              "title": "Education Matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ANGL:4",
+              "source_order": 4,
+              "title": "Creative Inventive Minds",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ANGL:5",
+              "source_order": 5,
+              "title": "Life Issues",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ALGO",
+          "name_ar": "الخوارزميات والبرمجة",
+          "name_fr": "Algorithmique et programmation",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "STI",
+          "name_ar": "أنظمة وتكنولوجيات المعلوماتية",
+          "name_fr": "Systèmes et technologies de l'informatique",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 13,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-informatique:MATH:1",
+              "source_order": 1,
+              "title": "Suites réelles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:2",
+              "source_order": 2,
+              "title": "Limites de fonctions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:3",
+              "source_order": 3,
+              "title": "Continuité",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:4",
+              "source_order": 4,
+              "title": "Dérivation – Primitives",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:5",
+              "source_order": 5,
+              "title": "Etude de fonctions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:6",
+              "source_order": 6,
+              "title": "Logarithme népérien",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:7",
+              "source_order": 7,
+              "title": "Fonctions exponentielles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:8",
+              "source_order": 8,
+              "title": "Calcul intégral",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:9",
+              "source_order": 9,
+              "title": "Arithmétique",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:10",
+              "source_order": 10,
+              "title": "Nombres complexes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:11",
+              "source_order": 11,
+              "title": "Systèmes d'équations linéaires",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:12",
+              "source_order": 12,
+              "title": "Séries statistiques à deux caractères",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:MATH:13",
+              "source_order": 13,
+              "title": "Probabilités",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PHYS",
+          "name_ar": "العلوم الفيزيائية",
+          "name_fr": "Sciences physiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 19,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-informatique:PHYS:1",
+              "source_order": 1,
+              "title": "Le condensateur ; le dipôle RC",
+              "source_theme": "Physique > Évolution de systèmes électriques"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:2",
+              "source_order": 2,
+              "title": "La bobine ; le dipôle RL",
+              "source_theme": "Physique > Évolution de systèmes électriques"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:3",
+              "source_order": 3,
+              "title": "Oscillations électriques libres",
+              "source_theme": "Physique > Évolution de systèmes électriques"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:4",
+              "source_order": 4,
+              "title": "Oscillations électriques entretenues",
+              "source_theme": "Physique > Évolution de systèmes électriques"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:5",
+              "source_order": 5,
+              "title": "Oscillations électriques forcées en régime sinusoïdal",
+              "source_theme": "Physique > Évolution de systèmes électriques"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:6",
+              "source_order": 6,
+              "title": "Généralités sur les filtres",
+              "source_theme": "Physique > Évolution de systèmes électriques"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:7",
+              "source_order": 7,
+              "title": "Exemples de filtres",
+              "source_theme": "Physique > Évolution de systèmes électriques"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:8",
+              "source_order": 8,
+              "title": "Production de signaux non sinusoïdaux",
+              "source_theme": "Physique > Évolution de systèmes électriques"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:9",
+              "source_order": 9,
+              "title": "Conversion de signaux",
+              "source_theme": "Physique > Évolution de systèmes électriques"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:10",
+              "source_order": 10,
+              "title": "Ondes mécaniques progressives",
+              "source_theme": "Physique > Ondes"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:11",
+              "source_order": 11,
+              "title": "Interactions onde-matière",
+              "source_theme": "Physique > Ondes"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:12",
+              "source_order": 12,
+              "title": "Généralités sur la transmission des signaux",
+              "source_theme": "Physique > Ondes"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:13",
+              "source_order": 13,
+              "title": "Modulation et démodulation des signaux",
+              "source_theme": "Physique > Ondes"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:14",
+              "source_order": 14,
+              "title": "Détermination d'une quantité de matière à l'aide d'une réaction chimique",
+              "source_theme": "Chimie > Mesure d'une quantité de matière"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:15",
+              "source_order": 15,
+              "title": "Détermination d'une quantité de matière par mesure d'une grandeur physique",
+              "source_theme": "Chimie > Mesure d'une quantité de matière"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:16",
+              "source_order": 16,
+              "title": "Pile électrochimique : pile Daniell",
+              "source_theme": "Chimie > Électrochimie"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:17",
+              "source_order": 17,
+              "title": "Électrolyse",
+              "source_theme": "Chimie > Électrochimie"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:18",
+              "source_order": 18,
+              "title": "Les alcools aliphatiques saturés",
+              "source_theme": "Chimie > La chimie organique"
+            },
+            {
+              "reference_id": "bac-informatique:PHYS:19",
+              "source_order": 19,
+              "title": "L'oxydation ménagée des alcools",
+              "source_theme": "Chimie > La chimie organique"
+            }
+          ]
+        },
+        {
+          "subject_code": "PHILO",
+          "name_ar": "الفلسفة",
+          "name_fr": "Philosophie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-informatique:PHILO:1",
+              "source_order": 1,
+              "title": "الإنية والغيرية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-informatique:PHILO:2",
+              "source_order": 2,
+              "title": "الخصوصية والكونية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-informatique:PHILO:3",
+              "source_order": 3,
+              "title": "العلم بين الحقيقة والنمذجة",
+              "source_theme": "الحقيقة"
+            },
+            {
+              "reference_id": "bac-informatique:PHILO:4",
+              "source_order": 4,
+              "title": "الدولة: السيادة والمواطنة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            },
+            {
+              "reference_id": "bac-informatique:PHILO:5",
+              "source_order": 5,
+              "title": "الأخلاق: الخير والسعادة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            }
+          ]
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ALLEM",
+          "name_ar": "الألمانية",
+          "name_fr": "Allemand",
+          "language": "de",
+          "optional": true,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-informatique:ALLEM:1",
+              "source_order": 1,
+              "title": "Feste und fröhliche Ereignisse",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ALLEM:2",
+              "source_order": 2,
+              "title": "Städte und Verkehrsmittel",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ALLEM:3",
+              "source_order": 3,
+              "title": "Aussehen und Charakter",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ALLEM:4",
+              "source_order": 4,
+              "title": "Schule und Beruf",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ALLEM:5",
+              "source_order": 5,
+              "title": "Massenmedien",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ESPA",
+          "name_ar": "الإسبانية",
+          "name_fr": "Espagnol",
+          "language": "es",
+          "optional": true,
+          "chapter_count": 12,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-informatique:ESPA:1",
+              "source_order": 1,
+              "title": "¿Qué hora es?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:2",
+              "source_order": 2,
+              "title": "¿Qué haces cada día?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:3",
+              "source_order": 3,
+              "title": "¡Por fin el sábado!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:4",
+              "source_order": 4,
+              "title": "¿Qué plan tienes?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:5",
+              "source_order": 5,
+              "title": "¿Cómo quedamos?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:6",
+              "source_order": 6,
+              "title": "¿Vienes conmigo?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:7",
+              "source_order": 7,
+              "title": "¿Qué has hecho este fin de semana?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:8",
+              "source_order": 8,
+              "title": "¿Dónde fuiste la semana pasada?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:9",
+              "source_order": 9,
+              "title": "¡Qué gente tan interesante!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:10",
+              "source_order": 10,
+              "title": "Cuando yo era niña...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:11",
+              "source_order": 11,
+              "title": "¡Cómo cambian las cosas!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ESPA:12",
+              "source_order": 12,
+              "title": "¿Qué te pasa?",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ITAL",
+          "name_ar": "الإيطالية",
+          "name_fr": "Italien",
+          "language": "it",
+          "optional": true,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-informatique:ITAL:1",
+              "source_order": 1,
+              "title": "Città o campagna",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ITAL:2",
+              "source_order": 2,
+              "title": "Moda e Made in Italy",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ITAL:3",
+              "source_order": 3,
+              "title": "Sport e benessere",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ITAL:4",
+              "source_order": 4,
+              "title": "Cibo e alimentazione",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ITAL:5",
+              "source_order": 5,
+              "title": "Mass-media e telecomunicazioni",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:ITAL:6",
+              "source_order": 6,
+              "title": "Le feste italiane",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "RUSSE",
+          "name_ar": "الروسية",
+          "name_fr": "Russe",
+          "language": "ru",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "CHIN",
+          "name_ar": "الصينية",
+          "name_fr": "Chinois",
+          "language": "zh",
+          "optional": true,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-informatique:CHIN:1",
+              "source_order": 1,
+              "title": "你买了什么东西",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:CHIN:2",
+              "source_order": 2,
+              "title": "你们去长城了没有",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:CHIN:3",
+              "source_order": 3,
+              "title": "他不去旅行了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:CHIN:4",
+              "source_order": 4,
+              "title": "我上网上两个小时",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:CHIN:5",
+              "source_order": 5,
+              "title": "你吃过烤鸭吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:CHIN:6",
+              "source_order": 6,
+              "title": "我正在打电话",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:CHIN:7",
+              "source_order": 7,
+              "title": "学校里边有医院吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:CHIN:8",
+              "source_order": 8,
+              "title": "你们先进来吧",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:CHIN:9",
+              "source_order": 9,
+              "title": "你说对了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-informatique:CHIN:10",
+              "source_order": 10,
+              "title": "再见",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PORT",
+          "name_ar": "البرتغالية",
+          "name_fr": "Portugais",
+          "language": "pt",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    },
+    {
+      "class_key": "bac-lettres",
+      "section_code": "LET",
+      "name_ar": "آداب",
+      "name_fr": "Lettres",
+      "upstream_section_sources": [
+        "Arrêté du ministre de l'éducation du 24 avril 2008 relatif au régime de l'examen du baccalauréat (texte de base; exam durations taken from the official 2020 bac timetable)",
+        "Arrêté du 5 février 2018 (ajout du portugais aux options du baccalauréat)",
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 201421 — نصوص ج1_شعبة الآداب — https://www.cnp.com.tn/arabic/PDF/201421P00.pdf",
+        "CNP 201422 — نصوص ج2 _شعبة الآداب — https://www.cnp.com.tn/arabic/PDF/201422P00.pdf",
+        "CNP 206422 — المجال العالمي - كتاب الجغرافيا — https://www.cnp.com.tn/arabic/PDF/206422P01.pdf",
+        "CNP 207422 — كتاب التاريخ - شعبة الآداب والاقتصاد والتصرف — https://www.cnp.com.tn/arabic/PDF/207422P00.pdf",
+        "CNP 210422 — فلسفة ج1_شعبة الآداب — https://www.cnp.com.tn/arabic/PDF/210422P00.pdf",
+        "CNP 210423 — فلسفة ج2_شعبة الآداب — https://www.cnp.com.tn/arabic/PDF/210423P00.pdf",
+        "CNP 211421 — تفكير اسلامي_شعبة الآداب — https://www.cnp.com.tn/arabic/PDF/211421P01.pdf",
+        "CNP 221421 — فرنسية_شعبة الآداب — https://www.cnp.com.tn/arabic/PDF/221421P00.pdf",
+        "CNP 222422 — رياضيات_شعبة الآداب — https://www.cnp.com.tn/arabic/PDF/222422P00.pdf",
+        "CNP 225421 — علوم الحياة والأرض_شعبة الآداب — https://www.cnp.com.tn/arabic/PDF/225421P00.pdf",
+        "CNP 241403 — انقليزية — https://www.cnp.com.tn/arabic/PDF/241403P00.pdf",
+        "CNP 261401 — الألمانية — https://www.cnp.com.tn/arabic/PDF/261401P01.pdf",
+        "CNP 271401 — كتاب اللغة الصينية — https://www.cnp.com.tn/arabic/PDF/271401P00.pdf",
+        "CNP 281403 — الإيطالية — https://www.cnp.com.tn/arabic/PDF/281403P00.pdf",
+        "CNP 291401 — الإسبانية — https://www.cnp.com.tn/arabic/PDF/291401P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:ARAB:1",
+              "source_order": 1,
+              "title": "شعر الحماسة في القرنين الثالث والرابع للهجرة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ARAB:2",
+              "source_order": 2,
+              "title": "المنزع العقلي في الأدب العربي القديم",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ARAB:3",
+              "source_order": 3,
+              "title": "من أشكال القص في الأدب العربي القديم: رسالة الغفران",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ARAB:4",
+              "source_order": 4,
+              "title": "الرواية العربية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ARAB:5",
+              "source_order": 5,
+              "title": "المسرحية",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:FRAN:1",
+              "source_order": 1,
+              "title": "Partage",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:FRAN:2",
+              "source_order": 2,
+              "title": "L'engagement en littérature",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:FRAN:3",
+              "source_order": 3,
+              "title": "L'appel de la modernité",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:FRAN:4",
+              "source_order": 4,
+              "title": "À la lumière de la raison",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:FRAN:5",
+              "source_order": 5,
+              "title": "Poésies",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:FRAN:6",
+              "source_order": 6,
+              "title": "Lecture d'une œuvre complète",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:ANGL:1",
+              "source_order": 1,
+              "title": "First Impressions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ANGL:2",
+              "source_order": 2,
+              "title": "Art Shows and Holidaying",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ANGL:3",
+              "source_order": 3,
+              "title": "Education Matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ANGL:4",
+              "source_order": 4,
+              "title": "Creative Inventive Minds",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ANGL:5",
+              "source_order": 5,
+              "title": "Life Issues",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PHILO",
+          "name_ar": "الفلسفة",
+          "name_fr": "Philosophie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:PHILO:1",
+              "source_order": 1,
+              "title": "الإنية والغيرية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:PHILO:2",
+              "source_order": 2,
+              "title": "التواصل والأنظمة الرمزية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:PHILO:3",
+              "source_order": 3,
+              "title": "الخصوصية والكونية",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:PHILO:4",
+              "source_order": 4,
+              "title": "العلم بين الحقيقة والنمذجة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:PHILO:5",
+              "source_order": 5,
+              "title": "العمل: النجاعة والعدالة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:PHILO:6",
+              "source_order": 6,
+              "title": "الدولة: السيادة والمواطنة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:PHILO:7",
+              "source_order": 7,
+              "title": "الأخلاق: الخير والسعادة",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:PHILO:8",
+              "source_order": 8,
+              "title": "الفن: الجمال والحقيقة",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "HISTGEO",
+          "name_ar": "التاريخ والجغرافيا",
+          "name_fr": "Histoire-Géographie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 26,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:HISTGEO:1",
+              "source_order": 1,
+              "title": "الأقطاب السياحية",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:2",
+              "source_order": 2,
+              "title": "الأقطاب التجارية",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:3",
+              "source_order": 3,
+              "title": "الأقطاب المالية",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:4",
+              "source_order": 4,
+              "title": "أقطاب الإعلام",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:5",
+              "source_order": 5,
+              "title": "التفاوت في التقدم",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:6",
+              "source_order": 6,
+              "title": "تركيبة المجال العالمي",
+              "source_theme": "مجال عالمي مترابط ومتفاوت"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:7",
+              "source_order": 7,
+              "title": "الولايات المتحدة الأمريكية",
+              "source_theme": "الشمال"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:8",
+              "source_order": 8,
+              "title": "الاتحاد الأوروبي: تكتل اقتصادي",
+              "source_theme": "الشمال"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:9",
+              "source_order": 9,
+              "title": "البرازيل: بلد صناعي جديد",
+              "source_theme": "الجنوب"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:10",
+              "source_order": 10,
+              "title": "البلدان الأقل تقدما بالساحل الإفريقي",
+              "source_theme": "الجنوب"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:11",
+              "source_order": 11,
+              "title": "الحرب العالمية الأولى",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:12",
+              "source_order": 12,
+              "title": "الثورة البلشفية ونشأة الاتحاد السوفياتي إلى 1939",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:13",
+              "source_order": 13,
+              "title": "أزمة الثلاثينات الاقتصادية",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:14",
+              "source_order": 14,
+              "title": "الأنظمة الكليانية في أوروبا",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:15",
+              "source_order": 15,
+              "title": "الحرب العالمية الثانية",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:16",
+              "source_order": 16,
+              "title": "تونس في العشرينات",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:17",
+              "source_order": 17,
+              "title": "تونس في الثلاثينات",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:18",
+              "source_order": 18,
+              "title": "تونس أثناء الحرب العالمية الثانية",
+              "source_theme": "العالم من 1914 إلى 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:19",
+              "source_order": 19,
+              "title": "العلاقات الدولية: من الحرب الباردة إلى انهيار الاتحاد السوفياتي",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:20",
+              "source_order": 20,
+              "title": "التحولات الاقتصادية والاجتماعية والثقافية",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:21",
+              "source_order": 21,
+              "title": "استقلال المستعمرات وبروز العالم الثالث",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:22",
+              "source_order": 22,
+              "title": "استقلال ليبيا والمغرب الأقصى والجزائر",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:23",
+              "source_order": 23,
+              "title": "القضية الفلسطينية",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:24",
+              "source_order": 24,
+              "title": "تونس من 1945 إلى 1956: المسيرة نحو الاستقلال",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:25",
+              "source_order": 25,
+              "title": "بناء الدولة الوطنية وتحديث المجتمع",
+              "source_theme": "العالم المعاصر بعد 1945"
+            },
+            {
+              "reference_id": "bac-lettres:HISTGEO:26",
+              "source_order": 26,
+              "title": "تطور النظام السياسي في تونس والتجارب التنموية (1956-1987)",
+              "source_theme": "العالم المعاصر بعد 1945"
+            }
+          ]
+        },
+        {
+          "subject_code": "ISLAM",
+          "name_ar": "التربية الإسلامية",
+          "name_fr": "Éducation islamique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:ISLAM:1",
+              "source_order": 1,
+              "title": "التوحيد والحرية",
+              "source_theme": "التوحيد والمجتمع"
+            },
+            {
+              "reference_id": "bac-lettres:ISLAM:2",
+              "source_order": 2,
+              "title": "التوحيد والكونية",
+              "source_theme": "التوحيد والمجتمع"
+            },
+            {
+              "reference_id": "bac-lettres:ISLAM:3",
+              "source_order": 3,
+              "title": "الغيب والشهادة",
+              "source_theme": "تسخير الكون ومسؤولية الإنسان"
+            },
+            {
+              "reference_id": "bac-lettres:ISLAM:4",
+              "source_order": 4,
+              "title": "الإنسان ووعي الزمن",
+              "source_theme": "تسخير الكون ومسؤولية الإنسان"
+            },
+            {
+              "reference_id": "bac-lettres:ISLAM:5",
+              "source_order": 5,
+              "title": "الإبداع والقيم",
+              "source_theme": "تسخير الكون ومسؤولية الإنسان"
+            },
+            {
+              "reference_id": "bac-lettres:ISLAM:6",
+              "source_order": 6,
+              "title": "الإعجاز التشريعي",
+              "source_theme": "النص والتاريخ"
+            },
+            {
+              "reference_id": "bac-lettres:ISLAM:7",
+              "source_order": 7,
+              "title": "فلسفة التشريع",
+              "source_theme": "النص والتاريخ"
+            }
+          ]
+        },
+        {
+          "subject_code": "INFO",
+          "name_ar": "الإعلامية",
+          "name_fr": "Informatique",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "fr",
+          "optional": true,
+          "chapter_count": 8,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:MATH:1",
+              "source_order": 1,
+              "title": "Dérivées et applications",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:MATH:2",
+              "source_order": 2,
+              "title": "Exemples de fonctions polynômes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:MATH:3",
+              "source_order": 3,
+              "title": "Exemples de fonctions homographiques",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:MATH:4",
+              "source_order": 4,
+              "title": "Fonction logarithme népérien",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:MATH:5",
+              "source_order": 5,
+              "title": "Fonction exponentielle",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:MATH:6",
+              "source_order": 6,
+              "title": "Suites réelles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:MATH:7",
+              "source_order": 7,
+              "title": "Statistiques",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:MATH:8",
+              "source_order": 8,
+              "title": "Probabilités",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "SVT",
+          "name_ar": "علوم الحياة والأرض",
+          "name_fr": "Sciences de la vie et de la terre",
+          "language": "fr",
+          "optional": true,
+          "chapter_count": 11,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:SVT:1",
+              "source_order": 1,
+              "title": "La fonction reproductrice chez l'homme",
+              "source_theme": "Reproduction humaine et santé"
+            },
+            {
+              "reference_id": "bac-lettres:SVT:2",
+              "source_order": 2,
+              "title": "La fonction reproductrice chez la femme",
+              "source_theme": "Reproduction humaine et santé"
+            },
+            {
+              "reference_id": "bac-lettres:SVT:3",
+              "source_order": 3,
+              "title": "La procréation",
+              "source_theme": "Reproduction humaine et santé"
+            },
+            {
+              "reference_id": "bac-lettres:SVT:4",
+              "source_order": 4,
+              "title": "Le tissu nerveux",
+              "source_theme": "Neurophysiologie et hygiène du système nerveux"
+            },
+            {
+              "reference_id": "bac-lettres:SVT:5",
+              "source_order": 5,
+              "title": "L'activité réflexe",
+              "source_theme": "Neurophysiologie et hygiène du système nerveux"
+            },
+            {
+              "reference_id": "bac-lettres:SVT:6",
+              "source_order": 6,
+              "title": "Hygiène du système nerveux",
+              "source_theme": "Neurophysiologie et hygiène du système nerveux"
+            },
+            {
+              "reference_id": "bac-lettres:SVT:7",
+              "source_order": 7,
+              "title": "Argumenter l'évolution par les données de la paléontologie",
+              "source_theme": "L'évolution biologique"
+            },
+            {
+              "reference_id": "bac-lettres:SVT:8",
+              "source_order": 8,
+              "title": "Argumenter l'évolution par les données de l'anatomie comparée",
+              "source_theme": "L'évolution biologique"
+            },
+            {
+              "reference_id": "bac-lettres:SVT:9",
+              "source_order": 9,
+              "title": "Expliquer le rôle des mutations dans l'évolution",
+              "source_theme": "L'évolution biologique"
+            },
+            {
+              "reference_id": "bac-lettres:SVT:10",
+              "source_order": 10,
+              "title": "Expliquer le rôle du milieu dans l'évolution biologique",
+              "source_theme": "L'évolution biologique"
+            },
+            {
+              "reference_id": "bac-lettres:SVT:11",
+              "source_order": 11,
+              "title": "Dégager les idées essentielles des théories de l'évolution",
+              "source_theme": "L'évolution biologique"
+            }
+          ]
+        },
+        {
+          "subject_code": "ALLEM",
+          "name_ar": "الألمانية",
+          "name_fr": "Allemand",
+          "language": "de",
+          "optional": true,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:ALLEM:1",
+              "source_order": 1,
+              "title": "Feste und fröhliche Ereignisse",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ALLEM:2",
+              "source_order": 2,
+              "title": "Städte und Verkehrsmittel",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ALLEM:3",
+              "source_order": 3,
+              "title": "Aussehen und Charakter",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ALLEM:4",
+              "source_order": 4,
+              "title": "Schule und Beruf",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ALLEM:5",
+              "source_order": 5,
+              "title": "Massenmedien",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ESPA",
+          "name_ar": "الإسبانية",
+          "name_fr": "Espagnol",
+          "language": "es",
+          "optional": true,
+          "chapter_count": 12,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:ESPA:1",
+              "source_order": 1,
+              "title": "¿Qué hora es?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:2",
+              "source_order": 2,
+              "title": "¿Qué haces cada día?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:3",
+              "source_order": 3,
+              "title": "¡Por fin el sábado!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:4",
+              "source_order": 4,
+              "title": "¿Qué plan tienes?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:5",
+              "source_order": 5,
+              "title": "¿Cómo quedamos?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:6",
+              "source_order": 6,
+              "title": "¿Vienes conmigo?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:7",
+              "source_order": 7,
+              "title": "¿Qué has hecho este fin de semana?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:8",
+              "source_order": 8,
+              "title": "¿Dónde fuiste la semana pasada?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:9",
+              "source_order": 9,
+              "title": "¡Qué gente tan interesante!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:10",
+              "source_order": 10,
+              "title": "Cuando yo era niña...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:11",
+              "source_order": 11,
+              "title": "¡Cómo cambian las cosas!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ESPA:12",
+              "source_order": 12,
+              "title": "¿Qué te pasa?",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ITAL",
+          "name_ar": "الإيطالية",
+          "name_fr": "Italien",
+          "language": "it",
+          "optional": true,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:ITAL:1",
+              "source_order": 1,
+              "title": "Città o campagna",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ITAL:2",
+              "source_order": 2,
+              "title": "Moda e Made in Italy",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ITAL:3",
+              "source_order": 3,
+              "title": "Sport e benessere",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ITAL:4",
+              "source_order": 4,
+              "title": "Cibo e alimentazione",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ITAL:5",
+              "source_order": 5,
+              "title": "Mass-media e telecomunicazioni",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:ITAL:6",
+              "source_order": 6,
+              "title": "Le feste italiane",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "RUSSE",
+          "name_ar": "الروسية",
+          "name_fr": "Russe",
+          "language": "ru",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "CHIN",
+          "name_ar": "الصينية",
+          "name_fr": "Chinois",
+          "language": "zh",
+          "optional": true,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-lettres:CHIN:1",
+              "source_order": 1,
+              "title": "你买了什么东西",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:CHIN:2",
+              "source_order": 2,
+              "title": "你们去长城了没有",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:CHIN:3",
+              "source_order": 3,
+              "title": "他不去旅行了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:CHIN:4",
+              "source_order": 4,
+              "title": "我上网上两个小时",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:CHIN:5",
+              "source_order": 5,
+              "title": "你吃过烤鸭吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:CHIN:6",
+              "source_order": 6,
+              "title": "我正在打电话",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:CHIN:7",
+              "source_order": 7,
+              "title": "学校里边有医院吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:CHIN:8",
+              "source_order": 8,
+              "title": "你们先进来吧",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:CHIN:9",
+              "source_order": 9,
+              "title": "你说对了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-lettres:CHIN:10",
+              "source_order": 10,
+              "title": "再见",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PORT",
+          "name_ar": "البرتغالية",
+          "name_fr": "Portugais",
+          "language": "pt",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    },
+    {
+      "class_key": "bac-mathematiques",
+      "section_code": "MATH",
+      "name_ar": "رياضيات",
+      "name_fr": "Mathématiques",
+      "upstream_section_sources": [
+        "Arrêté du ministre de l'éducation du 24 avril 2008 relatif au régime de l'examen du baccalauréat (texte de base; exam durations taken from the official 2020 bac timetable)",
+        "Arrêté du 5 février 2018 (ajout du portugais aux options du baccalauréat)",
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 201403 — نصوص _شعب علمية — https://www.cnp.com.tn/arabic/PDF/201403P00.pdf",
+        "CNP 210402 — فلسفة_الشعب العلمية — https://www.cnp.com.tn/arabic/PDF/210402P00.pdf",
+        "CNP 221402 — فرنسية_شعب علمية — https://www.cnp.com.tn/arabic/PDF/221402P00.pdf",
+        "CNP 222445 — رياضيات ج1_شعبة الرياضيات — https://www.cnp.com.tn/arabic/PDF/222445P00.pdf",
+        "CNP 222446 — رياضيات ج2_شعبة الرياضيات — https://www.cnp.com.tn/arabic/PDF/222446P00.pdf",
+        "CNP 223432 — فيزياء_شعبة الرياضيات — https://www.cnp.com.tn/arabic/PDF/223432P00.pdf",
+        "CNP 224432 — كيمياء_شعبة الرياضيات — https://www.cnp.com.tn/arabic/PDF/224432P00.pdf",
+        "CNP 225441 — علوم الحياة والأرض_شعبة الرياضيات — https://www.cnp.com.tn/arabic/PDF/225441P00.pdf",
+        "CNP 241403 — انقليزية — https://www.cnp.com.tn/arabic/PDF/241403P00.pdf",
+        "CNP 261401 — الألمانية — https://www.cnp.com.tn/arabic/PDF/261401P01.pdf",
+        "CNP 271401 — كتاب اللغة الصينية — https://www.cnp.com.tn/arabic/PDF/271401P00.pdf",
+        "CNP 281403 — الإيطالية — https://www.cnp.com.tn/arabic/PDF/281403P00.pdf",
+        "CNP 291401 — الإسبانية — https://www.cnp.com.tn/arabic/PDF/291401P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 2,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:ARAB:1",
+              "source_order": 1,
+              "title": "جوانب من الحضارة العربية الإسلامية قديما",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ARAB:2",
+              "source_order": 2,
+              "title": "بعض شواغل الإنسان العربي المعاصر",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:FRAN:1",
+              "source_order": 1,
+              "title": "Souvenirs et nostalgie",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:FRAN:2",
+              "source_order": 2,
+              "title": "Histoires d'amour",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:FRAN:3",
+              "source_order": 3,
+              "title": "Liberté, j'écris ton nom...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:FRAN:4",
+              "source_order": 4,
+              "title": "Module de lecture : Le silence de la mer",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:FRAN:5",
+              "source_order": 5,
+              "title": "Guerre et Paix",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:FRAN:6",
+              "source_order": 6,
+              "title": "L'Homme et la Science",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:FRAN:7",
+              "source_order": 7,
+              "title": "Module de lecture : La Cantatrice chauve",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:ANGL:1",
+              "source_order": 1,
+              "title": "First Impressions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ANGL:2",
+              "source_order": 2,
+              "title": "Art Shows and Holidaying",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ANGL:3",
+              "source_order": 3,
+              "title": "Education Matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ANGL:4",
+              "source_order": 4,
+              "title": "Creative Inventive Minds",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ANGL:5",
+              "source_order": 5,
+              "title": "Life Issues",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 19,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:MATH:1",
+              "source_order": 1,
+              "title": "Continuité et limites",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:2",
+              "source_order": 2,
+              "title": "Suites réelles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:3",
+              "source_order": 3,
+              "title": "Dérivabilité",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:4",
+              "source_order": 4,
+              "title": "Fonctions réciproques",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:5",
+              "source_order": 5,
+              "title": "Primitives",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:6",
+              "source_order": 6,
+              "title": "Intégrales",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:7",
+              "source_order": 7,
+              "title": "Fonction logarithme népérien",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:8",
+              "source_order": 8,
+              "title": "Fonction exponentielle",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:9",
+              "source_order": 9,
+              "title": "Equations différentielles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:10",
+              "source_order": 10,
+              "title": "Nombres complexes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:11",
+              "source_order": 11,
+              "title": "Isométries du plan",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:12",
+              "source_order": 12,
+              "title": "Déplacements – Antidéplacements",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:13",
+              "source_order": 13,
+              "title": "Similitudes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:14",
+              "source_order": 14,
+              "title": "Coniques",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:15",
+              "source_order": 15,
+              "title": "Géométrie dans l'espace",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:16",
+              "source_order": 16,
+              "title": "Divisibilité dans ℤ",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:17",
+              "source_order": 17,
+              "title": "Identité de Bezout",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:18",
+              "source_order": 18,
+              "title": "Probabilités",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:MATH:19",
+              "source_order": 19,
+              "title": "Statistiques",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PHYS",
+          "name_ar": "العلوم الفيزيائية",
+          "name_fr": "Sciences physiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 23,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:PHYS:1",
+              "source_order": 1,
+              "title": "Le condensateur ; le dipôle RC",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:2",
+              "source_order": 2,
+              "title": "La bobine ; le dipôle RL",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:3",
+              "source_order": 3,
+              "title": "Oscillations électriques libres",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:4",
+              "source_order": 4,
+              "title": "Oscillations électriques forcées en régime sinusoïdal",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:5",
+              "source_order": 5,
+              "title": "Oscillations libres d'un pendule élastique",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:6",
+              "source_order": 6,
+              "title": "Oscillations forcées d'un pendule élastique en régime sinusoïdal",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:7",
+              "source_order": 7,
+              "title": "Ondes mécaniques progressives",
+              "source_theme": "Physique > Ondes"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:8",
+              "source_order": 8,
+              "title": "Nature ondulatoire de la lumière",
+              "source_theme": "Physique > Ondes"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:9",
+              "source_order": 9,
+              "title": "Spectre atomique",
+              "source_theme": "Physique > Physique atomique et nucléaire"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:10",
+              "source_order": 10,
+              "title": "Le noyau atomique",
+              "source_theme": "Physique > Physique atomique et nucléaire"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:11",
+              "source_order": 11,
+              "title": "Réactions nucléaires",
+              "source_theme": "Physique > Physique atomique et nucléaire"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:12",
+              "source_order": 12,
+              "title": "Notion d'avancement d'une réaction",
+              "source_theme": "Chimie > Cinétique chimique"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:13",
+              "source_order": 13,
+              "title": "Vitesse d'une réaction chimique",
+              "source_theme": "Chimie > Cinétique chimique"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:14",
+              "source_order": 14,
+              "title": "Principaux facteurs cinétiques",
+              "source_theme": "Chimie > Cinétique chimique"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:15",
+              "source_order": 15,
+              "title": "Notion d'équilibre chimique",
+              "source_theme": "Chimie > Équilibre chimique"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:16",
+              "source_order": 16,
+              "title": "Loi d'action de masse - Conditions d'évolution spontanée",
+              "source_theme": "Chimie > Équilibre chimique"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:17",
+              "source_order": 17,
+              "title": "Déplacement des équilibres chimiques - Loi de modération",
+              "source_theme": "Chimie > Équilibre chimique"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:18",
+              "source_order": 18,
+              "title": "Application de la loi d'action de masse aux réactions acide-base",
+              "source_theme": "Chimie > Les réactions acide-base"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:19",
+              "source_order": 19,
+              "title": "pH des solutions aqueuses",
+              "source_theme": "Chimie > Les réactions acide-base"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:20",
+              "source_order": 20,
+              "title": "Variation du pH au cours d'une réaction entre un acide et une base",
+              "source_theme": "Chimie > Les réactions acide-base"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:21",
+              "source_order": 21,
+              "title": "Piles du type pile Daniell",
+              "source_theme": "Chimie > Piles électrochimiques"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:22",
+              "source_order": 22,
+              "title": "Potentiel standard d'un couple redox et pouvoir oxydant de sa forme oxydée",
+              "source_theme": "Chimie > Piles électrochimiques"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHYS:23",
+              "source_order": 23,
+              "title": "Piles alcalines",
+              "source_theme": "Chimie > Piles électrochimiques"
+            }
+          ]
+        },
+        {
+          "subject_code": "SVT",
+          "name_ar": "علوم الحياة والأرض",
+          "name_fr": "Sciences de la vie et de la terre",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:SVT:1",
+              "source_order": 1,
+              "title": "Le tissu nerveux",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-mathematiques:SVT:2",
+              "source_order": 2,
+              "title": "L'activité réflexe",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-mathematiques:SVT:3",
+              "source_order": 3,
+              "title": "L'hygiène du système nerveux",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-mathematiques:SVT:4",
+              "source_order": 4,
+              "title": "La fonction reproductrice chez l'homme",
+              "source_theme": "Reproduction humaine et santé"
+            },
+            {
+              "reference_id": "bac-mathematiques:SVT:5",
+              "source_order": 5,
+              "title": "La fonction reproductrice chez la femme",
+              "source_theme": "Reproduction humaine et santé"
+            },
+            {
+              "reference_id": "bac-mathematiques:SVT:6",
+              "source_order": 6,
+              "title": "La procréation",
+              "source_theme": "Reproduction humaine et santé"
+            },
+            {
+              "reference_id": "bac-mathematiques:SVT:7",
+              "source_order": 7,
+              "title": "Déterminer le mode de transmission des tares héréditaires",
+              "source_theme": "Génétique humaine"
+            },
+            {
+              "reference_id": "bac-mathematiques:SVT:8",
+              "source_order": 8,
+              "title": "Analyser le caryotype normal",
+              "source_theme": "Génétique humaine"
+            },
+            {
+              "reference_id": "bac-mathematiques:SVT:9",
+              "source_order": 9,
+              "title": "Détecter les anomalies chromosomiques",
+              "source_theme": "Génétique humaine"
+            },
+            {
+              "reference_id": "bac-mathematiques:SVT:10",
+              "source_order": 10,
+              "title": "Détecter les anomalies géniques",
+              "source_theme": "Génétique humaine"
+            }
+          ]
+        },
+        {
+          "subject_code": "INFO",
+          "name_ar": "الإعلامية",
+          "name_fr": "Informatique",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "PHILO",
+          "name_ar": "الفلسفة",
+          "name_fr": "Philosophie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:PHILO:1",
+              "source_order": 1,
+              "title": "الإنية والغيرية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHILO:2",
+              "source_order": 2,
+              "title": "الخصوصية والكونية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHILO:3",
+              "source_order": 3,
+              "title": "العلم بين الحقيقة والنمذجة",
+              "source_theme": "الحقيقة"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHILO:4",
+              "source_order": 4,
+              "title": "الدولة: السيادة والمواطنة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            },
+            {
+              "reference_id": "bac-mathematiques:PHILO:5",
+              "source_order": 5,
+              "title": "الأخلاق: الخير والسعادة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            }
+          ]
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ALLEM",
+          "name_ar": "الألمانية",
+          "name_fr": "Allemand",
+          "language": "de",
+          "optional": true,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:ALLEM:1",
+              "source_order": 1,
+              "title": "Feste und fröhliche Ereignisse",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ALLEM:2",
+              "source_order": 2,
+              "title": "Städte und Verkehrsmittel",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ALLEM:3",
+              "source_order": 3,
+              "title": "Aussehen und Charakter",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ALLEM:4",
+              "source_order": 4,
+              "title": "Schule und Beruf",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ALLEM:5",
+              "source_order": 5,
+              "title": "Massenmedien",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ESPA",
+          "name_ar": "الإسبانية",
+          "name_fr": "Espagnol",
+          "language": "es",
+          "optional": true,
+          "chapter_count": 12,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:ESPA:1",
+              "source_order": 1,
+              "title": "¿Qué hora es?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:2",
+              "source_order": 2,
+              "title": "¿Qué haces cada día?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:3",
+              "source_order": 3,
+              "title": "¡Por fin el sábado!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:4",
+              "source_order": 4,
+              "title": "¿Qué plan tienes?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:5",
+              "source_order": 5,
+              "title": "¿Cómo quedamos?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:6",
+              "source_order": 6,
+              "title": "¿Vienes conmigo?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:7",
+              "source_order": 7,
+              "title": "¿Qué has hecho este fin de semana?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:8",
+              "source_order": 8,
+              "title": "¿Dónde fuiste la semana pasada?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:9",
+              "source_order": 9,
+              "title": "¡Qué gente tan interesante!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:10",
+              "source_order": 10,
+              "title": "Cuando yo era niña...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:11",
+              "source_order": 11,
+              "title": "¡Cómo cambian las cosas!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ESPA:12",
+              "source_order": 12,
+              "title": "¿Qué te pasa?",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ITAL",
+          "name_ar": "الإيطالية",
+          "name_fr": "Italien",
+          "language": "it",
+          "optional": true,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:ITAL:1",
+              "source_order": 1,
+              "title": "Città o campagna",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ITAL:2",
+              "source_order": 2,
+              "title": "Moda e Made in Italy",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ITAL:3",
+              "source_order": 3,
+              "title": "Sport e benessere",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ITAL:4",
+              "source_order": 4,
+              "title": "Cibo e alimentazione",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ITAL:5",
+              "source_order": 5,
+              "title": "Mass-media e telecomunicazioni",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:ITAL:6",
+              "source_order": 6,
+              "title": "Le feste italiane",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "RUSSE",
+          "name_ar": "الروسية",
+          "name_fr": "Russe",
+          "language": "ru",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "CHIN",
+          "name_ar": "الصينية",
+          "name_fr": "Chinois",
+          "language": "zh",
+          "optional": true,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-mathematiques:CHIN:1",
+              "source_order": 1,
+              "title": "你买了什么东西",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:CHIN:2",
+              "source_order": 2,
+              "title": "你们去长城了没有",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:CHIN:3",
+              "source_order": 3,
+              "title": "他不去旅行了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:CHIN:4",
+              "source_order": 4,
+              "title": "我上网上两个小时",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:CHIN:5",
+              "source_order": 5,
+              "title": "你吃过烤鸭吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:CHIN:6",
+              "source_order": 6,
+              "title": "我正在打电话",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:CHIN:7",
+              "source_order": 7,
+              "title": "学校里边有医院吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:CHIN:8",
+              "source_order": 8,
+              "title": "你们先进来吧",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:CHIN:9",
+              "source_order": 9,
+              "title": "你说对了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-mathematiques:CHIN:10",
+              "source_order": 10,
+              "title": "再见",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PORT",
+          "name_ar": "البرتغالية",
+          "name_fr": "Portugais",
+          "language": "pt",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    },
+    {
+      "class_key": "bac-sciences-experimentales",
+      "section_code": "SCEXP",
+      "name_ar": "علوم تجريبية",
+      "name_fr": "Sciences expérimentales",
+      "upstream_section_sources": [
+        "Arrêté du ministre de l'éducation du 24 avril 2008 relatif au régime de l'examen du baccalauréat (texte de base; exam durations taken from the official 2020 bac timetable)",
+        "Arrêté du 5 février 2018 (ajout du portugais aux options du baccalauréat)",
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 201403 — نصوص _شعب علمية — https://www.cnp.com.tn/arabic/PDF/201403P00.pdf",
+        "CNP 210402 — فلسفة_الشعب العلمية — https://www.cnp.com.tn/arabic/PDF/210402P00.pdf",
+        "CNP 221402 — فرنسية_شعب علمية — https://www.cnp.com.tn/arabic/PDF/221402P00.pdf",
+        "CNP 222433 — رياضيات ج1_شعبة العلوم التجريبية — https://www.cnp.com.tn/arabic/PDF/222433P00.pdf",
+        "CNP 222434 — رياضيات ج2_شعبة العلوم التجريبية — https://www.cnp.com.tn/arabic/PDF/222434P00.pdf",
+        "CNP 223433 — فيزياء _شعبة العلوم التجريبية — https://www.cnp.com.tn/arabic/PDF/223433P00.pdf",
+        "CNP 224433 — كيمياء_شعبة العلوم التجريبية — https://www.cnp.com.tn/arabic/PDF/224433P00.pdf",
+        "CNP 225432 — علوم الحياة والأرض_شعبة العلوم التجريبية — https://www.cnp.com.tn/arabic/PDF/225432P00.pdf",
+        "CNP 241403 — انقليزية — https://www.cnp.com.tn/arabic/PDF/241403P00.pdf",
+        "CNP 261401 — الألمانية — https://www.cnp.com.tn/arabic/PDF/261401P01.pdf",
+        "CNP 271401 — كتاب اللغة الصينية — https://www.cnp.com.tn/arabic/PDF/271401P00.pdf",
+        "CNP 281403 — الإيطالية — https://www.cnp.com.tn/arabic/PDF/281403P00.pdf",
+        "CNP 291401 — الإسبانية — https://www.cnp.com.tn/arabic/PDF/291401P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 2,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:ARAB:1",
+              "source_order": 1,
+              "title": "جوانب من الحضارة العربية الإسلامية قديما",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ARAB:2",
+              "source_order": 2,
+              "title": "بعض شواغل الإنسان العربي المعاصر",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:FRAN:1",
+              "source_order": 1,
+              "title": "Souvenirs et nostalgie",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:FRAN:2",
+              "source_order": 2,
+              "title": "Histoires d'amour",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:FRAN:3",
+              "source_order": 3,
+              "title": "Liberté, j'écris ton nom...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:FRAN:4",
+              "source_order": 4,
+              "title": "Module de lecture : Le silence de la mer",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:FRAN:5",
+              "source_order": 5,
+              "title": "Guerre et Paix",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:FRAN:6",
+              "source_order": 6,
+              "title": "L'Homme et la Science",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:FRAN:7",
+              "source_order": 7,
+              "title": "Module de lecture : La Cantatrice chauve",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:ANGL:1",
+              "source_order": 1,
+              "title": "First Impressions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ANGL:2",
+              "source_order": 2,
+              "title": "Art Shows and Holidaying",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ANGL:3",
+              "source_order": 3,
+              "title": "Education Matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ANGL:4",
+              "source_order": 4,
+              "title": "Creative Inventive Minds",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ANGL:5",
+              "source_order": 5,
+              "title": "Life Issues",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "SVT",
+          "name_ar": "علوم الحياة والأرض",
+          "name_fr": "Sciences de la vie et de la terre",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 19,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:1",
+              "source_order": 1,
+              "title": "La fonction reproductrice chez l'homme",
+              "source_theme": "Reproduction humaine et santé"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:2",
+              "source_order": 2,
+              "title": "La fonction reproductrice chez la femme",
+              "source_theme": "Reproduction humaine et santé"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:3",
+              "source_order": 3,
+              "title": "La procréation",
+              "source_theme": "Reproduction humaine et santé"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:4",
+              "source_order": 4,
+              "title": "Le brassage de l'information génétique",
+              "source_theme": "Génétique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:5",
+              "source_order": 5,
+              "title": "La génétique humaine",
+              "source_theme": "Génétique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:6",
+              "source_order": 6,
+              "title": "Argumenter l'évolution par les données de l'anatomie comparée",
+              "source_theme": "L'évolution biologique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:7",
+              "source_order": 7,
+              "title": "Argumenter l'évolution à partir de la comparaison d'embryons de vertébrés",
+              "source_theme": "L'évolution biologique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:8",
+              "source_order": 8,
+              "title": "Argumenter l'évolution par des données de la biologie moléculaire",
+              "source_theme": "L'évolution biologique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:9",
+              "source_order": 9,
+              "title": "Expliquer les mécanismes de l'évolution",
+              "source_theme": "L'évolution biologique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:10",
+              "source_order": 10,
+              "title": "Dégager les mécanismes de la spéciation",
+              "source_theme": "L'évolution biologique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:11",
+              "source_order": 11,
+              "title": "Le tissu nerveux",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:12",
+              "source_order": 12,
+              "title": "Étude d'une réaction motrice : le réflexe myotatique",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:13",
+              "source_order": 13,
+              "title": "Étude du fonctionnement d'un effecteur moteur : le fonctionnement du muscle squelettique",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:14",
+              "source_order": 14,
+              "title": "La régulation de la pression artérielle",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:15",
+              "source_order": 15,
+              "title": "L'hygiène du système nerveux",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:16",
+              "source_order": 16,
+              "title": "Le soi et le non soi",
+              "source_theme": "L'immunité"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:17",
+              "source_order": 17,
+              "title": "Les acteurs de l'immunité spécifique",
+              "source_theme": "L'immunité"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:18",
+              "source_order": 18,
+              "title": "Le déroulement de la réponse immunitaire spécifique",
+              "source_theme": "L'immunité"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:SVT:19",
+              "source_order": 19,
+              "title": "Le dysfonctionnement du système immunitaire",
+              "source_theme": "L'immunité"
+            }
+          ]
+        },
+        {
+          "subject_code": "PHYS",
+          "name_ar": "العلوم الفيزيائية",
+          "name_fr": "Sciences physiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 24,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:1",
+              "source_order": 1,
+              "title": "Le condensateur ; le dipôle RC",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:2",
+              "source_order": 2,
+              "title": "La bobine ; le dipôle RL",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:3",
+              "source_order": 3,
+              "title": "Oscillations électriques libres",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:4",
+              "source_order": 4,
+              "title": "Oscillations électriques forcées en régime sinusoïdal",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:5",
+              "source_order": 5,
+              "title": "Oscillations libres d'un pendule élastique",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:6",
+              "source_order": 6,
+              "title": "Oscillations forcées d'un pendule élastique en régime sinusoïdal",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:7",
+              "source_order": 7,
+              "title": "Ondes mécaniques progressives",
+              "source_theme": "Physique > Ondes"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:8",
+              "source_order": 8,
+              "title": "Nature ondulatoire de la lumière",
+              "source_theme": "Physique > Ondes"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:9",
+              "source_order": 9,
+              "title": "Spectre atomique",
+              "source_theme": "Physique > Physique atomique et nucléaire"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:10",
+              "source_order": 10,
+              "title": "Le noyau atomique",
+              "source_theme": "Physique > Physique atomique et nucléaire"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:11",
+              "source_order": 11,
+              "title": "Réactions nucléaires",
+              "source_theme": "Physique > Physique atomique et nucléaire"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:12",
+              "source_order": 12,
+              "title": "Avancement d'une réaction chimique",
+              "source_theme": "Chimie > Cinétique chimique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:13",
+              "source_order": 13,
+              "title": "Vitesse d'une réaction chimique",
+              "source_theme": "Chimie > Cinétique chimique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:14",
+              "source_order": 14,
+              "title": "Principaux facteurs cinétiques",
+              "source_theme": "Chimie > Cinétique chimique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:15",
+              "source_order": 15,
+              "title": "Notion d'équilibre chimique",
+              "source_theme": "Chimie > Équilibre chimique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:16",
+              "source_order": 16,
+              "title": "Loi d'action de masse - Conditions d'évolution spontanée",
+              "source_theme": "Chimie > Équilibre chimique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:17",
+              "source_order": 17,
+              "title": "Déplacement des équilibres chimiques - Loi de modération",
+              "source_theme": "Chimie > Équilibre chimique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:18",
+              "source_order": 18,
+              "title": "Application de la loi d'action de masse aux réactions acide-base",
+              "source_theme": "Chimie > Les réactions acide-base"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:19",
+              "source_order": 19,
+              "title": "pH des solutions aqueuses",
+              "source_theme": "Chimie > Les réactions acide-base"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:20",
+              "source_order": 20,
+              "title": "Variation du pH au cours d'une réaction entre un acide et une base",
+              "source_theme": "Chimie > Les réactions acide-base"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:21",
+              "source_order": 21,
+              "title": "Les amides aliphatiques",
+              "source_theme": "Chimie > La chimie organique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:22",
+              "source_order": 22,
+              "title": "Passage entre les dérivés des acides carboxyliques",
+              "source_theme": "Chimie > La chimie organique"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:23",
+              "source_order": 23,
+              "title": "Étude de la pile Daniell",
+              "source_theme": "Chimie > Piles électrochimiques"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHYS:24",
+              "source_order": 24,
+              "title": "Potentiel standard d'un couple redox et pouvoir oxydant de sa forme oxydée",
+              "source_theme": "Chimie > Piles électrochimiques"
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 17,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:1",
+              "source_order": 1,
+              "title": "Continuité et limites",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:2",
+              "source_order": 2,
+              "title": "Suites réelles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:3",
+              "source_order": 3,
+              "title": "Dérivabilité",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:4",
+              "source_order": 4,
+              "title": "Fonctions réciproques",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:5",
+              "source_order": 5,
+              "title": "Etudes de fonctions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:6",
+              "source_order": 6,
+              "title": "Primitives",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:7",
+              "source_order": 7,
+              "title": "Intégrales",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:8",
+              "source_order": 8,
+              "title": "Fonction logarithme népérien",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:9",
+              "source_order": 9,
+              "title": "Fonction exponentielle",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:10",
+              "source_order": 10,
+              "title": "Equations différentielles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:11",
+              "source_order": 11,
+              "title": "Nombres complexes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:12",
+              "source_order": 12,
+              "title": "Equations à coefficients complexes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:13",
+              "source_order": 13,
+              "title": "Produit scalaire – Produit vectoriel dans l'espace",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:14",
+              "source_order": 14,
+              "title": "Equations de droites, de plans et de sphères",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:15",
+              "source_order": 15,
+              "title": "Probabilités sur un ensemble fini",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:16",
+              "source_order": 16,
+              "title": "Variables aléatoires",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:MATH:17",
+              "source_order": 17,
+              "title": "Statistiques",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "INFO",
+          "name_ar": "الإعلامية",
+          "name_fr": "Informatique",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "PHILO",
+          "name_ar": "الفلسفة",
+          "name_fr": "Philosophie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:PHILO:1",
+              "source_order": 1,
+              "title": "الإنية والغيرية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHILO:2",
+              "source_order": 2,
+              "title": "الخصوصية والكونية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHILO:3",
+              "source_order": 3,
+              "title": "العلم بين الحقيقة والنمذجة",
+              "source_theme": "الحقيقة"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHILO:4",
+              "source_order": 4,
+              "title": "الدولة: السيادة والمواطنة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:PHILO:5",
+              "source_order": 5,
+              "title": "الأخلاق: الخير والسعادة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            }
+          ]
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ALLEM",
+          "name_ar": "الألمانية",
+          "name_fr": "Allemand",
+          "language": "de",
+          "optional": true,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:ALLEM:1",
+              "source_order": 1,
+              "title": "Feste und fröhliche Ereignisse",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ALLEM:2",
+              "source_order": 2,
+              "title": "Städte und Verkehrsmittel",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ALLEM:3",
+              "source_order": 3,
+              "title": "Aussehen und Charakter",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ALLEM:4",
+              "source_order": 4,
+              "title": "Schule und Beruf",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ALLEM:5",
+              "source_order": 5,
+              "title": "Massenmedien",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ESPA",
+          "name_ar": "الإسبانية",
+          "name_fr": "Espagnol",
+          "language": "es",
+          "optional": true,
+          "chapter_count": 12,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:1",
+              "source_order": 1,
+              "title": "¿Qué hora es?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:2",
+              "source_order": 2,
+              "title": "¿Qué haces cada día?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:3",
+              "source_order": 3,
+              "title": "¡Por fin el sábado!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:4",
+              "source_order": 4,
+              "title": "¿Qué plan tienes?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:5",
+              "source_order": 5,
+              "title": "¿Cómo quedamos?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:6",
+              "source_order": 6,
+              "title": "¿Vienes conmigo?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:7",
+              "source_order": 7,
+              "title": "¿Qué has hecho este fin de semana?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:8",
+              "source_order": 8,
+              "title": "¿Dónde fuiste la semana pasada?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:9",
+              "source_order": 9,
+              "title": "¡Qué gente tan interesante!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:10",
+              "source_order": 10,
+              "title": "Cuando yo era niña...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:11",
+              "source_order": 11,
+              "title": "¡Cómo cambian las cosas!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ESPA:12",
+              "source_order": 12,
+              "title": "¿Qué te pasa?",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ITAL",
+          "name_ar": "الإيطالية",
+          "name_fr": "Italien",
+          "language": "it",
+          "optional": true,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:ITAL:1",
+              "source_order": 1,
+              "title": "Città o campagna",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ITAL:2",
+              "source_order": 2,
+              "title": "Moda e Made in Italy",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ITAL:3",
+              "source_order": 3,
+              "title": "Sport e benessere",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ITAL:4",
+              "source_order": 4,
+              "title": "Cibo e alimentazione",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ITAL:5",
+              "source_order": 5,
+              "title": "Mass-media e telecomunicazioni",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:ITAL:6",
+              "source_order": 6,
+              "title": "Le feste italiane",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "RUSSE",
+          "name_ar": "الروسية",
+          "name_fr": "Russe",
+          "language": "ru",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "CHIN",
+          "name_ar": "الصينية",
+          "name_fr": "Chinois",
+          "language": "zh",
+          "optional": true,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sciences-experimentales:CHIN:1",
+              "source_order": 1,
+              "title": "你买了什么东西",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:CHIN:2",
+              "source_order": 2,
+              "title": "你们去长城了没有",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:CHIN:3",
+              "source_order": 3,
+              "title": "他不去旅行了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:CHIN:4",
+              "source_order": 4,
+              "title": "我上网上两个小时",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:CHIN:5",
+              "source_order": 5,
+              "title": "你吃过烤鸭吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:CHIN:6",
+              "source_order": 6,
+              "title": "我正在打电话",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:CHIN:7",
+              "source_order": 7,
+              "title": "学校里边有医院吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:CHIN:8",
+              "source_order": 8,
+              "title": "你们先进来吧",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:CHIN:9",
+              "source_order": 9,
+              "title": "你说对了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sciences-experimentales:CHIN:10",
+              "source_order": 10,
+              "title": "再见",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PORT",
+          "name_ar": "البرتغالية",
+          "name_fr": "Portugais",
+          "language": "pt",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    },
+    {
+      "class_key": "bac-sport",
+      "section_code": "SPORT",
+      "name_ar": "رياضة",
+      "name_fr": "Sport",
+      "upstream_section_sources": [
+        "Décret gouvernemental n° 2021-143 du 1er mars 2021 modifiant le décret n° 2019-1085 (JORT n° 22, 2021) — https://9anoun.tn/fr/kb/jorts/jort-2021-022-ae9df/decret-gouvernemental-ndeg-2021-143-du-1er-mars-2021-modifiant-le-decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et--5cae85b018dea9894163eae4e6c6a61b",
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 201481 — كتاب العربية — https://www.cnp.com.tn/arabic/PDF/201481P00.pdf",
+        "CNP 210402 — فلسفة_الشعب العلمية — https://www.cnp.com.tn/arabic/PDF/210402P00.pdf",
+        "CNP 221402 — فرنسية_شعب علمية — https://www.cnp.com.tn/arabic/PDF/221402P00.pdf",
+        "CNP 222481 — رياضيات — https://www.cnp.com.tn/arabic/PDF/222481P00.pdf",
+        "CNP 225481 — Sciences biologiques - Sport — https://www.cnp.com.tn/arabic/PDF/225481P01.pdf",
+        "CNP 241403 — انقليزية — https://www.cnp.com.tn/arabic/PDF/241403P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 3,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sport:ARAB:1",
+              "source_order": 1,
+              "title": "الرياضة والقيم",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:ARAB:2",
+              "source_order": 2,
+              "title": "الرياضة والإعلام",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:ARAB:3",
+              "source_order": 3,
+              "title": "الرياضة والقانون",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sport:FRAN:1",
+              "source_order": 1,
+              "title": "Souvenirs et nostalgie",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:FRAN:2",
+              "source_order": 2,
+              "title": "Histoires d'amour",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:FRAN:3",
+              "source_order": 3,
+              "title": "Liberté, j'écris ton nom...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:FRAN:4",
+              "source_order": 4,
+              "title": "Module de lecture : Le silence de la mer",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:FRAN:5",
+              "source_order": 5,
+              "title": "Guerre et Paix",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:FRAN:6",
+              "source_order": 6,
+              "title": "L'Homme et la Science",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:FRAN:7",
+              "source_order": 7,
+              "title": "Module de lecture : La Cantatrice chauve",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sport:ANGL:1",
+              "source_order": 1,
+              "title": "First Impressions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:ANGL:2",
+              "source_order": 2,
+              "title": "Art Shows and Holidaying",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:ANGL:3",
+              "source_order": 3,
+              "title": "Education Matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:ANGL:4",
+              "source_order": 4,
+              "title": "Creative Inventive Minds",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:ANGL:5",
+              "source_order": 5,
+              "title": "Life Issues",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sport:MATH:1",
+              "source_order": 1,
+              "title": "Exemples de fonctions polynômes et fonctions homographiques",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:MATH:2",
+              "source_order": 2,
+              "title": "Solution(s) d'une équation du type f(x) = k",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:MATH:3",
+              "source_order": 3,
+              "title": "Calcul d'aires planes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:MATH:4",
+              "source_order": 4,
+              "title": "Fonctions logarithme népérien",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:MATH:5",
+              "source_order": 5,
+              "title": "Fonction exponentielle de base e",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:MATH:6",
+              "source_order": 6,
+              "title": "Suites réelles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-sport:MATH:7",
+              "source_order": 7,
+              "title": "Probabilités",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PHYS",
+          "name_ar": "العلوم الفيزيائية",
+          "name_fr": "Sciences physiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "BIO",
+          "name_ar": "علوم البيولوجيا",
+          "name_fr": "Sciences biologiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sport:BIO:1",
+              "source_order": 1,
+              "title": "La fonction reproductrice chez l'homme",
+              "source_theme": "La reproduction humaine"
+            },
+            {
+              "reference_id": "bac-sport:BIO:2",
+              "source_order": 2,
+              "title": "La fonction reproductrice chez la femme",
+              "source_theme": "La reproduction humaine"
+            },
+            {
+              "reference_id": "bac-sport:BIO:3",
+              "source_order": 3,
+              "title": "La procréation",
+              "source_theme": "La reproduction humaine"
+            },
+            {
+              "reference_id": "bac-sport:BIO:4",
+              "source_order": 4,
+              "title": "Transmission des caractères héréditaires",
+              "source_theme": "Génétique humaine"
+            },
+            {
+              "reference_id": "bac-sport:BIO:5",
+              "source_order": 5,
+              "title": "Prévention des maladies héréditaires",
+              "source_theme": "Génétique humaine"
+            },
+            {
+              "reference_id": "bac-sport:BIO:6",
+              "source_order": 6,
+              "title": "Le tissu nerveux",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-sport:BIO:7",
+              "source_order": 7,
+              "title": "Le réflexe myotatique",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-sport:BIO:8",
+              "source_order": 8,
+              "title": "Les réflexes conditionnels",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-sport:BIO:9",
+              "source_order": 9,
+              "title": "Le muscle squelettique",
+              "source_theme": "Neurophysiologie"
+            },
+            {
+              "reference_id": "bac-sport:BIO:10",
+              "source_order": 10,
+              "title": "La régulation de la pression artérielle",
+              "source_theme": "Neurophysiologie"
+            }
+          ]
+        },
+        {
+          "subject_code": "INFO",
+          "name_ar": "الإعلامية",
+          "name_fr": "Informatique",
+          "language": "fr",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "HIST",
+          "name_ar": "التاريخ",
+          "name_fr": "Histoire",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "GEO",
+          "name_ar": "الجغرافيا",
+          "name_fr": "Géographie",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "SPORTSPEC",
+          "name_ar": "الاختصاص الرياضي",
+          "name_fr": "Spécialité sportive",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "PHILO",
+          "name_ar": "الفلسفة",
+          "name_fr": "Philosophie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-sport:PHILO:1",
+              "source_order": 1,
+              "title": "الإنية والغيرية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-sport:PHILO:2",
+              "source_order": 2,
+              "title": "الخصوصية والكونية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-sport:PHILO:3",
+              "source_order": 3,
+              "title": "العلم بين الحقيقة والنمذجة",
+              "source_theme": "الحقيقة"
+            },
+            {
+              "reference_id": "bac-sport:PHILO:4",
+              "source_order": 4,
+              "title": "الدولة: السيادة والمواطنة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            },
+            {
+              "reference_id": "bac-sport:PHILO:5",
+              "source_order": 5,
+              "title": "الأخلاق: الخير والسعادة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "class_key": "bac-techniques",
+      "section_code": "TECH",
+      "name_ar": "العلوم التقنية",
+      "name_fr": "Sciences techniques",
+      "upstream_section_sources": [
+        "Arrêté du ministre de l'éducation du 24 avril 2008 relatif au régime de l'examen du baccalauréat (texte de base; exam durations taken from the official 2020 bac timetable)",
+        "Arrêté du 5 février 2018 (ajout du portugais aux options du baccalauréat)",
+        "Décret gouvernemental n° 2019-1085 du 19 novembre 2019 fixant l'horaire des études dans l'enseignement de base et dans l'enseignement secondaire (JORT n° 95, 2019) — https://9anoun.tn/kb/jorts/jort-2019-095-424da/decret-gouvernemental-ndeg-2019-1085-du-19-novembre-2019-fixant-lhoraire-des-etudes-dans-lenseignement-de-base-et-dans-lenseignement-secondaire-60",
+        "CNP 201403 — نصوص _شعب علمية — https://www.cnp.com.tn/arabic/PDF/201403P00.pdf",
+        "CNP 210402 — فلسفة_الشعب العلمية — https://www.cnp.com.tn/arabic/PDF/210402P00.pdf",
+        "CNP 221402 — فرنسية_شعب علمية — https://www.cnp.com.tn/arabic/PDF/221402P00.pdf",
+        "CNP 222451 — رياضيات_شعبة العلوم التقنية — https://www.cnp.com.tn/arabic/PDF/222451P00.pdf",
+        "CNP 223451 — الفيزياء_شعبة العلوم التقنية — https://www.cnp.com.tn/arabic/PDF/223451P00.pdf",
+        "CNP 224451 — كيمياء_شعبة الرياضيات — https://www.cnp.com.tn/arabic/PDF/224451P00.pdf",
+        "CNP 228461 — Génie électrique - Manuel d'activités — https://www.cnp.com.tn/arabic/PDF/228461P01.pdf",
+        "CNP 228462 — Génie Mécanique Activités_Section Sciences techniques — https://www.cnp.com.tn/arabic/PDF/228462P01.pdf",
+        "CNP 241403 — انقليزية — https://www.cnp.com.tn/arabic/PDF/241403P00.pdf",
+        "CNP 261401 — الألمانية — https://www.cnp.com.tn/arabic/PDF/261401P01.pdf",
+        "CNP 271401 — كتاب اللغة الصينية — https://www.cnp.com.tn/arabic/PDF/271401P00.pdf",
+        "CNP 281403 — الإيطالية — https://www.cnp.com.tn/arabic/PDF/281403P00.pdf",
+        "CNP 291401 — الإسبانية — https://www.cnp.com.tn/arabic/PDF/291401P00.pdf"
+      ],
+      "subjects": [
+        {
+          "subject_code": "ARAB",
+          "name_ar": "العربية",
+          "name_fr": "Arabe",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 2,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:ARAB:1",
+              "source_order": 1,
+              "title": "جوانب من الحضارة العربية الإسلامية قديما",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ARAB:2",
+              "source_order": 2,
+              "title": "بعض شواغل الإنسان العربي المعاصر",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "FRAN",
+          "name_ar": "الفرنسية",
+          "name_fr": "Français",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 7,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:FRAN:1",
+              "source_order": 1,
+              "title": "Souvenirs et nostalgie",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:FRAN:2",
+              "source_order": 2,
+              "title": "Histoires d'amour",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:FRAN:3",
+              "source_order": 3,
+              "title": "Liberté, j'écris ton nom...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:FRAN:4",
+              "source_order": 4,
+              "title": "Module de lecture : Le silence de la mer",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:FRAN:5",
+              "source_order": 5,
+              "title": "Guerre et Paix",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:FRAN:6",
+              "source_order": 6,
+              "title": "L'Homme et la Science",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:FRAN:7",
+              "source_order": 7,
+              "title": "Module de lecture : La Cantatrice chauve",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ANGL",
+          "name_ar": "الإنجليزية",
+          "name_fr": "Anglais",
+          "language": "en",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:ANGL:1",
+              "source_order": 1,
+              "title": "First Impressions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ANGL:2",
+              "source_order": 2,
+              "title": "Art Shows and Holidaying",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ANGL:3",
+              "source_order": 3,
+              "title": "Education Matters",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ANGL:4",
+              "source_order": 4,
+              "title": "Creative Inventive Minds",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ANGL:5",
+              "source_order": 5,
+              "title": "Life Issues",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "TECHNO",
+          "name_ar": "التكنولوجيا",
+          "name_fr": "Technologie",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 12,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:TECHNO:1",
+              "source_order": 1,
+              "title": "Microcontrôleurs",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:2",
+              "source_order": 2,
+              "title": "Logique combinatoire",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:3",
+              "source_order": 3,
+              "title": "Logique séquentielle",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:4",
+              "source_order": 4,
+              "title": "Amplificateurs linéaires intégrés",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:5",
+              "source_order": 5,
+              "title": "Systèmes triphasés équilibrés",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:6",
+              "source_order": 6,
+              "title": "Moteur à courant continu",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:7",
+              "source_order": 7,
+              "title": "Analyse fonctionnelle interne d'un produit",
+              "source_theme": "Analyse fonctionnelle"
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:8",
+              "source_order": 8,
+              "title": "Communication technique",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:9",
+              "source_order": 9,
+              "title": "Typologie des assemblages",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:10",
+              "source_order": 10,
+              "title": "Transmission de puissance",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:11",
+              "source_order": 11,
+              "title": "Comportement du solide déformable",
+              "source_theme": "Analyse structurelle et conception"
+            },
+            {
+              "reference_id": "bac-techniques:TECHNO:12",
+              "source_order": 12,
+              "title": "Obtention des pièces",
+              "source_theme": "Réalisation et production"
+            }
+          ]
+        },
+        {
+          "subject_code": "MATH",
+          "name_ar": "الرياضيات",
+          "name_fr": "Mathématiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 16,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:MATH:1",
+              "source_order": 1,
+              "title": "Limite et continuité",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:2",
+              "source_order": 2,
+              "title": "Dérivabilité",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:3",
+              "source_order": 3,
+              "title": "Fonction continue et strictement monotone sur un intervalle",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:4",
+              "source_order": 4,
+              "title": "Etude de fonctions",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:5",
+              "source_order": 5,
+              "title": "Fonctions primitives",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:6",
+              "source_order": 6,
+              "title": "Fonctions logarithmes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:7",
+              "source_order": 7,
+              "title": "Fonctions exponentielles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:8",
+              "source_order": 8,
+              "title": "Calcul intégral",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:9",
+              "source_order": 9,
+              "title": "Suites réelles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:10",
+              "source_order": 10,
+              "title": "Nombres complexes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:11",
+              "source_order": 11,
+              "title": "Equations à coefficients complexes",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:12",
+              "source_order": 12,
+              "title": "Droites et plans dans l'espace",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:13",
+              "source_order": 13,
+              "title": "Produit scalaire, produit vectoriel et produit mixte dans l'espace",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:14",
+              "source_order": 14,
+              "title": "Probabilité sur un ensemble fini",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:15",
+              "source_order": 15,
+              "title": "Variables aléatoires réelles",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:MATH:16",
+              "source_order": 16,
+              "title": "Statistiques",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PHYS",
+          "name_ar": "العلوم الفيزيائية",
+          "name_fr": "Sciences physiques",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 19,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:PHYS:1",
+              "source_order": 1,
+              "title": "Le condensateur ; le dipôle RC",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:2",
+              "source_order": 2,
+              "title": "La bobine ; le dipôle RL",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:3",
+              "source_order": 3,
+              "title": "Oscillations électriques libres",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:4",
+              "source_order": 4,
+              "title": "Oscillations électriques forcées en régime sinusoïdal",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:5",
+              "source_order": 5,
+              "title": "Oscillations libres d'un pendule élastique",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:6",
+              "source_order": 6,
+              "title": "Oscillations forcées d'un pendule élastique en régime sinusoïdal",
+              "source_theme": "Physique > Évolution de systèmes"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:7",
+              "source_order": 7,
+              "title": "Les filtres électriques",
+              "source_theme": "Physique > Filtres électriques"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:8",
+              "source_order": 8,
+              "title": "Exemples de filtres électriques",
+              "source_theme": "Physique > Filtres électriques"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:9",
+              "source_order": 9,
+              "title": "Ondes mécaniques progressives",
+              "source_theme": "Physique > Ondes mécaniques"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:10",
+              "source_order": 10,
+              "title": "Notion d'équilibre chimique",
+              "source_theme": "Chimie > Équilibre chimique"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:11",
+              "source_order": 11,
+              "title": "Loi d'action de masse - Conditions d'évolution spontanée",
+              "source_theme": "Chimie > Équilibre chimique"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:12",
+              "source_order": 12,
+              "title": "Déplacement des équilibres chimiques - Loi de modération",
+              "source_theme": "Chimie > Équilibre chimique"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:13",
+              "source_order": 13,
+              "title": "Application de la loi d'action de masse aux réactions acide-base",
+              "source_theme": "Chimie > Les réactions acide-base"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:14",
+              "source_order": 14,
+              "title": "pH des solutions aqueuses",
+              "source_theme": "Chimie > Les réactions acide-base"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:15",
+              "source_order": 15,
+              "title": "Variation du pH au cours d'une réaction entre un acide et une base",
+              "source_theme": "Chimie > Les réactions acide-base"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:16",
+              "source_order": 16,
+              "title": "Piles du type pile Daniell",
+              "source_theme": "Chimie > Piles électrochimiques"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:17",
+              "source_order": 17,
+              "title": "Potentiel standard d'un couple redox et pouvoir oxydant de sa forme oxydée",
+              "source_theme": "Chimie > Piles électrochimiques"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:18",
+              "source_order": 18,
+              "title": "Piles alcalines",
+              "source_theme": "Chimie > Piles électrochimiques"
+            },
+            {
+              "reference_id": "bac-techniques:PHYS:19",
+              "source_order": 19,
+              "title": "Électrolyse",
+              "source_theme": "Chimie > Piles électrochimiques"
+            }
+          ]
+        },
+        {
+          "subject_code": "INFO",
+          "name_ar": "الإعلامية",
+          "name_fr": "Informatique",
+          "language": "fr",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "PHILO",
+          "name_ar": "الفلسفة",
+          "name_fr": "Philosophie",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:PHILO:1",
+              "source_order": 1,
+              "title": "الإنية والغيرية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-techniques:PHILO:2",
+              "source_order": 2,
+              "title": "الخصوصية والكونية",
+              "source_theme": "الإنسان بين الكثرة والوحدة"
+            },
+            {
+              "reference_id": "bac-techniques:PHILO:3",
+              "source_order": 3,
+              "title": "العلم بين الحقيقة والنمذجة",
+              "source_theme": "الحقيقة"
+            },
+            {
+              "reference_id": "bac-techniques:PHILO:4",
+              "source_order": 4,
+              "title": "الدولة: السيادة والمواطنة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            },
+            {
+              "reference_id": "bac-techniques:PHILO:5",
+              "source_order": 5,
+              "title": "الأخلاق: الخير والسعادة",
+              "source_theme": "القيم بين النسبي والمطلق"
+            }
+          ]
+        },
+        {
+          "subject_code": "EPS",
+          "name_ar": "التربية البدنية",
+          "name_fr": "Éducation physique",
+          "language": "ar",
+          "optional": false,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ALLEM",
+          "name_ar": "الألمانية",
+          "name_fr": "Allemand",
+          "language": "de",
+          "optional": true,
+          "chapter_count": 5,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:ALLEM:1",
+              "source_order": 1,
+              "title": "Feste und fröhliche Ereignisse",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ALLEM:2",
+              "source_order": 2,
+              "title": "Städte und Verkehrsmittel",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ALLEM:3",
+              "source_order": 3,
+              "title": "Aussehen und Charakter",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ALLEM:4",
+              "source_order": 4,
+              "title": "Schule und Beruf",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ALLEM:5",
+              "source_order": 5,
+              "title": "Massenmedien",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ESPA",
+          "name_ar": "الإسبانية",
+          "name_fr": "Espagnol",
+          "language": "es",
+          "optional": true,
+          "chapter_count": 12,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:ESPA:1",
+              "source_order": 1,
+              "title": "¿Qué hora es?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:2",
+              "source_order": 2,
+              "title": "¿Qué haces cada día?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:3",
+              "source_order": 3,
+              "title": "¡Por fin el sábado!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:4",
+              "source_order": 4,
+              "title": "¿Qué plan tienes?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:5",
+              "source_order": 5,
+              "title": "¿Cómo quedamos?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:6",
+              "source_order": 6,
+              "title": "¿Vienes conmigo?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:7",
+              "source_order": 7,
+              "title": "¿Qué has hecho este fin de semana?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:8",
+              "source_order": 8,
+              "title": "¿Dónde fuiste la semana pasada?",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:9",
+              "source_order": 9,
+              "title": "¡Qué gente tan interesante!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:10",
+              "source_order": 10,
+              "title": "Cuando yo era niña...",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:11",
+              "source_order": 11,
+              "title": "¡Cómo cambian las cosas!",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ESPA:12",
+              "source_order": 12,
+              "title": "¿Qué te pasa?",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "ITAL",
+          "name_ar": "الإيطالية",
+          "name_fr": "Italien",
+          "language": "it",
+          "optional": true,
+          "chapter_count": 6,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:ITAL:1",
+              "source_order": 1,
+              "title": "Città o campagna",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ITAL:2",
+              "source_order": 2,
+              "title": "Moda e Made in Italy",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ITAL:3",
+              "source_order": 3,
+              "title": "Sport e benessere",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ITAL:4",
+              "source_order": 4,
+              "title": "Cibo e alimentazione",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ITAL:5",
+              "source_order": 5,
+              "title": "Mass-media e telecomunicazioni",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:ITAL:6",
+              "source_order": 6,
+              "title": "Le feste italiane",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "RUSSE",
+          "name_ar": "الروسية",
+          "name_fr": "Russe",
+          "language": "ru",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "CHIN",
+          "name_ar": "الصينية",
+          "name_fr": "Chinois",
+          "language": "zh",
+          "optional": true,
+          "chapter_count": 10,
+          "status": "requires_title_review",
+          "chapters": [
+            {
+              "reference_id": "bac-techniques:CHIN:1",
+              "source_order": 1,
+              "title": "你买了什么东西",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:CHIN:2",
+              "source_order": 2,
+              "title": "你们去长城了没有",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:CHIN:3",
+              "source_order": 3,
+              "title": "他不去旅行了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:CHIN:4",
+              "source_order": 4,
+              "title": "我上网上两个小时",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:CHIN:5",
+              "source_order": 5,
+              "title": "你吃过烤鸭吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:CHIN:6",
+              "source_order": 6,
+              "title": "我正在打电话",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:CHIN:7",
+              "source_order": 7,
+              "title": "学校里边有医院吗",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:CHIN:8",
+              "source_order": 8,
+              "title": "你们先进来吧",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:CHIN:9",
+              "source_order": 9,
+              "title": "你说对了",
+              "source_theme": null
+            },
+            {
+              "reference_id": "bac-techniques:CHIN:10",
+              "source_order": 10,
+              "title": "再见",
+              "source_theme": null
+            }
+          ]
+        },
+        {
+          "subject_code": "PORT",
+          "name_ar": "البرتغالية",
+          "name_fr": "Portugais",
+          "language": "pt",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "MUSIQ",
+          "name_ar": "التربية الموسيقية",
+          "name_fr": "Éducation musicale",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        },
+        {
+          "subject_code": "ARTPL",
+          "name_ar": "التربية التشكيلية",
+          "name_fr": "Arts plastiques",
+          "language": "ar",
+          "optional": true,
+          "chapter_count": 0,
+          "status": "no_titles_in_source_not_evidence_of_absence",
+          "chapters": []
+        }
+      ]
+    }
+  ]
+}

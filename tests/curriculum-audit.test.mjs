@@ -462,7 +462,7 @@ test("phase 5 filters 571 offline cards by subject, grade, source evidence and n
 
 test("phase 6 maps new activities only to exact indexed titles, preserving all 571 previous entries and all seven branches",async()=>{
   const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
-  const current=buildReviewCatalog(),old=buildReviewCatalog({includePhase6:false});
+  const current=buildReviewCatalog({includePhase7:false}),old=buildReviewCatalog({includePhase6:false});
   const doc=JSON.parse(fs.readFileSync("data/curriculum-drafts/secondary-expansion-v6.json","utf8"));
   assert.equal(Object.keys(doc.modules).length,243);
   assert.equal(doc.lessons.length,792);assert.equal(doc.supplementary_topics.length,46);
@@ -492,7 +492,7 @@ test("phase 6 maps new activities only to exact indexed titles, preserving all 5
 
 test("phase 6 keeps evidence of empty specialized subjects separate and flags French language proposals",async()=>{
   const {buildReviewCatalog}=await import("../scripts/curriculum-review.mjs");
-  const c=buildReviewCatalog(),extras=c.lessons.filter(l=>l.reference_id.includes(":supplement-v6:"));
+  const c=buildReviewCatalog({includePhase7:false}),extras=c.lessons.filter(l=>l.reference_id.includes(":supplement-v6:"));
   assert.equal(extras.length,46);
   assert.ok(extras.every(l=>l.supplementary_evidence.gap_status==="no_index_titles"&&l.reference_source.role==="supplementary_tunisian_course_index"));
   for(const g of ["3-secondary","baccalaureate"]) for(const sub of ["ALGO","STI","ECO"]) assert.ok(extras.some(l=>l.grade_id===g&&l.subject_code===sub));
@@ -506,7 +506,7 @@ test("phase 6 keeps evidence of empty specialized subjects separate and flags Fr
 test("phase 6 preview filters all 14 paths by branch, grade, subject and independent evidence",async()=>{
   const {runInNewContext}=await import("node:vm");
   const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
-  const c=buildReviewCatalog(),html=renderReviewHtml(c);
+  const c=buildReviewCatalog({includePhase7:false}),html=renderReviewHtml(c);
   assert.equal((html.match(/class="lesson"/g)||[]).length,1409);
   assert.equal((html.match(/data-evidence="supplement"/g)||[]).length,108);
   assert.ok(html.includes("algorithmefacile.tn")&&html.includes("gobac.tn")&&!html.includes("fetch("));
@@ -520,4 +520,67 @@ test("phase 6 preview filters all 14 paths by branch, grade, subject and indepen
   select("subject","STI");select("evidence","supplement");assert.equal(shown(),8);
   select("branch","MATH");assert.equal(shown(),0);assert.equal(ids.get("empty").hidden,false);
   select("branch","");select("subject","");select("evidence","");select("grade","2-primary");assert.equal(shown(),93);
+});
+
+test("phase 7 covers every remaining indexed title for third secondary and all seven Bac branches without touching earlier entries",async()=>{
+  const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog(),before=buildReviewCatalog({includePhase7:false});
+  const d=JSON.parse(fs.readFileSync("data/curriculum-drafts/humanities-languages-v7.json","utf8"));
+  assert.equal(Object.keys(d.modules).length,160);assert.equal(d.lessons.length,669);
+  assert.equal(validateCurriculumJsonPayload(d).valid,false);
+  assert.equal(c.lessons.length,2078);
+  const added=c.lessons.filter(l=>l.lesson_id.startsWith("draft-v7:"));
+  assert.equal(added.length,669);
+  assert.deepEqual(c.lessons.filter(l=>!l.lesson_id.startsWith("draft-v7:")),before.lessons);
+  assert.deepEqual(buildPreviewPayloads(c),buildPreviewPayloads(before));
+  for(const field of ["lesson_id","reference_id"]) assert.equal(new Set(c.lessons.map(l=>l[field])).size,2078);
+  for(const [grade,total] of [["3-secondary",836],["baccalaureate",639]]){
+    const ref=JSON.parse(fs.readFileSync("data/curriculum-reference/"+grade+".json","utf8"));
+    let n=0;
+    for(const sec of ref.sections) for(const s of sec.subjects){
+      const entries=c.lessons.filter(l=>l.class_key===sec.class_key&&l.subject_code===s.subject_code&&!l.supplementary_evidence);
+      assert.deepEqual(entries.map(l=>[l.reference_id,l.title,l.source_order]),s.chapters.map(ch=>[ch.reference_id,ch.title,ch.source_order]));
+      n+=entries.length;
+    }
+    assert.equal(n,total);
+  }
+  assert.ok(added.every(l=>l.shared_activity_id&&!l.publication_ready&&!l.content_verified&&!l.verified_for_2026_2027&&l.suggested_trimester===null&&l.documented_trimester===null&&l.teaching_language===l.reference_language));
+  const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=added[0].lesson_id;
+  assert.equal(validateCurriculumJsonPayload(raw).valid,false);
+  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v7:")));
+});
+test("phase 7 preserves optional language status, exact original titles and unresolved Bac geography rotation",async()=>{
+  const {buildReviewCatalog}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog(),added=c.lessons.filter(l=>l.lesson_id.startsWith("draft-v7:"));
+  const opts=added.filter(l=>l.applicability_status==="optional_language_review");
+  assert.equal(opts.length,480);
+  assert.deepEqual([...new Set(opts.map(l=>l.teaching_language))].sort(),["de","es","it","ru","zh"]);
+  const hs=added.filter(l=>l.subject_code==="HISTGEO");
+  assert.equal(hs.length,52);assert.equal(hs.filter(l=>l.proposed_subdiscipline==="history").length,32);assert.equal(hs.filter(l=>l.proposed_subdiscipline==="geography").length,20);
+  assert.ok(hs.filter(l=>l.proposed_subdiscipline==="geography").every(l=>l.current_geography_applicability==="review_required_notice_full_text_unavailable"&&l.additional_sources.some(s=>s.role==="official_notice_listed_full_text_unavailable")));
+  const r=hs.filter(l=>l.rotation_status==="unresolved_2026_2027");
+  assert.equal(r.length,4);assert.deepEqual([...new Set(r.map(l=>l.title))].sort(),["الاتحاد الأوروبي: تكتل اقتصادي","الولايات المتحدة الأمريكية"].sort());
+  assert.ok(r.every(l=>l.additional_sources.some(s=>s.role==="supplementary_historical_rotation_notice")&&!l.verified_for_2026_2027));
+});
+test("phase 7 preview localizes language labels and filters option and history/geography review without network calls",async()=>{
+  const {runInNewContext}=await import("node:vm");
+  const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog(),html=renderReviewHtml(c);
+  assert.equal((html.match(/class="lesson"/g)||[]).length,2078);
+  assert.equal((html.match(/data-evidence="supplement"/g)||[]).length,108);
+  for(const label of ["Schlüsselbegriffe","Conceptos clave","Concetti chiave","Основные понятия","核心概念"])assert.ok(html.includes(label));
+  assert.ok(html.includes("education.gov.tn/?m=202607&amp;paged=3")&&!html.includes("fetch("));
+  const cards=c.lessons.map(l=>({textContent:l.title,dataset:{grade:l.grade_id,branch:l.section_code,subject:l.subject_code,period:String(l.historical_period??"none"),term:String(l.suggested_trimester??"none"),evidence:l.supplementary_evidence?"supplement":l.historical_plan?"historical":"index",applicability:l.rotation_status?"rotation":l.current_geography_applicability?"geo-review":l.applicability_status?"optional":"other",subdiscipline:l.proposed_subdiscipline??(l.subject_code==="HIST"?"history":l.subject_code==="GEO"?"geography":"other")},hidden:false}));
+  const ids=new Map(["search","grade","branch","subject","evidence","period","term","applicability","subdiscipline","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
+  runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>ids.get(id),querySelectorAll:()=>cards}});
+  const select=(id,value)=>{const el=ids.get(id);el.value=value;el.callback();};
+  const shown=()=>cards.filter(c=>!c.hidden).length;
+  select("applicability","optional");assert.equal(shown(),480);
+  select("grade","baccalaureate");assert.equal(shown(),198);
+  select("applicability","rotation");assert.equal(shown(),4);
+  select("branch","ECO");assert.equal(shown(),2);
+  select("branch","");select("applicability","geo-review");assert.equal(shown(),20);
+  select("applicability","");select("subject","HISTGEO");select("subdiscipline","history");assert.equal(shown(),32);
+  select("subdiscipline","geography");assert.equal(shown(),20);
+  select("subdiscipline","");select("subject","");select("grade","2-primary");assert.equal(shown(),93);
 });

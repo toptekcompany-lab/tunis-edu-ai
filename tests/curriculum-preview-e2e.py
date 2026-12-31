@@ -20,7 +20,7 @@ with sync_playwright() as p:
         page.on("pageerror",lambda error: errors.append(str(error)))
         page.on("request",lambda request: requests.append(request.url))
         page.goto(file.as_uri())
-        assert page.locator(".lesson:visible").count() == 1409
+        assert page.locator(".lesson:visible").count() == 2078
         assert page.locator(".station:visible").count() == 6
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"horizontal overflow at {width}"
         page.locator("#grade").select_option("2-primary")
@@ -41,15 +41,27 @@ with sync_playwright() as p:
         page.locator("#period").select_option("")
         page.locator("#subject").select_option("")
         page.locator("#grade").select_option("baccalaureate")
-        assert page.locator(".lesson:visible").count() == 406
+        assert page.locator(".lesson:visible").count() == 663
         page.locator("#branch").select_option("INFO")
-        assert page.locator(".lesson:visible").count() == 69
+        assert page.locator(".lesson:visible").count() == 102
         page.locator("#subject").select_option("STI")
         page.locator("#evidence").select_option("supplement")
         assert page.locator(".lesson:visible").count() == 8
         page.locator("#branch").select_option("")
         page.locator("#subject").select_option("")
         page.locator("#evidence").select_option("")
+        page.locator("#applicability").select_option("rotation")
+        assert page.locator(".lesson:visible").count() == 4
+        page.locator("#applicability").select_option("geo-review")
+        assert page.locator(".lesson:visible").count() == 20
+        page.locator("#applicability").select_option("optional")
+        assert page.locator(".lesson:visible").count() == 198
+        page.locator("#applicability").select_option("")
+        page.locator("#subject").select_option("HISTGEO")
+        page.locator("#subdiscipline").select_option("history")
+        assert page.locator(".lesson:visible").count() == 32
+        page.locator("#subdiscipline").select_option("")
+        page.locator("#subject").select_option("")
         assert page.locator("#stations").is_hidden()
         page.locator("#grade").select_option("1-primary")
         page.locator("#subject").select_option("EVEIL")
@@ -71,5 +83,5 @@ with sync_playwright() as p:
             page.locator("#grade").select_option("2-primary")
             page.screenshot(path=os.environ["SCREENSHOT_PATH"])
         context.close()
-        print(f"{width}×{height}: 1409 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
+        print(f"{width}×{height}: 2078 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
     browser.close()

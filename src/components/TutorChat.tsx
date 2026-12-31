@@ -28,10 +28,10 @@ import {
 import {
   applyPublicConfigToGrades,
   getLessonVerificationBadge,
-  GRADES,
   toTutorLessonPayload,
 } from "@/data/curriculum";
 import { useGamification } from "@/lib/gamification";
+import { resolveTutorSelection, replaceTutorWelcome, type TutorSelection } from "@/lib/tutorSelection";
 import {
   usePublicPlatformConfig,
   useSubscription,
@@ -79,27 +79,43 @@ export default function TutorChat({
   subjectId,
   lessonId,
 }: TutorChatProps) {
-  const { config: publicConfig } = usePublicPlatformConfig();
-  const dynamicGrades = applyPublicConfigToGrades(publicConfig);
-  const grade =
-    dynamicGrades.find((g) => g.id === gradeId || g.levelId === gradeId) ??
-    GRADES[0];
-  const subject =
-    grade.subjects.find((s) => s.id === subjectId || s.name === subjectId) ??
-    grade.subjects[0];
-  const allSubjectLessons = subject?.trimesters.flatMap((t) => t.lessons) ?? [];
-  const matchedLesson = lessonId
-    ? allSubjectLessons.find(
-        (l) => l.id === lessonId || l.lesson_id === lessonId
-      )
-    : undefined;
-  const activeLesson =
-    matchedLesson ?? subject?.trimesters[0]?.lessons[0];
-  const activeTrimester =
-    (matchedLesson
-      ? subject?.trimesters.find((t) => t.id === matchedLesson.trimesterId)
-      : undefined) ?? subject?.trimesters[0];
+  const { config: publicConfig, loaded } = usePublicPlatformConfig();
+  const dynamicGrades = useMemo(
+    () => applyPublicConfigToGrades(publicConfig),
+    [publicConfig]
+  );
+  const selection = useMemo(
+    () => resolveTutorSelection(dynamicGrades, gradeId, subjectId, lessonId),
+    [dynamicGrades, gradeId, subjectId, lessonId]
+  );
 
+  if (!loaded) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#f4f7f6] text-sm font-bold text-slate-600" role="status">
+        جاري فتح فضاء المعلم الذكي...
+      </div>
+    );
+  }
+
+  if (!selection) {
+    return (
+      <div className="flex min-h-screen flex-col">
+        <Navbar backHref="/" backLabel="العودة للرئيسية" />
+        <main className="mx-auto flex max-w-2xl flex-1 flex-col items-center justify-center gap-4 px-4 text-center">
+          <h1 className="text-2xl font-extrabold text-slate-900">الدرس أو المادة غير متاح حالياً</h1>
+          <p className="text-sm text-slate-600">اختر مستوى ومادة ودرساً من القائمة المتوفرة حتى لا تتلقى شرحاً لدرس مختلف.</p>
+          <Link href="/" className="rounded-xl bg-teal-600 px-5 py-3 text-sm font-bold text-white">العودة إلى المستويات الدراسية</Link>
+        </main>
+      </div>
+    );
+  }
+
+  // Key by stable curriculum IDs, not object identity. A state update must
+  // never recreate the conversation; selecting a different lesson must.
+  return <TutorConversation key={selection.conversationKey} {...selection} />;
+}
+
+function TutorConversation({ grade, subject, activeLesson, activeTrimester }: TutorSelection) {
   const {
     state: gamification,
     mounted,
@@ -153,30 +169,30 @@ export default function TutorChat({
   } = useTutorSpeech();
 
   const currentLessonId = activeLesson?.id ?? `${grade.id}-${subject.id}`;
+  const activeLessonId = activeLesson?.id;
+  const activeLessonTitle = activeLesson?.title;
   const lessonProgress = mounted ? getLessonProgress(currentLessonId) : 0;
 
-  // تهيئة رسالة الترحيب عند تغيير الدرس أو المادة
+  // Use scalar dependencies: the runtime grade builder may reconstruct lesson
+  // objects. Those new references must not clear actual chat messages.
   useEffect(() => {
     stopSpeech();
-    const welcomeText = activeLesson
-      ? `أهلاً بك يا بطل في درس **${activeLesson.title}** (${subject.name} - ${grade.name})! 🌟\n\nيمكنك أن تسألني أي سؤال، أو ترفع **صورة تمرين من كرّاسك** لنحلّه معاً خطوة بخطوة، أو تستعمل **الميكروفون** للتحدّث بصوتك.`
+    const welcomeText = activeLessonTitle
+      ? `أهلاً بك يا بطل في درس **${activeLessonTitle}** (${subject.name} - ${grade.name})! 🌟\n\nيمكنك أن تسألني أي سؤال، أو ترفع **صورة تمرين من كرّاسك** لنحلّه معاً خطوة بخطوة، أو تستعمل **الميكروفون** للتحدّث بصوتك.`
       : `أهلاً بك في فضاء المعلم الذكي لمادة **${subject.name}** (${grade.name})! 🌟\n\nاكتب سؤالك أو صوّر تمرينك لنبدأ معاً.`;
 
-    setMessages([
-      {
-        id: `welcome-${currentLessonId}`,
-        role: "assistant",
-        content: welcomeText,
-      },
-    ]);
-    setErrorBanner(null);
-
-    if (activeLesson) {
-      advanceLessonReading(activeLesson.id, 15);
+    // Idempotent even when React re-runs effects or public config is refreshed:
+    // update the welcome message, but never discard an ongoing conversation.
+    setMessages((prev) => replaceTutorWelcome<ChatMessage>(prev, {
+      id: `welcome-${currentLessonId}`, role: "assistant", content: welcomeText,
+    }));
+    if (activeLessonId) {
+      advanceLessonReading(activeLessonId, 15);
     }
   }, [
     currentLessonId,
-    activeLesson,
+    activeLessonId,
+    activeLessonTitle,
     subject.name,
     grade.name,
     advanceLessonReading,
@@ -417,10 +433,14 @@ export default function TutorChat({
         setTimeout(() => setStarToast(null), 4000);
       }
 
+      if (typeof data.reply !== "string" || !data.reply.trim()) {
+        throw new Error("لم يصل نص الإجابة من المعلم الذكي. يرجى إعادة المحاولة.");
+      }
+
       const assistantMsg: ChatMessage = {
         id: `a-${Date.now()}`,
         role: "assistant",
-        content: data.reply || "",
+        content: data.reply,
         starsEarned: earned,
       };
 

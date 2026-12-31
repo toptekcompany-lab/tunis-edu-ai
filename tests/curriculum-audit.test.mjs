@@ -796,3 +796,30 @@ test("phase 11 offline science filters distinguish historical and secondary cand
   select("grade","3-secondary");assert.equal(shown(),9);select("term","1");assert.equal(shown(),0);
   select("term","");select("grade","baccalaureate");select("branch","INFO");assert.equal(shown(),1);
 });
+
+test("tutor selection stays stable across reconstructed curricula and rejects unavailable routes", async () => {
+  const {resolveTutorSelection}=await import("../src/lib/tutorSelection.ts");
+  const config={educational:{levels:DEFAULT_MANAGED_LEVELS}};
+  const before=applyPublicConfigToGrades(config),after=applyPublicConfigToGrades(structuredClone(config));
+  const grade=before.find(g=>g.id==="6-primary"),sub=grade.subjects.find(s=>s.id==="math");
+  const lessons=sub.trimesters.flatMap(t=>t.lessons);
+  const first=resolveTutorSelection(before,grade.id,sub.id,lessons[0].id);
+  const rebuilt=resolveTutorSelection(after,grade.id,sub.id,lessons[0].id);
+  assert.ok(first&&rebuilt);
+  assert.notEqual(first.activeLesson,rebuilt.activeLesson);
+  assert.equal(first.conversationKey,rebuilt.conversationKey);
+  assert.notEqual(first.conversationKey,resolveTutorSelection(after,grade.id,sub.id,lessons[1].id).conversationKey);
+  assert.equal(resolveTutorSelection(after,grade.id,sub.id,lessons[0].id).activeTrimester.id,lessons[0].trimesterId);
+  assert.equal(resolveTutorSelection(after,"3-secondary","math"),undefined);
+  assert.equal(resolveTutorSelection(after,grade.id,"not-a-subject"),undefined);
+  assert.equal(resolveTutorSelection(after,grade.id,sub.id,"missing-lesson"),undefined);
+  assert.ok(resolveTutorSelection(after,grade.id,sub.id));
+});
+test("tutor welcome refresh preserves both question and answer without duplicate welcome",async()=>{
+  const {replaceTutorWelcome}=await import("../src/lib/tutorSelection.ts");
+  const previous=[{id:"welcome-1",role:"assistant",content:"first welcome"},{id:"u-1",role:"user",content:"245123 أم 245213؟"},{id:"a-1",role:"assistant",content:"245213 أكبر"}];
+  const welcome={id:"welcome-1",role:"assistant",content:"updated welcome"};
+  assert.deepEqual(replaceTutorWelcome(previous,welcome),[welcome,...previous.slice(1)]);
+  assert.deepEqual(replaceTutorWelcome(replaceTutorWelcome(previous,welcome),welcome),[welcome,...previous.slice(1)]);
+  assert.equal(previous[0].content,"first welcome");
+});

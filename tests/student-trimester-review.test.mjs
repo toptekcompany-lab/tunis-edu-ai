@@ -34,3 +34,15 @@ test("reject stale assignment identities without mutating runtime", () => {
   assert.throws(() => applyStudentTrimesterReview(runtime,edited),/Review identity changed/);
   assert.deepEqual(applyStudentTrimesterReview(runtime,review),runtime);
 });
+
+test("round two audit reconciles all remaining lessons without hiding them", () => {
+  const audit = JSON.parse(fs.readFileSync(new URL("../data/curriculum-drafts/existing-trimester-audit-2026-12-31.json", import.meta.url), "utf8"));
+  const pending = entries.filter(({term}) => term.trimester_number === 0);
+  assert.equal(audit.drafts.before, 389);
+  assert.equal(audit.drafts.after, Object.keys(review.assignments).length);
+  assert.equal(audit.drafts.pending, pending.length);
+  assert.equal(audit.drafts.after + audit.drafts.pending, entries.length);
+  assert.deepEqual(new Set(audit.drafts.unresolved.map(l => l.lesson_id)), new Set(pending.map(({lesson}) => lesson.lesson_id)));
+  assert.equal(Object.keys(audit.existing).length, 5);
+  assert.equal(audit.official_current_year_verified, false);
+});

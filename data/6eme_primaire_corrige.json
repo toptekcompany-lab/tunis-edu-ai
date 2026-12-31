@@ -474,11 +474,12 @@
               "source_page": null,
               "curriculum_status": "reference_topic_supported",
               "documented_trimester": 1,
-              "trimester_status": "secondary",
+              "trimester_status": "conflict",
               "verified_for_2026_2027": false,
               "content_verified": false,
               "teaching_language": "en",
-              "verification_note": "الثلاثي مطابق لتوزيع تعليمي متاح لا لمنشور وزاري محين."
+              "verification_note": "الثلاثي مطابق لتوزيع تعليمي متاح لا لمنشور وزاري محين. تعارض مع فهرس Académie Atome للثلاثي 2؛ أبقينا الثلاثي السابق إلى حين التثبت من المرجع الأصلي.",
+              "alternative_source_id": "atome-review-6_t1_en_r05"
             }
           ]
         },
@@ -746,11 +747,12 @@
               "source_page": null,
               "curriculum_status": "reference_topic_supported",
               "documented_trimester": 1,
-              "trimester_status": "secondary",
+              "trimester_status": "conflict",
               "verified_for_2026_2027": false,
               "content_verified": false,
               "teaching_language": "ar",
-              "verification_note": "الثلاثي مطابق لتوزيع تعليمي متاح لا لمنشور وزاري محين."
+              "verification_note": "الثلاثي مطابق لتوزيع تعليمي متاح لا لمنشور وزاري محين. تعارض مع فهرس Académie Atome للثلاثي 2؛ أبقينا الثلاثي السابق إلى حين التثبت من المرجع الأصلي.",
+              "alternative_source_id": "atome-review-6_t1_math_r11"
             },
             {
               "lesson_id": "6_t1_math_r12",
@@ -770,11 +772,12 @@
               "source_page": null,
               "curriculum_status": "reference_topic_supported",
               "documented_trimester": 1,
-              "trimester_status": "secondary",
+              "trimester_status": "conflict",
               "verified_for_2026_2027": false,
               "content_verified": false,
               "teaching_language": "ar",
-              "verification_note": "الثلاثي مطابق لتوزيع تعليمي متاح لا لمنشور وزاري محين."
+              "verification_note": "الثلاثي مطابق لتوزيع تعليمي متاح لا لمنشور وزاري محين. تعارض مع فهرس Académie Atome للثلاثي 2؛ أبقينا الثلاثي السابق إلى حين التثبت من المرجع الأصلي.",
+              "alternative_source_id": "atome-review-6_t1_math_r12"
             },
             {
               "lesson_id": "6_t1_math_r13",
@@ -794,11 +797,12 @@
               "source_page": null,
               "curriculum_status": "reference_topic_supported",
               "documented_trimester": 1,
-              "trimester_status": "secondary",
+              "trimester_status": "conflict",
               "verified_for_2026_2027": false,
               "content_verified": false,
               "teaching_language": "ar",
-              "verification_note": "الثلاثي مطابق لتوزيع تعليمي متاح لا لمنشور وزاري محين."
+              "verification_note": "الثلاثي مطابق لتوزيع تعليمي متاح لا لمنشور وزاري محين. تعارض مع فهرس Académie Atome للثلاثي 2؛ أبقينا الثلاثي السابق إلى حين التثبت من المرجع الأصلي.",
+              "alternative_source_id": "atome-review-6_t1_math_r13"
             },
             {
               "lesson_id": "6_t1_math_r14",
@@ -1820,11 +1824,12 @@
               "source_page": null,
               "curriculum_status": "reference_topic_supported",
               "documented_trimester": 2,
-              "trimester_status": "secondary",
+              "trimester_status": "conflict",
               "verified_for_2026_2027": false,
               "content_verified": false,
               "teaching_language": "ar",
-              "verification_note": "الثلاثي مطابق لتوزيع تعليمي متاح لا لمنشور وزاري محين."
+              "verification_note": "الثلاثي مطابق لتوزيع تعليمي متاح لا لمنشور وزاري محين. تعارض مع فهرس Académie Atome للثلاثي 3؛ أبقينا الثلاثي السابق إلى حين التثبت من المرجع الأصلي.",
+              "alternative_source_id": "atome-review-6_t2_math_r07"
             },
             {
               "lesson_id": "6_t2_math_r08",
@@ -3342,12 +3347,48 @@
         "source_type": "educational_distribution",
         "source_year": null,
         "scope": "إثبات المحور أو ترتيب مرجعي فقط؛ الملخصات من إعدادنا وليست نقلا حرفيا."
+      },
+      "atome-review-6_t1_math_r11": {
+        "title": "Académie Atome — فهرس مواضيع الثلاثي 2",
+        "url": "https://crm.atome.tn/slides/lrydyt-sn-6-thlthy-2-91",
+        "source_type": "educational_distribution",
+        "source_year": 2026,
+        "scope": "مرجع داعم متعارض؛ لا يثبت التوزيع الرسمي."
+      },
+      "atome-review-6_t1_math_r12": {
+        "title": "Académie Atome — فهرس مواضيع الثلاثي 2",
+        "url": "https://crm.atome.tn/slides/lrydyt-sn-6-thlthy-2-91",
+        "source_type": "educational_distribution",
+        "source_year": 2026,
+        "scope": "مرجع داعم متعارض؛ لا يثبت التوزيع الرسمي."
+      },
+      "atome-review-6_t1_math_r13": {
+        "title": "Académie Atome — فهرس مواضيع الثلاثي 2",
+        "url": "https://crm.atome.tn/slides/lrydyt-sn-6-thlthy-2-91",
+        "source_type": "educational_distribution",
+        "source_year": 2026,
+        "scope": "مرجع داعم متعارض؛ لا يثبت التوزيع الرسمي."
+      },
+      "atome-review-6_t2_math_r07": {
+        "title": "Académie Atome — فهرس مواضيع الثلاثي 3",
+        "url": "https://crm.atome.tn/slides/lrydyt-sn-6-thlthy-3-90",
+        "source_type": "educational_distribution",
+        "source_year": 2026,
+        "scope": "مرجع داعم متعارض؛ لا يثبت التوزيع الرسمي."
+      },
+      "atome-review-6_t1_en_r05": {
+        "title": "Académie Atome — فهرس مواضيع الثلاثي 2",
+        "url": "https://crm.atome.tn/slides/lnjlyzy-sn-6-thlthy-2-97",
+        "source_type": "educational_distribution",
+        "source_year": 2026,
+        "scope": "مرجع داعم متعارض؛ لا يثبت التوزيع الرسمي."
       }
     },
     "count": 128,
     "tri_status_counts": {
       "proposed": 32,
-      "secondary": 82,
+      "secondary": 77,
+      "conflict": 5,
       "historic": 14
     },
     "summary": {

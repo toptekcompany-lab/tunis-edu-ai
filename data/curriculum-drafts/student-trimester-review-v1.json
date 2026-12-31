@@ -214,6 +214,126 @@
       "label": "توزيعية رياضيات الثالثة ثانوي رياضة – الصفحة المؤرخة سبتمبر 2018 في نفس التجميع",
       "year": 2018,
       "type": "archived_ministry_mirror"
+    },
+    "saboura27": {
+      "url": "https://saboura.net/ar/Category?category-id=27",
+      "label": "Saboura — 1ère primaire, mathématiques et références de la catégorie (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura5": {
+      "url": "https://saboura.net/ar/Category?category-id=5",
+      "label": "Saboura — 2e primaire, mathématiques (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura56": {
+      "url": "https://saboura.net/ar/Category?category-id=56",
+      "label": "Saboura — 2e primaire, éveil scientifique (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura4": {
+      "url": "https://saboura.net/ar/Category?category-id=4",
+      "label": "Saboura — 2e primaire, lecture arabe (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura8": {
+      "url": "https://saboura.net/ar/Category?category-id=8",
+      "label": "Saboura — 3e primaire, lecture arabe (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "atome5eng1": {
+      "url": "https://crm.atome.tn/slides/lnjlyzy-sn-5-thlthy-1-71",
+      "label": "Atome — السنة الخامسة الإنجليزية الثلاثي 1",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "atome5eng2": {
+      "url": "https://crm.atome.tn/slides/lnjlyzy-sn-5-thlthy-2-70",
+      "label": "Atome — السنة الخامسة الإنجليزية الثلاثي 2",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "atome5eng3": {
+      "url": "https://crm.atome.tn/slides/lnjlyzy-sn-5-thlthy-3-69",
+      "label": "Atome — السنة الخامسة الإنجليزية الثلاثي 3",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura52": {
+      "url": "https://saboura.net/ar/Category?category-id=52",
+      "label": "Saboura — 5e primaire, arabe (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura34": {
+      "url": "https://saboura.net/ar/Category?category-id=34",
+      "label": "Saboura — 5e primaire, histoire et géographie (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura86": {
+      "url": "https://saboura.net/ar/Category?category-id=86",
+      "label": "Saboura — 7e année de base, sciences physiques (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura105": {
+      "url": "https://saboura.net/ar/Category?category-id=105",
+      "label": "Saboura — 7e année de base, anglais, modules numérotés (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura102": {
+      "url": "https://saboura.net/ar/Category?category-id=102",
+      "label": "Saboura — 9e année de base, sciences physiques (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura116": {
+      "url": "https://saboura.net/ar/Category?category-id=116",
+      "label": "Saboura — 9e année de base, sciences de la vie et de la Terre (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura126": {
+      "url": "https://saboura.net/ar/Category?category-id=126",
+      "label": "Saboura — 9e année de base, grammaire arabe (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura107": {
+      "url": "https://saboura.net/ar/Category?category-id=107",
+      "label": "Saboura — 9e année de base, anglais, modules numérotés (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura101": {
+      "url": "https://saboura.net/ar/Category?category-id=101",
+      "label": "Saboura — 3e année économie et gestion, gestion (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "saboura110": {
+      "url": "https://saboura.net/ar/Category?category-id=110",
+      "label": "Saboura — bac économie et gestion, gestion (onglets trimestriels)",
+      "year": null,
+      "type": "supporting_platform"
+    },
+    "devoiratBacSciT1": {
+      "url": "https://www.devoirat.net/physique/devoirs-physique/4%C3%A8me-ann%C3%A9e-bac-sciences-1er-trimestre/",
+      "label": "Devoirat — Bac sciences expérimentales, sujets du trimestre 1",
+      "year": 2012,
+      "type": "supporting_platform"
+    },
+    "devoiratBacSciT3": {
+      "url": "https://www.devoirat.net/physique/devoirs-physique/4%C3%A8me-ann%C3%A9e-bac-sciences-3%C3%A8me-trimestre/",
+      "label": "Devoirat — Bac sciences expérimentales, sujets du trimestre 3",
+      "year": 2024,
+      "type": "supporting_platform"
     }
   },
   "assignments": {
@@ -4592,6 +4712,1765 @@
         "math24"
       ],
       "note": "الفصل يمتدّ على أكثر من ثلاثي وفق التوزيعية؛ يبقى معرف الدرس واحدًا."
+    },
+    "draft-v2:1ere-primaire:MATH:1": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "تعيين موقع شيء في الفضاء: أمام / وراء",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:2": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "فوق / تحت",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:3": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "اليمين واليسار",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:4": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "على يمين / على يسار / بجانب / على يميني / على يساري",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:5": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "داخل / خارج",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:6": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الخط المستقيم والخط المنحني / الخط المغلق والخط المفتوح",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:7": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "المجموعة: تكوين مجموعة بصفة تلقائية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:8": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "العنصر ومخطط المجموعة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:9": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "الانتماء وعدم الانتماء",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:10": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "رمز المجموعة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:11": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "التجزئة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:12": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "المجموعة الفارغة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:13": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "مقارنة عناصر مجموعتين عنصرا بعنصر (أكثر، أقل، قدر)",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:14": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "التقابل بين مجموعتين",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:21": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "العدد الرتبي",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:23": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "التجميع المنتظم (1): المبادلات",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:24": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "التجميع المنتظم (2)",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:25": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "التجميع العشري",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:26": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "اتحاد مجموعتين منفصلتين فأكثر",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v4:1ere-primaire:MATH:27": {
+      "level_id": "1-primary",
+      "subject_id": "math",
+      "title": "مجموع عددين: المجموع أصغر من 10 أو أكثر",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura27"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:2": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "المجموعات: متمم مجموعة في أخرى",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:3": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: تمثيل الوضعية برسم",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:5": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: استخراج المعلومات من نص الوضعية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:7": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: تمييز المعطيات وثيقة الصلة بالوضعية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:8": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الخط المستقيم والخط المنحني: الرسم والتوظيف",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:9": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "القطع النقدية المتداولة 5، 10، 20، 50: التصرف فيها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:11": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 99: مكمل عدد إلى آخر",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:12": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: تمثيل الوضعية بمخطط",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:13": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 99: الجمع والطرح دون زيادة ولا تفكيك",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:14": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الخط المنكسر: التعرف والاستعمال",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:15": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: طرح أسئلة توافق معطيات الوضعية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:16": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "العدد 100: القراءة والكتابة والتمثيل",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:17": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: إعادة صوغ الوضعية بأسلوب شخصي",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:18": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "العدد 100: التفكيك والتركيب",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:19": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "القطعة النقدية 100 مي: التصرف فيها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:20": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: صوغ وضعية تناسب عملية جمع أو طرح",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:22": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: إنتاج أسئلة توافق معطيات الوضعية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:24": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "صوغ الإجابات اللفظية المناسبة",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:26": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الخط المنكسر: الرسم والتوظيف",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:27": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: تحديد العلاقة بين خاصيات المفاهيم",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:29": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 199: الجمع بالاحتفاظ",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:30": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "التدرب على حل الوضعية المشكل: تحديد المطلوب",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:31": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 199: الجمع بالاحتفاظ ومن دونه",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:33": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 199: الطرح دون زيادة ولا تفكيك",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:34": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "المضلعات: تعرف المضلعات",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:36": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 199: الجمع والطرح دون زيادة ولا تفكيك",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:45": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "الأعداد من 0 إلى 499: الطرح دون زيادة ولا تفكيك",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v3:2eme-primaire:MATH:49": {
+      "level_id": "2-primary",
+      "subject_id": "math",
+      "title": "المضلعات: الرسم",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura5"
+      ]
+    },
+    "draft-v5:2eme-primaire:EVEIL:supplement-v5:2": {
+      "level_id": "2-primary",
+      "subject_id": "science",
+      "title": "أجزاء الجسم والسلامة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura56"
+      ]
+    },
+    "draft-v5:2eme-primaire:EVEIL:supplement-v5:3": {
+      "level_id": "2-primary",
+      "subject_id": "science",
+      "title": "قيس الطول بالمتر",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura56"
+      ]
+    },
+    "draft-v5:2eme-primaire:EVEIL:supplement-v5:4": {
+      "level_id": "2-primary",
+      "subject_id": "science",
+      "title": "قيس السعة باللتر",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura56"
+      ]
+    },
+    "draft-v5:2eme-primaire:ARAB:3": {
+      "level_id": "2-primary",
+      "subject_id": "arabic",
+      "title": "الصحة والرفاه",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura4"
+      ]
+    },
+    "draft-v5:2eme-primaire:ARAB:4": {
+      "level_id": "2-primary",
+      "subject_id": "arabic",
+      "title": "وسائل الإعلام والاتصال",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura4"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:1": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "ليكن هذا مشروع قسمنا",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:3": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "أعادت إليها رشدها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:4": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "أقترح عزلهن",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:5": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "بين أسنان وفرشاة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:6": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "رحلة بالمنطاد",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:7": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "وهكذا عادت البلابل",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:8": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "ما أحلى الصداقة",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:11": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "أمي",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:13": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "نداء الوادي",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:14": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "لا بد من حل",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:15": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "صالحت أصدقائي",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:16": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "أشاهدت ما شاهدت؟",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:17": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "بيتي بيتك",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:22": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "من أجل سلامتك",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v4:3eme-primaire:ARAB:23": {
+      "level_id": "3-primary",
+      "subject_id": "arabic",
+      "title": "فلنكن نحن الأفضل!",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura8"
+      ]
+    },
+    "draft-v5:5eme-primaire:ANGL:supplement-v5:1": {
+      "level_id": "5-primary",
+      "subject_id": "english",
+      "title": "Introducing others",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "atome5eng1"
+      ]
+    },
+    "draft-v5:5eme-primaire:ANGL:supplement-v5:2": {
+      "level_id": "5-primary",
+      "subject_id": "english",
+      "title": "Describing people and places",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "atome5eng1"
+      ]
+    },
+    "draft-v5:5eme-primaire:ANGL:supplement-v5:3": {
+      "level_id": "5-primary",
+      "subject_id": "english",
+      "title": "Playground activities",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "atome5eng2"
+      ]
+    },
+    "draft-v5:5eme-primaire:ANGL:supplement-v5:4": {
+      "level_id": "5-primary",
+      "subject_id": "english",
+      "title": "Birthday celebrations",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "atome5eng2"
+      ]
+    },
+    "draft-v5:5eme-primaire:ANGL:supplement-v5:5": {
+      "level_id": "5-primary",
+      "subject_id": "english",
+      "title": "Eating habits",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "atome5eng3"
+      ]
+    },
+    "draft-v5:5eme-primaire:ANGL:supplement-v5:6": {
+      "level_id": "5-primary",
+      "subject_id": "english",
+      "title": "Transport",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "atome5eng3"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:13": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "المتممات: المفعول فيه للزمان",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura52"
+      ]
+    },
+    "draft-v4:5eme-primaire:ARAB:14": {
+      "level_id": "5-primary",
+      "subject_id": "arabic",
+      "title": "المفعول فيه للمكان",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura52"
+      ]
+    },
+    "draft-v5:5eme-primaire:HIST:1": {
+      "level_id": "5-primary",
+      "subject_id": "history",
+      "title": "التمهيد لدراسة التاريخ",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura34"
+      ]
+    },
+    "draft-v5:5eme-primaire:HIST:2": {
+      "level_id": "5-primary",
+      "subject_id": "history",
+      "title": "البلاد التونسية من عصور ما قبل التاريخ إلى العهد الروماني",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "saboura34"
+      ]
+    },
+    "draft-v5:5eme-primaire:HIST:3": {
+      "level_id": "5-primary",
+      "subject_id": "history",
+      "title": "القيروان مركز إشعاع للحضارة العربية الإسلامية",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura34"
+      ]
+    },
+    "draft-v5:5eme-primaire:GEO:1": {
+      "level_id": "5-primary",
+      "subject_id": "geography",
+      "title": "المواقع والاتجاهات الجغرافية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura34"
+      ]
+    },
+    "draft-v5:5eme-primaire:GEO:2": {
+      "level_id": "5-primary",
+      "subject_id": "geography",
+      "title": "المشاهد الريفية",
+      "trimesters": [
+        1,
+        2
+      ],
+      "sources": [
+        "saboura34"
+      ]
+    },
+    "draft-v5:5eme-primaire:GEO:3": {
+      "level_id": "5-primary",
+      "subject_id": "geography",
+      "title": "المشاهد الحضرية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura34"
+      ]
+    },
+    "draft-v5:7eme-base:PHYS:1": {
+      "level_id": "7-basic",
+      "subject_id": "physics",
+      "title": "المادة في المحيط",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura86"
+      ]
+    },
+    "draft-v2:7eme-base:PHYS:2": {
+      "level_id": "7-basic",
+      "subject_id": "physics",
+      "title": "الماء في الطبيعة",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura86"
+      ]
+    },
+    "draft-v5:7eme-base:PHYS:3": {
+      "level_id": "7-basic",
+      "subject_id": "physics",
+      "title": "الغلاف الجوي",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura86"
+      ]
+    },
+    "draft-v2:7eme-base:PHYS:4": {
+      "level_id": "7-basic",
+      "subject_id": "physics",
+      "title": "الحالات الفيزيائية للمادة: خاصياتها وتحولاتها",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura86"
+      ]
+    },
+    "draft-v5:7eme-base:PHYS:5": {
+      "level_id": "7-basic",
+      "subject_id": "physics",
+      "title": "المغانط",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura86"
+      ]
+    },
+    "draft-v5:7eme-base:PHYS:6": {
+      "level_id": "7-basic",
+      "subject_id": "physics",
+      "title": "الكهرباء",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura86"
+      ]
+    },
+    "draft-v2:7eme-base:ANGL:1": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Tell me about your family",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:2": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Tell me more about your family",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:3": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "What are your hobbies ?",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:4": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "How do you spend your day ?",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:5": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Aly's friend",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:6": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "What's happening ?",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:7": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Welcome to Tunisia",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:8": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Time for lunch",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:9": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Aly's house",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:10": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Uncle Hedy's farm",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:11": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Market day",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:12": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Happy birthday",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:13": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "You must be careful",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:15": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Let's keep fit",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:16": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "What's the weather like ?",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:17": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Let's visit Aly's school",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:18": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Who is your favourite teacher ?",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:19": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Let's help others",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v5:7eme-base:ANGL:20": {
+      "level_id": "7-basic",
+      "subject_id": "english",
+      "title": "Goodbye Peter",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura105"
+      ]
+    },
+    "draft-v2:9eme-base:PHYS:1": {
+      "level_id": "9-basic",
+      "subject_id": "physics",
+      "title": "التيار الكهربائي المتغير",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura102"
+      ]
+    },
+    "draft-v5:9eme-base:PHYS:2": {
+      "level_id": "9-basic",
+      "subject_id": "physics",
+      "title": "الكهرباء المنزلية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura102"
+      ]
+    },
+    "draft-v5:9eme-base:PHYS:4": {
+      "level_id": "9-basic",
+      "subject_id": "physics",
+      "title": "الذرة والاحتراق",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura102"
+      ]
+    },
+    "draft-v5:9eme-base:PHYS:5": {
+      "level_id": "9-basic",
+      "subject_id": "physics",
+      "title": "تركيبة المحلول الشاردي",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura102"
+      ]
+    },
+    "draft-v5:9eme-base:PHYS:6": {
+      "level_id": "9-basic",
+      "subject_id": "physics",
+      "title": "المحاليل الحامضية والمحاليل القلوية",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura102"
+      ]
+    },
+    "draft-v5:9eme-base:SVT:1": {
+      "level_id": "9-basic",
+      "subject_id": "svt",
+      "title": "وظيفة الاتصال",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura116"
+      ]
+    },
+    "draft-v2:9eme-base:SVT:2": {
+      "level_id": "9-basic",
+      "subject_id": "svt",
+      "title": "الأفعال الانعكاسية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura116"
+      ]
+    },
+    "draft-v5:9eme-base:SVT:3": {
+      "level_id": "9-basic",
+      "subject_id": "svt",
+      "title": "دراسة إحساس شعوري: الإبصار",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura116"
+      ]
+    },
+    "draft-v5:9eme-base:SVT:10": {
+      "level_id": "9-basic",
+      "subject_id": "svt",
+      "title": "النضج الجنسي والجهاز التكاثري",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura116"
+      ]
+    },
+    "draft-v5:9eme-base:SVT:11": {
+      "level_id": "9-basic",
+      "subject_id": "svt",
+      "title": "الدورة الجنسية عند المرأة",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura116"
+      ]
+    },
+    "draft-v5:9eme-base:SVT:13": {
+      "level_id": "9-basic",
+      "subject_id": "svt",
+      "title": "تنظيم الولادات",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura116"
+      ]
+    },
+    "draft-v5:9eme-base:SVT:14": {
+      "level_id": "9-basic",
+      "subject_id": "svt",
+      "title": "الأمراض المنقولة جنسيا والوقاية منها",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura116"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:1": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "العلاقات بين الجمل في النص (1): الجملة الابتدائية - الجملة الاستئنافية - الجملة الاعتراضية",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:2": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "العلاقات بين الجمل في النص (2): أدوات الربط ومعانيها (1)",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:3": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "العلاقات بين الجمل في النص (3): أدوات الربط ومعانيها (2)",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:4": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "الحذف ومواطنه",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:5": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "النداء: أدواته وأبنيته ومعانيها",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:18": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "الاسم المقصور",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:19": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "الاسم المنقوص",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:20": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "الاسم الممدود",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:6": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "الأمر والنهي",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:8": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "الاستفهام عن عنصر من العناصر المكونة للجملة",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:9": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "دلالة الشرط على الإمكان (1)",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:10": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "دلالة الشرط على الإمكان (2)",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:21": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "معاني المزيد (1)",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:22": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "معاني المزيد (2)",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:23": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "التصغير ومعانيه",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:24": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "النسبة والمصدر الصناعي",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:11": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "دلالة الشرط على الافتراض والاستنتاج",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:12": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "دلالة صيغ الفعل على الزمان",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:13": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "دلالة الحروف المقترنة بالفعل على الزمان",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:14": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "دلالة النواسخ الفعلية على الزمان",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:15": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "دلالة بعض الوظائف على الزمان: المفعول فيه - الحال",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:16": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "العدد والمعدود (1)",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ARAB:17": {
+      "level_id": "9-basic",
+      "subject_id": "arabic",
+      "title": "العدد والمعدود (2)",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura126"
+      ]
+    },
+    "draft-v5:9eme-base:ANGL:1": {
+      "level_id": "9-basic",
+      "subject_id": "english",
+      "title": "Family life",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura107"
+      ]
+    },
+    "draft-v5:9eme-base:ANGL:2": {
+      "level_id": "9-basic",
+      "subject_id": "english",
+      "title": "Education",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura107"
+      ]
+    },
+    "draft-v5:9eme-base:ANGL:3": {
+      "level_id": "9-basic",
+      "subject_id": "english",
+      "title": "Health and environment",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura107"
+      ]
+    },
+    "draft-v5:9eme-base:ANGL:4": {
+      "level_id": "9-basic",
+      "subject_id": "english",
+      "title": "Services",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura107"
+      ]
+    },
+    "draft-v5:9eme-base:ANGL:5": {
+      "level_id": "9-basic",
+      "subject_id": "english",
+      "title": "Entertainment",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura107"
+      ]
+    },
+    "draft-v5:9eme-base:ANGL:6": {
+      "level_id": "9-basic",
+      "subject_id": "english",
+      "title": "Civility",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura107"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:GEST:4": {
+      "level_id": "3-secondary",
+      "subject_id": "management",
+      "title": "La fonction commerciale",
+      "trimesters": [
+        2
+      ],
+      "sources": [
+        "saboura101"
+      ]
+    },
+    "draft-v6:3eme-economie-gestion:GEST:5": {
+      "level_id": "3-secondary",
+      "subject_id": "management",
+      "title": "La fonction « Ressources Humaines »",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "saboura101"
+      ]
+    },
+    "draft-v6:bac-economie-gestion:GEST:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "management",
+      "title": "Gestion de l'approvisionnement",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "saboura110"
+      ]
+    },
+    "draft-v6:bac-sciences-experimentales:PHYS:1": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__scexp",
+      "title": "Le condensateur ; le dipôle RC",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "devoiratBacSciT1"
+      ],
+      "note": "محور وارد في عنوان فرض أو مراجعة للثلاثي؛ دليل تقييم تاريخي، لا يثبت تاريخ بدء التدريس أو حصرية الثلاثي ولا السنة الحالية."
+    },
+    "draft-v6:bac-sciences-experimentales:PHYS:2": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__scexp",
+      "title": "La bobine ; le dipôle RL",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "devoiratBacSciT1"
+      ],
+      "note": "محور وارد في عنوان فرض أو مراجعة للثلاثي؛ دليل تقييم تاريخي، لا يثبت تاريخ بدء التدريس أو حصرية الثلاثي ولا السنة الحالية."
+    },
+    "draft-v6:bac-sciences-experimentales:PHYS:3": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__scexp",
+      "title": "Oscillations électriques libres",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "devoiratBacSciT1"
+      ],
+      "note": "محور وارد في عنوان فرض أو مراجعة للثلاثي؛ دليل تقييم تاريخي، لا يثبت تاريخ بدء التدريس أو حصرية الثلاثي ولا السنة الحالية."
+    },
+    "draft-v6:bac-sciences-experimentales:PHYS:13": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__scexp",
+      "title": "Vitesse d'une réaction chimique",
+      "trimesters": [
+        1
+      ],
+      "sources": [
+        "devoiratBacSciT1"
+      ],
+      "note": "محور وارد في عنوان فرض أو مراجعة للثلاثي؛ دليل تقييم تاريخي، لا يثبت تاريخ بدء التدريس أو حصرية الثلاثي ولا السنة الحالية."
+    },
+    "draft-v6:bac-sciences-experimentales:PHYS:9": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__scexp",
+      "title": "Spectre atomique",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "devoiratBacSciT3"
+      ],
+      "note": "محور وارد في عنوان فرض أو مراجعة للثلاثي؛ دليل تقييم تاريخي، لا يثبت تاريخ بدء التدريس أو حصرية الثلاثي ولا السنة الحالية."
+    },
+    "draft-v6:bac-sciences-experimentales:PHYS:10": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__scexp",
+      "title": "Le noyau atomique",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "devoiratBacSciT3"
+      ],
+      "note": "محور وارد في عنوان فرض أو مراجعة للثلاثي؛ دليل تقييم تاريخي، لا يثبت تاريخ بدء التدريس أو حصرية الثلاثي ولا السنة الحالية."
+    },
+    "draft-v6:bac-sciences-experimentales:PHYS:11": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__scexp",
+      "title": "Réactions nucléaires",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "devoiratBacSciT3"
+      ],
+      "note": "محور وارد في عنوان فرض أو مراجعة للثلاثي؛ دليل تقييم تاريخي، لا يثبت تاريخ بدء التدريس أو حصرية الثلاثي ولا السنة الحالية."
+    },
+    "draft-v6:bac-sciences-experimentales:PHYS:23": {
+      "level_id": "baccalaureate",
+      "subject_id": "physics__scexp",
+      "title": "Étude de la pile Daniell",
+      "trimesters": [
+        3
+      ],
+      "sources": [
+        "devoiratBacSciT3"
+      ],
+      "note": "محور وارد في عنوان فرض أو مراجعة للثلاثي؛ دليل تقييم تاريخي، لا يثبت تاريخ بدء التدريس أو حصرية الثلاثي ولا السنة الحالية."
     }
   }
 }

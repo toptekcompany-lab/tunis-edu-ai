@@ -20,7 +20,7 @@ with sync_playwright() as p:
         page.on("pageerror",lambda error: errors.append(str(error)))
         page.on("request",lambda request: requests.append(request.url))
         page.goto(file.as_uri())
-        assert page.locator(".lesson:visible").count() == 2470
+        assert page.locator(".lesson:visible").count() == 2483
         assert page.locator(".station:visible").count() == 6
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), f"horizontal overflow at {width}"
         page.locator("#grade").select_option("2-primary")
@@ -41,9 +41,9 @@ with sync_playwright() as p:
         page.locator("#period").select_option("")
         page.locator("#subject").select_option("")
         page.locator("#grade").select_option("baccalaureate")
-        assert page.locator(".lesson:visible").count() == 865
+        assert page.locator(".lesson:visible").count() == 869
         page.locator("#branch").select_option("INFO")
-        assert page.locator(".lesson:visible").count() == 128
+        assert page.locator(".lesson:visible").count() == 129
         page.locator("#subject").select_option("STI")
         page.locator("#evidence").select_option("supplement")
         assert page.locator(".lesson:visible").count() == 8
@@ -96,11 +96,22 @@ with sync_playwright() as p:
         page.locator("#support").select_option("phase10")
         assert page.locator(".lesson:visible").count() == 48
         page.locator("#support").select_option("")
+        page.locator("#support").select_option("phase11")
+        assert page.locator(".lesson:visible").count() == 13
+        page.locator("#support").select_option("")
+        page.locator("#scienceAudit").select_option("official_textbook_topic_match")
+        assert page.locator(".lesson:visible").count() == 16
+        page.locator("#scienceTerm").select_option("h1")
+        assert page.locator(".lesson:visible").count() == 0
+        page.locator("#scienceTerm").select_option("")
+        page.locator("#scienceAudit").select_option("current_year_mirror_scope_match")
+        assert page.locator(".lesson:visible").count() == 34
+        page.locator("#scienceAudit").select_option("")
         assert not errors, errors
         assert not any(r.startswith(("http://","https://")) for r in requests),requests
         if os.environ.get("SCREENSHOT_PATH") and width==390:
             page.locator("#grade").select_option("2-primary")
             page.screenshot(path=os.environ["SCREENSHOT_PATH"])
         context.close()
-        print(f"{width}×{height}: 2470 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
+        print(f"{width}×{height}: 2483 lessons; filters, answer reveal, no overflow/network/script errors — PASS")
     browser.close()

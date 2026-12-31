@@ -697,7 +697,7 @@ test("phase 9 offline review includes separate evidence and classification ledge
 
 test("phase 10 adds historical term overlay without modifying old lessons or runtime previews",async()=>{
   const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
-  const before=buildReviewCatalog({includePhase10:false}),c=buildReviewCatalog(),added=c.lessons.filter(l=>l.lesson_id.startsWith("draft-v10:"));
+  const before=buildReviewCatalog({includePhase10:false}),c=buildReviewCatalog({includePhase11:false}),added=c.lessons.filter(l=>l.lesson_id.startsWith("draft-v10:"));
   assert.equal(c.lessons.length,2470);assert.equal(added.length,48);
   assert.deepEqual(c.lessons.filter(l=>!l.lesson_id.startsWith("draft-v10:")),before.lessons);
   assert.deepEqual(buildPreviewPayloads(c),buildPreviewPayloads(before));
@@ -723,7 +723,7 @@ test("phase 10 adds historical term overlay without modifying old lessons or run
 test("phase 10 offline filters isolate historical periods and Turkish option candidates",async()=>{
   const {runInNewContext}=await import("node:vm");
   const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
-  const c=buildReviewCatalog(),html=renderReviewHtml(c),terms=new Map(c.phase10_term_audit.map(t=>[t.reference_id,t]));
+  const c=buildReviewCatalog({includePhase11:false}),html=renderReviewHtml(c),terms=new Map(c.phase10_term_audit.map(t=>[t.reference_id,t]));
   assert.equal((html.match(/class="lesson"/g)||[]).length,2470);
   assert.equal((html.match(/data-support="phase10"/g)||[]).length,48);
   assert.ok(html.includes("Temel kavramlar")&&html.includes("Yanıtı göster")&&html.includes("توزيع رياضيات تاريخي فقط")&&html.includes("https://fr.scribd.com/")&&html.includes("https://www.orientini.com/view_pdf.php")&&!html.includes("fetch("));
@@ -742,4 +742,57 @@ test("phase 10 offline filters isolate historical periods and Turkish option can
   select("grade","baccalaureate");select("branch","INFO");assert.equal(shown(),8);
   select("branch","SPORT");assert.equal(shown(),0);
   select("branch","");select("grade","");select("support","prior");assert.equal(shown(),2285);
+});
+
+test("phase 11 science overlay preserves every prior card and runtime payload",async()=>{
+  const {buildReviewCatalog,buildPreviewPayloads}=await import("../scripts/curriculum-review.mjs");
+  const before=buildReviewCatalog({includePhase11:false}),c=buildReviewCatalog(),added=c.lessons.filter(l=>l.lesson_id.startsWith("draft-v11:"));
+  assert.equal(c.lessons.length,2483);assert.equal(added.length,13);
+  assert.deepEqual(c.lessons.filter(l=>!l.lesson_id.startsWith("draft-v11:")),before.lessons);
+  assert.deepEqual(buildPreviewPayloads(c),buildPreviewPayloads(before));
+  for(const k of Object.keys(before).filter(k=>k!=="lessons"))assert.deepEqual(c[k],before[k]);
+  assert.equal(c.phase11_summary.reviewed,435);assert.equal(c.phase11_summary.previous_science_cards,422);
+  assert.equal(c.phase11_summary.groups,36);assert.equal(c.phase11_summary.historical_mapped,213);
+  assert.equal(c.phase11_summary.secondary_mapped,19);assert.equal(c.phase11_summary.by_status.official_textbook_topic_match,16);
+  assert.equal(c.phase11_summary.by_status.current_year_mirror_scope_match,34);assert.equal(c.phase11_summary.by_status.not_reverified_this_stage,112);
+  assert.equal(c.phase11_summary.by_status.needs_scope_review,12);
+  assert.deepEqual(c.phase11_audit.filter(t=>t.secondary_term_conflict).map(t=>t.title),["Energie cinétique"]);
+  for(const field of ["lesson_id","reference_id"])assert.equal(new Set(c.lessons.map(l=>l[field])).size,2483);
+  assert.equal(c.lessons.filter(l=>l.supplementary_evidence).length,513);
+  assert.ok(added.every(l=>l.teaching_language==="fr"&&l.supplementary_evidence.gap_status==="no_index_titles"&&l.suggested_trimester===null&&!l.publication_ready));
+  assert.equal(added.filter(l=>l.grade_id==="3-secondary"&&l.section_code==="SPORT"&&l.subject_code==="PHYS").length,9);
+  assert.equal(added.filter(l=>l.grade_id==="baccalaureate"&&l.section_code==="SPORT"&&l.subject_code==="PHYS").length,3);
+  assert.equal(added.filter(l=>l.grade_id==="baccalaureate"&&l.section_code==="INFO"&&l.subject_code==="ALGO").length,1);
+  assert.equal(c.phase11_specialty.status,"no_grade_specific_topic_evidence");
+  assert.ok(c.phase11_audit.every(t=>t.documented_trimester===null&&!t.verified_for_2026_2027&&!t.publication_ready));
+  const doc=JSON.parse(fs.readFileSync("data/curriculum-drafts/science-audit-v11.json","utf8"));
+  assert.equal(validateCurriculumJsonPayload(doc).valid,false);
+  const raw=sample();delete raw.documentation;raw.trimesters[0].subjects[0].lessons[0].lesson_id=added[0].lesson_id;
+  assert.equal(validateCurriculumJsonPayload(raw).valid,false);
+  assert.ok(!applyPublicConfigToGrades({active_curricula:[{level_id:raw.level_id,payload:raw}]}).flatMap(allLessons).some(l=>l.lesson_id.startsWith("draft-v11:")));
+});
+test("phase 11 offline science filters distinguish historical and secondary candidates",async()=>{
+  const {runInNewContext}=await import("node:vm");
+  const {buildReviewCatalog,renderReviewHtml}=await import("../scripts/curriculum-review.mjs");
+  const c=buildReviewCatalog(),html=renderReviewHtml(c);
+  assert.equal((html.match(/class="lesson"/g)||[]).length,2483);
+  assert.equal((html.match(/data-support="phase11"/g)||[]).length,13);
+  assert.ok(html.includes("https://cnp.com.tn/arabic/PDF/228362P01.pdf")&&html.includes("https://missioncarthage.tn/")&&html.includes("https://page-svt-benguerdene-91.webself.net/")&&!html.includes("fetch("));
+  // Test actual rendered attributes, not an independently constructed dataset.
+  const cards=[...html.matchAll(/<article class="lesson" ([^>]+)>/g)].map(m=>({textContent:"",dataset:Object.fromEntries([...m[1].matchAll(/data-([a-z-]+)="([^"]*)"/g)].map(x=>[x[1].replace(/-([a-z])/g,(_,a)=>a.toUpperCase()),x[2]])),hidden:false}));
+  const ids=new Map(["search","grade","branch","subject","evidence","period","term","applicability","subdiscipline","support","historicalTerm","scienceAudit","scienceTerm","count","empty","stations"].map(k=>[k,{value:"",hidden:false,textContent:"",addEventListener(type,callback){this.callback=callback;}}]));
+  runInNewContext(html.match(/<script>([\s\S]*?)<\/script>/)[1],{document:{getElementById:id=>ids.get(id),querySelectorAll:()=>cards}});
+  const select=(id,value)=>{const el=ids.get(id);el.value=value;el.callback();};
+  const shown=()=>cards.filter(c=>!c.hidden).length;
+  select("scienceAudit","official_textbook_topic_match");assert.equal(shown(),16);
+  select("scienceTerm","h1");assert.equal(shown(),0);
+  select("scienceTerm","");select("scienceAudit","current_year_mirror_scope_match");assert.equal(shown(),34);
+  select("scienceAudit","");for(const n of [1,2,3]){
+    select("scienceTerm","h"+n);assert.equal(shown(),c.phase11_audit.filter(t=>t.historical_terms.includes(n)).length);
+    select("scienceTerm","s"+n);assert.equal(shown(),c.phase11_audit.filter(t=>t.secondary_terms.includes(n)).length);
+  }
+  select("scienceTerm","none");assert.equal(shown(),c.phase11_audit.filter(t=>!t.historical_terms.length&&!t.secondary_terms.length).length);
+  select("scienceTerm","");select("support","phase11");assert.equal(shown(),13);
+  select("grade","3-secondary");assert.equal(shown(),9);select("term","1");assert.equal(shown(),0);
+  select("term","");select("grade","baccalaureate");select("branch","INFO");assert.equal(shown(),1);
 });

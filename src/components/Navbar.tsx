@@ -13,6 +13,7 @@ import {
   Box,
   Puzzle,
   CreditCard,
+  FileCheck2,
 } from "lucide-react";
 import { useGamification } from "@/lib/gamification";
 import { useSubscription } from "@/lib/subscription";
@@ -123,6 +124,16 @@ export default function Navbar({
               <CreditCard className="h-3.5 w-3.5 text-teal-600" />
               <span>الأسعار</span>
             </Link>
+
+            <a
+              href="/curriculum-review.html"
+              className="inline-flex items-center gap-1 rounded-2xl border border-orange-200 bg-orange-50/80 px-2 py-1.5 text-[11px] font-extrabold text-orange-900 transition hover:bg-orange-100 sm:gap-1.5 sm:px-3 sm:text-xs"
+              title="مسودات دروس إضافية قيد المراجعة، غير معتمدة رسمياً"
+            >
+              <FileCheck2 className="h-3.5 w-3.5 text-orange-700" />
+              <span className="hidden sm:inline">مسودات المناهج</span>
+              <span className="sm:hidden">مسودات</span>
+            </a>
 
             {/* زر تفعيل الاشتراك أو شارة التفعيل */}
             {subMounted && isActivated ? (

@@ -9,7 +9,7 @@
     "lint": "eslint",
     "predev": "node scripts/prepare-code-runtime.mjs && node --import ./tests/register-alias.mjs scripts/build-curriculum-draft-preview.mjs",
     "postinstall": "node scripts/prepare-code-runtime.mjs",
-    "test:unit": "node --import ./tests/register-alias.mjs --test tests/unit.test.mjs tests/curriculum-audit.test.mjs",
+    "test:unit": "node --import ./tests/register-alias.mjs --test tests/unit.test.mjs tests/curriculum-audit.test.mjs tests/student-trimester-review.test.mjs",
     "test:integration": "node --test tests/integration.test.mjs"
   },
   "dependencies": {

@@ -25,6 +25,8 @@ import LessonTutorWidget, {
 import {
   applyPublicConfigToGrades,
   getLessonVerificationBadge,
+  getLessonTrimesterLabel,
+  matchesLessonTrimester,
   GRADES,
   GradeId,
   Lesson,
@@ -34,30 +36,7 @@ import {
 import { useGamification } from "@/lib/gamification";
 import { usePublicPlatformConfig } from "@/lib/subscription";
 
-const DRAFT_SECONDARY_TRACKS = [
-  { id: "eco", name: "اقتصاد وتصرف" },
-  { id: "info", name: "علوم الإعلامية" },
-  { id: "let", name: "آداب" },
-  { id: "math", name: "رياضيات" },
-  { id: "scexp", name: "علوم تجريبية" },
-  { id: "sport", name: "رياضة" },
-  { id: "tech", name: "علوم تقنية" },
-] as const;
-
-const DRAFT_TRACK_ONLY_SUBJECTS: Record<string, Record<string, string[]>> = {
-  "3-secondary": {
-    eco: ["review_eco", "management"],
-    info: ["review_algo", "review_sti"],
-    sport: ["biology"],
-    tech: ["technology"],
-  },
-  baccalaureate: {
-    eco: ["review_eco", "management"],
-    info: ["review_algo", "review_sti"],
-    sport: ["biology", "review_sportspec"],
-    tech: ["technology"],
-  },
-};
+import { getDraftTrackOptions, getDraftTrackSubjects } from "@/data/draftSecondaryTracks";
 
 export default function HomePage() {
   const { state, mounted, getLessonProgress } = useGamification();
@@ -96,22 +75,10 @@ export default function HomePage() {
     );
   }, [activeGrade, selectedTrackId]);
 
-  const draftTrackOptions = DRAFT_SECONDARY_TRACKS.filter((track) =>
-    activeGrade.subjects.some(
-      (subject) =>
-        subject.id.endsWith(`__${track.id}`) ||
-        DRAFT_TRACK_ONLY_SUBJECTS[activeGrade.id]?.[track.id]?.includes(subject.id)
-    )
-  );
-  const activeDraftTrack = draftTrackOptions.find(
-    (track) => track.id === selectedDraftTrackId
-  ) ?? draftTrackOptions[0];
-  const visibleGradeSubjects = activeGrade.id === "3-secondary" || activeGrade.id === "baccalaureate"
-    ? activeGrade.subjects.filter(
-        (subject) =>
-          subject.id.endsWith(`__${activeDraftTrack?.id}`) ||
-          DRAFT_TRACK_ONLY_SUBJECTS[activeGrade.id]?.[activeDraftTrack?.id ?? ""]?.includes(subject.id)
-      )
+  const draftTrackOptions = getDraftTrackOptions(activeGrade.id, activeGrade.subjects);
+  const activeDraftTrack = draftTrackOptions.find(track => track.id === selectedDraftTrackId) ?? draftTrackOptions[0];
+  const visibleGradeSubjects = activeDraftTrack
+    ? getDraftTrackSubjects(activeGrade.id, activeGrade.subjects, activeDraftTrack.id)
     : activeGrade.subjects;
 
   const totalGradeLessons = useMemo(
@@ -161,7 +128,7 @@ export default function HomePage() {
   const filteredLessons = useMemo(() => {
     if (selectedTrimester === "الكل") return subjectAllLessons;
     return subjectAllLessons.filter(
-      (l) => l.trimester === selectedTrimester || l.trimesterId === selectedTrimester
+      (l) => matchesLessonTrimester(l, selectedTrimester)
     );
   }, [subjectAllLessons, selectedTrimester]);
 
@@ -171,9 +138,7 @@ export default function HomePage() {
       availableGrades[0] ??
       GRADES[0];
     setSelectedGradeId(gradeId);
-    const firstDraftTrack = DRAFT_SECONDARY_TRACKS.find((track) =>
-      nextGrade.subjects.some((subject) => subject.id.endsWith(`__${track.id}`))
-    );
+    const firstDraftTrack = getDraftTrackOptions(nextGrade.id, nextGrade.subjects)[0];
     setSelectedDraftTrackId(firstDraftTrack?.id ?? "scexp");
     if (nextGrade.sec2Meta) {
       const defTrack = nextGrade.sec2Meta.tracks[0];
@@ -220,7 +185,7 @@ export default function HomePage() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar activeGradeLabel={`${activeGrade.name} • ${activeGrade.documentation?.status === "student_visible_drafts" ? "الثلاثي غير مثبت" : "جميع الثلاثيات"}`} />
+      <Navbar activeGradeLabel={`${activeGrade.name} • ${activeGrade.documentation?.status === "student_visible_drafts" ? "توزيع استرشادي • قيد التثبت" : "جميع الثلاثيات"}`} />
 
       <main className="flex-1">
         {/* الترويسة + اختيار المستوى الدراسي */}
@@ -553,7 +518,7 @@ export default function HomePage() {
                             {lesson.order ?? idx + 1}
                           </span>
                           <span className="rounded-lg border border-slate-200/80 bg-white px-2 py-0.5 text-[10px] font-bold text-slate-600">
-                            {lesson.trimester}
+                            {getLessonTrimesterLabel(lesson)}
                           </span>
                           {lesson.domain && (
                             <span
@@ -655,7 +620,7 @@ export default function HomePage() {
                     {selectedLesson.subject}
                   </span>
                   <span className="text-xs font-bold text-slate-500">
-                    {selectedLesson.trimester} • {activeGrade.name}
+                    {getLessonTrimesterLabel(selectedLesson)} • {activeGrade.name}
                   </span>
                 </div>
 
@@ -806,6 +771,12 @@ export default function HomePage() {
                     <span className="font-bold">المصدر:</span>{" "}
                     {selectedLesson.source_title} ({selectedLesson.source_id})
                   </p>
+                  {selectedLesson.trimester_reference?.sources.map((ref) => (
+                    <a key={ref.id} href={ref.url} target="_blank" rel="noreferrer"
+                      className="block font-bold text-teal-700 hover:underline">
+                      مرجع توزيع الثلاثي: {ref.label}
+                    </a>
+                  ))}
                   {selectedLesson.verification_note && (
                     <p className="leading-relaxed text-slate-500">
                       {selectedLesson.verification_note}

@@ -2,6 +2,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { buildReviewCatalog, renderReviewHtml } from "./curriculum-review.mjs";
+import { applyStudentTrimesterReview } from "./apply-student-trimester-review.mjs";
 
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const output = path.join(root, "public", "curriculum-review.html");
@@ -84,7 +85,9 @@ const runtime = {
     };
   }),
 };
-const runtimeCount = runtime.levels.reduce((count, level) => count + level.trimesters[0].subjects.reduce((sum, subject) => sum + subject.lessons.length, 0), 0);
+const review = JSON.parse(fs.readFileSync(path.join(root, "data", "curriculum-drafts", "student-trimester-review-v1.json"), "utf8"));
+const reviewedRuntime = applyStudentTrimesterReview(runtime, review);
+const runtimeCount = reviewedRuntime.levels.reduce((count, level) => count + level.trimesters.reduce((total, term) => total + term.subjects.reduce((sum, subject) => sum + subject.lessons.length, 0), 0), 0);
 if (runtimeCount !== catalog.lessons.length || runtime.levels.length !== levels.length) throw new Error("Generated student runtime catalog count mismatch.");
-fs.writeFileSync(runtimeOutput, `${JSON.stringify(runtime, null, 2)}\n`, "utf8");
+fs.writeFileSync(runtimeOutput, `${JSON.stringify(reviewedRuntime, null, 2)}\n`, "utf8");
 console.log(`Generated public student preview and active runtime source: ${runtimeCount} lessons across ${levels.length} levels.`);

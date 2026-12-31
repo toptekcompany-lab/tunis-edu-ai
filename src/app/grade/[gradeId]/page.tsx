@@ -20,11 +20,13 @@ import Sec2TrackSection from "@/components/Sec2TrackSection";
 import {
   applyPublicConfigToGrades,
   getLessonVerificationBadge,
+  matchesLessonTrimester,
   TRIMESTERS,
   TrimesterId,
 } from "@/data/curriculum";
 import { useGamification } from "@/lib/gamification";
 import { usePublicPlatformConfig } from "@/lib/subscription";
+import { getDraftTrackOptions, getDraftTrackSubjects } from "@/data/draftSecondaryTracks";
 
 export default function GradeSubjectsPage() {
   const params = useParams<{ gradeId: string }>();
@@ -43,6 +45,7 @@ export default function GradeSubjectsPage() {
   const { getLessonProgress, mounted } = useGamification();
 
   const [selectedTrackId, setSelectedTrackId] = useState<string>("sciences");
+  const [selectedDraftTrackId, setSelectedDraftTrackId] = useState("scexp");
   const [selectedSubjectId, setSelectedSubjectId] = useState<string>(
     grade?.subjects[0]?.id ?? "arabic"
   );
@@ -56,6 +59,12 @@ export default function GradeSubjectsPage() {
     );
   }, [grade, selectedTrackId]);
 
+  const draftTrackOptions = grade ? getDraftTrackOptions(grade.id, grade.subjects) : [];
+  const activeDraftTrack = draftTrackOptions.find(track => track.id === selectedDraftTrackId) ?? draftTrackOptions[0];
+  const visibleSubjects = grade && activeDraftTrack
+    ? getDraftTrackSubjects(grade.id, grade.subjects, activeDraftTrack.id)
+    : grade?.subjects ?? [];
+
   const activeSubject = useMemo(() => {
     if (!grade) return undefined;
     const allowedIds = activeSec2Track
@@ -64,7 +73,7 @@ export default function GradeSubjectsPage() {
           ...activeSec2Track.specialized_subject_ids,
         ])
       : null;
-    const candidate = grade.subjects.find(
+    const candidate = visibleSubjects.find(
       (s) => s.id === selectedSubjectId && (!allowedIds || allowedIds.has(s.id))
     );
     if (candidate) return candidate;
@@ -74,15 +83,15 @@ export default function GradeSubjectsPage() {
         activeSec2Track?.common_subject_ids[0];
       return grade.subjects.find((s) => s.id === fallbackId) ?? grade.subjects[0];
     }
-    return grade.subjects[0];
-  }, [grade, selectedSubjectId, activeSec2Track]);
+    return visibleSubjects[0];
+  }, [grade, selectedSubjectId, activeSec2Track, visibleSubjects]);
 
   const activeTrimesterContent = useMemo(() => {
     const found = activeSubject?.trimesters.find((t) => t.id === selectedTrimester);
-    if (!found) return undefined;
+    if (!found || !activeSubject) return undefined;
     return {
       ...found,
-      lessons: [...found.lessons].sort((a, b) => (a.order ?? 999) - (b.order ?? 999)),
+      lessons: activeSubject.trimesters.flatMap(t => t.lessons).filter(l => matchesLessonTrimester(l, selectedTrimester)).sort((a, b) => (a.order ?? 999) - (b.order ?? 999)),
     };
   }, [activeSubject, selectedTrimester]);
 
@@ -191,8 +200,18 @@ export default function GradeSubjectsPage() {
             </div>
           ) : (
             <>
+              {draftTrackOptions.length > 0 && (
+                <div className="mb-4 flex flex-wrap items-center gap-3">
+                  <label htmlFor="draft-track-selector" className="text-sm font-bold text-slate-900">اختر الشعبة</label>
+                  <select id="draft-track-selector" value={activeDraftTrack?.id ?? ""}
+                    onChange={event => { setSelectedDraftTrackId(event.target.value); setSelectedSubjectId(""); setSelectedTrimester("t1"); }}
+                    className="rounded-xl border border-teal-200 bg-white px-4 py-2 text-sm font-bold">
+                    {draftTrackOptions.map(track => <option key={track.id} value={track.id}>{track.name}</option>)}
+                  </select>
+                </div>
+              )}
               <h2 className="mb-3 text-lg font-extrabold text-slate-900">
-                1. اختر المادة الدراسية ({grade.subjects.length} مواد)
+                1. اختر المادة الدراسية ({visibleSubjects.length} مواد)
               </h2>
               {activeSubject && /إعلامية|الاعلامية|informatique|computer/i.test(activeSubject.name) && (
                 <Link href="/code-lab" className="mb-3 block rounded-xl border border-teal-200 bg-teal-50 p-3 text-sm font-bold text-teal-900">فتح المخبر البرمجي — جرّب كودك مباشرة</Link>
@@ -201,7 +220,7 @@ export default function GradeSubjectsPage() {
                 <Link href="/3d-lab" className="mb-4 block rounded-xl border border-amber-200 bg-amber-50 p-3 text-sm font-bold text-amber-950">فتح مخبر التصميم ثلاثي الأبعاد (Rafiqi 3D Lab) — صمّم المجسمات والمساقط</Link>
               )}
               <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-                {grade.subjects.map((subject) => {
+                {visibleSubjects.map((subject) => {
                   const isSelected = activeSubject?.id === subject.id;
                   const allLessons = subject.trimesters.flatMap((t) => t.lessons);
                   const avgProgress =
@@ -416,6 +435,12 @@ export default function GradeSubjectsPage() {
                         <p className="font-semibold text-slate-600">
                           المصدر: {lesson.source_title}
                         </p>
+                        {lesson.trimester_reference?.sources.map((ref) => (
+                          <a key={ref.id} href={ref.url} target="_blank" rel="noreferrer"
+                            className="block font-bold text-teal-700 hover:underline">
+                            مرجع توزيع الثلاثي: {ref.label}
+                          </a>
+                        ))}
                         {lesson.verification_note && (
                           <p>{lesson.verification_note}</p>
                         )}
